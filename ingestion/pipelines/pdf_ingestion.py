@@ -4,18 +4,20 @@ from ingestion.collectors.pdf_collector import download_pdf
 from ingestion.document_registry import register_document,update_registry
 from pathlib import Path
 from ingestion.utils import calculate_file_hash
+from ingestion.chunkers.text_chunker import chunk_page_with_metadata 
 
-
-def ingest_pdf(file_path: str) -> dict:
+def ingest_pdf(file_path: str,document_id: str | None = None) -> dict:
     """
     Parse and clean a PDF while preserving original page text.
     """
 
     # Step 1: Extract PDF content
     document = parse_pdf(file_path)
-
+    if document_id is None:
+        document_id = calculate_file_hash(file_path)
     # Step 2: Clean each page individually
     processed_pages = []
+    all_chunks=[]
 
     for page in document["pages"]:
         cleaned_text = clean_text(page["text"])
@@ -25,13 +27,21 @@ def ingest_pdf(file_path: str) -> dict:
             "raw_text": page["text"],
             "cleaned_text": cleaned_text
         })
+        page_chunks = chunk_page_with_metadata(
+        cleaned_text,
+        document_id,
+        page["page_number"]
+        )
+
+        all_chunks.extend(page_chunks)
 
     # Step 3: Construct the final document
     result = {
         "file_name": document["file_name"],
         "metadata": document["metadata"],
         "number_of_pages": document["number_of_pages"],
-        "pages": processed_pages
+        "pages": processed_pages,
+        "chunks":all_chunks
     }
 
     return result
@@ -62,7 +72,7 @@ def ingest_pdf_from_url(url: str) -> dict:
 
     try:
         # 3. Parse and clean the downloaded PDF
-        document = ingest_pdf(file_path)
+        document = ingest_pdf(file_path,document_id=file_hash)
         # 4.update 
         update_registry(file_hash,"processed")
         # 5.return doc
