@@ -21,3 +21,25 @@ def extract_chunk_data(client,chunk_data)->dict:
         "metadata":metadata
     }
     return fin
+
+
+def extract_document_chunks(client,chunks)->list:
+    fin=[]
+
+    for c in chunks:
+        fin.append(extract_chunk_data(client,c))
+
+    return fin
+
+
+
+def extract_ingested_document(client, document: dict) -> list:
+    if not isinstance(document, dict):
+        raise TypeError("Document must be a dictionary")
+
+    chunks = document.get("chunks")
+
+    if not isinstance(chunks, list):
+        raise ValueError("Document must contain a list of chunks")
+
+    return extract_document_chunks(client, chunks)
