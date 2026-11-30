@@ -12,7 +12,7 @@ ENTITY_TYPES = {
         "Investment"
 }
 def validate_entity(entity:dict)->bool:
-        for field in ENTITY_REQUIRED_FIELDS:
+        for field in ENTITY_REQD_FIELDS:
                 if field not in entity:
                     return False
         if entity["type"] not in ENTITY_TYPES:
