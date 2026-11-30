@@ -2,8 +2,27 @@ from ingestion.extraction.entity_extractor import extract_entities
 from ingestion.extraction.reln_extractor import extract_reln
 from ingestion.extraction.claim_extractor import extract_claims
 
+def validate_chunk(chunk_data: dict) -> None:
+    required_fields = [
+        "text",
+        "document_id",
+        "chunk_id",
+        "chunk_index",
+        "page_number"
+    ]
+
+    for field in required_fields:
+        if field not in chunk_data:
+            raise ValueError(f"Missing required field: {field}")
+
+    if not isinstance(chunk_data["text"], str):
+        raise ValueError("Chunk text must be a string")
+
+    if not chunk_data["text"].strip():
+        raise ValueError("Chunk text cannot be empty")
 
 def extract_chunk_data(client,chunk_data)->dict:
+    validate_chunk(chunk_data)
     chunk_text = chunk_data["text"]
     entities=extract_entities(client,chunk_text)
     relns=extract_reln(client,chunk_text)
@@ -23,17 +42,31 @@ def extract_chunk_data(client,chunk_data)->dict:
     return fin
 
 
-def extract_document_chunks(client,chunks)->list:
+def extract_document_chunks(client,chunks)->dict:
     fin=[]
+    errors=[]
 
-    for c in chunks:
-        fin.append(extract_chunk_data(client,c))
+    for chunk_index,c in enumerate(chunks):
+        try:
+            fin.append(extract_chunk_data(client,c))
+        except Exception as e:
+            d={
+                "chunk_index": chunk_index,
+                "error_type": type(e).__name__,
+                "error": str(e)
+            }
+            errors.append(d)
 
-    return fin
+    res={
+        "results":fin,
+        "errors":errors
+    }
+
+    return res
 
 
 
-def extract_ingested_document(client, document: dict) -> list:
+def extract_ingested_document(client, document: dict) -> dict:
     if not isinstance(document, dict):
         raise TypeError("Document must be a dictionary")
 
@@ -42,4 +75,10 @@ def extract_ingested_document(client, document: dict) -> list:
     if not isinstance(chunks, list):
         raise ValueError("Document must contain a list of chunks")
 
-    return extract_document_chunks(client, chunks)
+    extraction= extract_document_chunks(client, chunks)
+
+    return {
+        "file_name": document.get("file_name"),
+        "number_of_pages": document.get("number_of_pages"),
+        "extraction": extraction
+    }
