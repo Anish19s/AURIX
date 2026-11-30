@@ -28,9 +28,9 @@ def ingest_pdf(file_path: str,document_id: str | None = None) -> dict:
             "cleaned_text": cleaned_text
         })
         page_chunks = chunk_page_with_metadata(
-        cleaned_text,
-        document_id,
-        page["page_number"]
+            cleaned_text,
+            document_id,
+            page["page_number"]
         )
 
         all_chunks.extend(page_chunks)
