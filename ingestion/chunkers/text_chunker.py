@@ -72,8 +72,7 @@ def chunk_page(text: str, max_chars: int = 1200) -> list:
         temp=split_long_paragraph(x,max_chars)
         processed_paras.extend(temp)
 
-    chunked_paras=combine_paragraphs(chunked_paras,max_chars)
-
+    chunked_paras = combine_paragraphs(processed_paras, max_chars)
     return chunked_paras
 
 def add_chunk_metadata(chunks: list,document_id: str,page_number: int) -> list:
