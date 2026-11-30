@@ -14,7 +14,7 @@
 (company)-[:PARTNERS_WITH]->(company)
 
 // Company headquarters location
-(company)-[:HEADQUATERED_IN]->(location)
+(company)-[:HEADQUARTERED_IN]->(location)
 
 // Company or person makes investment
 (investor)-[:MADE]->(investment)

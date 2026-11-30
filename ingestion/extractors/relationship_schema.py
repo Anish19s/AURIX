@@ -6,7 +6,7 @@ RELATIONSHIP_REQUIRED_FIELDS = {
 RELATIONSHIP_TYPES = {
         "WORKS_FOR",
         "DEVELOPS",
-        "HEADQUATERED_IN" ,
+        "HEADQUARTERED_IN" ,
         "COMPETES_WITH",
         "PARTNERS_WITH",
         "MADE",

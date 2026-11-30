@@ -63,7 +63,7 @@ RETURN
 
 
 // 8. Inspect headquarters
-MATCH (c:company)-[:HEADQUATERED_IN]->(l:location)
+MATCH (c:company)-[:HEADQUARTERED_IN]->(l:location)
 RETURN c.name AS Company, l.city AS City, l.country AS Country;
 
 

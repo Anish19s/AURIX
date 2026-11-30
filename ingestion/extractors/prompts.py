@@ -38,7 +38,7 @@ Extract relationships explicitly mentioned in the following text chunk.
 Allowed relationship types:
     -WORKS_FOR
     -DEVELOPS
-    -HEADQUATERED_IN
+    -HEADQUARTERED_IN
     -COMPETES_WITH
     -PARTNERS_WITH
     -MADE
@@ -70,6 +70,41 @@ Text chunk:
 """
 
 
+CLAIM_EXTRACTION_PROMPT = """
+Extract factual claims explicitly stated in the following text chunk.
+
+A claim is a specific factual statement about an entity, event, metric,
+announcement, or other verifiable fact.
+
+Rules:
+- Extract every distinct factual claim directly supported by the text.
+- Do not invent, infer, or add information from general knowledge.
+- Preserve numbers, dates, units, and named entities exactly.
+- The subject must identify who or what the claim is about.
+- The predicate must describe what is being asserted.
+- The object must contain the value or entity related to the subject.
+- The description must express the complete claim as a readable sentence.
+- If no factual claims are present, return an empty list.
+- Return only valid JSON. Do not include markdown or explanations.
+
+Return JSON in this exact structure:
+{{
+    "claims": [
+        {{
+            "subject": "NVIDIA",
+            "predicate": "REPORTED_REVENUE",
+            "object": "$30 billion",
+            "description": "NVIDIA reported revenue of $30 billion in Q2 2024."
+        }}
+    ]
+}}
+
+Text chunk:
+{chunk_text}
+"""
+
+
+
 def build_entity_prompt(chunk_text: str) -> str:
     prompt = ENTITY_EXTRACTION_PROMPT.format(
         chunk_text=chunk_text
@@ -79,6 +114,13 @@ def build_entity_prompt(chunk_text: str) -> str:
 
 def build_reln_prompt(chunk_text: str) -> str:
     prompt = RELATIONSHIP_EXTRACTION_PROMPT.format(
+        chunk_text=chunk_text
+    )
+
+    return prompt
+
+def build_claim_prompt(chunk_text: str) -> str:
+    prompt = CLAIM_EXTRACTION_PROMPT.format(
         chunk_text=chunk_text
     )
 
