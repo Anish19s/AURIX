@@ -31,7 +31,8 @@ def extract_chunk_data(client,chunk_data)->dict:
         "document_id": chunk_data["document_id"],
         "chunk_id": chunk_data["chunk_id"],
         "chunk_index": chunk_data["chunk_index"],
-        "page_number": chunk_data["page_number"]
+        "page_number": chunk_data["page_number"],
+        "text":chunk_text
     }
     fin={
         "entities":entities,
@@ -78,7 +79,6 @@ def extract_ingested_document(client, document: dict) -> dict:
     extraction= extract_document_chunks(client, chunks)
 
     return {
-        "file_name": document.get("file_name"),
-        "number_of_pages": document.get("number_of_pages"),
+        **{key: value for key, value in document.items() if key != "chunks"},
         "extraction": extraction
     }

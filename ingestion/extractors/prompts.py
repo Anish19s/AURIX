@@ -84,6 +84,10 @@ Rules:
 - The predicate must describe what is being asserted.
 - The object must contain the value or entity related to the subject.
 - The description must express the complete claim as a readable sentence.
+- evidence_text MUST be an exact, verbatim quotation from the text chunk
+  that directly supports the claim.
+- Do not paraphrase, summarize, or rewrite evidence_text.
+- Do not include information in evidence_text that is absent from the chunk.
 - If no factual claims are present, return an empty list.
 - Return only valid JSON. Do not include markdown or explanations.
 
@@ -94,7 +98,8 @@ Return JSON in this exact structure:
             "subject": "NVIDIA",
             "predicate": "REPORTED_REVENUE",
             "object": "$30 billion",
-            "description": "NVIDIA reported revenue of $30 billion in Q2 2024."
+            "description": "NVIDIA reported revenue of $30 billion in Q2 2024.",
+            "evidence_text": "NVIDIA reported revenue of $30 billion in Q2 2024."
         }}
     ]
 }}
@@ -103,6 +108,12 @@ Text chunk:
 {chunk_text}
 """
 
+
+def build_claim_prompt(chunk_text: str) -> str:
+    prompt = CLAIM_EXTRACTION_PROMPT.format(
+        chunk_text=chunk_text
+    )
+    return prompt
 
 
 def build_entity_prompt(chunk_text: str) -> str:

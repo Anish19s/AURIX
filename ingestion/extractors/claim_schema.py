@@ -2,7 +2,8 @@ CLAIM_REQUIRED_FIELDS = {
     "subject",
     "predicate",
     "object",
-    "description"
+    "description",
+    "evidence_text"
 }
 CLAIM_OPTIONAL_FIELDS = {
     "valid_from",
@@ -22,5 +23,7 @@ def validate_claim(claim:dict)->bool:
     if not isinstance(claim["description"],str) or not claim["description"].strip():
             return False
     if not isinstance(claim["predicate"], str) or not claim["predicate"].strip():
+        return False
+    if not isinstance(claim["evidence_text"], str) or not claim["evidence_text"].strip():
         return False
     return True
