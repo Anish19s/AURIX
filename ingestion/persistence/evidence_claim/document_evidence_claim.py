@@ -1,4 +1,4 @@
-from ingestion.persistence.evidence_claim_writer import save_evidence_claim_links
+from ingestion.persistence.evidence_claim.evidence_claim_writer import save_evidence_claim_links
 
 
 def save_document_evidence_claim_tx(tx, chunk_results, entities):

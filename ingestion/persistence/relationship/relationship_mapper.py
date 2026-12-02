@@ -1,6 +1,5 @@
-
 from ingestion.extractors.relationship_schema import validate_reln
-from ingestion.persistence.entity_mapper import (
+from ingestion.persistence.entity.entity_mapper import (
     ENTITY_CONFIG,
     generate_entity_id,
 )

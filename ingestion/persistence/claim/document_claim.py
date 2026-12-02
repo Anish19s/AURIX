@@ -1,4 +1,4 @@
-from ingestion.persistence.claim_writer import save_claims
+from ingestion.persistence.claim.claim_writer import save_claims
 
 
 def save_document_claims(driver, extracted_document):

@@ -1,4 +1,4 @@
-from ingestion.persistence.evidence_writer import save_evidences
+from ingestion.persistence.evidence.evidence_writer import save_evidences
 
 def save_document_evidence_tx(tx, chunk_results):
     saved = []

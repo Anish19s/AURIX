@@ -1,4 +1,4 @@
-from ingestion.persistence.claim_mapper import prepare_claim
+from ingestion.persistence.claim.claim_mapper import prepare_claim
 
 def save_claim(tx, prepared_claim):
     subject_entity=prepared_claim.get("subject")

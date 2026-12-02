@@ -1,5 +1,4 @@
-
-from ingestion.persistence.claim_mapper import prepare_claim
+from ingestion.persistence.claim.claim_mapper import prepare_claim
 
 
 def test_prepare_claim():
