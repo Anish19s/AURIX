@@ -73,6 +73,8 @@ def ingest_pdf_from_url(url: str) -> dict:
     try:
         # 3. Parse and clean the downloaded PDF
         document = ingest_pdf(file_path,document_id=file_hash)
+        document["document_id"] = file_hash
+        document["source_url"] = url
         # 4.update 
         update_registry(file_hash,"processed")
         # 5.return doc
