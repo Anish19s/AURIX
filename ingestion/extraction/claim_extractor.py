@@ -28,8 +28,14 @@ def extract_claims(client, chunk_text: str) -> list:
 
     # 4. validate entity
     for claim in claims:
+        #print("Schema validation:", validate_claim(claim))
         if validate_claim(claim):
-            valid.append(claim)
+            evidence=claim.get("evidence_text")
+            # print("Evidence:", repr(evidence))
+            # print("Evidence found:", evidence in chunk_text)
+
+            if evidence in chunk_text:
+                valid.append(claim)
 
     # 5. Return the entities list
     return valid
