@@ -1,5 +1,4 @@
-
-from ingestion.persistence.entity_writer import save_entity_data
+from ingestion.persistence.entity.entity_writer import save_entity_data
 
 
 class FakeResult:
@@ -53,7 +52,7 @@ def test_save_company_entity():
 
 
 def test_save_multiple_entities():
-    from ingestion.persistence.entity_writer import save_entities
+    from ingestion.persistence.entity.entity_writer import save_entities
 
     tx = FakeTransaction()
 

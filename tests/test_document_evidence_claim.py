@@ -1,7 +1,6 @@
-
 from unittest.mock import MagicMock, patch
 
-from ingestion.persistence.document_evidence_claim import (
+from ingestion.persistence.evidence_claim.document_evidence_claim import (
     save_document_evidence_claim_tx,
     save_document_evidence_claim_links
 )
@@ -33,7 +32,7 @@ def test_save_document_evidence_claim_tx():
     ]
 
     with patch(
-        "ingestion.persistence.document_evidence_claim.save_evidence_claim_links",
+        "ingestion.persistence.evidence_claim.document_evidence_claim.save_evidence_claim_links",
         side_effect=[expected_1, expected_2]
     ) as mock_links:
 

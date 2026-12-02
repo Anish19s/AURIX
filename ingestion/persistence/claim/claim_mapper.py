@@ -1,7 +1,7 @@
 import hashlib
 
 from ingestion.extractors.claim_schema import validate_claim
-from ingestion.persistence.relationship_mapper import resolve_entity
+from ingestion.persistence.relationship.relationship_mapper import resolve_entity
 
 
 def generate_claim_id(subject_id, predicate, object_id, description):

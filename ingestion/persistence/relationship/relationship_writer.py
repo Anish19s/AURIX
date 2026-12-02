@@ -1,7 +1,6 @@
-
 from ingestion.extractors.relationship_schema import RELATIONSHIP_TYPES
-from ingestion.persistence.entity_mapper import ENTITY_CONFIG
-from ingestion.persistence.relationship_mapper import prepare_relationship
+from ingestion.persistence.entity.entity_mapper import ENTITY_CONFIG
+from ingestion.persistence.relationship.relationship_mapper import prepare_relationship
 
 
 def save_relationship(tx, prepared_relationship: dict) -> dict:

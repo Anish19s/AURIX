@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock, patch
 
-from ingestion.persistence.document_evidence import save_document_evidences
-from ingestion.persistence.document_evidence import save_document_evidence_tx
+from ingestion.persistence.evidence.document_evidence import save_document_evidences
+from ingestion.persistence.evidence.document_evidence import save_document_evidence_tx
 
 
 def test_save_document_evidence_tx():
@@ -22,7 +22,7 @@ def test_save_document_evidence_tx():
     expected_2 = [{"evidence_id": "evidence_2"}]
 
     with patch(
-        "ingestion.persistence.document_evidence.save_evidences",
+        "ingestion.persistence.evidence.document_evidence.save_evidences",
         side_effect=[expected_1, expected_2]
     ) as mock_save:
 

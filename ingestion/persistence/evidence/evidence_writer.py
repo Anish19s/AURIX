@@ -1,4 +1,4 @@
-from ingestion.persistence.evidence_mapper import prepare_evidence
+from ingestion.persistence.evidence.evidence_mapper import prepare_evidence
 
 def save_evidence(tx, prepared_evidence: dict) -> dict:
     query=f"""

@@ -1,6 +1,5 @@
-
 from unittest.mock import MagicMock, patch
-from ingestion.persistence.document_claim import save_document_claims
+from ingestion.persistence.claim.document_claim import save_document_claims
 
 
 def test_save_document_claims():

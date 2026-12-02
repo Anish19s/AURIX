@@ -1,5 +1,4 @@
-
-from ingestion.persistence.entity_mapper import (
+from ingestion.persistence.entity.entity_mapper import (
     ENTITY_CONFIG,
     prepare_entity,
 )

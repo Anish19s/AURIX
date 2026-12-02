@@ -1,5 +1,4 @@
-
-from ingestion.persistence.evidence_mapper import (
+from ingestion.persistence.evidence.evidence_mapper import (
     generate_evidence_id,
     prepare_evidence
 )

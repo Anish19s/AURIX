@@ -1,5 +1,5 @@
-from ingestion.persistence.claim_mapper import prepare_claim
-from ingestion.persistence.evidence_mapper import prepare_evidence
+from ingestion.persistence.claim.claim_mapper import prepare_claim
+from ingestion.persistence.evidence.evidence_mapper import prepare_evidence
 
 
 
