@@ -14,11 +14,22 @@ def prepare_claim(claim: dict, entities: list) -> dict:
     if not validate_claim(claim):
         raise ValueError("invalid claim")
 
-    subject_entity=resolve_entity(claim["subject"],entities)
-    object_entity= resolve_entity(claim["object"],entities)
-    
-    claim_id=generate_claim_id(subject_entity["entity_id"],claim["predicate"],object_entity["entity_id"],claim["description"])
+    try:
+        subject_entity = resolve_entity(claim["subject"], entities)
+    except ValueError:
+        subject_entity = None
 
+    try:
+        object_entity = resolve_entity(claim["object"], entities)
+    except ValueError:
+        object_entity = None
+    
+    claim_id = generate_claim_id(
+        subject_entity["entity_id"] if subject_entity else claim["subject"],
+        claim["predicate"],
+        object_entity["entity_id"] if object_entity else claim["object"],
+        claim["description"]
+    )
     return {
         "claim_id":claim_id,
         "subject":subject_entity,
@@ -26,5 +37,7 @@ def prepare_claim(claim: dict, entities: list) -> dict:
         "predicate":claim.get("predicate").strip(),
         "description":claim.get("description").strip(),
         "valid_from":claim.get("valid_from"),
-        "valid_to":claim.get("valid_to")
+        "valid_to":claim.get("valid_to"),
+        "subject_text": claim["subject"].strip(),
+        "object_text": claim["object"].strip(),
     }

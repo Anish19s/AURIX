@@ -19,7 +19,8 @@ def test_prepare_claim():
         "subject": "NVIDIA",
         "predicate": "DEVELOPS",
         "object": "H100",
-        "description": "NVIDIA develops H100"
+        "description": "NVIDIA develops H100",
+        "evidence_text": "NVIDIA develops H100"
     }
 
     result = prepare_claim(claim, entities)
@@ -40,7 +41,8 @@ def test_invalid_claim():
         "subject": "NVIDIA",
         "predicate": "DEVELOPS",
         "object": "",
-        "description": "NVIDIA develops H100"
+        "description": "NVIDIA develops H100",
+        "evidence_text": "NVIDIA develops H100"
     }
 
     try:
@@ -64,16 +66,16 @@ def test_missing_entity():
         "subject": "NVIDIA",
         "predicate": "DEVELOPS",
         "object": "H100",
-        "description": "NVIDIA develops H100"
+        "description": "NVIDIA develops H100",
+        "evidence_text": "NVIDIA develops H100"
     }
 
-    try:
-        prepare_claim(claim, entities)
-    except ValueError:
-        print("Missing entity test passed!")
-    else:
-        raise AssertionError("Expected ValueError")
+    result = prepare_claim(claim, entities)
 
+    assert result["subject"] is not None
+    assert result["object"] is None
+    assert result["subject_text"] == "NVIDIA"
+    assert result["object_text"] == "H100"
 
 if __name__ == "__main__":
     test_prepare_claim()
