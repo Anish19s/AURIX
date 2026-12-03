@@ -13,7 +13,7 @@ def create_gemini_client():
 
 def generate_text(client, prompt: str) -> str:
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-2.5-flash",
         contents=prompt
     )
 

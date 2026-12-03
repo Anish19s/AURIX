@@ -31,26 +31,38 @@ Return JSON in this exact structure:
 Text chunk:
 {chunk_text}
 """
-
 RELATIONSHIP_EXTRACTION_PROMPT = """
 Extract relationships explicitly mentioned in the following text chunk.
 
 Allowed relationship types:
-    -WORKS_FOR
-    -DEVELOPS
-    -HEADQUARTERED_IN
-    -COMPETES_WITH
-    -PARTNERS_WITH
-    -MADE
-    -INTO
-    
+- WORKS_FOR
+- DEVELOPS
+- HEADQUARTERED_IN
+- COMPETES_WITH
+- PARTNERS_WITH
+- MADE
+- INTO
+- PART_OF
+- OUTPERFORMS
+- INVESTS_IN
+
 Rules:
-- Do not invent relationship or relationship types.
+- Extract a relationship only when the text explicitly supports it.
+- Do not invent relationships or relationship types.
 - Extract only relationships whose predicate is in the allowed list.
-- for each relation give subject ,object and predicate
--The subject and object must be entity names explicitly mentioned in the chunk.
-- Use entity names as they appear in the text.
+- The subject and object must be entity names explicitly mentioned in the chunk.
+- Use entity names exactly as they appear in the text.
 - Do not infer relationships from general knowledge.
+- Do not assume a company developed a product merely because the company is mentioned alongside it.
+- For DEVELOPS, the subject must be the company and the object must be the product.
+- Extract DEVELOPS only when the text explicitly states that a company develops or developed a product.
+- Never reverse the direction of a relationship.
+- Preserve the actual direction expressed in the text.
+- For HEADQUARTERED_IN, the subject must be the company and the object must be the location.
+- For WORKS_FOR, the subject must be the person and the object must be the company.
+- For OUTPERFORMS, the subject must be the entity explicitly stated to perform better, and the object must be the entity it outperforms.
+- Use OUTPERFORMS only when the text explicitly states a performance comparison.
+- Use PART_OF only when the text explicitly establishes a product or entity hierarchy.
 - If no relationships are found, return an empty list.
 - Return only valid JSON. Do not include markdown or explanations.
 
@@ -58,9 +70,9 @@ Return JSON in this exact structure:
 {{
     "relationships": [
         {{
-            "subject": "relation from",
-            "predicate": "relation name",
-            "object": "relation to"
+            "subject": "Entity name",
+            "predicate": "RELATIONSHIP_TYPE",
+            "object": "Entity name"
         }}
     ]
 }}
@@ -68,7 +80,6 @@ Return JSON in this exact structure:
 Text chunk:
 {chunk_text}
 """
-
 
 CLAIM_EXTRACTION_PROMPT = """
 Extract factual claims explicitly stated in the following text chunk.

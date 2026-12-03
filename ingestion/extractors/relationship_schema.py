@@ -10,10 +10,15 @@ RELATIONSHIP_TYPES = {
         "COMPETES_WITH",
         "PARTNERS_WITH",
         "MADE",
-        "INTO"
+        "INTO",
+        "PART_OF",
+        "OUTPERFORMS",
+       "INVESTS_IN"
 }
 
 def validate_reln(reln:dict)->bool:
+        if not isinstance(reln, dict):
+                 return False
         for field in RELATIONSHIP_REQUIRED_FIELDS :
                 if field not in reln:
                     return False
@@ -26,3 +31,6 @@ def validate_reln(reln:dict)->bool:
             return False
 
         return True
+
+
+
