@@ -1,7 +1,7 @@
 from ingestion.persistence.evidence.evidence_mapper import prepare_evidence
 
 def save_evidence(tx, prepared_evidence: dict) -> dict:
-    query=f"""
+    query="""
         MERGE (evidence:evidence {evidence_id: $evidence_id})
         ON CREATE SET 
             evidence.evidence_id=$evidence_id,
@@ -17,7 +17,7 @@ def save_evidence(tx, prepared_evidence: dict) -> dict:
         evidence.document_id AS document_id,
         evidence.page_number AS page_number,
         evidence.evidence_type AS evidence_type,  
-        evidence.chunk_id AS chunk_id,
+        evidence.chunk_id AS chunk_id
     """
 
     results=tx.run(query,evidence_id=prepared_evidence["evidence_id"],
@@ -29,12 +29,12 @@ def save_evidence(tx, prepared_evidence: dict) -> dict:
 
 
 def save_evidence_data(tx,claim:dict,metadata:dict):
-    prepared_evidence=prepare_evidence(tx,claim,metadata)
+    prepared_evidence=prepare_evidence(claim,metadata)
     return save_evidence(tx,prepared_evidence)
 
 def save_evidences(tx,claims:list,metadata:dict):
-    if not isinstance(evidences,list):
-        raise TypeError("Evidences must be a list")
+    if not isinstance(claims,list):
+        raise TypeError("claims must be a list")
     
     saved=[]
 

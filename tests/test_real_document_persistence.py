@@ -58,6 +58,9 @@ def main():
             driver,
             extracted_document
         )
+        print("\nRunning persistence a second time with identical extracted data...")
+        persist_document(driver, extracted_document)
+        print("Second persistence completed.")
 
         print("\nPERSISTENCE RESULTS:")
         for key, value in results.items():

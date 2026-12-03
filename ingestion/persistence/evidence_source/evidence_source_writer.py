@@ -4,7 +4,7 @@ def save_evidence_source_link(tx, evidence_id: str, source_id: str) -> dict:
         MATCH (source:source {source_id:$source_id})
 
 
-        MERGE (evidence)-(:EXTRACTED_FROM)->(source)
+        MERGE (evidence)-[:EXTRACTED_FROM]->(source)
 
         RETURN
             evidence.evidence_id as evidence_id,
