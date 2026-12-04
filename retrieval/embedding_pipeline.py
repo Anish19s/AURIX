@@ -26,7 +26,6 @@ def save_evidence_embedding(tx, evidence_id: str, embedding: list) -> None:
 
     result=tx.run(query,evidence_id=evidence_id,embedding=embedding)
 
-    return result.data()
 
 def embed_all_evidence(driver, client) -> dict:
 
@@ -34,20 +33,20 @@ def embed_all_evidence(driver, client) -> dict:
     failed,proc=0,0
 
     with driver.session() as session:
-        fin=session.execute_writing(fetch_unembedded_evidence)
+        fin=session.execute_read(fetch_unembedded_evidence)
 
         for f in fin:
             try:
-                proc+=1
                 embedding=generate_embedding(client,f["text"])
-                session.execute_writing(save_evidence_embedding,f["evidence_id"],embedding)
+                session.execute_write(save_evidence_embedding,f["evidence_id"],embedding)
+                proc+=1
             except Exception as e:
                 failed+=1
                 print(f"Failed: {f['evidence_id']}: {e}")
 
 
     return {
-        "processed": processed,
+        "processed": proc,
         "failed": failed
     }
 
