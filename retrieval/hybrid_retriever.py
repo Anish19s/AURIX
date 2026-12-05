@@ -46,6 +46,11 @@ def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: 
             merged_claims = {}
 
             for claim in claims_for_entity:
+                claim_text = (claim.get("description") or "").lower()
+
+                if not any(word in claim_text for word in list_of_words):
+                    continue
+
                 claim_id = claim["claim_id"]
 
                 merged_claims[claim_id] = {
