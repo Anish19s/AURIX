@@ -1,11 +1,8 @@
+import re
+
 def extract_keywords(query: str) -> list:
     stop_words = {"how", "is", "the", "and", "of", "its", "in", "a", "if"}
 
-    query=query.lower().split()
-    fin=[]
+    words = re.findall(r"\b[a-z0-9]+\b", query.lower())
 
-    for q in query: 
-        if q not in stop_words:
-            fin.append(q)
-
-    return fin
+    return [word for word in words if word not in stop_words]

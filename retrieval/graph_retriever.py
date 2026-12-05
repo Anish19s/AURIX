@@ -9,6 +9,7 @@ def retrieve_claims_for_entity(tx, entity_name: str) -> list:
         OPTIONAL MATCH (evidence)-[:SUPPORTS]->(claim)
         OPTIONAL MATCH (source)<-[:EXTRACTED_FROM]-(evidence)
 
+        WHERE evidence is not NULL
 
         RETURN
             claim.predicate as predicate,claim.description as description,coalesce(subject.name, claim.subject_text) AS subject,
@@ -32,8 +33,8 @@ def retrieve_claims_by_keyword(tx, keyword: str) -> list:
         
         WITH claim,subject,object,evidence,source
 
-        WHERE toLower(claim.description) CONTAINS toLower($keyword) or toLower(claim.predicate) CONTAINS toLower($keyword) 
-        or toLower(evidence.evidence_text) CONTAINS toLower($keyword)
+        WHERE  evidence IS NOT NULL and (toLower(claim.description) CONTAINS toLower($keyword) or toLower(claim.predicate) CONTAINS toLower($keyword) 
+        or toLower(evidence.text) CONTAINS toLower($keyword))
  
         RETURN
             source.title as source_title,

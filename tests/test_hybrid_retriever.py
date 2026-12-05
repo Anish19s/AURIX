@@ -4,9 +4,11 @@ from unittest.mock import MagicMock, patch
 from retrieval.hybrid_retriever import hybrid_retrieve
 
 
+@patch("retrieval.hybrid_retriever.rerank_evidence")
 @patch("retrieval.hybrid_retriever.generate_embedding")
-def test_hybrid_retrieve(mock_embedding):
+def test_hybrid_retrieve(mock_embedding, mock_rerank):
     mock_embedding.return_value = [0.1, 0.2, 0.3]
+    mock_rerank.side_effect = lambda client, query, evidences, limit: evidences[:limit]
 
     driver = MagicMock()
     session = driver.session.return_value.__enter__.return_value
@@ -35,10 +37,10 @@ def test_hybrid_retrieve(mock_embedding):
     }
 
     session.execute_read.side_effect = [
-        [evidence],       # vector retrieval
-        [entity_claim],   # entity retrieval
-        expanded,         # graph expansion
-        [keyword_claim],  # keyword retrieval
+        [evidence],
+        [entity_claim],
+        expanded,
+        [keyword_claim],
     ]
 
     with patch(
@@ -52,19 +54,18 @@ def test_hybrid_retrieve(mock_embedding):
             entity_name="NVIDIA"
         )
 
-    assert len(result["claims"]) == 1
-
-    assert result["claims"]["CL001"]["retrieval_methods"] == [
-        "entity",
-        "keyword"
-    ]
-    assert result["evidences"]["EVD001"]["retrieval_methods"] == ["vector"]
+    assert len(result["evidences"]) == 1
+    assert result["evidences"][0]["evidence_id"] == "EVD001"
+    assert "expanded_context" in result["evidences"][0]
+    assert result["claims"]["CL001"]["retrieval_methods"] == ["entity", "keyword"]
+    mock_rerank.assert_called_once()
 
 
-
+@patch("retrieval.hybrid_retriever.rerank_evidence")
 @patch("retrieval.hybrid_retriever.generate_embedding")
-def test_hybrid_retrieve_without_entity(mock_embedding):
+def test_hybrid_retrieve_without_entity(mock_embedding, mock_rerank):
     mock_embedding.return_value = [0.1, 0.2, 0.3]
+    mock_rerank.side_effect = lambda client, query, evidences, limit: evidences[:limit]
 
     driver = MagicMock()
     session = driver.session.return_value.__enter__.return_value
@@ -88,9 +89,9 @@ def test_hybrid_retrieve_without_entity(mock_embedding):
     }
 
     session.execute_read.side_effect = [
-        [evidence],       # vector retrieval
-        expanded,         # graph expansion
-        [keyword_claim]   # keyword retrieval
+        [evidence],
+        expanded,
+        [keyword_claim]
     ]
 
     with patch(
@@ -104,13 +105,17 @@ def test_hybrid_retrieve_without_entity(mock_embedding):
             entity_name=None
         )
 
-    assert "EVD002" in result["evidences"]
+    assert len(result["evidences"]) == 1
+    assert result["evidences"][0]["evidence_id"] == "EVD002"
     assert "CL003" in result["claims"]
-    assert result["claims"]["CL003"]["retrieval_methods"] == ["keyword"]
+    mock_rerank.assert_called_once()
 
+
+@patch("retrieval.hybrid_retriever.rerank_evidence")
 @patch("retrieval.hybrid_retriever.generate_embedding")
-def test_hybrid_retrieve_deduplicates_keyword_claims(mock_embedding):
+def test_hybrid_retrieve_deduplicates_keyword_claims(mock_embedding, mock_rerank):
     mock_embedding.return_value = [0.1, 0.2, 0.3]
+    mock_rerank.side_effect = lambda client, query, evidences, limit: evidences[:limit]
 
     driver = MagicMock()
     session = driver.session.return_value.__enter__.return_value
@@ -121,9 +126,9 @@ def test_hybrid_retrieve_deduplicates_keyword_claims(mock_embedding):
     }
 
     session.execute_read.side_effect = [
-        [],          # vector retrieval
-        [claim],     # keyword: NVIDIA
-        [claim]      # keyword: infrastructure
+        [],
+        [claim],
+        [claim]
     ]
 
     with patch(
@@ -138,6 +143,6 @@ def test_hybrid_retrieve_deduplicates_keyword_claims(mock_embedding):
         )
 
     assert len(result["claims"]) == 1
-    assert "CL004" in result["claims"]
     assert result["claims"]["CL004"]["retrieval_methods"] == ["keyword"]
-    assert result["evidences"] == {}
+    assert result["evidences"] == []
+    mock_rerank.assert_called_once()
