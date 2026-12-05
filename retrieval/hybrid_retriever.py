@@ -4,6 +4,7 @@ from retrieval.graph_retriever import retrieve_claims_for_entity
 from retrieval.graph_expander import expand_evidence_context
 from retrieval.graph_retriever import retrieve_claims_by_keyword
 from retrieval.query_processor import extract_keywords
+from retrieval.reranker import rerank_evidence
 
 def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: int = 5) -> dict:
     query_embedding=generate_embedding(client,query,"RETRIEVAL_QUERY")
@@ -64,9 +65,15 @@ def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: 
                             "retrieval_methods": ["keyword"]
                         }
 
+            ranked_evidences = rerank_evidence(
+                client,
+                query,
+                list(res.values()),
+                limit
+            )
 
             return {
                 "query":query,
-                "evidences":res,
+                "evidences":ranked_evidences,
                 "claims":merged_claims
             }
