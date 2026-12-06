@@ -1,0 +1,1 @@
+def format_response(answer: str, citations: list) -> dict:
