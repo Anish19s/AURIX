@@ -60,7 +60,3 @@ These limitations do not block the next phase, but should be addressed as the sy
 ## Outcome
 
 Phase 4 established a working pipeline from PDF chunks to structured, evidence-linked knowledge in Neo4j. AURIX now has a populated knowledge base that a retrieval system can query.
-
-## Not part of this phase
-
-Neither conventional vector-based RAG nor Graph RAG retrieval and answer generation has been implemented yet. Embeddings, vector indexes, retrieval orchestration, and grounded natural-language responses belong to Phase 5.
