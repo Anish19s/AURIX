@@ -16,3 +16,5 @@ services:
       - .env
 
     command: ["sleep", "infinity"]
+    ports:
+      - "8000:8000"
