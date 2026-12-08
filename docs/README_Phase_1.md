@@ -41,7 +41,3 @@ The initial seed contained **95 nodes**:
 ## Outcome
 
 Phase 1 established AURIX's structured knowledge-graph foundation. At this stage, the graph was populated from manually prepared structured data; automated PDF ingestion and evidence-backed claims were handled in later phases.
-
-## Not part of this phase
-
-Document ingestion, LLM-based extraction, claim verification, evidence/source provenance, and question answering were not implemented in Phase 1.

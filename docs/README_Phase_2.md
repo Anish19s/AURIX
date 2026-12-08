@@ -33,7 +33,3 @@ One initial claim was checked against an official Anthropic source; the remainin
 ## Outcome
 
 Phase 2 added traceability to the graph. AURIX could represent not only entities and their relationships, but also claims and the evidence/source trail associated with those claims.
-
-## Not part of this phase
-
-Automated PDF ingestion, LLM extraction, semantic retrieval, vector search, and natural-language question answering were left for later phases.

@@ -226,20 +226,8 @@ tests/test_hybrid_retriever.py::test_hybrid_retrieve_deduplicates_keyword_claims
 
 Real Neo4j and Gemini integration tests were also performed for embedding generation, vector retrieval, graph expansion, and hybrid retrieval.
 
-## 6. Known Limitations
 
-The retrieval pipeline is functional, but several improvements remain:
-
-1. **Claim precision:** Entity-based and keyword-based retrieval can return irrelevant claims, particularly for broad queries.
-2. **Duplicate evidence:** Near-identical passages can appear under different evidence IDs.
-3. **Incomplete provenance:** Some evidence records do not have associated source relationships.
-4. **Dataset coverage:** Financial-performance queries need more structured financial evidence.
-5. **External API reliability:** Gemini occasionally returns HTTP 503 errors during periods of high demand.
-6. **Neo4j deprecation:** The current vector retrieval implementation uses `db.index.vector.queryNodes`, which Neo4j has deprecated in favor of `SEARCH`.
-
-These limitations are documented for future improvement and do not prevent the retrieval pipeline from functioning.
-
-## 7. Final Outcome
+## 6. Final Outcome
 
 Phase 5 successfully established AURIX's Graph RAG retrieval layer.
 

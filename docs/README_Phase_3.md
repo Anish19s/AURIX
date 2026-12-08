@@ -26,7 +26,3 @@ Build the document-ingestion foundation needed to bring external reports and pre
 ## Outcome
 
 Phase 3 produces cleaned, page-aware, traceable text chunks from PDFs. These chunks form the input to the extraction pipeline built in Phase 4.
-
-## Not part of this phase
-
-Entity/relationship/claim extraction with Gemini, Neo4j persistence of extracted document content, vector embeddings, retrieval, and answer generation were not Phase 3 deliverables.

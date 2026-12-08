@@ -147,13 +147,3 @@ Phase 6 components were tested independently using mocked LLM responses and cont
 The integration test verifies the complete Phase 6 generation pipeline using mocked retrieval output and mocked Gemini responses.
 
 It does not independently exercise the live Phase 5 retrieval pipeline.
-
-## Known Limitations
-
-1. Citation validation checks ID existence rather than semantic entailment.
-2. Citation generation may produce duplicate source entries.
-3. Invalid citations are detected but not automatically repaired.
-4. Answer evaluation relies on LLM-based scoring and is not a definitive measure of factual correctness.
-5. Context construction assumes expected evidence and expanded-context fields are present.
-6. Answer quality remains dependent on the relevance and coverage of Phase 5 retrieval results.
-

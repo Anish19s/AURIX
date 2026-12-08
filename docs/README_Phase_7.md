@@ -241,18 +241,3 @@ This avoids duplicating retrieval logic and allows the research workflow to bene
 The orchestrator preserves intermediate outputs, including the research plan, initial retrieval results, gap analysis, and follow-up results.
 
 This makes it possible to inspect how the final report was produced.
-
-## 7. Known Limitations and Future Improvements
-
-The implementation is functional, but several improvements remain:
-
-- Citation consistency and validation across synthesized reports.
-- Semantic verification that evidence actually supports each generated claim.
-- More robust handling of malformed LLM responses.
-- Research-task prioritization and execution optimization.
-- Duplicate evidence reduction across research tasks.
-- Iterative gap analysis for more complex research queries.
-- Better handling of retrieval failures and API rate limits.
-- More comprehensive evaluation of research completeness and factual accuracy.
-
-These improvements can be addressed in the evaluation and reliability phase.
