@@ -1,0 +1,48 @@
+{
+  "documents": [
+    {
+      "id": "stanford_ai_index_2026",
+      "category": "industry_research",
+      "url": "https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf",
+      "source_metadata": {
+        "title": "The 2026 AI Index Report",
+        "publisher": "Stanford Institute for Human-Centered Artificial Intelligence",
+        "published_at": "2026",
+        "source_type": "research_report"
+      }
+    },
+    {
+      "id": "nist_generative_ai_profile_2024",
+      "category": "ai_policy_safety",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "source_metadata": {
+        "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+        "publisher": "National Institute of Standards and Technology",
+        "published_at": "2024-07",
+        "source_type": "technical_report"
+      }
+    },
+    {
+      "id": "ifr_world_robotics_2026",
+      "category": "robotics",
+      "url": "https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",
+      "source_metadata": {
+        "title": "World Robotics 2026: Executive Summary – Industrial Robots",
+        "publisher": "International Federation of Robotics",
+        "published_at": "2026",
+        "source_type": "industry_report"
+      }
+    },
+    {
+      "id": "verizon_dbir_2025",
+      "category": "cybersecurity",
+      "url": "https://www.verizon.com/business/resources/T650/reports/2025-dbir-data-breach-investigations-report.pdf",
+      "source_metadata": {
+        "title": "2025 Data Breach Investigations Report",
+        "publisher": "Verizon Business",
+        "published_at": "2025",
+        "source_type": "industry_report"
+      }
+    }
+  ]
+}
