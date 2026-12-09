@@ -14,6 +14,7 @@ async def lifespan(app:FastAPI):
         client=create_gemini_client()
         app.state.driver=neo4j_driver
         app.state.gemini_client=client
+        app.state.graph_cache={}
 
         yield
     finally:
@@ -29,7 +30,13 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "http://127.0.0.1:3000"
+        "http://127.0.0.1:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3001",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
     ],
     allow_credentials=True,
     allow_methods=["*"],

@@ -85,17 +85,19 @@ export function SourcePreviewModal({
 
         <div className="mt-5 flex items-center justify-between gap-3">
           <span className="font-mono text-[11px] text-[#737D80] truncate">
-            {reference.url}
+            {reference.url || 'Internal Neo4j Corpus Record'}
           </span>
-          <a
-            href={reference.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#D88A55] bg-[#30383B] px-3.5 py-2 text-[12.5px] font-medium text-[#E7A77C] hover:bg-[#D88A55] hover:text-[#141719] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E7A77C]"
-          >
-            <span>Open Document</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+          {reference.url && (
+            <a
+              href={reference.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#D88A55] bg-[#30383B] px-3.5 py-2 text-[12.5px] font-medium text-[#E7A77C] hover:bg-[#D88A55] hover:text-[#141719] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E7A77C]"
+            >
+              <span>Open Document</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
         </div>
       </div>
     </div>

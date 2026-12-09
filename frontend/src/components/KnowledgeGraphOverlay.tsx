@@ -530,16 +530,21 @@ export function KnowledgeGraphOverlay({
                             setSelectedNodeId(null);
                           }}
                         >
-                          <rect
-                            x={-54}
-                            y={-9}
-                            width={108}
-                            height={18}
-                            rx={3}
-                            fill={isSelectedEdge ? '#30383B' : '#141719'}
-                            stroke={highlighted ? '#D88A55' : '#394245'}
-                            strokeWidth={0.8}
-                          />
+                          {(() => {
+                            const pillWidth = Math.max(96, edge.relationship.length * 6.2 + 18);
+                            return (
+                              <rect
+                                x={-pillWidth / 2}
+                                y={-9}
+                                width={pillWidth}
+                                height={18}
+                                rx={3}
+                                fill={isSelectedEdge ? '#30383B' : '#141719'}
+                                stroke={highlighted ? '#D88A55' : '#394245'}
+                                strokeWidth={0.8}
+                              />
+                            );
+                          })()}
                           <text
                             textAnchor="middle"
                             dominantBaseline="central"
@@ -560,7 +565,7 @@ export function KnowledgeGraphOverlay({
                     .filter((n) => visibleNodeIds.has(n.id))
                     .map((node) => {
                       const pos = positions[node.id] ?? { x: node.x, y: node.y };
-                      const st = ENTITY_STYLE[node.type];
+                      const st = ENTITY_STYLE[node.type] ?? ENTITY_STYLE.institution;
                       const isSelected = selectedNodeId === node.id;
                       const isHovered = hoveredNodeId === node.id;
                       const hasFocus = Boolean(activeNodeId) || Boolean(selectedEdgeId);
@@ -708,6 +713,18 @@ export function KnowledgeGraphOverlay({
                     })}
                 </g>
               </svg>
+              {graph.nodes.length === 0 && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
+                  <div className="max-w-md rounded-lg border border-[#394245] bg-[#202528]/95 p-5 text-center">
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-[#D88A55]">
+                      No Matching Entities
+                    </div>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#A7AFB0]">
+                      No Neo4j entity nodes matched the entities and evidence retrieved for this investigation.
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Zoom & Fit Controls */}
@@ -798,6 +815,11 @@ export function KnowledgeGraphOverlay({
                   <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#737D80]">
                     Verified Claims ({activeEdge.claims.length})
                   </h3>
+                  {activeEdge.claims.length === 0 && (
+                    <div className="rounded-md border border-[#394245] bg-[#141719] p-3.5 text-[12.5px] leading-relaxed text-[#A7AFB0]">
+                      Direct structural relationship stored in Neo4j between these entities.
+                    </div>
+                  )}
                   {activeEdge.claims.map((claim, idx) => {
                     const ref = referencesByIndex[claim.citationIndex];
                     return (

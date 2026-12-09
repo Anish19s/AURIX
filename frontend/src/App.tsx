@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { KnowledgeGraphOverlay } from './components/KnowledgeGraphOverlay';
 import { LandingWorkspace } from './components/LandingWorkspace';
@@ -8,6 +8,8 @@ import { SynthesisLoader } from './components/SynthesisLoader';
 import { TopNav } from './components/TopNav';
 import { PRESET_REPORTS } from './data/mockIntelligence';
 import {
+  AurixApiError,
+  checkBackendStatus,
   fetchQuerySubgraph,
   getInitialSystemStatus,
   runResearchInvestigation,
@@ -19,15 +21,23 @@ import {
   ResearchReport,
 } from './types/aurix';
 
+interface ErrorBannerState {
+  title: string;
+  message: string;
+}
+
 export default function App() {
   const [systemStatus, setSystemStatus] = useState(getInitialSystemStatus);
   const [queryInput, setQueryInput] = useState('');
   const [submittedQuery, setSubmittedQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ErrorBannerState | null>(null);
 
-  // Store generated reports in memory keyed by report.id so history clicks restore instantly
+  // Preload preset reports only in mock preview mode so live API mode never mixes mock data
   const [reportsById, setReportsById] = useState<Record<string, ResearchReport>>(() => {
+    if (getInitialSystemStatus().mode !== 'mock') {
+      return {};
+    }
     const initial: Record<string, ResearchReport> = {};
     for (const report of Object.values(PRESET_REPORTS)) {
       initial[report.id] = report;
@@ -35,11 +45,14 @@ export default function App() {
     return initial;
   });
 
-  const [historyIds, setHistoryIds] = useState<string[]>(() =>
-    Object.values(PRESET_REPORTS)
+  const [historyIds, setHistoryIds] = useState<string[]>(() => {
+    if (getInitialSystemStatus().mode !== 'mock') {
+      return [];
+    }
+    return Object.values(PRESET_REPORTS)
       .slice(0, 3)
-      .map((r) => r.id)
-  );
+      .map((r) => r.id);
+  });
 
   const [activeReportId, setActiveReportId] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -51,6 +64,22 @@ export default function App() {
 
   // Source citation modal state
   const [activeReference, setActiveReference] = useState<ResearchReference | null>(null);
+
+  useEffect(() => {
+    if (systemStatus.mode !== 'api') return;
+    let cancelled = false;
+    checkBackendStatus(systemStatus.apiBaseUrl).then((res) => {
+      if (cancelled) return;
+      setSystemStatus((prev) => ({
+        ...prev,
+        engineConnected: res.connected,
+        graphStatusLabel: res.label,
+      }));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [systemStatus.apiBaseUrl, systemStatus.mode]);
 
   const activeReport = activeReportId ? reportsById[activeReportId] ?? null : null;
 
@@ -92,10 +121,38 @@ export default function App() {
         ]);
         setActiveReportId(report.id);
         setQueryInput('');
-      } catch {
-        setError(
-          'Unable to reach the research synthesis service. Verify your FastAPI endpoint in Settings or try again.'
-        );
+      } catch (err) {
+        if (err instanceof AurixApiError) {
+          if (err.kind === 'network') {
+            setError({
+              title: 'Backend Connection Failure',
+              message: err.message,
+            });
+          } else if (err.kind === 'validation') {
+            setError({
+              title: 'Invalid Research Query (HTTP 422)',
+              message: err.message,
+            });
+          } else if (err.kind === 'llm_unavailable') {
+            setError({
+              title: `External Service Unavailable (HTTP ${err.statusCode ?? 503})`,
+              message: err.message,
+            });
+          } else {
+            setError({
+              title: `Research Execution Failure (HTTP ${err.statusCode ?? 500})`,
+              message: err.message,
+            });
+          }
+        } else {
+          setError({
+            title: 'Unexpected Error',
+            message:
+              err instanceof Error
+                ? err.message
+                : 'An unexpected error occurred while running the investigation.',
+          });
+        }
       } finally {
         setIsLoading(false);
       }
@@ -130,9 +187,13 @@ export default function App() {
   }, [activeReport, systemStatus.apiBaseUrl, systemStatus.mode]);
 
   const handleUpdateApiUrl = useCallback((url: string) => {
+    const cleanUrl = url.trim();
+    if (!cleanUrl) return;
     setSystemStatus((prev) => ({
       ...prev,
-      apiBaseUrl: url || prev.apiBaseUrl,
+      mode: 'api',
+      apiBaseUrl: cleanUrl,
+      graphStatusLabel: 'Connecting to FastAPI + Neo4j…',
     }));
   }, []);
 
@@ -154,9 +215,12 @@ export default function App() {
           <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6">
             <div
               role="alert"
-              className="rounded-xl border border-red-400/30 bg-red-950/40 px-4 py-3 text-[13.5px] text-red-200"
+              className="rounded-xl border border-red-400/35 bg-red-950/45 px-4 py-3.5 text-[13.5px] text-red-100 space-y-1"
             >
-              {error}
+              <div className="font-mono text-[11px] uppercase tracking-wider text-red-300">
+                {error.title}
+              </div>
+              <p className="leading-relaxed text-red-100/90">{error.message}</p>
             </div>
           </div>
         )}
@@ -180,6 +244,7 @@ export default function App() {
             onSubmitQuery={handleSubmitQuery}
             recentHistory={historyItems}
             onSelectHistoryItem={handleSelectHistoryItem}
+            mode={systemStatus.mode}
           />
         )}
       </main>

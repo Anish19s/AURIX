@@ -1,8 +1,39 @@
 import { FormEvent, KeyboardEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
 import { EXAMPLE_QUERIES } from '../data/mockIntelligence';
-import { ResearchHistoryItem } from '../types/aurix';
+import { ExampleQuery, ResearchHistoryItem } from '../types/aurix';
 import { AurixLogo } from './AurixLogo';
+
+const API_CORPUS_QUERIES: ExampleQuery[] = [
+  {
+    id: 'api-nvidia',
+    title: "NVIDIA AI Chips, Vera Rubin & Blackwell",
+    query:
+      "Analyze NVIDIA's AI business, including Vera Rubin and Blackwell products, partnerships, competition, and financial performance.",
+    category: 'Semiconductors & Financial Filings',
+  },
+  {
+    id: 'api-anthropic',
+    title: 'Anthropic Strategic Cloud & Chip Partnerships',
+    query:
+      'Examine Anthropic partnerships and investments across NVIDIA, Microsoft, and Amazon.',
+    category: 'Frontier Labs & Strategic Alliances',
+  },
+  {
+    id: 'api-openai',
+    title: 'OpenAI Ecosystem & Cloud Distribution',
+    query:
+      'Analyze OpenAI partnerships with Microsoft, Google Cloud, and Amazon, and its competitive landscape.',
+    category: 'Platform Strategy & Competition',
+  },
+  {
+    id: 'api-rubin-blackwell',
+    title: 'Vera Rubin NVL72 vs. Blackwell Ultra',
+    query:
+      'Compare Vera Rubin NVL72 performance and revenue momentum against Blackwell Ultra.',
+    category: 'AI Accelerator Benchmarks',
+  },
+];
 
 interface LandingWorkspaceProps {
   queryInput: string;
@@ -10,6 +41,7 @@ interface LandingWorkspaceProps {
   onSubmitQuery: (query: string) => void;
   recentHistory: ResearchHistoryItem[];
   onSelectHistoryItem: (id: string) => void;
+  mode?: 'mock' | 'api';
 }
 
 export function LandingWorkspace({
@@ -18,7 +50,9 @@ export function LandingWorkspace({
   onSubmitQuery,
   recentHistory,
   onSelectHistoryItem,
+  mode = 'api',
 }: LandingWorkspaceProps) {
+  const exampleQueries = mode === 'api' ? API_CORPUS_QUERIES : EXAMPLE_QUERIES;
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!queryInput.trim()) return;
@@ -109,7 +143,7 @@ export function LandingWorkspace({
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {EXAMPLE_QUERIES.map((item) => (
+          {exampleQueries.map((item) => (
             <button
               key={item.id}
               type="button"
