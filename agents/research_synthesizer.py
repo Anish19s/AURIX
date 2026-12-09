@@ -1,3 +1,6 @@
+from ingestion.extraction.llm_client import generate_content_with_retry
+
+
 def synthesize_research(client, original_query: str, initial_results: dict, followup_results: dict) -> str:
 
     prompt=f''' 
@@ -28,9 +31,9 @@ def synthesize_research(client, original_query: str, initial_results: dict, foll
     
     '''
 
-    response=client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt
+    response=generate_content_with_retry(
+        client,
+        prompt,
     )
 
     return response.text

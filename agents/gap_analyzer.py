@@ -1,4 +1,5 @@
 import json
+from ingestion.extraction.llm_client import generate_content_with_retry
 
 def analyze_research_gaps(client, original_query: str, research_results: dict) -> dict:
     prompt=f''' 
@@ -32,8 +33,8 @@ def analyze_research_gaps(client, original_query: str, research_results: dict) -
         {research_results}
     '''
 
-    response=client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt
+    response=generate_content_with_retry(
+        client,
+        prompt,
     )
     return json.loads(response.text)
