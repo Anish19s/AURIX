@@ -1,6 +1,7 @@
 from ingestion.extraction.entity_extractor import extract_entities
 from ingestion.extraction.reln_extractor import extract_reln
 from ingestion.extraction.claim_extractor import extract_claims
+from ingestion.extraction.llm_client import GeminiDailyQuotaExceeded
 
 def validate_chunk(chunk_data: dict) -> None:
     required_fields = [
@@ -50,6 +51,9 @@ def extract_document_chunks(client,chunks)->dict:
     for chunk_index,c in enumerate(chunks):
         try:
             fin.append(extract_chunk_data(client,c))
+            
+        except GeminiDailyQuotaExceeded:
+            raise
         except Exception as e:
             d={
                 "chunk_index": chunk_index,
