@@ -61,7 +61,9 @@ export function TopNav({
           <div className="hidden md:flex items-center gap-2 px-2.5 py-1 text-[12px] text-[#A7AFB0]">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[#D88A55]"
+              className={`h-1.5 w-1.5 rounded-full ${
+                systemStatus.engineConnected ? 'bg-[#D88A55]' : 'bg-red-400'
+              }`}
             />
             <span className="whitespace-nowrap">{systemStatus.graphStatusLabel}</span>
           </div>

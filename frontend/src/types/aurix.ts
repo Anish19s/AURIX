@@ -5,6 +5,7 @@ export interface RelationshipClaim {
   statement: string;
   evidence: string;
   citationIndex: number;
+  evidenceId?: string;
 }
 
 export interface GraphNode {
@@ -41,17 +42,12 @@ export interface ResearchReference {
   title: string;
   publisher: string;
   author: string;
-  sourceType:
-    | 'SEC Filing'
-    | 'Technical Paper'
-    | 'Earnings Transcript'
-    | 'Industry Brief'
-    | 'Patent Filing'
-    | 'Regulatory Dossier';
+  sourceType: string;
   publishedAt: string;
   url: string;
   excerpt: string;
   domain: string;
+  evidenceIds?: string[];
 }
 
 export interface NarrativeSegment {
@@ -90,6 +86,66 @@ export interface ResearchGap {
   topic: string;
   detail: string;
   missingEvidenceType: string;
+  priority?: number;
+  status?: string;
+  followupEvidenceCount?: number;
+}
+
+export interface EvidenceClaim {
+  claimId: string;
+  description: string;
+  predicate: string;
+  subject: string;
+  object: string;
+}
+
+export interface EvidenceRecord {
+  evidenceId: string;
+  text: string;
+  section?: string | null;
+  pageNumber?: number | null;
+  evidenceType?: string | null;
+  score?: number | null;
+  rerankScore?: number | null;
+  retrievalMethods: string[];
+  taskIds: string[];
+  gapIds: string[];
+  sourceId?: string | null;
+  sourceTitle?: string | null;
+  sourceUrl?: string | null;
+  citationIndex?: number | null;
+  claims: EvidenceClaim[];
+}
+
+export interface InvestigationStage {
+  id: string;
+  label: string;
+  status: string;
+  detail: string;
+}
+
+export interface ResearchTaskItem {
+  taskId: string;
+  question: string;
+  priority: number;
+  status: string;
+  evidenceCount: number;
+  claimCount: number;
+}
+
+export interface FollowupResultItem {
+  gapId: string;
+  researchQuestion: string;
+  evidenceCount: number;
+  claimCount: number;
+  evidenceIds: string[];
+  status: string;
+}
+
+export interface ResearchProcess {
+  stages: InvestigationStage[];
+  tasks: ResearchTaskItem[];
+  followupResults: FollowupResultItem[];
 }
 
 export interface ResearchReport {
@@ -105,12 +161,16 @@ export interface ResearchReport {
     title: string;
     detail: string;
     citationIndices: number[];
+    evidenceIds?: string[];
+    rerankScore?: number | null;
   }>;
   sections: ResearchSection[];
   researchGaps: ResearchGap[];
   references: ResearchReference[];
   knowledgeGraph: QueryKnowledgeGraph;
   rawReport?: string;
+  evidenceRecords?: EvidenceRecord[];
+  researchProcess?: ResearchProcess;
 }
 
 export interface ExampleQuery {
