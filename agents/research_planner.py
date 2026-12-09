@@ -1,4 +1,5 @@
 import json
+from ingestion.extraction.llm_client import generate_content_with_retry
 
 def research_planner(client,query:str)->dict:
     prompt=f''' 
@@ -29,8 +30,13 @@ def research_planner(client,query:str)->dict:
     
     '''
 
-    response=client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt
+    response=generate_content_with_retry(
+        client,
+        prompt,
+        config={"response_mime_type": "application/json"}
+
     )
+    if not response.text:
+        raise ValueError("Gemini returned an empty research plan.")
+
     return json.loads(response.text)
