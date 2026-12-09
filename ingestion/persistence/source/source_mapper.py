@@ -18,11 +18,14 @@ def prepare_source(extracted_document: dict) -> dict:
         raise ValueError("metadata must be a dict")
     if not isinstance(file_name,str) or not file_name.strip():
         raise ValueError("doc id must be a string")
+    curated = extracted_document.get("source_metadata", {})
+
     return {
-        "source_id":doc_id,
-        "url":source_url,
-        "title": metadata.get("title") or file_name,        
-        "source_type":"pdf",
-        "publisher":metadata.get("author"),
-        "accessed_at": datetime.now(timezone.utc).isoformat()    
+        "source_id": doc_id,
+        "url": source_url,
+        "title": curated.get("title") or metadata.get("title") or file_name,
+        "source_type": curated.get("source_type") or "pdf",
+        "publisher": curated.get("publisher") or metadata.get("author"),
+        "published_at": curated.get("published_at"),
+        "accessed_at": datetime.now(timezone.utc).isoformat()
     }

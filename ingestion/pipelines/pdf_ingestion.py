@@ -48,7 +48,7 @@ def ingest_pdf(file_path: str,document_id: str | None = None) -> dict:
 
 
 
-def ingest_pdf_from_url(url: str) -> dict:
+def ingest_pdf_from_url(url: str,source_metadata: dict | None = None) -> dict:
     """
     Download a PDF from a URL and run the complete ingestion pipeline.
     """
@@ -75,6 +75,7 @@ def ingest_pdf_from_url(url: str) -> dict:
         document = ingest_pdf(file_path,document_id=file_hash)
         document["document_id"] = file_hash
         document["source_url"] = url
+        document["source_metadata"] = source_metadata or {}
         # 4.update 
         update_registry(file_hash,"processed")
         # 5.return doc
