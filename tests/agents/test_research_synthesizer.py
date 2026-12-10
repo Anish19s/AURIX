@@ -30,12 +30,19 @@ def test_synthesize_research(monkeypatch):
     }
 
     followup_results = {
-        "final_results": [
-            {
-                "gap_id": "G1",
-                "result": {
-                    "evidences": [
-                        {"evidence_id": "evidence_002", "text": "NVIDIA has AI partnerships."}
+    "final_results": [
+        {
+            "gap_id": "G1",
+            "task_id": "T1",
+            "research_question": "What are NVIDIA's partnerships?",
+            "result": {
+                "results": [
+                        {
+                            "title": "NVIDIA Partnerships",
+                            "url": "https://example.com/nvidia",
+                            "content": "NVIDIA has AI partnerships.",
+                            "score": 0.95
+                        }
                     ]
                 }
             }
@@ -53,9 +60,9 @@ def test_synthesize_research(monkeypatch):
     assert captured["model"] == "gemini-2.5-flash"
     assert "Analyse NVIDIA's AI business" in captured["prompt"]
     assert "evidence_001" in captured["prompt"]
-    assert "evidence_002" in captured["prompt"]
-
-
+    assert "https://example.com/nvidia" in captured["prompt"]
+    assert "NVIDIA Partnerships" in captured["prompt"]
+ 
 def test_synthesizer_receives_both_research_results():
     captured = {}
 
