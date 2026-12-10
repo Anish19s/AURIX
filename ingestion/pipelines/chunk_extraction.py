@@ -1,6 +1,4 @@
-from ingestion.extraction.entity_extractor import extract_entities
-from ingestion.extraction.reln_extractor import extract_reln
-from ingestion.extraction.claim_extractor import extract_claims
+from ingestion.extraction.combined_extractor import extract_all
 from ingestion.extraction.llm_client import GeminiDailyQuotaExceeded
 
 def validate_chunk(chunk_data: dict) -> None:
@@ -25,9 +23,11 @@ def validate_chunk(chunk_data: dict) -> None:
 def extract_chunk_data(client,chunk_data)->dict:
     validate_chunk(chunk_data)
     chunk_text = chunk_data["text"]
-    entities=extract_entities(client,chunk_text)
-    relns=extract_reln(client,chunk_text)
-    claims=extract_claims(client,chunk_text)
+    extraction = extract_all(client, chunk_text)
+
+    entities = extraction["entities"]
+    relns = extraction["relationships"]
+    claims = extraction["claims"]
     metadata = {
         "document_id": chunk_data["document_id"],
         "chunk_id": chunk_data["chunk_id"],
