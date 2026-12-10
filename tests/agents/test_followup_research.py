@@ -1,6 +1,5 @@
 from agents.followup_research import (
-    conduct_followup_research,
-    get_relevant_domains
+    conduct_followup_research
 )
 from agents.followup_research import conduct_followup_research
 
@@ -48,16 +47,14 @@ def test_conduct_followup_research(monkeypatch):
         (
             "What are NVIDIA's partnerships?",
             5,
-            get_relevant_domains("What are NVIDIA's partnerships?")
+            None
         ),
         (
             "What is NVIDIA's financial performance?",
             5,
-            get_relevant_domains("What is NVIDIA's financial performance?")
+            None
         )
     ]
-
-    assert calls[0][2] != calls[1][2]
 
     assert len(result["final_results"]) == 2
     assert result["final_results"][0]["gap_id"] == "G1"
@@ -116,20 +113,3 @@ def test_followup_research_handles_search_failure(monkeypatch):
     assert failed_result["result"] == {"results": []}
     assert failed_result["error"] == "Tavily API unavailable"
 
-
-
-def test_get_relevant_domains():
-    partnership_domains = get_relevant_domains(
-        "What are NVIDIA's partnerships?"
-    )
-    financial_domains = get_relevant_domains(
-        "What is NVIDIA's financial performance?"
-    )
-    competition_domains = get_relevant_domains(
-        "Who are NVIDIA's main competitors?"
-    )
-
-    assert "nvidia.com" in partnership_domains
-    assert "investor.nvidia.com" in financial_domains
-    assert "amd.com" in competition_domains
-    assert partnership_domains != financial_domains
