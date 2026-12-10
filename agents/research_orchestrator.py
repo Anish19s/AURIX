@@ -3,6 +3,10 @@ from agents.gap_analyzer import analyze_research_gaps
 from agents.research_executor import execute_research_plan
 from agents.research_planner import research_planner
 from agents.research_synthesizer import synthesize_research
+from agents.citation_validator import (
+    collect_valid_citations,
+    validate_citations
+)
 
 def run_research_workflow(driver, client, query: str) -> dict:
     research_plan=research_planner(client,query)
@@ -17,7 +21,8 @@ def run_research_workflow(driver, client, query: str) -> dict:
         research_again = {"final_results": []}
 
     final_report=synthesize_research(client,query,retrieval_res,research_again)
-
+    valid_citations = collect_valid_citations(retrieval_res, research_again)
+    citation_validation = validate_citations(final_report, valid_citations)
 
     return {
         "query": query,
@@ -25,5 +30,6 @@ def run_research_workflow(driver, client, query: str) -> dict:
         "initial_results": retrieval_res,
         "gap_analysis": analyse_gaps,
         "followup_results": research_again,
-        "final_report": final_report
+        "final_report": final_report,
+        "citation_validation": citation_validation
     }
