@@ -20,12 +20,23 @@ def test_research_workflow_with_gaps(monkeypatch):
 
     def mock_followup(driver, client, gaps):
         calls.append("followup")
-        return {"final_results": [{"gap_id": "G1"}]}
-
+        return {
+            "final_results": [
+                {
+                    "gap_id": "G1",
+                    "task_id": "T1",
+                    "result": {"results": []},
+                    "error": "Tavily API unavailable"
+                }
+            ]
+        }
+    captured = {}
     def mock_synthesizer(client, query, initial, followup):
         calls.append("synthesizer")
+        captured["followup"] = followup
         return "Final research report"
-
+        
+    
     monkeypatch.setattr(ro, "research_planner", mock_planner)
     monkeypatch.setattr(ro, "execute_research_plan", mock_executor)
     monkeypatch.setattr(ro, "analyze_research_gaps", mock_gap_analyzer)
@@ -40,7 +51,7 @@ def test_research_workflow_with_gaps(monkeypatch):
     ]
     assert result["final_report"] == "Final research report"
     assert result["followup_results"]["final_results"]
-
+    assert captured["followup"]["final_results"][0]["error"] == "Tavily API unavailable"
 
 def test_research_workflow_without_gaps(monkeypatch):
     from agents import research_orchestrator as ro
