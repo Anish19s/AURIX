@@ -4,4 +4,4 @@ google-genai<3.0.0
 neo4j>=5.28,<6.0
 fastapi
 uvicorn
-pytest
+pytesttavily-python>=0.7,<1.0

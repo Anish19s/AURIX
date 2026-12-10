@@ -8,7 +8,7 @@ def test_synthesize_research(monkeypatch):
         text = "NVIDIA's AI business report [evidence_001]"
 
     class MockModels:
-        def generate_content(self, model, contents):
+        def generate_content(self, model, contents,config=None):
             captured["model"] = model
             captured["prompt"] = contents
             return MockResponse()
@@ -63,7 +63,7 @@ def test_synthesizer_receives_both_research_results():
         text = "Final report"
 
     class MockModels:
-        def generate_content(self, model, contents):
+        def generate_content(self, model, contents,config=None):
             captured["prompt"] = contents
             return MockResponse()
 
