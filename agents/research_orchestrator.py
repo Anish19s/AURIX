@@ -7,6 +7,7 @@ from agents.citation_validator import (
     collect_valid_citations,
     validate_citations
 )
+from agents.semantic_citation_validator import verify_citation_support
 
 def run_research_workflow(driver, client, query: str) -> dict:
     research_plan=research_planner(client,query)
@@ -23,7 +24,24 @@ def run_research_workflow(driver, client, query: str) -> dict:
     final_report=synthesize_research(client,query,retrieval_res,research_again)
     valid_citations = collect_valid_citations(retrieval_res, research_again)
     citation_validation = validate_citations(final_report, valid_citations)
+    try:
+        semantic_validation = verify_citation_support(
+            client,
+            final_report,
+            retrieval_res,
+            research_again
+        )
+        semantic_validation["status"] = "completed"
 
+    except Exception as e:
+        semantic_validation = {
+            "status": "unavailable",
+            "error": str(e),
+            "results": [],
+            "supported": [],
+            "unsupported": [],
+            "uncertain": []
+        }
     return {
         "query": query,
         "research_plan": research_plan,
@@ -31,5 +49,6 @@ def run_research_workflow(driver, client, query: str) -> dict:
         "gap_analysis": analyse_gaps,
         "followup_results": research_again,
         "final_report": final_report,
-        "citation_validation": citation_validation
+        "citation_validation": citation_validation,
+        "semantic_validation": semantic_validation
     }
