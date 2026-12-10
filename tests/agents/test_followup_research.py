@@ -1,18 +1,25 @@
+
 from agents.followup_research import conduct_followup_research
 
 
 def test_conduct_followup_research(monkeypatch):
     calls = []
 
-    def mock_search(driver, client, question):
-        calls.append(question)
+    def mock_search(query, max_results=5):
+        calls.append((query, max_results))
         return {
-            "query": question,
-            "evidences": [{"text": f"Evidence for {question}"}]
+            "results": [
+                {
+                    "title": "NVIDIA Partnerships",
+                    "url": "https://example.com/nvidia",
+                    "content": "Partnership information",
+                    "score": 0.95
+                }
+            ]
         }
 
     monkeypatch.setattr(
-        "agents.followup_research.search_company_knowledge",
+        "agents.followup_research.search_web",
         mock_search
     )
 
@@ -33,8 +40,8 @@ def test_conduct_followup_research(monkeypatch):
 
     assert len(calls) == 2
     assert calls == [
-        "What are NVIDIA's partnerships?",
-        "What is NVIDIA's financial performance?"
+        ("What are NVIDIA's partnerships?", 5),
+        ("What is NVIDIA's financial performance?", 5)
     ]
 
     assert len(result["final_results"]) == 2
@@ -47,7 +54,7 @@ def test_followup_research_with_no_gaps(monkeypatch):
         raise AssertionError("Search should not be called")
 
     monkeypatch.setattr(
-        "agents.followup_research.search_company_knowledge",
+        "agents.followup_research.search_web",
         mock_search
     )
 
