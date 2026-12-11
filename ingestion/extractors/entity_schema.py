@@ -20,6 +20,7 @@ def validate_entity(entity:dict)->bool:
 
         if not isinstance(entity["name"],str) or not entity["name"].strip():
             return False
-
+        if "description" in entity and not isinstance(entity["description"], str):
+            return False
         return True
 

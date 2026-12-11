@@ -9,12 +9,12 @@ def save_source(tx, prepared_source: dict) -> dict:
             source.source_type=$type,
             source.publisher=$pub,
             source.accessed_at=$acc,
-            source.published_at = $published_at,
+            source.published_at = $published_at
         RETURN 
             source.source_id AS source_id,
             source.url AS url,
             source.title AS title,
-            source.source_type AS soruce_type,
+            source.source_type AS soucce_type,
             source.publisher AS publisher,
             source.accessed_at AS accessed_at,
             source.published_at AS published_at
