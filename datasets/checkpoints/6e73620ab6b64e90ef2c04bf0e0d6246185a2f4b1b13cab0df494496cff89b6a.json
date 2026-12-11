@@ -4733,6 +4733,1155 @@
         "text": "44\nMG-3.2-007\nLeverage feedback and recommendations from organizational boards or\ncommittees related to the deployment of GAI applications and content\nprovenance when using third-party pre-trained models.\nInformation Integrity; Value Chain\nand Component Integration\nMG-3.2-008\nUse human moderation systems where appropriate to review generated content\nin accordance with human-AI con\ufb01guration policies established in the Govern\nfunction, aligned with socio-cultural norms in the context of use, and for settings\nwhere AI models are demonstrated to perform poorly.\nHuman-AI Con\ufb01guration\nMG-3.2-009\nUse organizational risk tolerance to evaluate acceptable risks and performance\nmetrics and decommission or retrain pre-trained models that perform outside of\nde\ufb01ned limits.\nCBRN Information or Capabilities;\nConfabulation\nAI Actor Tasks: AI Deployment, Operation and Monitoring, Third-party entities"
       },
       "chunk_hash": "8ed234df23e3c46b016b0da6c81e31529f5102b372f9efa6ab6b8e52d13eb18c"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p48_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p48_c1",
+        "chunk_index": 1,
+        "page_number": 48,
+        "text": "MANAGE 4.1: Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating\ninput from users and other relevant AI Actors, appeal and override, decommissioning, incident response, recovery, and change\nmanagement.\nMANAGE 4.1: Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating\ninput from users and other relevant AI Actors, appeal and override, decommissioning, incident response, recovery, and change\nmanagement.\nAction ID\nSuggested Action\nGAI Risks\nMG-4.1-001\nCollaborate with external researchers, industry experts, and community\nrepresentatives to maintain awareness of emerging best practices and\ntechnologies in measuring and managing identi\ufb01ed risks.\nInformation Integrity; Harmful Bias\nand Homogenization\nMG-4.1-002\nEstablish, maintain, and evaluate e\ufb00ectiveness of organizational processes and\nprocedures for post-deployment monitoring of GAI systems, particularly for\npotential confabulation, CBRN, or cyber risks."
+      },
+      "chunk_hash": "eb71008a1ce85091869621469e3d583818dd13febec479a493f6fff186cfb55f"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p48_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p48_c2",
+        "chunk_index": 2,
+        "page_number": 48,
+        "text": "CBRN Information or Capabilities;\nConfabulation; Information\nSecurity\nMG-4.1-003\nEvaluate the use of sentiment analysis to gauge user sentiment regarding GAI\ncontent performance and impact, and work in collaboration with AI Actors\nexperienced in user research and experience.\nHuman-AI Con\ufb01guration\nMG-4.1-004 Implement active learning techniques to identify instances where the model fails\nor produces unexpected outputs.\nConfabulation\nMG-4.1-005\nShare transparency reports with internal and external stakeholders that detail\nsteps taken to update the GAI system to enhance transparency and\naccountability.\nHuman-AI Con\ufb01guration; Harmful\nBias and Homogenization\nMG-4.1-006\nTrack dataset modi\ufb01cations for provenance by monitoring data deletions,\nrecti\ufb01cation requests, and other changes that may impact the veri\ufb01ability of\ncontent origins.\nInformation Integrity"
+      },
+      "chunk_hash": "bfc63d4ada15526632e21ef419ab7d8bd4a3f10cf51a580b19e73ef09817201f"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p49_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p49_c0",
+        "chunk_index": 0,
+        "page_number": 49,
+        "text": "45\nMG-4.1-007\nVerify that AI Actors responsible for monitoring reported issues can e\ufb00ectively\nevaluate GAI system performance including the application of content\nprovenance data tracking techniques, and promptly escalate issues for response.\nHuman-AI Con\ufb01guration;\nInformation Integrity\nAI Actor Tasks: AI Deployment, A\ufb00ected Individuals and Communities, Domain Experts, End-Users, Human Factors, Operation and\nMonitoring"
+      },
+      "chunk_hash": "503ec8c5d5ce043e5c38e9042839e91536afce90af9e2070bdfe1b9eb70101ea"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p49_c1": {
+      "entities": [
+        {
+          "name": "MANAGE 4.2",
+          "type": "Product",
+          "description": "Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI Actors."
+        },
+        {
+          "name": "MG-4.2-001",
+          "type": "Product",
+          "description": "Conduct regular monitoring of GAI systems and publish reports detailing the performance, feedback received, and improvements made."
+        },
+        {
+          "name": "MG-4.2-002",
+          "type": "Product",
+          "description": "Practice and follow incident response plans for addressing the generation of inappropriate or harmful content and adapt processes based on findings to prevent future occurrences."
+        },
+        {
+          "name": "MG-4.2-003",
+          "type": "Product",
+          "description": "Use visualizations or other methods to represent GAI model behavior to ease non-technical stakeholders understanding of GAI system functionality."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p49_c1",
+        "chunk_index": 1,
+        "page_number": 49,
+        "text": "MANAGE 4.2: Measurable activities for continual improvements are integrated into AI system updates and include regular\nengagement with interested parties, including relevant AI Actors.\nAction ID\nSuggested Action\nGAI Risks\nMG-4.2-001 Conduct regular monitoring of GAI systems and publish reports detailing the\nperformance, feedback received, and improvements made.\nHarmful Bias and Homogenization\nMG-4.2-002\nPractice and follow incident response plans for addressing the generation of\ninappropriate or harmful content and adapt processes based on \ufb01ndings to\nprevent future occurrences. Conduct post-mortem analyses of incidents with\nrelevant AI Actors, to understand the root causes and implement preventive\nmeasures.\nHuman-AI Con\ufb01guration;\nDangerous, Violent, or Hateful\nContent\nMG-4.2-003 Use visualizations or other methods to represent GAI model behavior to ease\nnon-technical stakeholders understanding of GAI system functionality.\nHuman-AI Con\ufb01guration\nAI Actor Tasks: AI Deployment, AI Design, AI Development, A\ufb00ected Individuals and Communities, End-Users, Operation and\nMonitoring, TEVV"
+      },
+      "chunk_hash": "40ce42409578b4dadcf0b84c4c0425e91140b6b25f9410fbdc61fb2c6fa402eb"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p49_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p49_c2",
+        "chunk_index": 2,
+        "page_number": 49,
+        "text": "MANAGE 4.3: Incidents and errors are communicated to relevant AI Actors, including a\ufb00ected communities. Processes for tracking,\nresponding to, and recovering from incidents and errors are followed and documented.\nAction ID\nSuggested Action\nGAI Risks\nMG-4.3-001\nConduct after-action assessments for GAI system incidents to verify incident\nresponse and recovery processes are followed and e\ufb00ective, including to follow\nprocedures for communicating incidents to relevant AI Actors and where\napplicable, relevant legal and regulatory bodies.\nInformation Security\nMG-4.3-002 Establish and maintain policies and procedures to record and track GAI system\nreported errors, near-misses, and negative impacts.\nConfabulation; Information\nIntegrity"
+      },
+      "chunk_hash": "01ad1e6b85ba6f18e0b683268e4496a0d251759b3dde8ab20f50397805c10fe6"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p50_c0": {
+      "entities": [
+        {
+          "name": "HIPAA",
+          "type": "Product",
+          "description": "legal and regulatory requirements"
+        },
+        {
+          "name": "OCR",
+          "type": "Company",
+          "description": "2023"
+        },
+        {
+          "name": "NHTSA",
+          "type": "Company",
+          "description": "2022 autonomous vehicle crash reporting requirements"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p50_c0",
+        "chunk_index": 0,
+        "page_number": 50,
+        "text": "46\nMG-4.3-003\nReport GAI incidents in compliance with legal and regulatory requirements (e.g.,\nHIPAA breach reporting, e.g., OCR (2023) or NHTSA (2022) autonomous vehicle\ncrash reporting requirements.\nInformation Security; Data Privacy\nAI Actor Tasks: AI Deployment, A\ufb00ected Individuals and Communities, Domain Experts, End-Users, Human Factors, Operation and\nMonitoring"
+      },
+      "chunk_hash": "007f05150cb4613194fae5f88388031b0a49f43153ece0266b053cdff98768a2"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p51_c0": {
+      "entities": [
+        {
+          "name": "NIST",
+          "type": "Company",
+          "description": "NIST sta\ufb01"
+        },
+        {
+          "name": "George Awad",
+          "type": "Person"
+        },
+        {
+          "name": "Luca Belli",
+          "type": "Person"
+        },
+        {
+          "name": "Harold Booth",
+          "type": "Person"
+        },
+        {
+          "name": "Mat Heyman",
+          "type": "Person"
+        },
+        {
+          "name": "Yooyoung Lee",
+          "type": "Person"
+        },
+        {
+          "name": "Mark Pryzbocki",
+          "type": "Person"
+        },
+        {
+          "name": "Reva Schwartz",
+          "type": "Person"
+        },
+        {
+          "name": "Martin Stanley",
+          "type": "Person"
+        },
+        {
+          "name": "Kyra Yee",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "George Awad",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        },
+        {
+          "subject": "Luca Belli",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        },
+        {
+          "subject": "Harold Booth",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        },
+        {
+          "subject": "Mat Heyman",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        },
+        {
+          "subject": "Yooyoung Lee",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        },
+        {
+          "subject": "Mark Pryzbocki",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        },
+        {
+          "subject": "Reva Schwartz",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        },
+        {
+          "subject": "Martin Stanley",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        },
+        {
+          "subject": "Kyra Yee",
+          "predicate": "WORKS_FOR",
+          "object": "NIST"
+        }
+      ],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p51_c0",
+        "chunk_index": 0,
+        "page_number": 51,
+        "text": "47\nAppendix A.\n47\nAppendix A.\nPrimary GAI Considerations\nThe following primary considerations were derived as overarching themes from the GAI PWG\nconsultation process.\nThese considerations (Governance, Pre-Deployment Testing, Content Provenance,\nand Incident Disclosure) are relevant for voluntary use by any organization designing, developing, and\nusing GAI and also inform the Actions to Manage GAI risks.\nInformation included about the primary\nconsiderations is not exhaustive, but highlights the most relevant topics derived from the GAI PWG.\nAcknowledgments: These considerations could not have been surfaced without the helpful analysis and\ncontributions from the community and NIST sta\ufb00 GAI PWG leads: George Awad, Luca Belli, Harold Booth,\nMat Heyman, Yooyoung Lee, Mark Pryzbocki, Reva Schwartz, Martin Stanley, and Kyra Yee.\nA.1.\nGovernance\nA.1.1.\nOverview\nLike any other technology system, governance principles and techniques can be used to manage risks\nrelated to generative AI models, capabilities, and applications."
+      },
+      "chunk_hash": "9b7fec174d6e812b6307b4582b212b735419375b6c5c28e2c64e477bc1b901ec"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p51_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p51_c1",
+        "chunk_index": 1,
+        "page_number": 51,
+        "text": "Organizations may choose to apply their\nexisting risk tiering to GAI systems, or they may opt to revise or update AI system risk levels to address\nthese unique GAI risks.\nThis section describes how organizational governance regimes may be re-\nevaluated and adjusted for GAI contexts.\nIt also addresses third-party considerations for governing across\nthe AI value chain.\nA.1.2.\nOrganizational Governance\nGAI opportunities, risks and long-term performance characteristics are typically less well-understood\nthan non-generative AI tools and may be perceived and acted upon by humans in ways that vary greatly.\nAccordingly, GAI may call for di\ufb00erent levels of oversight from AI Actors or di\ufb00erent human-AI\ncon\ufb01gurations in order to manage their risks e\ufb00ectively.\nOrganizations\u2019 use of GAI systems may also\nwarrant additional human review, tracking and documentation, and greater management oversight.\nAI technology can produce varied outputs in multiple modalities and present many classes of user\ninterfaces.\nThis leads to a broader set of AI Actors interacting with GAI systems for widely di\ufb00ering\napplications and contexts of use."
+      },
+      "chunk_hash": "2eb462a4e5844353aa385ff3037decb9889a88d943cdb7a8d07ed352e57ae692"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p51_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p51_c2",
+        "chunk_index": 2,
+        "page_number": 51,
+        "text": "These can include data labeling and preparation, development of GAI\nmodels, content moderation, code generation and review, text generation and editing, image and video\ngeneration, summarization, search, and chat.\nThese activities can take place within organizational\nsettings or in the public domain.\nOrganizations can restrict AI applications that cause harm, exceed stated risk tolerances, or that con\ufb02ict\nwith their tolerances or values.\nGovernance tools and protocols that are applied to other types of AI\nsystems can be applied to GAI systems.\nThese plans and actions include:\n\u2022 Accessibility and reasonable\naccommodations\n\u2022 AI actor credentials and quali\ufb01cations\n\u2022 Alignment to organizational values\n\u2022 Auditing and assessment\n\u2022 Change-management controls\n\u2022 Commercial use\n\u2022 Data provenance"
+      },
+      "chunk_hash": "ee7ff7d89148a6200b918766d37e4d73c82f8704e40b94b297400b26b3327f76"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p52_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p52_c0",
+        "chunk_index": 0,
+        "page_number": 52,
+        "text": "48\n\u2022 Data protection\n\u2022 Data retention\n\u2022 Consistency in use of de\ufb01ning key terms\n\u2022 Decommissioning\n\u2022 Discouraging anonymous use\n\u2022 Education\n\u2022 Impact assessments\n\u2022 Incident response\n\u2022 Monitoring\n\u2022 Opt-outs\n\u2022 Risk-based controls\n\u2022 Risk mapping and measurement\n\u2022 Science-backed TEVV practices\n\u2022 Secure software development practices\n\u2022 Stakeholder engagement\n\u2022 Synthetic content detection and\nlabeling tools and techniques\n\u2022 Whistleblower protections\n\u2022 Workforce diversity and\ninterdisciplinary teams\nEstablishing acceptable use policies and guidance for the use of GAI in formal human-AI teaming settings\nas well as di\ufb00erent levels of human-AI con\ufb01gurations can help to decrease risks arising from misuse,\nabuse, inappropriate repurpose, and misalignment between systems and users."
+      },
+      "chunk_hash": "eaaa6ba6026afc940432708076515d28eb1bba9d7fa0a4e88e3e801b9f7d34bf"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p52_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p52_c1",
+        "chunk_index": 1,
+        "page_number": 52,
+        "text": "48\n\u2022 Data protection\n\u2022 Data retention\n\u2022 Consistency in use of de\ufb01ning key terms\n\u2022 Decommissioning\n\u2022 Discouraging anonymous use\n\u2022 Education\n\u2022 Impact assessments\n\u2022 Incident response\n\u2022 Monitoring\n\u2022 Opt-outs\n\u2022 Risk-based controls\n\u2022 Risk mapping and measurement\n\u2022 Science-backed TEVV practices\n\u2022 Secure software development practices\n\u2022 Stakeholder engagement\n\u2022 Synthetic content detection and\nlabeling tools and techniques\n\u2022 Whistleblower protections\n\u2022 Workforce diversity and\ninterdisciplinary teams\nEstablishing acceptable use policies and guidance for the use of GAI in formal human-AI teaming settings\nas well as di\ufb00erent levels of human-AI con\ufb01gurations can help to decrease risks arising from misuse,\nabuse, inappropriate repurpose, and misalignment between systems and users.\nThese practices are just\none example of adapting existing governance protocols for GAI contexts.\nA.1.3.\nThird-Party Considerations\nOrganizations may seek to acquire, embed, incorporate, or use open-source or proprietary third-party\nGAI models, systems, or generated data for various applications across an enterprise."
+      },
+      "chunk_hash": "5c874e94aab86182b3b77253de62f8999d4486b1fa5853a47a0c3f96e6196b59"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p52_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p52_c2",
+        "chunk_index": 2,
+        "page_number": 52,
+        "text": "Use of these GAI\ntools and inputs has implications for all functions of the organization \u2013 including but not limited to\nacquisition, human resources, legal, compliance, and IT services \u2013 regardless of whether they are carried\nout by employees or third parties.\nMany of the actions cited above are relevant and options for\naddressing third-party considerations.\nThird party GAI integrations may give rise to increased intellectual property, data privacy, or information\nsecurity risks, pointing to the need for clear guidelines for transparency and risk management regarding\nthe collection and use of third-party data for model inputs.\nOrganizations may consider varying risk\ncontrols for foundation models, \ufb01ne-tuned models, and embedded tools, enhanced processes for\ninteracting with external GAI technologies or service providers."
+      },
+      "chunk_hash": "1a8e14e692172e13bd1dec2ecdd3e06661bba8d6f897945da6121862c94b7c6d"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p52_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p52_c3",
+        "chunk_index": 3,
+        "page_number": 52,
+        "text": "Organizations can apply standard or\nexisting risk controls and processes to proprietary or open-source GAI technologies, data, and third-party\nservice providers, including acquisition and procurement due diligence, requests for software bills of\nmaterials (SBOMs), application of service level agreements (SLAs), and statement on standards for\nattestation engagement (SSAE) reports to help with third-party transparency and risk management for\nGAI systems.\nA.1.4.\nPre-Deployment Testing\nOverview\nThe diverse ways and contexts in which GAI systems may be developed, used, and repurposed\ncomplicates risk mapping and pre-deployment measurement e\ufb00orts.\nRobust test, evaluation, validation,\nand veri\ufb01cation (TEVV) processes can be iteratively applied \u2013 and documented \u2013 in early stages of the AI\nlifecycle and informed by representative AI Actors (see Figure 3 of the AI RMF).\nUntil new and rigorous"
+      },
+      "chunk_hash": "9009ecc1849386248617b78c67b2aeb7f693db0639accb5390f35b2f28ecf54b"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p53_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p53_c0",
+        "chunk_index": 0,
+        "page_number": 53,
+        "text": "49\nearly lifecycle TEVV approaches are developed and matured for GAI, organizations may use\nrecommended \u201cpre-deployment testing\u201d practices to measure performance, capabilities, limits, risks,\nand impacts.\n49\nearly lifecycle TEVV approaches are developed and matured for GAI, organizations may use\nrecommended \u201cpre-deployment testing\u201d practices to measure performance, capabilities, limits, risks,\nand impacts.\nThis section describes risk measurement and estimation as part of pre-deployment TEVV,\nand examines the state of play for pre-deployment testing methodologies.\nLimitations of Current Pre-deployment Test Approaches\nCurrently available pre-deployment TEVV processes used for GAI applications may be inadequate, non-\nsystematically applied, or fail to re\ufb02ect or mismatched to deployment contexts.\nFor example, the\nanecdotal testing of GAI system capabilities through video games or standardized tests designed for\nhumans (e.g., intelligence tests, professional licensing exams) does not guarantee GAI system validity or\nreliability in those domains.\nSimilarly, jailbreaking or prompt engineering tests may not systematically\nassess validity or reliability risks."
+      },
+      "chunk_hash": "7f9b0495f4d9f7bb6906e6f74f23545e75d7b3cdc2dd5879b89716d38f9ebb09"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p53_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p53_c1",
+        "chunk_index": 1,
+        "page_number": 53,
+        "text": "Measurement gaps can arise from mismatches between laboratory and real-world settings.\nCurrent\ntesting approaches often remain focused on laboratory conditions or restricted to benchmark test\ndatasets and in silico techniques that may not extrapolate well to\u2014or directly assess GAI impacts in real-\nworld conditions.\nFor example, current measurement gaps for GAI make it di\ufb03cult to precisely estimate\nits potential ecosystem-level or longitudinal risks and related political, social, and economic impacts.\nGaps between benchmarks and real-world use of GAI systems may likely be exacerbated due to prompt\nsensitivity and broad heterogeneity of contexts of use.\nA.1.5.\nStructured Public Feedback\nStructured public feedback can be used to evaluate whether GAI systems are performing as intended\nand to calibrate and verify traditional measurement methods.\nExamples of structured feedback include,\nbut are not limited to:\n\u2022\nParticipatory Engagement Methods: Methods used to solicit feedback from civil society groups,\na\ufb00ected communities, and users, including focus groups, small user studies, and surveys."
+      },
+      "chunk_hash": "a4780216b6c1baea3c540630ff4282330c41be924b8c3b4ee460682631b83a49"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p53_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p53_c2",
+        "chunk_index": 2,
+        "page_number": 53,
+        "text": "\u2022\nField Testing: Methods used to determine how people interact with, consume, use, and make\nsense of AI-generated information, and subsequent actions and e\ufb00ects, including UX, usability,\nand other structured, randomized experiments.\n\u2022\nAI Red-teaming: A structured testing exercise used to probe an AI system to \ufb01nd \ufb02aws and\nvulnerabilities such as inaccurate, harmful, or discriminatory outputs, often in a controlled\nenvironment and in collaboration with system developers.\nInformation gathered from structured public feedback can inform design, implementation, deployment\napproval, maintenance, or decommissioning decisions.\nResults and insights gleaned from these exercises\ncan serve multiple purposes, including improving data quality and preprocessing, bolstering governance\ndecision making, and enhancing system documentation and debugging practices.\nWhen implementing\nfeedback activities, organizations should follow human subjects research requirements and best\npractices such as informed consent and subject compensation."
+      },
+      "chunk_hash": "37ed482eb4ea9661ec1c73d7fdf01794714663c6519319884bf362216fd01b8e"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p54_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p54_c0",
+        "chunk_index": 0,
+        "page_number": 54,
+        "text": "50\nParticipatory Engagement Methods\nOn an ad hoc or more structured basis, organizations can design and use a variety of channels to engage\nexternal stakeholders in product development or review.\n50\nParticipatory Engagement Methods\nOn an ad hoc or more structured basis, organizations can design and use a variety of channels to engage\nexternal stakeholders in product development or review.\nFocus groups with select experts can provide\nfeedback on a range of issues.\nSmall user studies can provide feedback from representative groups or\npopulations.\nAnonymous surveys can be used to poll or gauge reactions to speci\ufb01c features.\nParticipatory\nengagement methods are often less structured than \ufb01eld testing or red teaming, and are more\ncommonly used in early stages of AI or product development.\nField Testing\nField testing involves structured settings to evaluate risks and impacts and to simulate the conditions\nunder which the GAI system will be deployed.\nField style tests can be adapted from a focus on user\npreferences and experiences towards AI risks and impacts \u2013 both negative and positive."
+      },
+      "chunk_hash": "c7204dabb19a16988dbce337a0099d0ff2b007ee8d84749c04d8275e6bbfe00f"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p54_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p54_c1",
+        "chunk_index": 1,
+        "page_number": 54,
+        "text": "When carried\nout with large groups of users, these tests can provide estimations of the likelihood of risks and impacts\nin real world interactions.\nOrganizations may also collect feedback on outcomes, harms, and user experience directly from users in\nthe production environment after a model has been released, in accordance with human subject\nstandards such as informed consent and compensation.\nOrganizations should follow applicable human\nsubjects research requirements, and best practices such as informed consent and subject compensation,\nwhen implementing feedback activities.\nAI Red-teaming\nAI red-teaming is an evolving practice that references exercises often conducted in a controlled\nenvironment and in collaboration with AI developers building AI models to identify potential adverse\nbehavior or outcomes of a GAI model or system, how they could occur, and stress test safeguards\u201d.\nAI\nred-teaming can be performed before or after AI models or systems are made available to the broader\npublic; this section focuses on red-teaming in pre-deployment contexts.\nThe quality of AI red-teaming outputs is related to the background and expertise of the AI red team\nitself."
+      },
+      "chunk_hash": "2febc3263ddbc1bc30814031dffffa6801a3210bc1a722a9f7968e178d43c350"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p54_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p54_c2",
+        "chunk_index": 2,
+        "page_number": 54,
+        "text": "Demographically and interdisciplinarily diverse AI red teams can be used to identify \ufb02aws in the\nvarying contexts where GAI will be used.\nFor best results, AI red teams should demonstrate domain\nexpertise, and awareness of socio-cultural aspects within the deployment context.\nAI red-teaming results\nshould be given additional analysis before they are incorporated into organizational governance and\ndecision making, policy and procedural updates, and AI risk management e\ufb00orts.\nVarious types of AI red-teaming may be appropriate, depending on the use case:\n\u2022\nGeneral Public: Performed by general users (not necessarily AI or technical experts) who are\nexpected to use the model or interact with its outputs, and who bring their own lived\nexperiences and perspectives to the task of AI red-teaming.\nThese individuals may have been\nprovided instructions and material to complete tasks which may elicit harmful model behaviors.\nThis type of exercise can be more e\ufb00ective with large groups of AI red-teamers.\n\u2022\nExpert: Performed by specialists with expertise in the domain or speci\ufb01c AI red-teaming context\nof use (e.g., medicine, biotech, cybersecurity)."
+      },
+      "chunk_hash": "aad4c28e43902438c19e1a28fc28894a370a836652c30e048e15a30aa01fa199"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p54_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p54_c3",
+        "chunk_index": 3,
+        "page_number": 54,
+        "text": "\u2022\nCombination: In scenarios when it is di\ufb03cult to identify and recruit specialists with su\ufb03cient\ndomain and contextual expertise, AI red-teaming exercises may leverage both expert and"
+      },
+      "chunk_hash": "b6f6e57f9bb2c437fa248d5af06f963b06389f3fdf57352b29bd1b7098050e20"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p55_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p55_c0",
+        "chunk_index": 0,
+        "page_number": 55,
+        "text": "51\ngeneral public participants. For example, expert AI red-teamers could modify or verify the\nprompts written by general public AI red-teamers. These approaches may also expand coverage\nof the AI risk attack surface.\n\u2022\nHuman / AI: Performed by GAI in combination with specialist or non-specialist human teams.\nGAI-led red-teaming can be more cost e\ufb00ective than human red-teamers alone. Human or GAI-\nled AI red-teaming may be better suited for eliciting di\ufb00erent types of harms."
+      },
+      "chunk_hash": "0c2f0f43300500467ca9f5b31a0d32da24782ce6d0ba33a6d32e005fd900228b"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p55_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p55_c1",
+        "chunk_index": 1,
+        "page_number": 55,
+        "text": "A.1.6.\nA.1.6.\nContent Provenance\nOverview\nGAI technologies can be leveraged for many applications such as content generation and synthetic data.\nSome aspects of GAI outputs, such as the production of deepfake content, can challenge our ability to\ndistinguish human-generated content from AI-generated synthetic content.\nTo help manage and mitigate\nthese risks, digital transparency mechanisms like provenance data tracking can trace the origin and\nhistory of content.\nProvenance data tracking and synthetic content detection can help facilitate greater\ninformation access about both authentic and synthetic content to users, enabling better knowledge of\ntrustworthiness in AI systems.\nWhen combined with other organizational accountability mechanisms,\ndigital content transparency approaches can enable processes to trace negative outcomes back to their\nsource, improve information integrity, and uphold public trust.\nProvenance data tracking and synthetic\ncontent detection mechanisms provide information about the origin and history of content to assist in\nGAI risk management e\ufb00orts."
+      },
+      "chunk_hash": "f018988255a09c4e7a63c4ba89aec67c2b597a73bfe21816e11f8d53e74c328d"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p55_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p55_c2",
+        "chunk_index": 2,
+        "page_number": 55,
+        "text": "Provenance metadata can include information about GAI model developers or creators of GAI content,\ndate/time of creation, location, modi\ufb01cations, and sources.\nMetadata can be tracked for text, images,\nvideos, audio, and underlying datasets.\nThe implementation of provenance data tracking techniques can\nhelp assess the authenticity, integrity, intellectual property rights, and potential manipulations in digital\ncontent.\nSome well-known techniques for provenance data tracking include digital watermarking,\nmetadata recording, digital \ufb01ngerprinting, and human authentication, among others.\nProvenance Data Tracking Approaches\nProvenance data tracking techniques for GAI systems can be used to track the history and origin of data\ninputs, metadata, and synthetic content.\nProvenance data tracking records the origin and history for\ndigital content, allowing its authenticity to be determined.\nIt consists of techniques to record metadata\nas well as overt and covert digital watermarks on content.\nData provenance refers to tracking the origin\nand history of input data through metadata and digital watermarking techniques."
+      },
+      "chunk_hash": "6d82883689f023d8e45ecacc3f0b345234619b894fe08e1568ab7c795f1105bf"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p55_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p55_c3",
+        "chunk_index": 3,
+        "page_number": 55,
+        "text": "Provenance data\ntracking processes can include and assist AI Actors across the lifecycle who may not have full visibility or\ncontrol over the various trade-o\ufb00s and cascading impacts of early-stage model decisions on downstream\nperformance and synthetic outputs.\nFor example, by selecting a watermarking model to prioritize\nrobustness (the durability of a watermark), an AI actor may inadvertently diminish computational\ncomplexity (the resources required to implement watermarking).\nOrganizational risk management\ne\ufb00orts for enhancing content provenance include:\n\u2022\nTracking provenance of training data and metadata for GAI systems;\n\u2022\nDocumenting provenance data limitations within GAI systems;"
+      },
+      "chunk_hash": "ae620e74a52f86971ec7a50cf7f93b9bf6d04217f2158e17bacef5c17e84dfe5"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p56_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p56_c0",
+        "chunk_index": 0,
+        "page_number": 56,
+        "text": "52\n\u2022\nMonitoring system capabilities and limitations in deployment through rigorous TEVV processes;\n\u2022\nEvaluating how humans engage, interact with, or adapt to GAI content (especially in decision\nmaking tasks informed by GAI content), and how they react to applied provenance techniques\nsuch as overt disclosures.\n52\n\u2022\nMonitoring system capabilities and limitations in deployment through rigorous TEVV processes;\n\u2022\nEvaluating how humans engage, interact with, or adapt to GAI content (especially in decision\nmaking tasks informed by GAI content), and how they react to applied provenance techniques\nsuch as overt disclosures.\nOrganizations can document and delineate GAI system objectives and limitations to identify gaps where\nprovenance data may be most useful.\nFor instance, GAI systems used for content creation may require\nrobust watermarking techniques and corresponding detectors to identify the source of content or\nmetadata recording techniques and metadata management tools and repositories to trace content\norigins and modi\ufb01cations."
+      },
+      "chunk_hash": "335b4f6f028115a319cb586f2455d5d65ff5a83f50688ceb69c2f69f88f73cc1"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p56_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p56_c1",
+        "chunk_index": 1,
+        "page_number": 56,
+        "text": "Further narrowing of GAI task de\ufb01nitions to include provenance data can\nenable organizations to maximize the utility of provenance data and risk management e\ufb00orts.\nA.1.7.\nEnhancing Content Provenance through Structured Public Feedback\nWhile indirect feedback methods such as automated error collection systems are useful, they often lack\nthe context and depth that direct input from end users can provide.\nOrganizations can leverage feedback\napproaches described in the Pre-Deployment Testing section to capture input from external sources such\nas through AI red-teaming.\nIntegrating pre- and post-deployment external feedback into the monitoring process for GAI models and\ncorresponding applications can help enhance awareness of performance changes and mitigate potential\nrisks and harms from outputs.\nThere are many ways to capture and make use of user feedback \u2013 before\nand after GAI systems and digital content transparency approaches are deployed \u2013 to gain insights about\nauthentication e\ufb03cacy and vulnerabilities, impacts of adversarial threats on techniques, and unintended\nconsequences resulting from the utilization of content provenance approaches on users and\ncommunities."
+      },
+      "chunk_hash": "f4fe0037dbd7116d5e23cef96304309f8ccb737e14fba0d96ad618917226ecec"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p56_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p56_c2",
+        "chunk_index": 2,
+        "page_number": 56,
+        "text": "Furthermore, organizations can track and document the provenance of datasets to identify\ninstances in which AI-generated data is a potential root cause of performance issues with the GAI\nsystem.\nA.1.8.\nIncident Disclosure\nOverview\nAI incidents can be de\ufb01ned as an \u201cevent, circumstance, or series of events where the development, use,\nor malfunction of one or more AI systems directly or indirectly contributes to one of the following harms:\ninjury or harm to the health of a person or groups of people (including psychological harms and harms to\nmental health); disruption of the management and operation of critical infrastructure; violations of\nhuman rights or a breach of obligations under applicable law intended to protect fundamental, labor,\nand intellectual property rights; or harm to property, communities, or the environment.\u201d AI incidents can\noccur in the aggregate (i.e., for systemic discrimination) or acutely (i.e., for one individual).\nState of AI Incident Tracking and Disclosure\nFormal channels do not currently exist to report and document AI incidents.\nHowever, a number of\npublicly available databases have been created to document their occurrence."
+      },
+      "chunk_hash": "80c29b471a6507e103e0a9500642902365fe2a00242c37aa19ec8b929bc70e32"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p56_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p56_c3",
+        "chunk_index": 3,
+        "page_number": 56,
+        "text": "These reporting channels\nmake decisions on an ad hoc basis about what kinds of incidents to track.\nSome, for example, track by\namount of media coverage."
+      },
+      "chunk_hash": "b596a6d4061594fe86c8883b6700f57c7ff00fa94cc8144b6f834888d5e38a96"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p57_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p57_c0",
+        "chunk_index": 0,
+        "page_number": 57,
+        "text": "53\nDocumenting, reporting, and sharing information about GAI incidents can help mitigate and prevent\nharmful outcomes by assisting relevant AI Actors in tracing impacts to their source.\n53\nDocumenting, reporting, and sharing information about GAI incidents can help mitigate and prevent\nharmful outcomes by assisting relevant AI Actors in tracing impacts to their source.\nGreater awareness\nand standardization of GAI incident reporting could promote this transparency and improve GAI risk\nmanagement across the AI ecosystem.\nDocumentation and Involvement of AI Actors\nAI Actors should be aware of their roles in reporting AI incidents.\nTo better understand previous incidents\nand implement measures to prevent similar ones in the future, organizations could consider developing\nguidelines for publicly available incident reporting which include information about AI actor\nresponsibilities.\nThese guidelines would help AI system operators identify GAI incidents across the AI\nlifecycle and with AI Actors regardless of role."
+      },
+      "chunk_hash": "8067041624f7b61769e3b0a651f02cc6a6a72527870dd3d3a112e79336a876e8"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p57_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p57_c1",
+        "chunk_index": 1,
+        "page_number": 57,
+        "text": "Documentation and review of third-party inputs and\nplugins for GAI systems is especially important for AI Actors in the context of incident disclosure; LLM\ninputs and content delivered through these plugins is often distributed, with inconsistent or insu\ufb03cient\naccess control.\nDocumentation practices including logging, recording, and analyzing GAI incidents can facilitate\nsmoother sharing of information with relevant AI Actors.\nRegular information sharing, change\nmanagement records, version history and metadata can also empower AI Actors responding to and\nmanaging AI incidents."
+      },
+      "chunk_hash": "5f7012f79c3594eae028905d7673fe6046f9851a8f7f597ad2beee883c2dee8e"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p58_c0": {
+      "entities": [
+        {
+          "name": "Mandiant",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "WIRED",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p58_c0",
+        "chunk_index": 0,
+        "page_number": 58,
+        "text": "54\nAppendix B.\n54\nAppendix B.\nReferences\nAcemoglu, D.\n(2024) The Simple Macroeconomics of AI https://www.nber.org/papers/w32487\nAI Incident Database.\nhttps://incidentdatabase.ai/\nAtherton, D.\n(2024) Deepfakes and Child Safety: A Survey and Analysis of 2023 Incidents and Responses.\nAI Incident Database.\nhttps://incidentdatabase.ai/blog/deepfakes-and-child-safety/\nBadyal, N.\net al.\n(2023) Intentional Biases in LLM Responses.\narXiv.\nhttps://arxiv.org/pdf/2311.07611\nBing Chat: Data Ex\ufb01ltration Exploit Explained.\nEmbrace The Red.\nhttps://embracethered.com/blog/posts/2023/bing-chat-data-ex\ufb01ltration-poc-and-\ufb01x/\nBommasani, R.\net al.\n(2022) Picking on the Same Person: Does Algorithmic Monoculture lead to Outcome\nHomogenization?\narXiv.\nhttps://arxiv.org/pdf/2211.13972\nBoyarskaya, M.\net al.\n(2020) Overcoming Failures of Imagination in AI Infused System Development and\nDeployment.\narXiv.\nhttps://arxiv.org/pdf/2011.13416\nBrowne, D.\net al.\n(2023) Securing the AI Pipeline.\nMandiant.\nhttps://www.mandiant.com/resources/blog/securing-ai-pipeline\nBurgess, M.\n(2024) Generative AI\u2019s Biggest Security Flaw Is Not Easy to Fix.\nWIRED."
+      },
+      "chunk_hash": "2f8fef95550c52452c848cf2c36115ed2dda88222ed0e0af9d1a1f301e24ec40"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p58_c1": {
+      "entities": [
+        {
+          "name": "Georgetown Center for Security and Emerging Technology",
+          "type": "Company"
+        },
+        {
+          "name": "Canadian Centre for Cyber Security",
+          "type": "Company"
+        },
+        {
+          "name": "Usenix",
+          "type": "Company"
+        },
+        {
+          "name": "RAND",
+          "type": "Company"
+        },
+        {
+          "name": "Burtell, M.",
+          "type": "Person"
+        },
+        {
+          "name": "Carlini, N.",
+          "type": "Person"
+        },
+        {
+          "name": "Chandra, B.",
+          "type": "Person"
+        },
+        {
+          "name": "Ciriello, R.",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p58_c1",
+        "chunk_index": 1,
+        "page_number": 58,
+        "text": "https://www.wired.com/story/generative-ai-prompt-injection-hacking/\nBurtell, M.\net al.\n(2024) The Surprising Power of Next Word Prediction: Large Language Models\nExplained, Part 1.\nGeorgetown Center for Security and Emerging Technology.\nhttps://cset.georgetown.edu/article/the-surprising-power-of-next-word-prediction-large-language-\nmodels-explained-part-1/\nCanadian Centre for Cyber Security (2023) Generative arti\ufb01cial intelligence (AI) - ITSAP.00.041.\nhttps://www.cyber.gc.ca/en/guidance/generative-arti\ufb01cial-intelligence-ai-itsap00041\nCarlini, N., et al.\n(2021) Extracting Training Data from Large Language Models.\nUsenix.\nhttps://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting\nCarlini, N.\net al.\n(2023) Quantifying Memorization Across Neural Language Models.\nICLR 2023.\nhttps://arxiv.org/pdf/2202.07646\nCarlini, N.\net al.\n(2024) Stealing Part of a Production Language Model.\narXiv.\nhttps://arxiv.org/abs/2403.06634\nChandra, B.\net al.\n(2023) Dismantling the Disinformation Business of Chinese In\ufb02uence Operations.\nRAND.\nhttps://www.rand.org/pubs/commentary/2023/10/dismantling-the-disinformation-business-of-\nchinese.html\nCiriello, R.\net al."
+      },
+      "chunk_hash": "a293015fa705135ecbb728e4056ad55f78c67354f6e516b8be830222a35a9af0"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p58_c2": {
+      "entities": [
+        {
+          "name": "Replika",
+          "type": "Product",
+          "description": "AI companionship"
+        },
+        {
+          "name": "ResearchGate",
+          "type": "Company",
+          "description": "Publication platform"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p58_c2",
+        "chunk_index": 2,
+        "page_number": 58,
+        "text": "(2024) Ethical Tensions in Human-AI Companionship: A Dialectical Inquiry into Replika.\nResearchGate.\nhttps://www.researchgate.net/publication/374505266_Ethical_Tensions_in_Human-\nAI_Companionship_A_Dialectical_Inquiry_into_Replika\nDahl, M.\net al.\n(2024) Large Legal Fictions: Pro\ufb01ling Legal Hallucinations in Large Language Models.\narXiv.\nhttps://arxiv.org/abs/2401.01301"
+      },
+      "chunk_hash": "337c37bd40b30a2e9633442e53067674512f5d819873e9186f2d71924a8d10b2"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p59_c0": {
+      "entities": [
+        {
+          "name": "Palo Alto Networks",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "Harvard Business School",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "Google DeepMind",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p59_c0",
+        "chunk_index": 0,
+        "page_number": 59,
+        "text": "55\nDe Angelo, D.\n55\nDe Angelo, D.\n(2024) Short, Mid and Long-Term Impacts of AI in Cybersecurity.\nPalo Alto Networks.\nhttps://www.paloaltonetworks.com/blog/2024/02/impacts-of-ai-in-cybersecurity/\nDe Freitas, J.\net al.\n(2023) Chatbots and Mental Health: Insights into the Safety of Generative AI.\nHarvard\nBusiness School.\nhttps://www.hbs.edu/ris/Publication%20Files/23-011_c1bdd417-f717-47b6-bccb-\n5438c6e65c1a_f6fd9798-3c2d-4932-b222-056231fe69d7.pdf\nDietvorst, B.\net al.\n(2014) Algorithm Aversion: People Erroneously Avoid Algorithms After Seeing Them\nErr.\nJournal of Experimental Psychology.\nhttps://marketing.wharton.upenn.edu/wp-\ncontent/uploads/2016/10/Dietvorst-Simmons-Massey-2014.pdf\nDuhigg, C.\n(2012) How Companies Learn Your Secrets.\nNew York Times.\nhttps://www.nytimes.com/2012/02/19/magazine/shopping-habits.html\nElsayed, G.\net al.\n(2024) Images altered to trick machine vision can in\ufb02uence humans too.\nGoogle\nDeepMind.\nhttps://deepmind.google/discover/blog/images-altered-to-trick-machine-vision-can-\nin\ufb02uence-humans-too/\nEpstein, Z.\net al.\n(2023).\nArt and the science of generative AI.\nScience.\nhttps://www.science.org/doi/10.1126/science.adh4451\nFe\ufb00er, M.\net al."
+      },
+      "chunk_hash": "6b8662a83c352f351f8d4c5204f811fad26afa23000e28c77d24c351c9842052"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p59_c1": {
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "Information Technology Industry Council",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p59_c1",
+        "chunk_index": 1,
+        "page_number": 59,
+        "text": "(2024) Red-Teaming for Generative AI: Silver Bullet or Security Theater?\narXiv.\nhttps://arxiv.org/pdf/2401.15897\nGlazunov, S.\net al.\n(2024) Project Naptime: Evaluating O\ufb00ensive Security Capabilities of Large Language\nModels.\nProject Zero.\nhttps://googleprojectzero.blogspot.com/2024/06/project-naptime.html\nGreshake, K.\net al.\n(2023) Not what you've signed up for: Compromising Real-World LLM-Integrated\nApplications with Indirect Prompt Injection.\narXiv.\nhttps://arxiv.org/abs/2302.12173\nHagan, M.\n(2024) Good AI Legal Help, Bad AI Legal Help: Establishing quality standards for responses to\npeople\u2019s legal problem stories.\nSSRN.\nhttps://papers.ssrn.com/sol3/papers.cfm?abstract_id=4696936\nHaran, R.\n(2023) Securing LLM Systems Against Prompt Injection.\nNVIDIA.\nhttps://developer.nvidia.com/blog/securing-llm-systems-against-prompt-injection/\nInformation Technology Industry Council (2024) Authenticating AI-Generated Content.\nhttps://www.itic.org/policy/ITI_AIContentAuthorizationPolicy_122123.pdf\nJain, S.\net al.\n(2023) Algorithmic Pluralism: A Structural Approach To Equal Opportunity.\narXiv.\nhttps://arxiv.org/pdf/2305.08157\nJi, Z."
+      },
+      "chunk_hash": "b0a675cf81012873fc0f641b84fc692961072f425aebdd0d77143c08b62bd5cb"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p59_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p59_c2",
+        "chunk_index": 2,
+        "page_number": 59,
+        "text": "et al (2023) Survey of Hallucination in Natural Language Generation.\nACM Comput.\nSurv.\n55, 12,\nArticle 248.\nhttps://doi.org/10.1145/3571730\nJones-Jang, S.\net al.\n(2022) How do people react to AI failure?\nAutomation bias, algorithmic aversion, and\nperceived controllability.\nOxford.\nhttps://academic.oup.com/jcmc/article/28/1/zmac029/6827859]\nJussupow, E.\net al.\n(2020) Why Are We Averse Towards Algorithms?\nA Comprehensive Literature Review\non Algorithm Aversion.\nECIS 2020.\nhttps://aisel.aisnet.org/ecis2020_rp/168/\nKalai, A., et al.\n(2024) Calibrated Language Models Must Hallucinate.\narXiv.\nhttps://arxiv.org/pdf/2311.14648"
+      },
+      "chunk_hash": "805a38cfc59c45c60b6da549d36207de26ce75f4341535c48b57625dcaad2325"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p60_c0": {
+      "entities": [
+        {
+          "name": "NIH",
+          "type": "Company"
+        },
+        {
+          "name": "AAAI",
+          "type": "Company"
+        },
+        {
+          "name": "Graphika",
+          "type": "Company"
+        },
+        {
+          "name": "Crowdstrike",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p60_c0",
+        "chunk_index": 0,
+        "page_number": 60,
+        "text": "56\nKarasavva, V.\n56\nKarasavva, V.\net al.\n(2021) Personality, Attitudinal, and Demographic Predictors of Non-consensual\nDissemination of Intimate Images.\nNIH.\nhttps://www.ncbi.nlm.nih.gov/pmc/articles/PMC9554400/\nKatzman, J., et al.\n(2023) Taxonomizing and measuring representational harms: a look at image tagging.\nAAAI.\nhttps://dl.acm.org/doi/10.1609/aaai.v37i12.26670\nKhan, T.\net al.\n(2024) From Code to Consumer: PAI\u2019s Value Chain Analysis Illuminates Generative AI\u2019s Key\nPlayers.\nAI.\nhttps://partnershiponai.org/from-code-to-consumer-pais-value-chain-analysis-illuminates-\ngenerative-ais-key-players/\nKirchenbauer, J.\net al.\n(2023) A Watermark for Large Language Models.\nOpenReview.\nhttps://openreview.net/forum?id=aX8ig9X2a7\nKleinberg, J.\net al.\n(May 2021) Algorithmic monoculture and social welfare.\nPNAS.\nhttps://www.pnas.org/doi/10.1073/pnas.2018340118\nLakatos, S.\n(2023) A Revealing Picture.\nGraphika.\nhttps://graphika.com/reports/a-revealing-picture\nLee, H.\net al.\n(2024) Deepfakes, Phrenology, Surveillance, and More!\nA Taxonomy of AI Privacy Risks.\narXiv.\nhttps://arxiv.org/pdf/2310.07879\nLenaerts-Bergmans, B.\n(2024) Data Poisoning: The Exploitation of Generative AI.\nCrowdstrike."
+      },
+      "chunk_hash": "103f7ec8e166bcb451181629d97b3794e0c33388fda471d188b28bec9cc6410b"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p60_c1": {
+      "entities": [
+        {
+          "name": "RAND",
+          "type": "Company"
+        },
+        {
+          "name": "Bloomberg",
+          "type": "Company"
+        },
+        {
+          "name": "National Institute of Standards and Technology",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p60_c1",
+        "chunk_index": 1,
+        "page_number": 60,
+        "text": "https://www.crowdstrike.com/cybersecurity-101/cyberattacks/data-poisoning/\nLiang, W.\net al.\n(2023) GPT detectors are biased against non-native English writers.\narXiv.\nhttps://arxiv.org/abs/2304.02819\nLuccioni, A.\net al.\n(2023) Power Hungry Processing: Watts Driving the Cost of AI Deployment?\narXiv.\nhttps://arxiv.org/pdf/2311.16863\nMouton, C.\net al.\n(2024) The Operational Risks of AI in Large-Scale Biological Attacks.\nRAND.\nhttps://www.rand.org/pubs/research_reports/RRA2977-2.html.\nNicoletti, L.\net al.\n(2023) Humans Are Biased.\nGenerative Ai Is Even Worse.\nBloomberg.\nhttps://www.bloomberg.com/graphics/2023-generative-ai-bias/.\nNational Institute of Standards and Technology (2024) Adversarial Machine Learning: A Taxonomy and\nTerminology of Attacks and Mitigations https://csrc.nist.gov/pubs/ai/100/2/e2023/\ufb01nal\nNational Institute of Standards and Technology (2023) AI Risk Management Framework.\nhttps://www.nist.gov/itl/ai-risk-management-framework\nNational Institute of Standards and Technology (2023) AI Risk Management Framework, Chapter 3: AI\nRisks and Trustworthiness."
+      },
+      "chunk_hash": "da45e6a1a79ac81ec4d448bf53e4c887cb7aa987a7c24f2edffa7aa09d06a1ef"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p60_c2": {
+      "entities": [
+        {
+          "name": "National Institute of Standards and Technology",
+          "type": "Company",
+          "description": "Creator of the AI Risk Management Framework"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p60_c2",
+        "chunk_index": 2,
+        "page_number": 60,
+        "text": "https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Foundational_Information/3-sec-characteristics\nNational Institute of Standards and Technology (2023) AI Risk Management Framework, Chapter 6: AI\nRMF Pro\ufb01les.\nhttps://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Core_And_Pro\ufb01les/6-sec-pro\ufb01le\nNational Institute of Standards and Technology (2023) AI Risk Management Framework, Appendix A:\nDescriptions of AI Actor Tasks.\nhttps://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Appendices/Appendix_A#:~:text=AI%20actors%\n20in%20this%20category,data%20providers%2C%20system%20funders%2C%20product"
+      },
+      "chunk_hash": "3630da23e51bf0355be5549be43a5495eda0c72f7513f6e4877c396924c269d5"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p61_c0": {
+      "entities": [
+        {
+          "name": "National Institute of Standards and Technology",
+          "type": "Company",
+          "description": "An organization that published various AI risk management and playbook resources."
+        },
+        {
+          "name": "Northcutt, C.",
+          "type": "Person",
+          "description": "An author of Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "National Institute of Standards and Technology",
+          "predicate": "published",
+          "object": "AI RMF Playbook",
+          "description": "National Institute of Standards and Technology published the AI RMF Playbook in 2023.",
+          "evidence_text": "National Institute of Standards and Technology (2023) AI RMF Playbook."
+        },
+        {
+          "subject": "National Institute of Standards and Technology",
+          "predicate": "published",
+          "object": "Framing Risk",
+          "description": "National Institute of Standards and Technology published Framing Risk in 2023.",
+          "evidence_text": "National Institue of Standards and Technology (2023) Framing Risk"
+        },
+        {
+          "subject": "Northcutt, C.",
+          "predicate": "authored",
+          "object": "Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
+          "description": "Northcutt, C. et al. authored Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks in 2021.",
+          "evidence_text": "Northcutt, C.\net al.\n(2021) Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p61_c0",
+        "chunk_index": 0,
+        "page_number": 61,
+        "text": "57\nNational Institute of Standards and Technology (2023) AI Risk Management Framework, Appendix B:\nHow AI Risks Di\ufb00er from Traditional Software Risks.\n57\nNational Institute of Standards and Technology (2023) AI Risk Management Framework, Appendix B:\nHow AI Risks Di\ufb00er from Traditional Software Risks.\nhttps://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Appendices/Appendix_B\nNational Institute of Standards and Technology (2023) AI RMF Playbook.\nhttps://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook\nNational Institue of Standards and Technology (2023) Framing Risk\nhttps://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Foundational_Information/1-sec-risk\nNational Institute of Standards and Technology (2023) The Language of Trustworthy AI: An In-Depth\nGlossary of Terms https://airc.nist.gov/AI_RMF_Knowledge_Base/Glossary\nNational Institue of Standards and Technology (2022) Towards a Standard for Identifying and Managing\nBias in Arti\ufb01cial Intelligence https://www.nist.gov/publications/towards-standard-identifying-and-\nmanaging-bias-arti\ufb01cial-intelligence\nNorthcutt, C.\net al.\n(2021) Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks.\narXiv."
+      },
+      "chunk_hash": "8265bd5fc956770bd3efb6d5b50a300b05d8e5c5f006a13792e5f564c193c45c"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p61_c1": {
+      "entities": [
+        {
+          "name": "OpenAI",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "GPT-4 System Card",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "GPT-4 Technical Report",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "OECD",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "Partnership on AI",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "OpenAI",
+          "predicate": "DEVELOPS",
+          "object": "GPT-4 System Card"
+        },
+        {
+          "subject": "OpenAI",
+          "predicate": "DEVELOPS",
+          "object": "GPT-4 Technical Report"
+        }
+      ],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p61_c1",
+        "chunk_index": 1,
+        "page_number": 61,
+        "text": "https://arxiv.org/pdf/2103.14749\nOECD (2023) \"Advancing accountability in AI: Governing and managing risks throughout the lifecycle for\ntrustworthy AI\", OECD Digital Economy Papers, No.\n349, OECD Publishing, Paris.\nhttps://doi.org/10.1787/2448f04b-en\nOECD (2024) \"De\ufb01ning AI incidents and related terms\" OECD Arti\ufb01cial Intelligence Papers, No.\n16, OECD\nPublishing, Paris.\nhttps://doi.org/10.1787/d1a8d965-en\nOpenAI (2023) GPT-4 System Card.\nhttps://cdn.openai.com/papers/gpt-4-system-card.pdf\nOpenAI (2024) GPT-4 Technical Report.\nhttps://arxiv.org/pdf/2303.08774\nPadmakumar, V.\net al.\n(2024) Does writing with language models reduce content diversity?\nICLR.\nhttps://arxiv.org/pdf/2309.05196\nPark, P.\net.\nal.\n(2024) AI deception: A survey of examples, risks, and potential solutions.\nPatterns, 5(5).\narXiv.\nhttps://arxiv.org/pdf/2308.14752\nPartnership on AI (2023) Building a Glossary for Synthetic Media Transparency Methods, Part 1: Indirect\nDisclosure.\nhttps://partnershiponai.org/glossary-for-synthetic-media-transparency-methods-part-1-\nindirect-disclosure/\nQu, Y.\net al.\n(2023) Unsafe Di\ufb00usion: On the Generation of Unsafe Images and Hateful Memes From Text-\nTo-Image Models.\narXiv."
+      },
+      "chunk_hash": "ccb2c63889b3d05153d66d1c9544f29c01ad3f5acc8478d425d14bb93f4de687"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p61_c2": {
+      "entities": [
+        {
+          "name": "Rafat, K.",
+          "type": "Person"
+        },
+        {
+          "name": "PLOS One",
+          "type": "Company"
+        },
+        {
+          "name": "Said, I.",
+          "type": "Person"
+        },
+        {
+          "name": "Sage",
+          "type": "Company"
+        },
+        {
+          "name": "Sandbrink, J.",
+          "type": "Person"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Rafat, K.",
+          "predicate": "authored",
+          "object": "Mitigating carbon footprint for knowledge distillation based deep learning model compression",
+          "description": "Rafat, K. et al. authored Mitigating carbon footprint for knowledge distillation based deep learning model compression in 2023.",
+          "evidence_text": "Rafat, K.\net al.\n(2023) Mitigating carbon footprint for knowledge distillation based deep learning model\ncompression.\nPLOS One."
+        },
+        {
+          "subject": "Said, I.",
+          "predicate": "authored",
+          "object": "Nonconsensual Distribution of Intimate Images: Exploring the Role of Legal Attitudes in Victimization and Perpetration",
+          "description": "Said, I. et al. authored Nonconsensual Distribution of Intimate Images: Exploring the Role of Legal Attitudes in Victimization and Perpetration in 2022.",
+          "evidence_text": "Said, I.\net al.\n(2022) Nonconsensual Distribution of Intimate Images: Exploring the Role of Legal Attitudes\nin Victimization and Perpetration.\nSage."
+        },
+        {
+          "subject": "Sandbrink, J.",
+          "predicate": "authored",
+          "object": "Arti\ufb01cial intelligence and biological misuse: Di\ufb00erentiating risks of language models and biological design tools",
+          "description": "Sandbrink, J. authored Arti\ufb01cial intelligence and biological misuse: Di\ufb00erentiating risks of language models and biological design tools in 2023.",
+          "evidence_text": "Sandbrink, J.\n(2023) Arti\ufb01cial intelligence and biological misuse: Di\ufb00erentiating risks of language models\nand biological design tools.\narXiv."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p61_c2",
+        "chunk_index": 2,
+        "page_number": 61,
+        "text": "https://arxiv.org/pdf/2305.13873\nRafat, K.\net al.\n(2023) Mitigating carbon footprint for knowledge distillation based deep learning model\ncompression.\nPLOS One.\nhttps://journals.plos.org/plosone/article?id=10.1371/journal.pone.0285668\nSaid, I.\net al.\n(2022) Nonconsensual Distribution of Intimate Images: Exploring the Role of Legal Attitudes\nin Victimization and Perpetration.\nSage.\nhttps://journals.sagepub.com/doi/full/10.1177/08862605221122834#bibr47-08862605221122834\nSandbrink, J.\n(2023) Arti\ufb01cial intelligence and biological misuse: Di\ufb00erentiating risks of language models\nand biological design tools.\narXiv.\nhttps://arxiv.org/pdf/2306.13952"
+      },
+      "chunk_hash": "39082b38e9b9462f8d2d7a6a960ce04a530e38feb1f8d848c0799083b0950167"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p62_c0": {
+      "entities": [
+        {
+          "name": "New York Times",
+          "type": "Company"
+        },
+        {
+          "name": "ChatGPT",
+          "type": "Product"
+        },
+        {
+          "name": "Washington Post",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p62_c0",
+        "chunk_index": 0,
+        "page_number": 62,
+        "text": "58\nSatariano, A.\n58\nSatariano, A.\net al.\n(2023) The People Onscreen Are Fake.\nThe Disinformation Is Real.\nNew York Times.\nhttps://www.nytimes.com/2023/02/07/technology/arti\ufb01cial-intelligence-training-deepfake.html\nSchaul, K.\net al.\n(2024) Inside the secret list of websites that make AI like ChatGPT sound smart.\nWashington Post.\nhttps://www.washingtonpost.com/technology/interactive/2023/ai-chatbot-learning/\nScheurer, J.\net al.\n(2023) Technical report: Large language models can strategically deceive their users\nwhen put under pressure.\narXiv.\nhttps://arxiv.org/abs/2311.07590\nShelby, R.\net al.\n(2023) Sociotechnical Harms of Algorithmic Systems: Scoping a Taxonomy for Harm\nReduction.\narXiv.\nhttps://arxiv.org/pdf/2210.05791\nShevlane, T.\net al.\n(2023) Model evaluation for extreme risks.\narXiv.\nhttps://arxiv.org/pdf/2305.15324\nShumailov, I.\net al.\n(2023) The curse of recursion: training on generated data makes models forget.\narXiv.\nhttps://arxiv.org/pdf/2305.17493v2\nSmith, A.\net al.\n(2023) Hallucination or Confabulation?\nNeuroanatomy as metaphor in Large Language\nModels.\nPLOS Digital Health.\nhttps://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000388\nSoice, E.\net al."
+      },
+      "chunk_hash": "032e8724fc37240f5f3e8aa0ef87331cd0a59e5c28e0f3469f35dcb310ef531d"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p62_c1": {
+      "entities": [
+        {
+          "name": "The White House",
+          "type": "Company",
+          "description": "Government entity that issued Circular No. A-130 and an Executive Order on Artificial Intelligence"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "The White House",
+          "predicate": "issued",
+          "object": "Circular No. A-130, Managing Information as a Strategic Resource",
+          "description": "The White House issued Circular No. A-130, Managing Information as a Strategic Resource in 2016.",
+          "evidence_text": "The White House (2016) Circular No.\nA-130, Managing Information as a Strategic Resource."
+        },
+        {
+          "subject": "The White House",
+          "predicate": "issued",
+          "object": "Executive Order on the Safe, Secure, and Trustworthy Development and Use of Arti\ufb01cial Intelligence",
+          "description": "The White House issued an Executive Order on the Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence in 2023.",
+          "evidence_text": "The White House (2023) Executive Order on the Safe, Secure, and Trustworthy Development and Use of\nArti\ufb01cial Intelligence."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p62_c1",
+        "chunk_index": 1,
+        "page_number": 62,
+        "text": "(2023) Can large language models democratize access to dual-use biotechnology?\narXiv.\nhttps://arxiv.org/abs/2306.03809\nSolaiman, I.\net al.\n(2023) The Gradient of Generative AI Release: Methods and Considerations.\narXiv.\nhttps://arxiv.org/abs/2302.04844\nStaab, R.\net al.\n(2023) Beyond Memorization: Violating Privacy via Inference With Large Language\nModels.\narXiv.\nhttps://arxiv.org/pdf/2310.07298\nStanford, S.\net al.\n(2023) Whose Opinions Do Language Models Re\ufb02ect?\narXiv.\nhttps://arxiv.org/pdf/2303.17548\nStrubell, E.\net al.\n(2019) Energy and Policy Considerations for Deep Learning in NLP.\narXiv.\nhttps://arxiv.org/pdf/1906.02243\nThe White House (2016) Circular No.\nA-130, Managing Information as a Strategic Resource.\nhttps://www.whitehouse.gov/wp-\ncontent/uploads/legacy_drupal_\ufb01les/omb/circulars/A130/a130revised.pdf\nThe White House (2023) Executive Order on the Safe, Secure, and Trustworthy Development and Use of\nArti\ufb01cial Intelligence."
+      },
+      "chunk_hash": "110f811250458fa5738560d954d3debe0785792ff3a0b99f5ea23815545ca891"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p62_c2": {
+      "entities": [
+        {
+          "name": "The White House",
+          "type": "Company"
+        },
+        {
+          "name": "Stanford Cyber Policy Center",
+          "type": "Company"
+        },
+        {
+          "name": "D. Thiel",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p62_c2",
+        "chunk_index": 2,
+        "page_number": 62,
+        "text": "https://www.whitehouse.gov/brie\ufb01ng-room/presidential-\nactions/2023/10/30/executive-order-on-the-safe-secure-and-trustworthy-development-and-use-of-\narti\ufb01cial-intelligence/\nThe White House (2022) Roadmap for Researchers on Priorities Related to Information Integrity\nResearch and Development.\nhttps://www.whitehouse.gov/wp-content/uploads/2022/12/Roadmap-\nInformation-Integrity-RD-2022.pdf?\nThiel, D.\n(2023) Investigation Finds AI Image Generation Models Trained on Child Abuse.\nStanford Cyber\nPolicy Center.\nhttps://cyber.fsi.stanford.edu/news/investigation-\ufb01nds-ai-image-generation-models-\ntrained-child-abuse"
+      },
+      "chunk_hash": "867f0b4874368a381b055de879c14d344a8b97d793c6a8f9fda072c96957aaf6"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p63_c0": {
+      "entities": [
+        {
+          "name": "Facebook",
+          "type": "Company"
+        },
+        {
+          "name": "Google",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p63_c0",
+        "chunk_index": 0,
+        "page_number": 63,
+        "text": "59\nTirrell, L.\n59\nTirrell, L.\n(2017) Toxic Speech: Toward an Epidemiology of Discursive Harm.\nPhilosophical Topics, 45(2),\n139-162.\nhttps://www.jstor.org/stable/26529441\nTufekci, Z.\n(2015) Algorithmic Harms Beyond Facebook and Google: Emergent Challenges of\nComputational Agency.\nColorado Technology Law Journal.\nhttps://ctlj.colorado.edu/wp-\ncontent/uploads/2015/08/Tufekci-\ufb01nal.pdf\nTurri, V.\net al.\n(2023) Why We Need to Know More: Exploring the State of AI Incident Documentation\nPractices.\nAAAI/ACM Conference on AI, Ethics, and Society.\nhttps://dl.acm.org/doi/fullHtml/10.1145/3600211.3604700\nUrbina, F.\net al.\n(2022) Dual use of arti\ufb01cial-intelligence-powered drug discovery.\nNature Machine\nIntelligence.\nhttps://www.nature.com/articles/s42256-022-00465-9\nWang, X.\net al.\n(2023) Energy and Carbon Considerations of Fine-Tuning BERT.\nACL Anthology.\nhttps://aclanthology.org/2023.\ufb01ndings-emnlp.607.pdf\nWang, Y.\net al.\n(2023) Do-Not-Answer: A Dataset for Evaluating Safeguards in LLMs.\narXiv.\nhttps://arxiv.org/pdf/2308.13387\nWardle, C.\net al.\n(2017) Information Disorder: Toward an interdisciplinary framework for research and\npolicy making.\nCouncil of Europe."
+      },
+      "chunk_hash": "eec590e09ef73d247b45b0be617334e7469c33b7a4e8e10b40fb075f5a445251"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p63_c1": {
+      "entities": [
+        {
+          "name": "OpenAI",
+          "type": "Company",
+          "description": "Creator of GPT"
+        },
+        {
+          "name": "GPT",
+          "type": "Product",
+          "description": "AI model family developed by OpenAI."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Weatherbed, J.",
+          "predicate": "authored",
+          "object": "Trolls have \ufb02ooded X with graphic Taylor Swift AI fakes.",
+          "description": "Weatherbed, J. authored the work titled Trolls have \ufb02ooded X with graphic Taylor Swift AI fakes. in 2024.",
+          "evidence_text": "Weatherbed, J.\n(2024) Trolls have \ufb02ooded X with graphic Taylor Swift AI fakes."
+        },
+        {
+          "subject": "Wei, J.",
+          "predicate": "authored",
+          "object": "Long Form Factuality in Large Language Models.",
+          "description": "Wei, J. et al. authored Long Form Factuality in Large Language Models. in 2024.",
+          "evidence_text": "Wei, J.\net al.\n(2024) Long Form Factuality in Large Language Models."
+        },
+        {
+          "subject": "Weidinger, L.",
+          "predicate": "authored",
+          "object": "Ethical and social risks of harm from Language Models.",
+          "description": "Weidinger, L. et al. authored Ethical and social risks of harm from Language Models. in 2021.",
+          "evidence_text": "Weidinger, L.\net al.\n(2021) Ethical and social risks of harm from Language Models."
+        },
+        {
+          "subject": "Weidinger, L.",
+          "predicate": "authored",
+          "object": "Sociotechnical Safety Evaluation of Generative AI Systems.",
+          "description": "Weidinger, L. et al. authored Sociotechnical Safety Evaluation of Generative AI Systems. in 2023.",
+          "evidence_text": "Weidinger, L.\net al.\n(2023) Sociotechnical Safety Evaluation of Generative AI Systems."
+        },
+        {
+          "subject": "Weidinger, L.",
+          "predicate": "authored",
+          "object": "Taxonomy of Risks posed by Language Models.",
+          "description": "Weidinger, L. et al. authored Taxonomy of Risks posed by Language Models. in 2022.",
+          "evidence_text": "Weidinger, L.\net al.\n(2022) Taxonomy of Risks posed by Language Models."
+        },
+        {
+          "subject": "West, D.",
+          "predicate": "authored",
+          "object": "AI poses disproportionate risks to women.",
+          "description": "West, D. authored AI poses disproportionate risks to women. in 2023.",
+          "evidence_text": "West, D.\n(2023) AI poses disproportionate risks to women."
+        },
+        {
+          "subject": "Wu, K.",
+          "predicate": "authored",
+          "object": "How well do LLMs cite relevant medical references?",
+          "description": "Wu, K. et al. authored How well do LLMs cite relevant medical references? in 2024.",
+          "evidence_text": "Wu, K.\net al.\n(2024) How well do LLMs cite relevant medical references?"
+        },
+        {
+          "subject": "Yin, L.",
+          "predicate": "authored",
+          "object": "OpenAI\u2019s GPT Is A Recruiter\u2019s Dream Tool.",
+          "description": "Yin, L. et al. authored OpenAI\u2019s GPT Is A Recruiter\u2019s Dream Tool. Tests Show There\u2019s Racial Bias. in 2024.",
+          "evidence_text": "Yin, L.\net al.\n(2024) OpenAI\u2019s GPT Is A Recruiter\u2019s Dream Tool.\nTests Show There\u2019s Racial Bias."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "OpenAI",
+          "predicate": "DEVELOPS",
+          "object": "GPT"
+        }
+      ],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p63_c1",
+        "chunk_index": 1,
+        "page_number": 63,
+        "text": "https://rm.coe.int/information-disorder-toward-an-interdisciplinary-\nframework-for-researc/168076277c\nWeatherbed, J.\n(2024) Trolls have \ufb02ooded X with graphic Taylor Swift AI fakes.\nThe Verge.\nhttps://www.theverge.com/2024/1/25/24050334/x-twitter-taylor-swift-ai-fake-images-trending\nWei, J.\net al.\n(2024) Long Form Factuality in Large Language Models.\narXiv.\nhttps://arxiv.org/pdf/2403.18802\nWeidinger, L.\net al.\n(2021) Ethical and social risks of harm from Language Models.\narXiv.\nhttps://arxiv.org/pdf/2112.04359\nWeidinger, L.\net al.\n(2023) Sociotechnical Safety Evaluation of Generative AI Systems.\narXiv.\nhttps://arxiv.org/pdf/2310.11986\nWeidinger, L.\net al.\n(2022) Taxonomy of Risks posed by Language Models.\nFAccT \u201922.\nhttps://dl.acm.org/doi/pdf/10.1145/3531146.3533088\nWest, D.\n(2023) AI poses disproportionate risks to women.\nBrookings.\nhttps://www.brookings.edu/articles/ai-poses-disproportionate-risks-to-women/\nWu, K.\net al.\n(2024) How well do LLMs cite relevant medical references?\nAn evaluation framework and\nanalyses.\narXiv.\nhttps://arxiv.org/pdf/2402.02008\nYin, L.\net al.\n(2024) OpenAI\u2019s GPT Is A Recruiter\u2019s Dream Tool.\nTests Show There\u2019s Racial Bias.\nBloomberg."
+      },
+      "chunk_hash": "8849ecd22d133888bed4bd33341ef27e02180283df60460ed5573fa380a76b9f"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p63_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p63_c2",
+        "chunk_index": 2,
+        "page_number": 63,
+        "text": "https://www.bloomberg.com/graphics/2024-openai-gpt-hiring-racial-discrimination/\nYu, Z.\net al.\n(March 2024) Don\u2019t Listen To Me: Understanding and Exploring Jailbreak Prompts of Large\nLanguage Models.\narXiv.\nhttps://arxiv.org/html/2403.17336v1\nZaugg, I.\net al.\n(2022) Digitally-disadvantaged languages.\nPolicy Review.\nhttps://policyreview.info/pdf/policyreview-2022-2-1654.pdf"
+      },
+      "chunk_hash": "4017e18f99a2d6600289b552ef02b211d53de1fa1b74590558d16ac7aecbda35"
+    },
+    "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p64_c0": {
+      "entities": [
+        {
+          "name": "Zhang, Y.",
+          "type": "Person",
+          "description": "Author"
+        },
+        {
+          "name": "Zhao, X.",
+          "type": "Person",
+          "description": "Author"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Zhang, Y. et al.",
+          "predicate": "authored",
+          "object": "Siren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models",
+          "description": "Zhang, Y. et al. authored Siren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models in 2023.",
+          "evidence_text": "Zhang, Y. et al. (2023) Siren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models."
+        },
+        {
+          "subject": "Zhao, X. et al.",
+          "predicate": "authored",
+          "object": "Provable Robust Watermarking for AI-Generated Text",
+          "description": "Zhao, X. et al. authored Provable Robust Watermarking for AI-Generated Text in 2023.",
+          "evidence_text": "Zhao, X. et al. (2023) Provable Robust Watermarking for AI-Generated Text."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+        "chunk_id": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a_p64_c0",
+        "chunk_index": 0,
+        "page_number": 64,
+        "text": "60\nZhang, Y. et al. (2023) Human favoritism, not AI aversion: People\u2019s perceptions (and bias) toward\ngenerative AI, human experts, and human\u2013GAI collaboration in persuasive content generation. Judgment\nand Decision Making. https://www.cambridge.org/core/journals/judgment-and-decision-\nmaking/article/human-favoritism-not-ai-aversion-peoples-perceptions-and-bias-toward-generative-ai-\nhuman-experts-and-humangai-collaboration-in-persuasive-content-\ngeneration/419C4BD9CE82673EAF1D8F6C350C4FA8\nZhang, Y. et al. (2023) Siren\u2019s Song in the AI Ocean: A Survey on Hallucination in Large Language Models.\narXiv. https://arxiv.org/pdf/2309.01219\nZhao, X. et al. (2023) Provable Robust Watermarking for AI-Generated Text. Semantic Scholar.\nhttps://www.semanticscholar.org/paper/Provable-Robust-Watermarking-for-AI-Generated-Text-Zhao-\nAnanth/75b68d0903af9d9f6e47ce3cf7e1a7d27ec811dc"
+      },
+      "chunk_hash": "75a61ef5fbc9690a4249b76ce9615dd89b9a6a61bdfc6f92c83ceb7b69466618"
     }
   }
 }

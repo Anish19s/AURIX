@@ -122,11 +122,18 @@ def ingest_and_persist(
 
     checkpoint_path = CHECKPOINT_DIR / f"{document_id}.json"
 
-    extracted_document = extract_with_checkpoint(
-        document,
-        client,
-        checkpoint_path
-    )
+    try:
+        extracted_document = extract_with_checkpoint(
+            document,
+            client,
+            checkpoint_path
+        )
+    except GeminiDailyQuotaExceeded:
+        logger.warning(
+            "Gemini daily quota exhausted. Progress saved. "
+            "Resume this document after quota resets."
+        )
+        return {"status": "paused", "reason": "daily_quota_exceeded"}
 
     # 3. Persist only after every chunk succeeds
     logger.info("Extraction complete. Persisting to Neo4j.")
