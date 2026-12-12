@@ -2,20 +2,28 @@ import argparse
 from ingestion.utils import calculate_file_hash
 import json
 import logging
+import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import hashlib
 from ingestion.pipelines.pdf_ingestion import ingest_pdf
-from ingestion.pipelines.chunk_extraction import extract_chunk_data
+from ingestion.pipelines.chunk_extraction import (
+    make_batches,
+    extract_batch_data
+)
 from ingestion.extraction.llm_client import (
     create_gemini_client,
     GeminiDailyQuotaExceeded
 )
+from ingestion.selectors.chunk_selector import select_chunks
 from ingestion.neo4j_client import create_neo4j_driver
 from ingestion.persistence.document_persistence import persist_document
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 CHECKPOINT_DIR = Path("datasets/checkpoints")
+EXTRACTION_WORKERS = int(os.getenv("EXTRACTION_WORKERS", "4"))
+
 
 def load_checkpoint(checkpoint_path: Path) -> dict:
     if checkpoint_path.exists():
@@ -38,6 +46,11 @@ def save_checkpoint(checkpoint_path: Path, checkpoint: dict) -> None:
 
     temp_path.replace(checkpoint_path)
 
+
+def _hash_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> dict:
     checkpoint = load_checkpoint(checkpoint_path)
 
@@ -50,54 +63,111 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
     checkpoint["document_id"] = document_id
     completed = checkpoint["completed_chunks"]
 
-    for index, chunk in enumerate(chunks):
-        chunk_id = chunk["chunk_id"]
+    # Select chunks before extraction
+    selection = select_chunks(chunks)
+    selected_chunks = selection["selected"]
 
-        chunk_hash = hashlib.sha256(
-            chunk["text"].encode("utf-8")
-        ).hexdigest()
+    checkpoint["skipped_chunks"] = selection["skipped"]
+    checkpoint["selection"] = {
+        "total_chunks": selection["total_chunks"],
+        "selected_count": selection["selected_count"],
+        "skipped_count": selection["skipped_count"]
+    }
+    save_checkpoint(checkpoint_path, checkpoint)
+
+    logger.info(
+        "Selected %s/%s chunks for extraction.",
+        len(selected_chunks),
+        len(chunks)
+    )
+
+    # Verify already-completed chunks, collect the ones still pending
+    pending = []
+    for chunk in selected_chunks:
+        chunk_id = chunk["chunk_id"]
+        chunk_hash = _hash_text(chunk["text"])
 
         if chunk_id in completed:
-            saved_hash = completed[chunk_id].get("chunk_hash")
-
-            if saved_hash != chunk_hash:
+            if completed[chunk_id].get("chunk_hash") != chunk_hash:
                 raise ValueError(
                     f"Checkpoint content mismatch for chunk: {chunk_id}"
                 )
-
-            logger.info(
-                "Skipping completed chunk %s/%s",
-                index + 1,
-                len(chunks)
-            )
             continue
-            
 
-        logger.info(
-            "Extracting chunk %s/%s: %s",
-            index + 1,
-            len(chunks),
-            chunk_id
+        pending.append(chunk)
+
+    logger.info(
+        "%s chunks already done, %s pending.",
+        len(selected_chunks) - len(pending),
+        len(pending)
+    )
+
+    batches = make_batches(pending)
+    logger.info(
+        "Extracting %s chunks in %s batches (%s workers).",
+        len(pending), len(batches), EXTRACTION_WORKERS
+    )
+
+    chunk_errors = []
+
+    if batches:
+        pool = ThreadPoolExecutor(max_workers=EXTRACTION_WORKERS)
+        futures = {
+            pool.submit(extract_batch_data, client, batch): batch
+            for batch in batches
+        }
+
+        try:
+            done_count = 0
+            # Checkpoint is only written here, in the main thread -> thread safe
+            for future in as_completed(futures):
+                batch_results, batch_errors = future.result()
+
+                for result in batch_results:
+                    chunk_id = result["metadata"]["chunk_id"]
+                    result["chunk_hash"] = _hash_text(result["metadata"]["text"])
+                    completed[chunk_id] = result
+
+                chunk_errors.extend(batch_errors)
+                save_checkpoint(checkpoint_path, checkpoint)
+
+                done_count += 1
+                logger.info("Batch %s/%s done.", done_count, len(batches))
+        except BaseException:
+            # Quota exhausted / Ctrl+C / crash: stop queued work, progress is saved
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
+        else:
+            pool.shutdown(wait=True)
+
+    # Persist only if every selected chunk succeeded (same rule as before)
+    missing = [
+        c["chunk_id"] for c in selected_chunks
+        if c["chunk_id"] not in completed
+    ]
+    if missing:
+        for err in chunk_errors:
+            logger.error("Chunk failed: %s", err)
+        raise RuntimeError(
+            f"{len(missing)} chunks failed extraction. "
+            "Progress is saved, rerun to retry only those."
         )
-
-        result = extract_chunk_data(client, chunk)
-
-        result["chunk_hash"] = chunk_hash
-        completed[chunk_id] = result
-        save_checkpoint(checkpoint_path, checkpoint)
 
     results = [
         completed[chunk["chunk_id"]]
-        for chunk in chunks
+        for chunk in selected_chunks
     ]
 
     return {
         **{key: value for key, value in document.items() if key != "chunks"},
         "extraction": {
             "results": results,
-            "errors": []
+            "errors": [],
+            "skipped": selection["skipped"],
+            "selection": checkpoint["selection"]
         }
     }
+
 
 def ingest_and_persist(
     file_path: str,

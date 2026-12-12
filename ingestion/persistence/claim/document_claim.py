@@ -2,16 +2,17 @@ from ingestion.persistence.claim.claim_writer import save_claims
 
 
 def save_document_claims(driver, extracted_document):
-        if not isinstance(extracted_document,dict):
+        if not isinstance(extracted_document, dict):
             raise TypeError("Extracted document must be a dictionary")
 
-        extraction=extracted_document.get("extraction")
-        res_chunks=extraction.get("results")
+        extraction = extracted_document.get("extraction")
 
-        if not isinstance(extraction,dict):
+        if not isinstance(extraction, dict):
             raise ValueError("Extraction results must be a dict")
 
-        if not isinstance(res_chunks,list):
+        res_chunks = extraction.get("results")
+
+        if not isinstance(res_chunks, list):
             raise ValueError("Extraction results must be a list")
 
         all_claims=[]
