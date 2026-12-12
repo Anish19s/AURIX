@@ -1,6 +1,9 @@
 from ingestion.extractors.relationship_schema import RELATIONSHIP_TYPES
 from ingestion.persistence.entity.entity_mapper import ENTITY_CONFIG
 from ingestion.persistence.relationship.relationship_mapper import prepare_relationship
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def save_relationship(tx, prepared_relationship: dict) -> dict:
@@ -54,10 +57,50 @@ def save_relationships(tx, relationships: list, entities: list) -> list:
     if not isinstance(relationships, list):
         raise TypeError("Relationships must be a list")
 
-    saved_relationships = []
-
+    grouped = {}
+    skipped = []
     for relationship in relationships:
-        saved = save_relationship_data(tx, relationship, entities)
-        saved_relationships.append(saved)
+        try:
+            prepared = prepare_relationship(relationship, entities)
+        except ValueError as exc:
+            message = str(exc)
+            if "Ambiguous entity type" in message or "Entity not found in chunk" in message:
+                skipped.append(message)
+                logger.warning("[Neo4j] Relationships: skipped unresolved relationship %s", exc)
+                continue
+            raise
+
+        subject = prepared["subject"]
+        object_entity = prepared["object"]
+        predicate = prepared["predicate"]
+        if predicate not in RELATIONSHIP_TYPES:
+            raise ValueError(f"Unsupported relationship: {predicate}")
+        key = (
+            subject["label"], subject["id_property"],
+            object_entity["label"], object_entity["id_property"],
+            predicate,
+        )
+        grouped.setdefault(key, []).append(prepared)
+
+    saved_relationships=[]
+    for key, prepared_items in grouped.items():
+        subject_label, subject_id_property, object_label, object_id_property, predicate = key
+        records=[{
+            "subject_id": item["subject"]["entity_id"],
+            "object_id": item["object"]["entity_id"],
+        } for item in prepared_items]
+
+        query=f"""
+            UNWIND $records AS record
+            MATCH (subject:{subject_label} {{{subject_id_property}: record.subject_id}})
+            MATCH (object:{object_label} {{{object_id_property}: record.object_id}})
+            MERGE (subject)-[relation:{predicate}]->(object)
+            RETURN type(relation) AS predicate,
+                   subject.name AS subject,
+                   object.name AS object
+        """
+        saved_relationships.extend(
+            record.data() for record in tx.run(query, records=records)
+        )
 
     return saved_relationships

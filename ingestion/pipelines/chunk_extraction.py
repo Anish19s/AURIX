@@ -81,18 +81,50 @@ def extract_ingested_document(client, document: dict) -> dict:
         'extraction': extraction
     }
 
-def make_batches(chunks: list, max_chunks: int = 4) -> list:
-    """Group selected chunks into batches without modifying them."""
+def make_batches(chunks: list, max_chunks: int = 8, max_chars: int = 24000) -> list:
+    """Group chunks by count and conservative prompt character budget.
+
+    Character-based sizing is deliberately local and model-independent; it
+    prevents a batch from becoming too large even when chunks vary in size.
+    """
     if max_chunks < 1:
         raise ValueError("max_chunks must be at least 1")
+    if max_chars < 1:
+        raise ValueError("max_chars must be at least 1")
 
-    return [
-        chunks[i:i + max_chunks]
-        for i in range(0, len(chunks), max_chunks)
-    ]
+    batches = []
+    current = []
+    current_chars = 0
+
+    for chunk in chunks:
+        text = str(chunk.get("text", ""))
+        text_chars = len(text)
+
+        if current and (
+            len(current) >= max_chunks
+            or current_chars + text_chars > max_chars
+        ):
+            batches.append(current)
+            current = []
+            current_chars = 0
+
+        # An individual oversized chunk is still sent alone instead of being
+        # discarded or silently changed.
+        if not current:
+            current = [chunk]
+            current_chars = text_chars
+        else:
+            current.append(chunk)
+            current_chars += text_chars
+
+    if current:
+        batches.append(current)
+
+    return batches
+
 
 def extract_batch_data(client, batch: list) -> list:
-    """Extract a batch, falling back to individual chunks if parsing fails."""
+    """Extract a batch, safely splitting when structured validation fails."""
     if not batch:
         return []
 
@@ -101,27 +133,26 @@ def extract_batch_data(client, batch: list) -> list:
 
     try:
         extractions = extract_batch(client, batch)
-
         if len(extractions) != len(batch):
-            raise ValueError(
-                "Batch extraction returned an incorrect result count"
-            )
+            raise ValueError("Batch extraction returned an incorrect result count")
 
     except (ValueError, KeyError, TypeError) as exc:
         import logging
 
         logging.getLogger(__name__).warning(
-            "Batch extraction failed validation: %s. Falling back to single chunks.",
-            exc
+            "Batch extraction failed validation: %s", exc
         )
 
-        extractions = [
-            extract_all(client, chunk["text"])
-            for chunk in batch
-        ]
+        if len(batch) > 1:
+            midpoint = len(batch) // 2
+            return (
+                extract_batch_data(client, batch[:midpoint])
+                + extract_batch_data(client, batch[midpoint:])
+            )
+
+        extractions = [extract_all(client, batch[0]["text"])]
 
     results = []
-
     for chunk, extraction in zip(batch, extractions):
         results.append({
             "entities": extraction["entities"],

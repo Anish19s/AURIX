@@ -35,11 +35,37 @@ def save_evidence_data(tx,claim:dict,metadata:dict):
 def save_evidences(tx,claims:list,metadata:dict):
     if not isinstance(claims,list):
         raise TypeError("claims must be a list")
-    
-    saved=[]
 
+    if not claims:
+        return []
+
+    records=[]
     for claim in claims:
-        ev=save_evidence_data(tx,claim,metadata)
-        saved.append(ev)
+        prepared=prepare_evidence(claim,metadata)
+        records.append({
+            "evidence_id": prepared["evidence_id"],
+            "evidence_text": prepared["text"],
+            "doc_id": prepared["document_id"],
+            "page_number": prepared["page_number"],
+            "evidence_type": prepared["evidence_type"],
+            "chunk_id": prepared["chunk_id"],
+        })
 
-    return saved
+    query="""
+        UNWIND $records AS record
+        MERGE (evidence:evidence {evidence_id: record.evidence_id})
+        ON CREATE SET
+            evidence.evidence_id=record.evidence_id,
+            evidence.text=record.evidence_text,
+            evidence.document_id=record.doc_id,
+            evidence.page_number=record.page_number,
+            evidence.evidence_type=record.evidence_type,
+            evidence.chunk_id=record.chunk_id
+        RETURN evidence.evidence_id AS evidence_id,
+               evidence.text AS text,
+               evidence.document_id AS document_id,
+               evidence.page_number AS page_number,
+               evidence.evidence_type AS evidence_type,
+               evidence.chunk_id AS chunk_id
+    """
+    return [record.data() for record in tx.run(query, records=records)]

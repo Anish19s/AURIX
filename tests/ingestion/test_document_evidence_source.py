@@ -1,4 +1,3 @@
-
 from unittest.mock import MagicMock, patch
 
 import ingestion.persistence.evidence_source.document_evidence_source as document_evidence_source
@@ -75,7 +74,7 @@ def test_save_document_evidence_source_links():
     )
 
     assert result == []
-    session.execute_write.assert_called_once()
+    session.execute_write.assert_not_called()
 
     print("Document evidence-source writer test passed!")
 

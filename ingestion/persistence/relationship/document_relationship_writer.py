@@ -1,4 +1,5 @@
 from ingestion.persistence.relationship.relationship_writer import save_relationships
+from ingestion.persistence.batching import execute_batches
 
 
 def save_document_relationships(driver, extracted_document: dict) -> list:
@@ -33,11 +34,10 @@ def save_document_relationships(driver, extracted_document: dict) -> list:
     if not all_relationships:
         return []
 
-    with driver.session() as session:
-        saved_relationships = session.execute_write(
-            save_relationships,
-            all_relationships,
-            all_entities,
-        )
-
-    return saved_relationships
+    return execute_batches(
+        driver,
+        save_relationships,
+        all_relationships,
+        "Relationships",
+        extra_args=(all_entities,),
+    )

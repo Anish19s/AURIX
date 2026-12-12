@@ -1,4 +1,5 @@
 from ingestion.persistence.entity.entity_writer import save_entities
+from ingestion.persistence.batching import execute_batches
 
 
 def save_document_entities(driver, extracted_document: dict) -> list:
@@ -27,10 +28,9 @@ def save_document_entities(driver, extracted_document: dict) -> list:
     if not all_entities:
         return []
 
-    with driver.session() as session:
-        saved_entities = session.execute_write(
-            save_entities,
-            all_entities,
-        )
-
-    return saved_entities
+    return execute_batches(
+        driver,
+        save_entities,
+        all_entities,
+        "Entities",
+    )

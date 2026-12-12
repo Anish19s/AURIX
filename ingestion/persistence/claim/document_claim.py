@@ -1,4 +1,5 @@
 from ingestion.persistence.claim.claim_writer import save_claims
+from ingestion.persistence.batching import execute_batches
 
 
 def save_document_claims(driver, extracted_document):
@@ -38,11 +39,10 @@ def save_document_claims(driver, extracted_document):
         if not all_claims or not all_entities:
             return []
 
-        with driver.session() as session:
-            saved_claims = session.execute_write(
-                save_claims,
-                all_claims,
-                all_entities,
-            )
-
-        return saved_claims
+        return execute_batches(
+            driver,
+            save_claims,
+            all_claims,
+            "Claims",
+            extra_args=(all_entities,),
+        )
