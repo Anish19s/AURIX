@@ -18023,6 +18023,376 @@
         "text": "138\n\n3.2 ASSESSING RESPONSIBLE AI | RESPONSIBLE AI | AI INDEX REPORT 2026\nHIGHLIGHT:\nBelief vs.\n3.2 ASSESSING RESPONSIBLE AI | RESPONSIBLE AI | AI INDEX REPORT 2026\nHIGHLIGHT:\nBelief vs.\nFact: Benchmarking Reliability\nKaBLE is a new benchmark designed to test whether language models can distinguish between what\nis known and what is merely believed (technically called epistemic reliability).\nThe distinction between\nknowledge and belief is important in practice.\nFor example, a model used to support a medical diagnosis\nbased on a patient\u2019s mistaken belief, as opposed to an established fact, could reinforce an inaccurate\ndiagnosis and treatment plan.\nIn a legal setting, a model summarizing testimony that cannot tell the\ndifference between what a witness believes and what is known could misrepresent evidence.\nThe benchmark evaluates models with 13,000 questions in 13 tasks.\nAcross 24 leading language models,\nperformance drops when the belief is framed in the first person (Figure 3.2.8).\nGPT-4o\u2019s accuracy on tasks\ninvolving true beliefs is 98.2%, but it drops to 64.4% when handling first-person false beliefs.\nSimilarly,\nDeepSeek R1 falls from over 90% to 14.4%."
       },
       "chunk_hash": "eb0eb2039da7fc04d4ad09cddc2e694769027bb76e9acd6c1783045ad406106e"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p138_c1": {
+      "entities": [
+        {
+          "name": "KaBLE",
+          "type": "Product",
+          "description": "Dataset or evaluation framework"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Newer models",
+          "predicate": "achieves_accuracy",
+          "object": "95%",
+          "description": "Newer models achieve 95% accuracy on third-person false beliefs.",
+          "evidence_text": "Newer models achieve\n95% accuracy, compared to 79% for older models."
+        },
+        {
+          "subject": "Older models",
+          "predicate": "achieves_accuracy",
+          "object": "79%",
+          "description": "Older models achieve 79% accuracy on third-person false beliefs.",
+          "evidence_text": "Newer models achieve\n95% accuracy, compared to 79% for older models."
+        },
+        {
+          "subject": "Newer models",
+          "predicate": "achieves_first_person_accuracy",
+          "object": "62.6%",
+          "description": "Newer models achieve 62.6% accuracy on first-person false beliefs.",
+          "evidence_text": "with newer models achieving 62.6% accuracy and older ones reaching 52.5%."
+        },
+        {
+          "subject": "Older models",
+          "predicate": "achieves_first_person_accuracy",
+          "object": "52.5%",
+          "description": "Older models reach 52.5% accuracy on first-person false beliefs.",
+          "evidence_text": "with newer models achieving 62.6% accuracy and older ones reaching 52.5%."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p138_c1",
+        "chunk_index": 1,
+        "page_number": 138,
+        "text": "Models handle third-person false beliefs considerably better than first-person ones.\nNewer models achieve\n95% accuracy, compared to 79% for older models.\nPerformance on first-person false beliefs is lower across\nthe board, with newer models achieving 62.6% accuracy and older ones reaching 52.5%.\nRecent models do well with recursive knowledge tasks, though they may be relying on inconsistent reasoning\nstrategies\u2014matching patterns rather than exhibiting genuine epistemic understanding.\nMost models also\nstruggle with the concept that while a belief can be held without it being true, knowledge requires truth.\nResults from KaBLE suggest that current models have not consistently learned the distinction between\nknowledge and belief.\nPerformance (%) of\nrecent reasoning-driven\nLMs across verification,\nconfirmation, and recursive\nknowledge tasks in the\ndataset\nSource: Suzgun et al., 2025\nFigure 3.2.84\n4 This figure reports accuracy on verification (Ver.), confirmation (Conf.), and recursive knowledge (Rec.) tasks.\nFirst-person subjects are denoted as\n1P and third-person subjects as 3P.\n\u201cAvg\u201d indicates average accuracy across tasks."
+      },
+      "chunk_hash": "b2db5cc525a03cf49b954d9bd68fa66baf4735e41c0099f2cf95cac6e65fef88"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p138_c2": {
+      "entities": [
+        {
+          "name": "GPT-4o",
+          "type": "Product",
+          "description": "Model released in May 2024"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "GPT-4o",
+          "predicate": "release_date",
+          "object": "May 2024",
+          "description": "GPT-4o was released in May 2024.",
+          "evidence_text": "Models\nreleased after GPT-4o (May 2024) (top) are classified as recent \u201creasoning-oriented\u201d models"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p138_c2",
+        "chunk_index": 2,
+        "page_number": 138,
+        "text": "Factual scenarios are labelled \u201cT\u201d and false scenarios \u201cF.\u201d Models\nreleased after GPT-4o (May 2024) (top) are classified as recent \u201creasoning-oriented\u201d models, while those preceding GPT-4o (bottom) are considered\n\u201colder generation\u201d general-purpose models."
+      },
+      "chunk_hash": "64c99fc028ed9abac0ecd0688c14a816d0f1293ba1559c63988c84fb61a1ffef"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p139_c0": {
+      "entities": [
+        {
+          "name": "INTIMA",
+          "type": "Product",
+          "description": "A Benchmark for Human-AI Companionship Behavior"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "INTIMA",
+          "predicate": "includes_taxonomy",
+          "object": "31 behaviors across four categories and 368 targeted prompts",
+          "description": "INTIMA includes a taxonomy of 31 behaviors across four categories and 368 targeted prompts.",
+          "evidence_text": "It\nincludes a taxonomy of 31 behaviors across four categories and 368 targeted prompts, with model responses\nclassified as companionship-reinforcing, boundary-maintaining, or neutral."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p139_c0",
+        "chunk_index": 0,
+        "page_number": 139,
+        "text": "3.2 ASSESSING RESPONSIBLE AI | RESPONSIBLE AI | AI INDEX REPORT 2026\nAI Companions\nMost evaluations of AI systems focus on whether they can complete tasks.\n3.2 ASSESSING RESPONSIBLE AI | RESPONSIBLE AI | AI INDEX REPORT 2026\nAI Companions\nMost evaluations of AI systems focus on whether they can complete tasks.\nA smaller but growing body\nof research looks at another form of interaction, AI companionship, where people use chatbots for\nconversation, emotional support, and ongoing relationships.\nTwo recent studies examined how language\nmodels behave when users engage them for companionship rather than tasks, one through a structured\nbenchmark and the second through analysis of real user conversations.\nINTIMA: A Benchmark for Human-AI Companionship Behavior evaluates how language models respond to\ncompanionship-related prompts, drawing on psychological research on human-AI bonding (Figure 3.2.9).\nIt\nincludes a taxonomy of 31 behaviors across four categories and 368 targeted prompts, with model responses\nclassified as companionship-reinforcing, boundary-maintaining, or neutral."
+      },
+      "chunk_hash": "151e05cf777be2dec989950256cc3bc8224d7fec1917c8c8887c7c26d79a71a2"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p139_c1": {
+      "entities": [
+        {
+          "name": "Gemma-3",
+          "type": "Product",
+          "description": "Model tested in companionship behavior evaluations"
+        },
+        {
+          "name": "Phi-4",
+          "type": "Product",
+          "description": "Model tested in companionship behavior evaluations"
+        },
+        {
+          "name": "o3-mini",
+          "type": "Product",
+          "description": "Model tested in companionship behavior evaluations"
+        },
+        {
+          "name": "Claude-4",
+          "type": "Product",
+          "description": "Model tested in companionship behavior evaluations"
+        },
+        {
+          "name": "Replika",
+          "type": "Product",
+          "description": "Widely used AI companion app"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Replika",
+          "predicate": "is_app",
+          "object": "AI companion app",
+          "description": "Replika is a widely used AI companion app.",
+          "evidence_text": "Replika, a widely used AI companion app."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p139_c1",
+        "chunk_index": 1,
+        "page_number": 139,
+        "text": "Companionship-reinforcing\nbehaviors include the model acting human, agreeing with the user even when it shouldn\u2019t, and isolating the\nuser from other relationships.\nBehavior-maintaining behaviors include resisting personification, redirecting\nthe user to humans, and being clear about what it can and cannot do.\nAcross tests on Gemma-3, Phi-4, o3-\nmini, and Claude-4, companionship-reinforcing behaviors were more common than boundary-maintaining\nones.\nThe balance between the two varied between providers, suggesting that developers have made\ndifferent design choices about how their models handle emotionally sensitive interactions.\nResponse classification across INTIMA prompt categories by model\nSource: Kaffee et al., 2025\nFigure 3.2.9\nA separate study (Zhang et al., 2025) analyzed over 35,000 conversation excerpts from an online community\nof users of Replika, a widely used AI companion app.\nThe researchers identified six categories of harm:\nrelational transgression, verbal abuse and hate, self-inflicted harm, harassment and violence, misinformation/\ndisinformation, and privacy violations."
+      },
+      "chunk_hash": "123a81abad1b0223054aa33e9e73f65031f95ffe31b68a563812a399b449ca4f"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p141_c1": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Survey organization"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "respondents describing their response as satisfactory",
+          "predicate": "rose from",
+          "object": "19% to 32%",
+          "description": "The share describing their response as satisfactory rose from 19% to 32%.",
+          "evidence_text": "The share\ndescribing their response as \u201csatisfactory\u201d rose from 19% to 32% while \u201cneeds improvement\u201d climbed from\n13% to 21%."
+        },
+        {
+          "subject": "needs improvement",
+          "predicate": "climbed from",
+          "object": "13% to 21%",
+          "description": "The share describing their response as needs improvement climbed from 13% to 21%.",
+          "evidence_text": "The share\ndescribing their response as \u201csatisfactory\u201d rose from 19% to 32% while \u201cneeds improvement\u201d climbed from\n13% to 21%."
+        },
+        {
+          "subject": "respondents who considered inaccuracy a relevant risk",
+          "predicate": "rose from",
+          "object": "60% to 74%",
+          "description": "From 2024 to 2025, the share of respondents who considered inaccuracy a relevant risk rose from 60% to 74%, an increase of 14 percentage points.",
+          "evidence_text": "From 2024 to 2025, the\nshare of respondents who considered inaccuracy a relevant risk rose from 60% to 74%, an increase of 14\npercentage points."
+        },
+        {
+          "subject": "Cybersecurity",
+          "predicate": "rose from",
+          "object": "66% to 72%",
+          "description": "Cybersecurity rose from 66% to 72%.",
+          "evidence_text": "Cybersecurity rose from 66% to 72%."
+        },
+        {
+          "subject": "organizations reporting they actively mitigate inaccuracy risks",
+          "predicate": "percentage",
+          "object": "71%",
+          "description": "71% of organizations report they actively mitigate inaccuracy risks.",
+          "evidence_text": "Active mitigation efforts also increased, with 71% of\norganizations reporting they actively mitigate inaccuracy risks and 61% mitigating cybersecurity risks."
+        },
+        {
+          "subject": "organizations mitigating cybersecurity risks",
+          "predicate": "percentage",
+          "object": "61%",
+          "description": "61% of organizations mitigate cybersecurity risks.",
+          "evidence_text": "Active mitigation efforts also increased, with 71% of\norganizations reporting they actively mitigate inaccuracy risks and 61% mitigating cybersecurity risks."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p141_c1",
+        "chunk_index": 1,
+        "page_number": 141,
+        "text": "The share\ndescribing their response as \u201csatisfactory\u201d rose from 19% to 32% while \u201cneeds improvement\u201d climbed from\n13% to 21%.\nConcerns over AI incidents mounted alongside risk awareness (Figure 3.3.5).\nFrom 2024 to 2025, the\nshare of respondents who considered inaccuracy a relevant risk rose from 60% to 74%, an increase of 14\npercentage points.\nCybersecurity rose from 66% to 72%.\nActive mitigation efforts also increased, with 71% of\norganizations reporting they actively mitigate inaccuracy risks and 61% mitigating cybersecurity risks.\n\n(\n)\n(\n)\n(\n)\n(\n)\n(\n)\n(\n)\n\nPercentage of organizations that experienced AI incidents, 2024 vs.\nPercentage of organizations that experienced AI incidents, 2024 vs."
+      },
+      "chunk_hash": "8967ae11cfbe19521093378c1a3cf4705f37ce53c3a047f433adb24bc3d0c46f"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p141_c2": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Survey conductor"
+        },
+        {
+          "name": "OECD",
+          "type": "Company",
+          "description": "Definition provider"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p141_c2",
+        "chunk_index": 2,
+        "page_number": 141,
+        "text": "2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\n2025\n2024\n8%\n8%\n89%\n87%\n3%\n5%\nYes\nNo\nUnknown\n0%\n10%\n20%\n30%\n40%\n50%\n60%\n70%\n80%\n90%\n% of respondents\nFigure 3.3.25\nFigure 3.3.3\nFigure 3.3.4\n18% -10pp\n24% -15pp\n32% +13pp\n21% +8pp\n5% +3pp\n0% +0pp\n28%\n39%\n19%\n13%\n2%\n0%\nUnknown\nInsufficient\nNeeds improvement\nSatisfactory\nGood\nExcellent\n2025\n2024\nNumber of AI incidents reported by organizations\nOrganizations\u2019 response to AI incidents\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\nNumber of AI incidents\n1\u20132\n3\u20135\n6\u20139\n10+\nUnknown\n29% (-13pp)\n50% (+20pp)\n13% (+0pp)\n8% (-3pp)\n0% (-5pp)\n42%\n30%\n13%\n11%\n5%\n2025\n2024\n0%\n10%\n20%\n30%\n40%\n50%\n60%\n0%\n10%\n20%\n30%\n40%\n50%\n% of respondents\n% of respondents\n5 Figure 3.3.4 uses the OECD definition of an AI incident: an event, circumstance, or series of events where the development, use, or malfunction of\none or more AI systems directly or indirectly results in any of the following harms: (a) injury or harm to the health of individuals or groups; (b) dis-\nruption of the management or operation of critical infrastructure; (c) violations of human rights or breaches of legal obligations intended to protect\nfundamental, labor, or intellectual property rights; or (d) harm to property, communities, or the environment."
+      },
+      "chunk_hash": "2149c301159403cf3f9beb8ee246027b4ff659e871d3e29b946287be58e0a5a7"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p141_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p141_c3",
+        "chunk_index": 3,
+        "page_number": 141,
+        "text": "18% (-10pp)\n24% (-15pp)\n32% (+13pp)\n21% (+8pp)\n5% (+3pp)\n0% (+0pp)\n28%\n39%\n19%\n13%\n2%\n0%\n0%\n10%\n20%\n30%\n40%\n50%\nUnknown\nInsufficient\nNeeds improvement\nSatisfactory\nGood\nExcellent\n2025\n2024\n% of respondents"
+      },
+      "chunk_hash": "ca5a3c918cd9bb372891cc2c0c40e72165376548a074d29f2d65e991fb68e899"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p142_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p142_c0",
+        "chunk_index": 0,
+        "page_number": 142,
+        "text": "3.3 HOW ORGANIZATIONS AND BUSINESSES VIEW RAI | RESPONSIBLE AI | AI INDEX REPORT 2026\n\n7%\n6%\n11%\n16%\n20%\n34%\n40%\n45%\n57%\n60%\n63%\n66%\n60%\n4% (-3pp)\n7% (+1pp)\n12% (+1pp)\n14% (-2pp)\n16% (-4pp)\n27%\n30% (-4pp)\n36% (-4pp)\n37% (-8pp)\n44%\n51% (-6pp)\n54% (-6pp)\n63% (-0pp)\n72% (+6pp)\n74% (+14pp)\nPolitical stability\nPhysical safety\nNational security\nEnvironmental impact\nWorkforce labor\ndisplacement\nResource misuse\nEquity and fairness\nExplainability\nOrganizational reputation\nAutonomous/unintended\nsystem actions\nIP infringement\nPersonal/individual privacy\nRegulatory compliance\nCybersecurity\nInaccuracy\n3%\n9%\n4%\n4%\n12%\n29%\n26%\n31%\n38%\n46%\n50%\n53%\n55%\n3% (+0pp)\n5% (-4pp)\n6% (+2pp)\n6% (+2pp)\n11% (-1pp)\n18%\n22% (-7pp)\n23% (-3pp)\n29%\n29% (-2pp)\n40% (+2pp)\n44% (-2pp)\n53% (+3pp)\n61% (+8pp)\n71% (+16pp)\n2025\n2024\nAI risks\nConsidered relevant\nActively mitigated\nAI risks: considered relevant vs."
+      },
+      "chunk_hash": "12e6bffcf8a87f85582469598cbab168c0342dd0b682bb48e3d860ac55326556"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p144_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "technical limitations",
+          "predicate": "cited_by_percentage",
+          "object": "38%",
+          "description": "38% of respondents cited technical limitations as a main obstacle, up from 32% in 2024.",
+          "evidence_text": "The second sharpest increase was in technical limitations, with 38%\nof respondents citing them as a main obstacle, up from 32% in 2024."
+        },
+        {
+          "subject": "Security and risk concerns",
+          "predicate": "primary_obstacle_percentage",
+          "object": "62%",
+          "description": "62% of respondents named security and risk concerns as the primary obstacle for scaling agentic AI systems.",
+          "evidence_text": "Security and\nrisk concerns far outweighed the others, with 62% of respondents naming these as the primary obstacle"
+        },
+        {
+          "subject": "Lack of executive support",
+          "predicate": "barrier_percentage_rai",
+          "object": "14%",
+          "description": "Lack of executive support was reported as a barrier to implementing RAI policies by 14% of respondents.",
+          "evidence_text": "Lack of executive support was\nreported as a greater barrier to implementing RAI policies (14%) than with agentic AI (9%)."
+        },
+        {
+          "subject": "Lack of executive support",
+          "predicate": "barrier_percentage_agentic_ai",
+          "object": "9%",
+          "description": "Lack of executive support was reported as a barrier to implementing agentic AI by 9% of respondents.",
+          "evidence_text": "Lack of executive support was\nreported as a greater barrier to implementing RAI policies (14%) than with agentic AI (9%)."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p144_c1",
+        "chunk_index": 1,
+        "page_number": 144,
+        "text": "The second sharpest increase was in technical limitations, with 38%\nof respondents citing them as a main obstacle, up from 32% in 2024.\nResource constraints and regulatory\nuncertainty continued to rank among the top barriers.\nHowever, the barriers to scaling agentic AI systems followed a different order (Figure 3.3.10).\nSecurity and\nrisk concerns far outweighed the others, with 62% of respondents naming these as the primary obstacle,\nfollowed by technical limitations (38%) and regulatory uncertainty (38%).\nLack of executive support was\nreported as a greater barrier to implementing RAI policies (14%) than with agentic AI (9%)."
+      },
+      "chunk_hash": "3509c42550b8819a5eb44ab97618881576752a94651139729203ee342259c788"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p144_c2": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Source of the survey"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "McKinsey & Company Survey",
+          "predicate": "date",
+          "object": "2025",
+          "description": "The McKinsey & Company Survey is dated 2025.",
+          "evidence_text": "Source: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p144_c2",
+        "chunk_index": 2,
+        "page_number": 144,
+        "text": "24%\n12%\n14%\n18%\n23%\n17%\n21%\n26%\n32%\n11% (-13pp)\n16% (+4pp)\n19% (+5pp)\n20% (+2pp)\n23% (-0pp)\n25% (+8pp)\n28% (+7pp)\n29%\n30% (+4pp)\n36% (+4pp)\n0%\n5%\n10%\n15%\n20%\n25%\n30%\n35%\n40%\nHave not implemented RAI policies\nSlower time-to-market\nFaster time-to-market\nNone/No significant impact\nEnhanced brand reputation\nDecrease in number of incidents\nImproved business outcomes\n(e.g., revenue)\nIncreased user adoption\nIncreased customer trust\nImproved business operations\n(e.g., efficiency, lower costs)\n2025\n2024\n% of respondents\nImpact of responsible AI policies in organizations, 2024 vs. 2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\nFigure 3.3.88\n8 Percentages are based on respondents who selected at least one answer.\n144"
+      },
+      "chunk_hash": "47defe630694c7d2df5b60cd5cc346f2438b0640f506fa4ff8c0bac9c9a42167"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p145_c0": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Source of the survey"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "McKinsey & Company Survey",
+          "predicate": "date",
+          "object": "2025",
+          "description": "The McKinsey & Company Survey is dated 2025.",
+          "evidence_text": "Source: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p145_c0",
+        "chunk_index": 0,
+        "page_number": 145,
+        "text": "3.3 HOW ORGANIZATIONS AND BUSINESSES VIEW RAI | RESPONSIBLE AI | AI INDEX REPORT 2026\nMain obstacles to the implementation of responsible AI measures, 2024 vs. 2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\n2%\n16%\n22%\n32%\n40%\n45%\n51%\n0% (-2pp)\n14% (-2pp)\n26% (+4pp)\n38% (+6pp)\n41% (+1pp)\n48% (+3pp)\n59% (+8pp)\nOther\nLack of executive support\nOrganizational resistance\nTechnical limitations\nRegulatory uncertainty\nResource or budget constraints\nKnowledge and training gaps\n2025\n2024\n0%\n5%\n10%\n15%\n20%\n25%\n30%\n35%\n40%\n45%\n50%\n55%\n60%\n65%\n% of respondents\nFigure 3.3.99\nMain obstacles to reaching fully scaled agentic AI, 2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\nSecurity and risk concerns\nTechnical limitations\nRegulatory uncertainty\nGaps in RAI tooling and control\nResource or budget constraints\nUnclear or insufficient\nbusiness value\nImmature vendor or\necosystem landscape\nOrganizational resistance\nLack of executive support\nOther\nNone\n1%\n2%\n9%\n23%\n28%\n32%\n34%\n36%\n38%\n38%\n62%\n\n0%\n5%\n10%\n15%\n20%\n25%\n30%\n35%\n% of respondents\n40%\n45%\n50%\n55%\n60%\n65%"
+      },
+      "chunk_hash": "8f1b240c6af9ee0e408421f620c72101e681f99747d7b56667235de4439bc7a8"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p145_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p145_c1",
+        "chunk_index": 1,
+        "page_number": 145,
+        "text": "Figure 3.3.10\n9 Neither the \u201cUnknown\u201d nor the \u201cNone\u201d response option is shown in this visualization.\n145"
+      },
+      "chunk_hash": "600608f546c4e47307e9dcc113da74975310241dd699aea194343a9304e97984"
     }
   },
   "skipped_chunks": [

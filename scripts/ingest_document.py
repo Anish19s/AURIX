@@ -117,47 +117,49 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
             for batch in batches
         }
 
-        try:
-            done_count = 0
-            # Checkpoint is only written here, in the main thread -> thread safe
-            for future in as_completed(futures):
-                batch_results = future.result()
+                done_count = 0
 
-                for result in batch_results:
-                    chunk_id = result["metadata"]["chunk_id"]
-                    result["chunk_hash"] = _hash_text(result["metadata"]["text"])
-                    completed[chunk_id] = result
+        try:
+            for future in as_completed(futures):
+                batch = futures[future]
+
+                try:
+                    batch_results = future.result()
+
+                    for result in batch_results:
+                        chunk_id = result["metadata"]["chunk_id"]
+                        result["chunk_hash"] = _hash_text(
+                            result["metadata"]["text"]
+                        )
+                        completed[chunk_id] = result
+
+                    logger.info("Batch completed successfully.")
+
+                except Exception as exc:
+                    failed_ids = [
+                        chunk["chunk_id"] for chunk in batch
+                    ]
+                    chunk_errors.append({
+                        "chunk_ids": failed_ids,
+                        "error": str(exc)
+                    })
+                    logger.error(
+                        "Batch failed for chunks %s: %s",
+                        failed_ids,
+                        exc
+                    )
 
                 save_checkpoint(checkpoint_path, checkpoint)
 
                 done_count += 1
-                logger.info("Batch %s/%s done.", done_count, len(batches))
-        except BaseException:
-            # Cancel queued work and wait for already-running requests.
-            pool.shutdown(wait=True, cancel_futures=True)
+                logger.info(
+                    "Batch %s/%s processed.",
+                    done_count,
+                    len(batches)
+                )
 
-            # Preserve results from batches that completed successfully.
-            for other_future in futures:
-                if other_future.cancelled() or other_future.done() is False:
-                    continue
-
-                try:
-                    batch_results = other_future.result()
-                except BaseException:
-                    continue
-
-                for result in batch_results:
-                    chunk_id = result["metadata"]["chunk_id"]
-                    result["chunk_hash"] = _hash_text(
-                        result["metadata"]["text"]
-                    )
-                    completed[chunk_id] = result
-
-            save_checkpoint(checkpoint_path, checkpoint)
-            raise
-        else:
+        finally:
             pool.shutdown(wait=True)
-
     # Persist only if every selected chunk succeeded (same rule as before)
     missing = [
         c["chunk_id"] for c in selected_chunks
