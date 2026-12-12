@@ -22,9 +22,7 @@ REQUESTS_PER_MINUTE = int(os.getenv("GEMINI_RPM_LIMIT", "12"))
 JSON_CONFIG = types.GenerateContentConfig(
     response_mime_type="application/json",
     temperature=0,
-    thinking_config=types.ThinkingConfig(thinking_budget=0),
 )
-
 
 class RateLimiter:
     """Thread-safe limiter: at most `rpm` requests per minute."""
