@@ -121,21 +121,39 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
             done_count = 0
             # Checkpoint is only written here, in the main thread -> thread safe
             for future in as_completed(futures):
-                batch_results, batch_errors = future.result()
+                batch_results = future.result()
 
                 for result in batch_results:
                     chunk_id = result["metadata"]["chunk_id"]
                     result["chunk_hash"] = _hash_text(result["metadata"]["text"])
                     completed[chunk_id] = result
 
-                chunk_errors.extend(batch_errors)
                 save_checkpoint(checkpoint_path, checkpoint)
 
                 done_count += 1
                 logger.info("Batch %s/%s done.", done_count, len(batches))
         except BaseException:
-            # Quota exhausted / Ctrl+C / crash: stop queued work, progress is saved
-            pool.shutdown(wait=False, cancel_futures=True)
+            # Cancel queued work and wait for already-running requests.
+            pool.shutdown(wait=True, cancel_futures=True)
+
+            # Preserve results from batches that completed successfully.
+            for other_future in futures:
+                if other_future.cancelled() or other_future.done() is False:
+                    continue
+
+                try:
+                    batch_results = other_future.result()
+                except BaseException:
+                    continue
+
+                for result in batch_results:
+                    chunk_id = result["metadata"]["chunk_id"]
+                    result["chunk_hash"] = _hash_text(
+                        result["metadata"]["text"]
+                    )
+                    completed[chunk_id] = result
+
+            save_checkpoint(checkpoint_path, checkpoint)
             raise
         else:
             pool.shutdown(wait=True)

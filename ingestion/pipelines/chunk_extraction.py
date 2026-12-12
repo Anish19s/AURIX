@@ -1,4 +1,4 @@
-from ingestion.extraction.combined_extractor import extract_all
+from ingestion.extraction.combined_extractor import extract_all,extract_batch
 from ingestion.extraction.llm_client import GeminiDailyQuotaExceeded
 from ingestion.selectors.chunk_selector import select_chunks
 
@@ -80,3 +80,60 @@ def extract_ingested_document(client, document: dict) -> dict:
         **{key: value for key, value in document.items() if key != 'chunks'},
         'extraction': extraction
     }
+
+def make_batches(chunks: list, max_chunks: int = 4) -> list:
+    """Group selected chunks into batches without modifying them."""
+    if max_chunks < 1:
+        raise ValueError("max_chunks must be at least 1")
+
+    return [
+        chunks[i:i + max_chunks]
+        for i in range(0, len(chunks), max_chunks)
+    ]
+
+def extract_batch_data(client, batch: list) -> list:
+    """Extract a batch, falling back to individual chunks if parsing fails."""
+    if not batch:
+        return []
+
+    for chunk in batch:
+        validate_chunk(chunk)
+
+    try:
+        extractions = extract_batch(client, batch)
+
+        if len(extractions) != len(batch):
+            raise ValueError(
+                "Batch extraction returned an incorrect result count"
+            )
+
+    except (ValueError, KeyError, TypeError) as exc:
+        import logging
+
+        logging.getLogger(__name__).warning(
+            "Batch extraction failed validation: %s. Falling back to single chunks.",
+            exc
+        )
+
+        extractions = [
+            extract_all(client, chunk["text"])
+            for chunk in batch
+        ]
+
+    results = []
+
+    for chunk, extraction in zip(batch, extractions):
+        results.append({
+            "entities": extraction["entities"],
+            "claims": extraction["claims"],
+            "relationships": extraction["relationships"],
+            "metadata": {
+                "document_id": chunk["document_id"],
+                "chunk_id": chunk["chunk_id"],
+                "chunk_index": chunk["chunk_index"],
+                "page_number": chunk["page_number"],
+                "text": chunk["text"]
+            }
+        })
+
+    return results
