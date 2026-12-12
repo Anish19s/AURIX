@@ -22,7 +22,9 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 CHECKPOINT_DIR = Path("datasets/checkpoints")
-EXTRACTION_WORKERS = int(os.getenv("EXTRACTION_WORKERS", "4"))
+EXTRACTION_WORKERS = int(os.getenv("EXTRACTION_WORKERS", "2"))
+EXTRACTION_BATCH_SIZE = int(os.getenv("EXTRACTION_BATCH_SIZE", "8"))
+EXTRACTION_MAX_CHARS = int(os.getenv("EXTRACTION_MAX_CHARS", "24000"))
 
 
 def load_checkpoint(checkpoint_path: Path) -> dict:
@@ -32,7 +34,9 @@ def load_checkpoint(checkpoint_path: Path) -> dict:
 
     return {
         "document_id": None,
-        "completed_chunks": {}
+        "completed_chunks": {},
+        "skipped_chunks": [],
+        "failed_chunks": {}
     }
 
 
@@ -43,6 +47,8 @@ def save_checkpoint(checkpoint_path: Path, checkpoint: dict) -> None:
 
     with temp_path.open("w", encoding="utf-8") as file:
         json.dump(checkpoint, file, indent=2)
+        file.flush()
+        os.fsync(file.fileno())
 
     temp_path.replace(checkpoint_path)
 
@@ -62,6 +68,7 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
 
     checkpoint["document_id"] = document_id
     completed = checkpoint["completed_chunks"]
+    failed_chunks = checkpoint.setdefault("failed_chunks", {})
 
     # Select chunks before extraction
     selection = select_chunks(chunks)
@@ -102,7 +109,11 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
         len(pending)
     )
 
-    batches = make_batches(pending)
+    batches = make_batches(
+        pending,
+        max_chunks=EXTRACTION_BATCH_SIZE,
+        max_chars=EXTRACTION_MAX_CHARS,
+    )
     logger.info(
         "Extracting %s chunks in %s batches (%s workers).",
         len(pending), len(batches), EXTRACTION_WORKERS
@@ -132,13 +143,19 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
                             result["metadata"]["text"]
                         )
                         completed[chunk_id] = result
+                        failed_chunks.pop(chunk_id, None)
 
                     logger.info("Batch completed successfully.")
 
+                except GeminiDailyQuotaExceeded:
+                    raise
                 except Exception as exc:
-                    failed_ids = [
-                        chunk["chunk_id"] for chunk in batch
-                    ]
+                    failed_ids = [chunk["chunk_id"] for chunk in batch]
+                    for chunk_id in failed_ids:
+                        failed_chunks[chunk_id] = {
+                            "error": str(exc),
+                            "round": "initial",
+                        }
                     chunk_errors.append({
                         "chunk_ids": failed_ids,
                         "error": str(exc)
@@ -171,7 +188,11 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
         if not retry_chunks:
             break
 
-        retry_batches = make_batches(retry_chunks)
+        retry_batches = make_batches(
+            retry_chunks,
+            max_chunks=EXTRACTION_BATCH_SIZE,
+            max_chars=EXTRACTION_MAX_CHARS,
+        )
 
         logger.info(
             "Retry round %s: retrying %s chunks in %s batches.",
@@ -203,12 +224,22 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
                             result["metadata"]["text"]
                         )
                         completed[chunk_id] = result
+                        failed_chunks.pop(chunk_id, None)
 
                     logger.info("Retry batch succeeded.")
 
+                except GeminiDailyQuotaExceeded:
+                    raise
                 except Exception as exc:
+                    failed_ids = [chunk["chunk_id"] for chunk in batch]
+                    for chunk_id in failed_ids:
+                        failed_chunks[chunk_id] = {
+                            "error": str(exc),
+                            "round": retry_round,
+                        }
                     logger.error(
-                        "Retry batch failed: %s",
+                        "Retry batch failed for chunks %s: %s",
+                        failed_ids,
                         exc
                     )
 
@@ -293,37 +324,104 @@ def ingest_and_persist(
         driver.close()
 
 
+def persist_checkpoint_only(document_id: str, source_url: str, source_metadata: dict) -> dict:
+    """Persist a completed checkpoint without parsing PDF or calling Gemini."""
+    checkpoint_path = CHECKPOINT_DIR / f"{document_id}.json"
+    checkpoint = load_checkpoint(checkpoint_path)
+
+    if checkpoint.get("document_id") != document_id:
+        raise ValueError("Checkpoint document ID mismatch.")
+
+    completed = checkpoint.get("completed_chunks", {})
+    if not isinstance(completed, dict):
+        raise ValueError("Checkpoint completed_chunks must be a dictionary.")
+
+    results = list(completed.values())
+    if not results:
+        raise RuntimeError("Checkpoint contains no completed extraction results.")
+
+    file_name = source_metadata.get("title") or f"{document_id}.pdf"
+    extracted_document = {
+        "document_id": document_id,
+        "source_url": source_url,
+        "source_metadata": source_metadata,
+        "file_name": file_name,
+        "metadata": {
+            "title": source_metadata.get("title"),
+            "author": source_metadata.get("publisher"),
+        },
+        "extraction": {
+            "results": results,
+            "errors": [],
+            "skipped": checkpoint.get("skipped_chunks", []),
+            "selection": checkpoint.get("selection", {}),
+        },
+    }
+
+    logger.info(
+        "[Neo4j] Reconstructing persistence from checkpoint: %s (%s chunks)",
+        checkpoint_path,
+        len(results),
+    )
+
+    driver = create_neo4j_driver()
+    try:
+        return persist_document(driver, extracted_document)
+    finally:
+        driver.close()
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Resumable AURIX PDF ingestion"
     )
 
-    parser.add_argument("--file", required=True)
-    parser.add_argument("--url", required=True)
-    parser.add_argument("--title", required=True)
-    parser.add_argument("--publisher", required=True)
-    parser.add_argument("--published-at", required=True)
-    parser.add_argument(
-        "--source-type",
-        default="technical_report"
-    )
+    parser.add_argument("--file")
+    parser.add_argument("--url")
+    parser.add_argument("--title")
+    parser.add_argument("--publisher")
+    parser.add_argument("--published-at")
+    parser.add_argument("--document-id")
+    parser.add_argument("--persist-only", action="store_true")
+    parser.add_argument("--source-type", default="technical_report")
 
     args = parser.parse_args()
 
-    document_id = calculate_file_hash(args.file)
+    if args.persist_only:
+        if not args.document_id:
+            raise ValueError("--document-id is required with --persist-only")
 
+        source_metadata = {
+            "title": args.title or "AI Index Report 2026",
+            "publisher": args.publisher or "Stanford Institute for Human-Centered Artificial Intelligence",
+            "published_at": args.published_at or "2026-04",
+            "source_type": args.source_type,
+        }
+        persist_checkpoint_only(
+            document_id=args.document_id,
+            source_url=args.url or "https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf",
+            source_metadata=source_metadata,
+        )
+        return
+
+    if not args.file:
+        raise ValueError("--file is required without --persist-only")
+    if not args.url or not args.title or not args.publisher or not args.published_at:
+        raise ValueError("--url, --title, --publisher, and --published-at are required")
+
+    document_id = calculate_file_hash(args.file)
     source_metadata = {
         "title": args.title,
         "publisher": args.publisher,
         "published_at": args.published_at,
-        "source_type": args.source_type
+        "source_type": args.source_type,
     }
 
     ingest_and_persist(
         file_path=args.file,
         document_id=document_id,
         source_url=args.url,
-        source_metadata=source_metadata
+        source_metadata=source_metadata,
     )
 
 

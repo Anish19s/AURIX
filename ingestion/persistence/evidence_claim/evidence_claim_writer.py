@@ -27,27 +27,20 @@ def save_evidence_claim_link(tx, evidence_id: str, claim_id: str) -> dict:
 def save_evidence_claim_links(tx, claims: list, metadata: dict, entities: list) -> list:
     if not isinstance(claims,list):
         raise TypeError("Claims must be a list")
-
     if not isinstance(metadata,dict):
         raise TypeError("Metadata must be a dict")
-    
     if not isinstance(entities,list):
         raise TypeError("Entities must be a list")
 
     fin=[]
-    for c in claims:
-        prepared_claim=prepare_claim(c,entities)
-        prepared_evidence=prepare_evidence(c,metadata)
-
-        ev_id=prepared_evidence.get("evidence_id")
-        claim_id=prepared_claim.get("claim_id")
-
-        fin.append(save_evidence_claim_link(tx,ev_id,claim_id))
-
-    if not fin:
-        return []
-
-
+    for claim in claims:
+        prepared_claim=prepare_claim(claim,entities)
+        prepared_evidence=prepare_evidence(claim,metadata)
+        fin.append(save_evidence_claim_link(
+            tx,
+            prepared_evidence["evidence_id"],
+            prepared_claim["claim_id"],
+        ))
     return fin
 
 

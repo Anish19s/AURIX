@@ -1,5 +1,6 @@
-from ingestion.persistence.evidence_source.evidence_source_writer import save_evidence_source_link
+from ingestion.persistence.evidence_source.evidence_source_writer import save_evidence_source_link, save_evidence_source_links
 from ingestion.persistence.evidence.evidence_mapper import prepare_evidence
+from ingestion.persistence.batching import execute_batches
 
 
 def save_document_evidence_source_tx(tx, chunk_results: list, source_id: str) -> list:
@@ -10,13 +11,15 @@ def save_document_evidence_source_tx(tx, chunk_results: list, source_id: str) ->
         metadata=c.get("metadata")
         if not isinstance(claims, list):
             raise ValueError("claims must be a list")
-
         if not isinstance(metadata, dict):
             raise ValueError("metadata must be a dictionary")
         for cl in claims:
             prepared_evidence=prepare_evidence(cl,metadata)
-            fin.append(save_evidence_source_link(tx,prepared_evidence["evidence_id"],source_id))
-
+            fin.append(save_evidence_source_link(
+                tx,
+                prepared_evidence["evidence_id"],
+                source_id,
+            ))
 
     return fin
 
@@ -37,9 +40,12 @@ def save_document_evidence_source_links(driver, extracted_document: dict) -> lis
     if not isinstance(source_id,str) or not source_id.strip():
         raise ValueError("source id must be a string")
 
-    with driver.session() as session:
-        save_res=session.execute_write(save_document_evidence_source_tx,chunk_res,source_id)
-
-    return save_res
+    return execute_batches(
+        driver,
+        save_document_evidence_source_tx,
+        chunk_res,
+        "Evidence-source links",
+        extra_args=(source_id,),
+    )
 
 

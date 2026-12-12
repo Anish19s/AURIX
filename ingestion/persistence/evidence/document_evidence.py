@@ -1,4 +1,5 @@
 from ingestion.persistence.evidence.evidence_writer import save_evidences
+from ingestion.persistence.batching import execute_batches
 
 def save_document_evidence_tx(tx, chunk_results):
     saved = []
@@ -24,9 +25,9 @@ def save_document_evidences(driver, extracted_document: dict) -> list:
     if not isinstance(chunk_res,list):
         raise ValueError("chunks  must be a list")
 
-   
-    with driver.session() as session:
-        saved_evidence=session.execute_write(save_document_evidence_tx,chunk_res)
-
-
-    return saved_evidence
+    return execute_batches(
+        driver,
+        save_document_evidence_tx,
+        chunk_res,
+        "Evidence",
+    )

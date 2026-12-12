@@ -1,4 +1,5 @@
 from ingestion.persistence.evidence_claim.evidence_claim_writer import save_evidence_claim_links
+from ingestion.persistence.batching import execute_batches
 
 
 def save_document_evidence_claim_tx(tx, chunk_results, entities):
@@ -37,8 +38,10 @@ def save_document_evidence_claim_links(driver, extracted_document: dict) -> list
     if not all_entities:
         return []
         
-    with driver.session() as session:
-        saved_evidence=session.execute_write(save_document_evidence_claim_tx,chunk_res,all_entities)
-
-
-    return saved_evidence
+    return execute_batches(
+        driver,
+        save_document_evidence_claim_tx,
+        chunk_res,
+        "Evidence-claim links",
+        extra_args=(all_entities,),
+    )

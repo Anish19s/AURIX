@@ -21,4 +21,20 @@ def save_evidence_source_link(tx, evidence_id: str, source_id: str) -> dict:
 
     return record.data()
 
+def save_evidence_source_links(tx, records: list, source_id: str) -> list:
+    if not isinstance(records, list):
+        raise TypeError("Evidence records must be a list")
+    if not records:
+        return []
+
+    query="""
+        UNWIND $records AS record
+        MATCH (evidence:evidence {evidence_id: record.evidence_id})
+        MATCH (source:source {source_id: $source_id})
+        MERGE (evidence)-[:EXTRACTED_FROM]->(source)
+        RETURN evidence.evidence_id AS evidence_id,
+               source.source_id AS source_id
+    """
+    return [record.data() for record in tx.run(query, records=records, source_id=source_id)]
+
 

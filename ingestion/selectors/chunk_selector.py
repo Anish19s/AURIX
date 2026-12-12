@@ -12,6 +12,7 @@ def select_chunks(chunks: list) -> dict:
     '''
     selected = []
     skipped = []
+    seen_normalized = set()
 
     for chunk in chunks:
         text = chunk.get('text', '').strip()
@@ -23,6 +24,8 @@ def select_chunks(chunks: list) -> dict:
             reason = 'empty_chunk'
         elif len(normalized) < 80:
             reason = 'very_short_chunk'
+        elif normalized in seen_normalized:
+            reason = 'duplicate_chunk'
 
         if reason:
             skipped.append({
@@ -31,6 +34,7 @@ def select_chunks(chunks: list) -> dict:
                 'reason': reason
             })
         else:
+            seen_normalized.add(normalized)
             selected.append(chunk)
 
     return {
