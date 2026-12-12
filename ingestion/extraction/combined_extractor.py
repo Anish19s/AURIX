@@ -48,13 +48,15 @@ def extract_all(client, chunk_text: str) -> dict:
 
     try:
         data = _parse_json(response_text)
-    except json.JSONDecodeError:
-        return {k: [] for k in EMPTY}
+    except json.JSONDecodeError as exc:
+        raise ValueError("Gemini returned invalid JSON") from exc
 
     if not isinstance(data, dict):
-        return {k: [] for k in EMPTY}
+        raise ValueError("Gemini response must be a JSON object")
 
-    return _clean(data, chunk_text)
+    for key in ("entities", "relationships", "claims"):
+        if key not in data or not isinstance(data[key], list):
+            raise ValueError(f"Invalid or missing '{key}' in Gemini response")
 
 
 def build_batch_prompt(chunks: list) -> str:
@@ -78,22 +80,43 @@ def extract_batch(client, chunks: list) -> list:
     """
     One LLM call for several chunks.
     Returns one cleaned dict per input chunk, in order.
-    Raises if the output is unusable (caller falls back to per-chunk calls).
+    Raises if the output is unusable so the caller can fall back.
     """
-    text = generate_text(client, build_batch_prompt(chunks), config=JSON_CONFIG)
+    text = generate_text(
+        client, build_batch_prompt(chunks), config=JSON_CONFIG
+    )
     data = _parse_json(text)
 
     if not isinstance(data, dict) or not isinstance(data.get("results"), list):
         raise ValueError("Batch response has no 'results' list")
 
-    by_label = {
-        r.get("chunk"): r for r in data["results"] if isinstance(r, dict)
-    }
+    expected_labels = {f"c{i}" for i in range(len(chunks))}
+    by_label = {}
 
-    out = []
-    for i, c in enumerate(chunks):
-        if f"c{i}" not in by_label:
-            raise ValueError(f"Batch response missing chunk c{i}")
-        out.append(_clean(by_label[f"c{i}"], c["text"]))
+    for result in data["results"]:
+        if not isinstance(result, dict):
+            raise ValueError("Batch contains an invalid result")
 
-    return out
+        label = result.get("chunk")
+
+        if label not in expected_labels:
+            raise ValueError(f"Unexpected batch chunk label: {label}")
+
+        if label in by_label:
+            raise ValueError(f"Duplicate batch chunk label: {label}")
+
+        for key in ("entities", "relationships", "claims"):
+            if key not in result or not isinstance(result[key], list):
+                raise ValueError(
+                    f"Invalid or missing '{key}' for chunk {label}"
+                )
+
+        by_label[label] = result
+
+    if set(by_label) != expected_labels:
+        raise ValueError("Batch response does not contain every input chunk")
+
+    return [
+        _clean(by_label[f"c{i}"], chunk["text"])
+        for i, chunk in enumerate(chunks)
+    ]
