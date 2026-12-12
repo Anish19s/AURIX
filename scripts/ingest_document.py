@@ -117,7 +117,7 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
             for batch in batches
         }
 
-                done_count = 0
+        done_count = 0
 
         try:
             for future in as_completed(futures):
@@ -160,6 +160,59 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
 
         finally:
             pool.shutdown(wait=True)
+            
+        # Retry failed chunks in up to two additional rounds.
+    for retry_round in range(1, 3):
+        retry_chunks = [
+            chunk for chunk in pending
+            if chunk["chunk_id"] not in completed
+        ]
+
+        if not retry_chunks:
+            break
+
+        retry_batches = make_batches(retry_chunks)
+
+        logger.info(
+            "Retry round %s: retrying %s chunks in %s batches.",
+            retry_round,
+            len(retry_chunks),
+            len(retry_batches)
+        )
+
+        with ThreadPoolExecutor(
+            max_workers=EXTRACTION_WORKERS
+        ) as retry_pool:
+
+            retry_futures = {
+                retry_pool.submit(
+                    extract_batch_data, client, batch
+                ): batch
+                for batch in retry_batches
+            }
+
+            for future in as_completed(retry_futures):
+                batch = retry_futures[future]
+
+                try:
+                    batch_results = future.result()
+
+                    for result in batch_results:
+                        chunk_id = result["metadata"]["chunk_id"]
+                        result["chunk_hash"] = _hash_text(
+                            result["metadata"]["text"]
+                        )
+                        completed[chunk_id] = result
+
+                    logger.info("Retry batch succeeded.")
+
+                except Exception as exc:
+                    logger.error(
+                        "Retry batch failed: %s",
+                        exc
+                    )
+
+                save_checkpoint(checkpoint_path, checkpoint)
     # Persist only if every selected chunk succeeded (same rule as before)
     missing = [
         c["chunk_id"] for c in selected_chunks

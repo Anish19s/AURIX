@@ -58,6 +58,8 @@ def extract_all(client, chunk_text: str) -> dict:
         if key not in data or not isinstance(data[key], list):
             raise ValueError(f"Invalid or missing '{key}' in Gemini response")
 
+    return _clean(data, chunk_text)
+
 
 def build_batch_prompt(chunks: list) -> str:
     instructions = build_combined_prompt("[CHUNKS ARE LISTED BELOW]")
