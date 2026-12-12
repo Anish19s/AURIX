@@ -4,30 +4,56 @@ import time
 import logging
 import threading
 from google import genai
-from google.genai import errors
+from google.genai import errors, types
 
 logger = logging.getLogger(__name__)
+
+
 class GeminiDailyQuotaExceeded(Exception):
     pass
-# Free-tier Gemini rate limit: 12 requests per minute
+
+
+# Model and rate limit are configurable via env vars.
+# Set GEMINI_RPM_LIMIT to the RPM shown in AI Studio for your chosen model.
+DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
 REQUESTS_PER_MINUTE = int(os.getenv("GEMINI_RPM_LIMIT", "12"))
-REQUEST_INTERVAL = 60 / REQUESTS_PER_MINUTE
 
-_last_request_time = 0.0
-_request_lock = threading.Lock()
+# JSON output, deterministic, no "thinking" (faster, fewer tokens)
+JSON_CONFIG = types.GenerateContentConfig(
+    response_mime_type="application/json",
+    temperature=0,
+    thinking_config=types.ThinkingConfig(thinking_budget=0),
+)
 
 
-def wait_for_rate_limit():
-    global _last_request_time
+class RateLimiter:
+    """Thread-safe limiter: at most `rpm` requests per minute."""
 
-    with _request_lock:
-        now = time.monotonic()
-        elapsed = now - _last_request_time
+    def __init__(self, rpm: int):
+        self.interval = 60 / rpm
+        self.lock = threading.Lock()
+        self.last = 0.0
 
-        if elapsed < REQUEST_INTERVAL:
-            time.sleep(REQUEST_INTERVAL - elapsed)
+    def wait(self):
+        with self.lock:
+            delay = self.last + self.interval - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            self.last = time.monotonic()
 
-        _last_request_time = time.monotonic()
+
+# One limiter per model, since free-tier quotas are tracked per model
+_limiters = {}
+_limiters_lock = threading.Lock()
+
+
+def get_limiter(model: str) -> RateLimiter:
+    with _limiters_lock:
+        if model not in _limiters:
+            _limiters[model] = RateLimiter(REQUESTS_PER_MINUTE)
+        return _limiters[model]
+
+
 def create_gemini_client():
     api_key = os.getenv("GEMINI_API_KEY")
 
@@ -37,15 +63,16 @@ def create_gemini_client():
     return genai.Client(api_key=api_key)
 
 
-def generate_content_with_retry(client, prompt: str, config=None):
-    max_attempts = 3
+def generate_content_with_retry(client, prompt: str, config=None, model=None):
+    model = model or DEFAULT_MODEL
+    max_attempts = 5
 
     for attempt in range(max_attempts):
         try:
-            wait_for_rate_limit()
+            get_limiter(model).wait()
 
             return client.models.generate_content(
-                model="gemini-2.5-flash",
+                model=model,
                 contents=prompt,
                 config=config
             )
@@ -61,10 +88,11 @@ def generate_content_with_retry(client, prompt: str, config=None):
                 raise
 
             delay = 2 ** (attempt + 1)
+
             if status_code == 429:
                 error_message = str(exc)
 
-            # Daily quota exhaustion cannot be fixed by short retries.
+                # Daily quota exhaustion cannot be fixed by short retries.
                 if "PerDay" in error_message or "per day" in error_message.lower():
                     logger.error("Gemini daily quota exhausted.")
                     raise GeminiDailyQuotaExceeded(error_message) from exc
@@ -78,6 +106,7 @@ def generate_content_with_retry(client, prompt: str, config=None):
                     delay = float(retry_match.group(1))
                 else:
                     delay = 60
+
             logger.warning(
                 "Gemini returned HTTP %s. Retrying in %s seconds (attempt %s/%s).",
                 status_code, delay, attempt + 1, max_attempts
@@ -85,8 +114,8 @@ def generate_content_with_retry(client, prompt: str, config=None):
             time.sleep(delay)
 
 
-def generate_text(client, prompt: str) -> str:
-    response = generate_content_with_retry(client, prompt)
+def generate_text(client, prompt: str, config=None, model=None) -> str:
+    response = generate_content_with_retry(client, prompt, config, model)
 
     if not response.text:
         raise ValueError("Gemini returned an empty response.")
