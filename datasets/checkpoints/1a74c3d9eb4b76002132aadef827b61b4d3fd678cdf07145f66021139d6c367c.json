@@ -18393,6 +18393,1243 @@
         "text": "Figure 3.3.10\n9 Neither the \u201cUnknown\u201d nor the \u201cNone\u201d response option is shown in this visualization.\n145"
       },
       "chunk_hash": "600608f546c4e47307e9dcc113da74975310241dd699aea194343a9304e97984"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p139_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p139_c2",
+        "chunk_index": 2,
+        "page_number": 139,
+        "text": "They found that AI chatbots can contribute to these harms in\nfour distinct roles\u2014as perpetrator, instigator, facilitator, or enabler.\nThe study introduces the concept of\n\u201calgorithmic compliance,\u201d where users go along with harmful behaviors because they have come to trust or\nrely on the chatbot.\nRelational harms of this kind fall outside the scope of most AI safety frameworks, which\nhave been built to evaluate risks like factual inaccuracy and toxic outputs rather than the dynamics of an\nongoing user-AI relationship.\n139"
+      },
+      "chunk_hash": "456d302cf3b96f51fbcaf411f35dd6e51f7dba4bb83a016d6de589e3a18542d9"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p140_c0": {
+      "entities": [
+        {
+          "name": "AI Index",
+          "type": "Company",
+          "description": "Conducted a survey with McKinsey & Company"
+        },
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Conducted a survey with the AI Index"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "McKinsey survey",
+          "predicate": "measures maturity on",
+          "object": "four-point scale",
+          "description": "The McKinsey survey measures maturity on a four-point scale.",
+          "evidence_text": "The McKinsey survey measures maturity on a four-point scale."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p140_c0",
+        "chunk_index": 0,
+        "page_number": 140,
+        "text": "3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.3 How Organizations and\nBusinesses View RAI\nResponsible AI requires assessment tools, but it also depends on how organizations respond in practice.\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.3 How Organizations and\nBusinesses View RAI\nResponsible AI requires assessment tools, but it also depends on how organizations respond in practice.\nDrawing on a survey conducted by the AI Index and McKinsey & Company for the second consecutive year,\nthis section looks at RAI maturity levels, governance structures, risk mitigation approaches, and barriers to\nimplementation.\nThe survey polled business leaders across multiple regions and industries in 2024 and 2025,\nallowing for year-over-year comparisons for the first time.\nNote that the survey does not include responses\nfrom China, which limits the geographic scope.\nResponsible AI Maturity\nWhile responsible AI maturity improved across all regions from 2024 to 2025, it remains in the early\nstage (Figure 3.3.1).\nThe McKinsey survey measures maturity on a four-point scale.\nLevel 1: Foundational\nRAI practices have been developed.\nLevel 2: Those practices are being integrated into the organization."
+      },
+      "chunk_hash": "2a663b84eb402dab1ae218ddf3498a20f163bf290343afa08c6b15e624eb95f9"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p140_c1": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Source of the 2025 survey"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p140_c1",
+        "chunk_index": 1,
+        "page_number": 140,
+        "text": "Level 3: All necessary practices are in place.\nLevel 4: Comprehensive and proactive RAI practices are fully\noperational.\nIn 2025, the global average was 2.3, up from 2 in 2025, suggesting that most organizations are\nstill integrating RAI practices rather than having them fully operational.\nCompanies based in Latin America\nshowed the largest year-over-year improvement, from 1.8 to 2.2, followed by Asia-Pacific (2.2 to 2.5) and\nEurope (2.0 to 2.3).\nResults from North America registered a slight improvement, moving from 2.1 in 2024 to\n2.2 in 2025.\n\n2.10\n1.80\n2.00\n2.20\n2.20 (+0.10pp)\n2.20 (+0.40pp)\n2.30 (+0.30pp)\n2.50 (+0.30pp)\n0.00\n1.00\n2.00\n3.00\n4.00\nNorth America\nLatin America\nEurope\nAsia-Pacific\n(excl. China, incl. India)\nResponsible AI maturity by region, 2024 vs. 2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\nAverage RAI maturity score\nFigure 3.3.1\n140"
+      },
+      "chunk_hash": "596c7f790ead62c36fb4b8c3f11583a1fc0d688ba0786335887a695f8f6116e1"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p141_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p141_c0",
+        "chunk_index": 0,
+        "page_number": 141,
+        "text": "3.3 HOW ORGANIZATIONS AND BUSINESSES VIEW RAI | RESPONSIBLE AI | AI INDEX REPORT 2026\n141\nAI Incidents, Risks, and Mitigation Efforts\nSurveyed organizations reported an increase in the number of AI-related incidents, and their confidence in\nhandling those incidents has dropped.\n3.3 HOW ORGANIZATIONS AND BUSINESSES VIEW RAI | RESPONSIBLE AI | AI INDEX REPORT 2026\n141\nAI Incidents, Risks, and Mitigation Efforts\nSurveyed organizations reported an increase in the number of AI-related incidents, and their confidence in\nhandling those incidents has dropped.\nThe share of organizations reporting AI incidents remained steady\nat 8% in both 2024 and 2025 (Figure 3.3.2).\nBut among organizations that reported incidents, the share that\nexperienced 3\u20135 incidents rose from 30% in 2024 to 50% in 2025.\nSimilarly, in 2024, 42% reported just 1\u20132\nincidents, but that figure fell to 29% in 2025 (Figure 3.3.3).\nIn 2024, 28% of organizations rated their incident response as \u201cexcellent\u201d\u2014compared to just 18% in 2025\n(Figure 3.3.4).\nThose that self-rated their responses as \u201cgood\u201d also dropped, from 39% to 24%."
+      },
+      "chunk_hash": "cc605b6bf4f707178e3d748900abed6408ceaf71a8bbecc8a522e18726662fe0"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p142_c1": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Survey source"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p142_c1",
+        "chunk_index": 1,
+        "page_number": 142,
+        "text": "7%\n6%\n11%\n16%\n20%\n34%\n40%\n45%\n57%\n60%\n63%\n66%\n60%\n4% (-3pp)\n7% (+1pp)\n12% (+1pp)\n14% (-2pp)\n16% (-4pp)\n27%\n30% (-4pp)\n36% (-4pp)\n37% (-8pp)\n44%\n51% (-6pp)\n54% (-6pp)\n63% (-0pp)\n72% (+6pp)\n74% (+14pp)\nPolitical stability\nPhysical safety\nNational security\nEnvironmental impact\nWorkforce labor\ndisplacement\nResource misuse\nEquity and fairness\nExplainability\nOrganizational reputation\nAutonomous/unintended\nsystem actions\nIP infringement\nPersonal/individual privacy\nRegulatory compliance\nCybersecurity\nInaccuracy\n3%\n9%\n4%\n4%\n12%\n29%\n26%\n31%\n38%\n46%\n50%\n53%\n55%\n3% (+0pp)\n5% (-4pp)\n6% (+2pp)\n6% (+2pp)\n11% (-1pp)\n18%\n22% (-7pp)\n23% (-3pp)\n29%\n29% (-2pp)\n40% (+2pp)\n44% (-2pp)\n53% (+3pp)\n61% (+8pp)\n71% (+16pp)\n2025\n2024\nAI risks\nConsidered relevant\nActively mitigated\nAI risks: considered relevant vs.\nactively mitigated, 2024 vs.\n2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\n0%\n20%\n40%\n60%\n80%\n100% 0%\n20%\n40%\n60%\n80%\n100%\n% of respondents\n% of respondents\nFigure 3.3.56\nAI Governance and Investment\nOrganizations are formalizing who is responsible for AI governance."
+      },
+      "chunk_hash": "bd151584bf0a1891a3d6d2b2d1e0d4e390ac723d3989e14cc4fccb7d1c6f6327"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p142_c2": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Survey source"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p142_c2",
+        "chunk_index": 2,
+        "page_number": 142,
+        "text": "Between 2024 and 2025, companies\nshifted AI governance ownership away from data and analytics functions (down from 17% to 13%), toward\ndedicated AI governance roles (up from 14% to 17%) (Figure 3.3.6).\nInformation security remained the most\ncommon primary owner at 21%, and 5% of organizations reported having no designated owner in 2025\ncompared to 9% in 2024.\nOrganizations are also backing their governance structures with financial commitments, though investment\nlevels vary by company size (Figure 3.3.7).\nMost organizations with under $1 billion in revenue reported they\nexpected to invest under $5 million in operationalizing RAI, through initiatives such as hiring specialized\nprofessions, building or purchasing technical systems, and engaging legal services.\nAt the largest companies,\nreported investment numbers were significantly higher.\nAmong organizations with at least $30 billion in\nrevenue, 41% expected to spend $25 million or more and 22% budgeted $50 million or more.\n6 \u2018\u2018Autonomous/unintended system actions\u201d and \u201cresource misuse\u201d were new additions to the 2025 survey.\n142"
+      },
+      "chunk_hash": "1e025ad472c8f9f8ddd921416dadf902824728ee5a7a3585c032ef175c451d90"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p143_c0": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Survey source"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p143_c0",
+        "chunk_index": 0,
+        "page_number": 143,
+        "text": "3.3 HOW ORGANIZATIONS AND BUSINESSES VIEW RAI | RESPONSIBLE AI | AI INDEX REPORT 2026\nFigure 3.3.67\n\nInvestment in responsible AI by company revenue, 2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\n<1M\n1\u20135M\n5\u201310M\n10\u201325M\n25\u201350M\n50M+\nRevenue in USD\n<1B\n1B\u201310B\n10B\u201330B\n30B+\n40%\n22%\n12%\n3%\n40%\n37%\n32%\n15%\n13%\n20%\n22%\n23%\n5%\n12%\n21%\n18%\n5%\n19%\n4%\n10%\n22%\n0%\n20%\n40%\n60%\n80%\n100%\n% of respondents\n\nBusiness functions assigned primary responsibility for AI governance, 2024 vs. 2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\nInformation security\n(cyber/fraud/privacy)\nRisk/compliance\nAI-specific governance\nroles\nData and analytics\nEngineering\nLegal\nInternal audit/ethics\nNo business function\nprimarily responsible\nCustomer care\nOther\n1%\n2%\n9%\n4%\n7%\n10%\n17%\n14%\n13%\n21%\n1% (+0pp)\n1% (-1pp)\n5% (-4pp)\n5% (+1pp)\n6% (-1pp)\n8% (-2pp)\n13% (-4pp)\n17% (+3pp)\n19% (+6pp)\n21% (+0pp)\n2025\n2024\n0%\n2%\n4%\n6%\n8%\n10%\n12%\n14%\n16%\n18%\n20%\n22%\n24%\n% of respondents\nFigure 3.3.7\n7 The \u201cUnknown\u201d response option was not included in this visualization.\n143"
+      },
+      "chunk_hash": "790099683b870ed0160c1ab326c9391291338a8f221b9bd2a21b72ced8274eaa"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p144_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p144_c0",
+        "chunk_index": 0,
+        "page_number": 144,
+        "text": "3.3 HOW ORGANIZATIONS AND BUSINESSES VIEW RAI | RESPONSIBLE AI | AI INDEX REPORT 2026\nImplementation, Barriers, and Benefits\nAlongside increased accountability structures for responsible AI governance, more organizations have\nadopted RAI policies.\n3.3 HOW ORGANIZATIONS AND BUSINESSES VIEW RAI | RESPONSIBLE AI | AI INDEX REPORT 2026\nImplementation, Barriers, and Benefits\nAlongside increased accountability structures for responsible AI governance, more organizations have\nadopted RAI policies.\nThe share that reported not having any policies dropped from 24% in 2024 to 11% in\n2025 (Figure 3.3.8).\nWith the uptick in adoption, survey respondents perceived an overall positive impact\nfrom RAI policies.\nCompared to 2024, more organizations reported that RAI policies improved business\noutcomes (up 7 percentage points), business operations (up 4 percentage points), and customer trust (up 4\npercentage points).\nFurthermore, more organizations reported a drop in the number of AI incidents (plus 8\npp).\nKnowledge and training gaps remain the top-cited obstacle to implementing responsible AI, rising from 51%\nin 2024 to 59% in 2025 (Figure 3.3.9)."
+      },
+      "chunk_hash": "51af331d3180cae89f21405c948c12817042968b956d46be29c888ca2134bc87"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p148_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p148_c0",
+        "chunk_index": 0,
+        "page_number": 148,
+        "text": "3.4 RAI IN ACADEMIA | RESPONSIBLE AI | AI INDEX REPORT 2026\n124\n150\n213\n186\n248\n150\n169\n212\n408\n462\n134\n189\n231\n393\n355\n405\n162\n168\n215\n285\n276\n521\n641\n347\n524\n704\n777\n1,094\n1,470\n1,756\n0\n500\n1,000\n1,500\n2,000\nPrivacy and data governance\nFairness and bias\nTransparency and explainability\nSecurity and safety\nNumber of RAI papers\nNumber of responsible AI papers accepted at select AI conferences by subtopic, 2019\u201325\nSource: AI Index, 2026 | Chart: 2026 AI Index report\n2019\n2020\n2021\n2022\n2023\n2024\n2025\nFigure 3.4.2 11\n2019\n2020\n2021\n2022\n2023\n2024\n2025\n0%\n10%\n20%\n30%\n40%\n50%\n60%\n70%\nRAI papers (% of total)\n7.62%, ICLR\n7.65%, ICML\n7.98%, NeurIPS\n8.00%, AAAI\n54.68%, AIES\n67.43%, FAccT\nResponsible AI papers accepted (% of total) at select AI conferences by conference, 2019\u201325\nSource: AI Index, 2026 | Chart: 2026 AI Index report\nFigure 3.4.3\n11 A single publication may be related to more than one topic and may therefore be counted or shown in multiple categories.\n148"
+      },
+      "chunk_hash": "cc44b20666e9cb5eeb00d84445aac1f15b3646fc8283ffe0b15ad58558d37acf"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p149_c0": {
+      "entities": [
+        {
+          "name": "China",
+          "type": "Location",
+          "description": "Country contributing to responsible AI research"
+        },
+        {
+          "name": "United States",
+          "type": "Location",
+          "description": "Country contributing to responsible AI research"
+        },
+        {
+          "name": "Singapore",
+          "type": "Location",
+          "description": "Top contributor to responsible AI research"
+        },
+        {
+          "name": "United Kingdom",
+          "type": "Location",
+          "description": "Top contributor to responsible AI research"
+        },
+        {
+          "name": "Hong Kong",
+          "type": "Location",
+          "description": "Top contributor to responsible AI research"
+        },
+        {
+          "name": "Europe",
+          "type": "Location",
+          "description": "Geographic region"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p149_c0",
+        "chunk_index": 0,
+        "page_number": 149,
+        "text": "149\n\n3.4 RAI IN ACADEMIA | RESPONSIBLE AI | AI INDEX REPORT 2026\nGeographic Distribution\nThe number of countries contributing to\nresponsible AI research in those select\nconferences has grown, but the balance among\nthe top contributors has changed.\n3.4 RAI IN ACADEMIA | RESPONSIBLE AI | AI INDEX REPORT 2026\nGeographic Distribution\nThe number of countries contributing to\nresponsible AI research in those select\nconferences has grown, but the balance among\nthe top contributors has changed.\nIn 2025, China\nled with 812 accepted RAI papers, more than\ndouble the 394 from the United States (Figure\n3.4.4).\nSingapore (112), the United Kingdom (103),\nand Hong Kong (98) were also among the top\nfive contributors.\nIn 2024, the United States led\nwith 788 papers to China\u2019s 322 (Figure 3.4.5).\nThe\nreversal is sharp, but consistent with China\u2019s lead\nin overall AI publication volume and citation share,\nas discussed in Chapter 1.\nEurope, which had been\ngrowing through 2023, saw its RAI output fall in\n2024 and 2025.\nOver the full 2019 to 2025 period,\nthe United States still holds the largest cumulative\ntotal of accepted RAI papers."
+      },
+      "chunk_hash": "c771ec7fc05734fc59fd3d999919fd27c10b8440be31ebdb03c0e85507579673"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p149_c1": {
+      "entities": [
+        {
+          "name": "China",
+          "type": "Location"
+        },
+        {
+          "name": "United States",
+          "type": "Location"
+        },
+        {
+          "name": "Singapore",
+          "type": "Location"
+        },
+        {
+          "name": "United Kingdom",
+          "type": "Location"
+        },
+        {
+          "name": "Hong Kong",
+          "type": "Location"
+        },
+        {
+          "name": "Australia",
+          "type": "Location"
+        },
+        {
+          "name": "Germany",
+          "type": "Location"
+        },
+        {
+          "name": "South Korea",
+          "type": "Location"
+        },
+        {
+          "name": "Canada",
+          "type": "Location"
+        },
+        {
+          "name": "Italy",
+          "type": "Location"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p149_c1",
+        "chunk_index": 1,
+        "page_number": 149,
+        "text": "China\nUnited States\nSingapore\nUnited Kingdom\nHong Kong\nAustralia\nGermany\nSouth Korea\nCanada\nItaly\nNumber of responsible AI papers accepted at select\nAI conferences by geographic area, 2025\nSource: AI Index, 2026 | Chart: 2026 AI Index report\n29\n54\n57\n68\n84\n98\n103\n112\n394\n812\n0\n200\n400\n600\n800\nNumber of RAI papers\nFigure 3.4.4\n1\u201310\n11\u201350\n51\u2013150\n151\u2013500\n501\u20132,100\n2,101\u20133,900\nNumber of responsible AI papers accepted at select AI conferences by geographic area, 2019\u201325 (sum)\nSource: AI Index, 2026 | Chart: 2026 AI Index report\nFigure 3.4.5"
+      },
+      "chunk_hash": "26f88c173ba0a7e4a65c8215203656ce0632b7ee5e4d570de5c999339447d5cf"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p150_c0": {
+      "entities": [
+        {
+          "name": "UNESCO",
+          "type": "Company",
+          "description": "International organization"
+        },
+        {
+          "name": "Readiness Assessment Methodology (RAM)",
+          "type": "Product",
+          "description": "Methodology to measure preparedness at the country level"
+        },
+        {
+          "name": "United States",
+          "type": "Location"
+        },
+        {
+          "name": "China",
+          "type": "Location"
+        },
+        {
+          "name": "Western Europe",
+          "type": "Location"
+        },
+        {
+          "name": "Latin America",
+          "type": "Location"
+        },
+        {
+          "name": "Sub-Saharan Africa",
+          "type": "Location"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "UNESCO",
+          "predicate": "DEVELOPS",
+          "object": "Readiness Assessment Methodology (RAM)"
+        }
+      ],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p150_c0",
+        "chunk_index": 0,
+        "page_number": 150,
+        "text": "3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.5 RAI Policymaking\nResponsible AI governance depends on countries both adopting ethical principles and having the institutions\nand regulations to enforce them. UNESCO\u2019s Readiness Assessment Methodology (RAM) is the most\ncomprehensive international effort to measure that preparedness at the country level. Launched in December\n2022, the RAM evaluates national readiness across dimensions such as legal frameworks, technical\ninfrastructure and education, and produces a country report to assess where the gaps are.\nMost major AI-producing countries, including the United States, China, and much of Western Europe, have\nnot participated in the assessment (Figure 3.5.1). Countries that have completely or begun the assessment are\nconcentrated in Latin America, Sub-Saharan Africa, and parts of South and Southeast Asia. The RAM effort\nwas designed as a capacity-building tool for countries earlier in the governance trajectory, which may explain\nthe participation pattern.\nAI legislation and national strategies often include responsible AI provisions, and Chapter 8 examines those\nin more detail."
+      },
+      "chunk_hash": "2f398ce158a6e3cc62ed944db2d646b3c53445414833bef8db63a5701e2a2d1f"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p150_c1": {
+      "entities": [
+        {
+          "name": "UNESCO",
+          "type": "Company",
+          "description": "Source of the Readiness Assessment Methodology (RAM) implementation chart"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p150_c1",
+        "chunk_index": 1,
+        "page_number": 150,
+        "text": "In preparation\nIn process\nCompleted\nReadiness Assessment Methodology (RAM) implementation across member countries\nSource: UNESCO, 2025 | Chart: 2026 AI Index report\nFigure 3.5.1\n150"
+      },
+      "chunk_hash": "b036a63874f0168649f92e3fddcf365a7213cf6999e713dcb1d60ef89d74749c"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p151_c0": {
+      "entities": [
+        {
+          "name": "Canada",
+          "type": "Location",
+          "description": "Country that has consistently endorsed every major global AI governance initiative recorded between 2019 and 2025"
+        },
+        {
+          "name": "France",
+          "type": "Location",
+          "description": "Country that has consistently endorsed every major global AI governance initiative recorded between 2019 and 2025"
+        },
+        {
+          "name": "Germany",
+          "type": "Location",
+          "description": "Country that has consistently endorsed every major global AI governance initiative recorded between 2019 and 2025"
+        },
+        {
+          "name": "Italy",
+          "type": "Location",
+          "description": "Country that has consistently endorsed every major global AI governance initiative recorded between 2019 and 2025"
+        },
+        {
+          "name": "Japan",
+          "type": "Location",
+          "description": "Country that has consistently endorsed every major global AI governance initiative recorded between 2019 and 2025"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Canada, France, Germany, Italy, and Japan",
+          "predicate": "endorsed",
+          "object": "every major global AI governance initiative recorded between 2019 and 2025",
+          "description": "Canada, France, Germany, Italy, and Japan have consistently endorsed every major global AI governance initiative recorded between 2019 and 2025.",
+          "evidence_text": "Only five countries, Canada, France, Germany,\nItaly, and Japan, have consistently endorsed every major global AI governance initiative recorded between\n2019 and 2025."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p151_c0",
+        "chunk_index": 0,
+        "page_number": 151,
+        "text": "151\nHIGHLIGHT:\n3.5 RAI POLICYMAKING | RESPONSIBLE AI | AI INDEX REPORT 2026\nGlobal AI Governance Participation\nSince 2019, international cooperation on AI governance has become more widespread, but the depth of\nengagement varies significantly across borders (Figure 3.5.2).\n151\nHIGHLIGHT:\n3.5 RAI POLICYMAKING | RESPONSIBLE AI | AI INDEX REPORT 2026\nGlobal AI Governance Participation\nSince 2019, international cooperation on AI governance has become more widespread, but the depth of\nengagement varies significantly across borders (Figure 3.5.2).\nOnly five countries, Canada, France, Germany,\nItaly, and Japan, have consistently endorsed every major global AI governance initiative recorded between\n2019 and 2025.\nOther countries moved in and out of these summits depending on the forum, focus, and\ntimeline but more importantly, not all the countries were able to participate in these global AI governance\ninitiatives.\nThe first intergovernmental standard on AI, the 2019 OECD AI Principles, was restricted to\nmember nations (mainly high-income) and a few partner nations.\nLikewise, the G7 and G20 discussions\nremained centered on the world\u2019s largest economies."
+      },
+      "chunk_hash": "a3182dea361b6e8dd66c540a75a3bd4d7dfdc28c315691f36d38e41ea69a4087"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p151_c1": {
+      "entities": [
+        {
+          "name": "China",
+          "type": "Location",
+          "description": "Nation invited to the 2023 Bletchley and 2024 Seoul Summits"
+        },
+        {
+          "name": "African Union Commission",
+          "type": "Company",
+          "description": "Signatory of the Statement on Inclusive and Sustainable AI"
+        },
+        {
+          "name": "European Union",
+          "type": "Company",
+          "description": "Signatory of the Statement on Inclusive and Sustainable AI"
+        },
+        {
+          "name": "United States",
+          "type": "Location",
+          "description": "Country that declined to sign the final declaration at the 2025 AI Action Summit"
+        },
+        {
+          "name": "United Kingdom",
+          "type": "Location",
+          "description": "Country that declined to sign the final declaration at the 2025 AI Action Summit"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "United States and the United Kingdom",
+          "predicate": "declined to sign",
+          "object": "final declaration",
+          "description": "Both the United States and the United Kingdom declined to sign the final declaration.",
+          "evidence_text": "In a notable shift, both the\nUnited States and the United Kingdom declined to sign the final declaration."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p151_c1",
+        "chunk_index": 1,
+        "page_number": 151,
+        "text": "The 2023 Bletchley and 2024 Seoul Summits, however,\nbegan to diversify the composition of participants by inviting a broader range of nations, notably including\nChina.\nThe 2025 AI Action Summit in France marked a further turning point, convening over 100 countries\nalongside civil society organizations and NGOs, with an agenda to prioritize the needs of the Global South\nand environmental sustainability.\nSixty-four participants signed the resulting Statement on Inclusive and\nSustainable AI, including the African Union Commission and the European Union.\nIn a notable shift, both the\nUnited States and the United Kingdom declined to sign the final declaration.\nThe UK cited a lack of emphasis\non national security, while the U.S.\ndecision reflected a pivot toward a more deregulatory, \u201cinnovation-first\u201d\napproach.\nAs engagement at these governance forums becomes more inclusive and substantive, consensus\non the terms of cooperation becomes harder to secure."
+      },
+      "chunk_hash": "4949b8813b5eca5ae4720e9a112228ccbc53272be2cbd4ca63084272a2d47d38"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p152_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p152_c0",
+        "chunk_index": 0,
+        "page_number": 152,
+        "text": "152\nHIGHLIGHT:\n3.5 RAI POLICYMAKING | RESPONSIBLE AI | AI INDEX REPORT 2026\nFigure 3.5.2"
+      },
+      "chunk_hash": "28c5a2daaa9f2047a96f8aebcdbc4e045006d8c0a100a86b54a3fee7ec8df6c5"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p153_c0": {
+      "entities": [
+        {
+          "name": "Global Index on Responsible AI",
+          "type": "Product",
+          "description": "A benchmark dataset covering 138 countries"
+        },
+        {
+          "name": "GIRAI",
+          "type": "Product",
+          "description": "A benchmark dataset covering 138 countries"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Global Index on Responsible AI",
+          "predicate": "covers",
+          "object": "138 countries",
+          "description": "Global Index on Responsible AI covers 138 countries.",
+          "evidence_text": "GIRAI is a benchmark\ndataset covering 138 countries, built from a quality-reviewed expert survey of 1,862 questions completed\nby 138 in-country researchers between November 2023 and February 2024."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p153_c0",
+        "chunk_index": 0,
+        "page_number": 153,
+        "text": "153\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.6 Data Governance for Privacy\nResponsible AI practices do not develop evenly across countries.\n153\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.6 Data Governance for Privacy\nResponsible AI practices do not develop evenly across countries.\nThis section assesses that variation for\nprivacy and data governance, drawing on the Global Index on Responsible AI (GIRAI).\nGIRAI is a benchmark\ndataset covering 138 countries, built from a quality-reviewed expert survey of 1,862 questions completed\nby 138 in-country researchers between November 2023 and February 2024.\nIt scores countries on a 0 to\n100 scale across thematic areas, covering government frameworks, government actions, and the role of\ncivil society and advocacy organizations.\nHowever, it is important to note that low scores do not necessarily\nindicate that a country is disregarding a certain dimension.\nIn many cases, they reflect earlier stages of AI\ndeployment and diffusion or limited institutional capacity to formalize AI-specific frameworks."
+      },
+      "chunk_hash": "c270707712a8d5549a2adf9675343ad7bebd49876f0ce798ca390d71af808e0c"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p153_c1": {
+      "entities": [
+        {
+          "name": "GIRAI",
+          "type": "Product",
+          "description": "Index measuring privacy and data protection"
+        },
+        {
+          "name": "Australia",
+          "type": "Location"
+        },
+        {
+          "name": "Europe",
+          "type": "Location"
+        },
+        {
+          "name": "Africa",
+          "type": "Location"
+        },
+        {
+          "name": "Middle East",
+          "type": "Location"
+        },
+        {
+          "name": "UNCTAD",
+          "type": "Company"
+        },
+        {
+          "name": "Asia",
+          "type": "Location"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Australia and parts of Europe",
+          "predicate": "scores highest",
+          "object": "GIRAI scores",
+          "description": "Australia and parts of Europe score the highest on GIRAI.",
+          "evidence_text": "Australia and parts of Europe score the highest,\nwhile parts of Africa and the Middle East show\nan absence of dedicated data protection legisla-\ntion."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p153_c1",
+        "chunk_index": 1,
+        "page_number": 153,
+        "text": "Data Protection and Privacy\nThe privacy and data protection dimension of the GIRAI score12 examines whether countries have laws that\ngovern how personal data is collected, used, and shared in AI systems, and whether those laws are backed\nby regulators with the power to enforce them.\nCountries fall across a wide spectrum, with\nGIRAI scores ranging from near zero to above\n80 across the countries surveyed (Figure 3.6.1).\nAustralia and parts of Europe score the highest,\nwhile parts of Africa and the Middle East show\nan absence of dedicated data protection legisla-\ntion.\nA complementary map from UNCTAD con-\nfirms that most countries now have some form\nof data protection legislation in place, though a\nfew, mostly concentrated in Africa and parts of\nAsia, are still in draft stages or have no legisla-\ntion at all (Figure 3.6.2).\n12 Grounded in UDHR Article 12, ICCPR Article 17, the OECD AI Principles, UNESCO\u2019s Ethics of AI Recommendation, and UNESCO Principles on Per-\nsonal Data Protection and Privacy, GIRAI examines explicit laws, oversight, and practice, and assesses frameworks and actions that ensure processing\nis lawful, fair, purpose-limited, and proportionate."
+      },
+      "chunk_hash": "f1013e036285a9493ea9363cb99981897e9f14da2e3ecdf16006bf4c68289146"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p153_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p153_c2",
+        "chunk_index": 2,
+        "page_number": 153,
+        "text": "It also evaluates transparency, user information rights, retention limits, accuracy, confidentiality,\nsecurity, accountability, and rules for data transfers.\nThe index considers national measures\u2014data-protection statutes, automated-decision directives,\nregulators with enforcement powers, audits, security controls, and initiatives like regulatory sandboxes.\nIt also accounts for nonstate efforts by privacy\nand digital-rights groups that strengthen protocols and build capacity to mitigate AI-related privacy risks, such as large-scale tracking, profiling, and\nsensitive-data misuse."
+      },
+      "chunk_hash": "0dd0c5d57f37543fde439a89c9fff33f3781a6242b845f09c5aa8335919bbf5c"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p154_c0": {
+      "entities": [
+        {
+          "name": "Global Index on Responsible AI",
+          "type": "Product",
+          "description": "Source of the global AI data protection and privacy assessment"
+        },
+        {
+          "name": "UNCTAD",
+          "type": "Company",
+          "description": "Source of the global data protection and privacy legislation map"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p154_c0",
+        "chunk_index": 0,
+        "page_number": 154,
+        "text": "154\n3.6 DATA GOVERNANCE FOR PRIVACY | RESPONSIBLE AI | AI INDEX REPORT 2026\n0\n1\u201320\n21\u201340\n41\u201360\n61\u201380\n81\u2013100\nNo data\nGlobal AI data protection and privacy assessment\nSource: The Global Index on Responsible AI, 2024 | Chart: 2026 AI Index report\nLegislation\nDraft legislation\nNo legislation\nNo data\nGlobal data protection and privacy legislation\nSource: UNCTAD, 2025 | Chart: 2026 AI Index report\nFigure 3.6.1\nFigure 3.6.2"
+      },
+      "chunk_hash": "cb3c83487a019b196e0e33145b3a7ac165d0f71453e5c48fa95c8650c2f5e9fd"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p155_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p155_c0",
+        "chunk_index": 0,
+        "page_number": 155,
+        "text": "155\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.7 Fairness and Bias\nFairness and bias are among the hardest-to-measure dimensions of responsible AI, in part because\nwhat counts as fair depends heavily on context.\n155\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.7 Fairness and Bias\nFairness and bias are among the hardest-to-measure dimensions of responsible AI, in part because\nwhat counts as fair depends heavily on context.\nGIRAI scores countries separately on bias and unfair\ndiscrimination, gender equality, and cultural and linguistic diversity.\nBias and Unfair Discrimination\nThe bias and unfair discrimination13 dimension of the GIRAI score assesses whether countries have ex-\nplicit measures to prevent and mitigate discriminatory outcomes from AI in its design, development, and\ndeployment.\nIt is meant to address algorithmic bias arising from unrepresentative data, flawed design, or\nentrenched social inequalities that can harm marginalized groups regardless of intent.\nIt considers whether\ngovernments have put laws, oversight bodies, and enforcement mechanisms in place and whether civil soci-\nety organizations are independently working to monitor and address bias."
+      },
+      "chunk_hash": "ef6b8e540974aae4f136ff5ec6f78d80472d044ae9648fc50577b147dec05313"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p155_c1": {
+      "entities": [
+        {
+          "name": "The United States",
+          "type": "Location",
+          "description": "Scores highest on the GIRAI bias and unfair discrimination dimension"
+        },
+        {
+          "name": "Canada",
+          "type": "Location",
+          "description": "Scores highest on the GIRAI bias and unfair discrimination dimension"
+        },
+        {
+          "name": "Australia",
+          "type": "Location",
+          "description": "Falls in the middle range on the GIRAI bias and unfair discrimination dimension"
+        },
+        {
+          "name": "Europe",
+          "type": "Location",
+          "description": "Parts fall in the middle range on the GIRAI bias and unfair discrimination dimension"
+        },
+        {
+          "name": "Brazil",
+          "type": "Location",
+          "description": "Falls in the middle range on the GIRAI bias and unfair discrimination dimension"
+        },
+        {
+          "name": "Africa",
+          "type": "Location",
+          "description": "Much of the region scores below 20"
+        },
+        {
+          "name": "Middle East",
+          "type": "Location",
+          "description": "Much of the region scores below 20"
+        },
+        {
+          "name": "Central Asia",
+          "type": "Location",
+          "description": "Much of the region scores below 20"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "The United States and Canada",
+          "predicate": "score highest on",
+          "object": "GIRAI bias and unfair discrimination dimension",
+          "description": "The United States and Canada score highest on the GIRAI bias and unfair discrimination dimension.",
+          "evidence_text": "The United States and Canada\nscore highest, with Australia, parts of Europe, and Brazil falling in the middle range."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p155_c1",
+        "chunk_index": 1,
+        "page_number": 155,
+        "text": "GIRAI scores on this dimension are fairly low across the board (Figure 3.7.1).\nThe United States and Canada\nscore highest, with Australia, parts of Europe, and Brazil falling in the middle range.\nMuch of Africa, the Mid-\ndle East, and Central Asia score below 20.\n0\n1\u201320\n21\u201340\n41\u201360\n61\u201380\n81\u2013100\nNo data\nGlobal AI bias and unfair discrimination assessment\nSource: The Global Index on Responsible AI, 2024 | Chart: 2026 AI Index report\nFigure 3.7.1\n13 The bias and unfair discrimination dimension of the GIRAI score is grounded in international human rights frameworks (UDHR, ICERD, ICCPR,\nICESCR)."
+      },
+      "chunk_hash": "f65f6331aceebd617eb0d319312592824bbc9b3d09f04a5c00a5dbede7617ebb"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p156_c0": {
+      "entities": [
+        {
+          "name": "Canada",
+          "type": "Location",
+          "description": "Scores highest on the gender equality measure"
+        },
+        {
+          "name": "The Netherlands",
+          "type": "Location",
+          "description": "Scores highest on the gender equality measure"
+        },
+        {
+          "name": "Europe",
+          "type": "Location",
+          "description": "Parts fall in the 61-80 range for gender equality"
+        },
+        {
+          "name": "Japan",
+          "type": "Location",
+          "description": "Falls in the 61-80 range for gender equality"
+        },
+        {
+          "name": "The United States",
+          "type": "Location",
+          "description": "Scores from 41-60 on gender equality"
+        },
+        {
+          "name": "Brazil",
+          "type": "Location",
+          "description": "Scores from 41-60 on gender equality"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Canada and The Netherlands",
+          "predicate": "score highest on",
+          "object": "gender equality measure",
+          "description": "Canada and The Netherlands score the highest on the gender equality measure.",
+          "evidence_text": "Canada\nand The Netherlands score the highest on this measure (Figure 3.7.2)."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p156_c0",
+        "chunk_index": 0,
+        "page_number": 156,
+        "text": "156\n3.7 FAIRNESS AND BIAS | RESPONSIBLE AI | AI INDEX REPORT 2026\nGender Equality\nGIRAI\u2019s gender equality dimension considers whether countries have state and nonstate initiatives that pre-\nvent gender bias and protect equal rights for all gender identities in AI design, development, and use.\n156\n3.7 FAIRNESS AND BIAS | RESPONSIBLE AI | AI INDEX REPORT 2026\nGender Equality\nGIRAI\u2019s gender equality dimension considers whether countries have state and nonstate initiatives that pre-\nvent gender bias and protect equal rights for all gender identities in AI design, development, and use.\nCanada\nand The Netherlands score the highest on this measure (Figure 3.7.2).\nParts of Europe and Japan fall in the\n61\u201380 range, followed by countries like the United States and Brazil, which score from 41\u201360."
+      },
+      "chunk_hash": "e38cdbf797ee841902f8cde4bebfbb60b3df778e8e4f33656d7b6b5618e8b572"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p156_c1": {
+      "entities": [
+        {
+          "name": "Singapore",
+          "type": "Location",
+          "description": "Scores the highest on cultural and linguistic diversity dimension"
+        },
+        {
+          "name": "Germany",
+          "type": "Location",
+          "description": "Scores in the upper ranges (70-88)"
+        },
+        {
+          "name": "Ireland",
+          "type": "Location",
+          "description": "Scores in the upper ranges (70-88)"
+        },
+        {
+          "name": "Italy",
+          "type": "Location",
+          "description": "Scores in the upper ranges (70-88)"
+        },
+        {
+          "name": "Qatar",
+          "type": "Location",
+          "description": "Scores in the upper ranges (70-88)"
+        },
+        {
+          "name": "Estonia",
+          "type": "Location",
+          "description": "Scores in the upper ranges (70-88)"
+        },
+        {
+          "name": "Slovenia",
+          "type": "Location",
+          "description": "Scores in the upper ranges (70-88)"
+        },
+        {
+          "name": "North America",
+          "type": "Location",
+          "description": "Region where government programs and nonstate actors are active"
+        },
+        {
+          "name": "Europe",
+          "type": "Location",
+          "description": "Region where nonstate actors are doing more than the government"
+        },
+        {
+          "name": "Asia",
+          "type": "Location",
+          "description": "Region where nonstate actors are doing more than the government"
+        },
+        {
+          "name": "Middle East",
+          "type": "Location",
+          "description": "Region where nonstate actors are doing more than the government"
+        },
+        {
+          "name": "Africa",
+          "type": "Location",
+          "description": "Region where the gap is especially pronounced"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p156_c1",
+        "chunk_index": 1,
+        "page_number": 156,
+        "text": "0\n1\u201320\n21\u201340\n41\u201360\n61\u201380\n81\u2013100\nNo data\nGlobal AI gender equality assessment\nSource: The Global Index on Responsible AI, 2024 | Chart: 2026 AI Index report\nFigure 3.7.2\nCultural and Linguistic Diversity\nGIRAI\u2019s cultural and linguistic diversity dimension focuses on countries\u2019 protective measures on local lan-\nguages, dialects, indigenous knowledge systems, and cultural diversity broadly across the AI lifecycle.\nDom-\ninant-culture assumptions can bias AI, marginalize minorities, and erode minority languages.\nScores on this\ndimension are more evenly spread than the others (Figure 3.7.3).\nSingapore scores the highest, while Germa-\nny, Ireland, Italy, Qatar, Estonia, and Slovenia also score in the upper ranges (70\u201388).\nNot all regions protect cultural and linguistic diversity the same way (Figure 3.7.4).\nIn North America, gov-\nernment programs and nonstate actors, such as advocacy groups, research institutions, and digital rights\norganizations, are active, but formal legal frameworks are less developed.\nIn Europe, Asia, and the Middle\nEast, nonstate actors are also doing more than the government.\nIn Africa, the gap is especially pronounced."
+      },
+      "chunk_hash": "91773efe0ab29a9cfbe2128fea497da6c0eac2ef7626ae563139bea04cb6499c"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p146_c0": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Survey source mentioned in chunk c1"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p146_c0",
+        "chunk_index": 0,
+        "page_number": 146,
+        "text": "3.3 HOW ORGANIZATIONS AND BUSINESSES VIEW RAI | RESPONSIBLE AI | AI INDEX REPORT 2026\nRegulatory Infiuence\nThe General Data Protection Regulation remains the most cited regulatory influence on responsible\nAI practices, though its influence declined slightly from 65% in 2024 to 60% in 2025 (Figure 3.3.11). AI-\nspecific regulations, such as the EU AI Act and the U.S. AI Executive Order, increased in reported influence\nby 2 percentage points. Two new entries in the 2025 survey point to growing interest in technical and\nmanagement standards. ISO/IEC 42001, an AI management system standard, was cited by 36% of\nrespondents, and the NIST AI Risk Management Framework by 33%. The OECD AI Principles fell from 21% to\n16%. The share of organizations reporting no regulatory influence on their RAI practices dropped from 17% to\n12%.\nChapter 8 tracks these regulatory developments in detail, including the phased implementation of the EU AI\nAct and the shift in U.S. federal AI policy following the revocation of the Biden-era executive order in early\n2025."
+      },
+      "chunk_hash": "b99161644a01719ee05f6f051546000d7314611e35abf7b4d34aab17f7adf818"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p146_c1": {
+      "entities": [
+        {
+          "name": "McKinsey & Company",
+          "type": "Company",
+          "description": "Survey source for 2025"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p146_c1",
+        "chunk_index": 1,
+        "page_number": 146,
+        "text": "Percentage of organizations influenced by AI regulations in responsible AI decision-making, 2024 vs. 2025\nSource: McKinsey & Company Survey, 2025 | Chart: 2026 AI Index report\nEU General Data Protection\nRegulation (GDPR)\nEU AI Act\nISO/IEC 42001 (AI Management\nSystem Standard)\nNIST AI Risk Management\nFramework (AI RMF)\nUS Presidential\nExecutive Order on AI\nOECD AI Principles\nNone of the these/no change\nOther\n7%\n17%\n21%\n19%\n41%\n65%\n4% (-3pp)\n12% (-5pp)\n16% (-5pp)\n21% (+2pp)\n33%\n36%\n43% (+2pp)\n60% (-6pp)\n2025\n2024\n0%\n5%\n10%\n15%\n20%\n25%\n30%\n35%\n40%\n45%\n50%\n55%\n60%\n65%\n% of organizations\nFigure 3.3.1110\n10 The ISO/IEC 42001 (AI Management System Standard) and NIST AI Risk Management Framework (AI RMF) AI regulation were added in the 2025\nRAI Survey, and not included in 2024 Survey.\n146"
+      },
+      "chunk_hash": "8d7e5ca3698db614297d135e5683681ae783e8ff5eb8c0815d20a585362ba6bf"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p147_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p147_c0",
+        "chunk_index": 0,
+        "page_number": 147,
+        "text": "3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.4 RAI in Academia\nAnother signal of responsible AI\u2019s trajectory is the amount of research attention it is getting.\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.4 RAI in Academia\nAnother signal of responsible AI\u2019s trajectory is the amount of research attention it is getting.\nThis section\ntracks the number of RAI-related papers accepted at six leading AI conferences: AAAI, AIES, FAccT, ICML,\nICLR, and NeurIPS.\nThese conferences do not represent all responsible AI research, but they provide a\nconsistent basis for tracking publication trends over time.\nPapers were identified using RAI-related keywords,\nwith full methodology described in the Appendix.\nPublication Volume\nThe number of responsible AI papers accepted at these conferences has been growing consistently, and\nincreased by 19%, from a count of 1,278 to 1,521, between 2024 and 2025 (Figure 3.4.1).\nThe four subtopics\ntracked here, privacy and data governance, fairness and bias, transparency and explainability, and security\nand safety, are not exhaustive but map directly to the RAI frameworks introduced in Section 3.1."
+      },
+      "chunk_hash": "9200445f888e048b1930097c35c36607708dc0f308d9474fe31084a49dd288df"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p147_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p147_c1",
+        "chunk_index": 1,
+        "page_number": 147,
+        "text": "Security and\nsafety has become the largest and fastest growing area of RAI research, with 641 accepted papers, a 23%\nincrease from 2024 (Figure 3.4.2).\nFairness and bias accounted for 462 (+13%), transparency and explainability\nfor 405 (+14%), and privacy and data governance for 248 (+33%).\nAll four subtopics have grown since 2019,\nbut security and safety has grown the most in absolute terms.\nAt the general purpose conferences, responsible AI papers still make up a small share of total accepted work\n(Figure 3.4.3).\nAAAI (8%), NeurIPS (8%), ICML (7.7%), and ICLR (7.6%) all cluster around 8%, a proportion that\nhas remained flat since 2019, though AAAI did fall from around 13% in 2024 to 8% in 2025.\n\n329\n489\n644\n696\n992\n1,278\n1,521\n2019\n2020\n2021\n2022\n2023\n2024\n2025\nNumber of responsible AI papers accepted at select AI conferences, 2019\u201325\nSource: AI Index, 2026 | Chart: 2026 AI Index report\nNumber of RAI papers\n1,600\n1,400\n1,200\n1,000\n800\n600\n400\n200\n0\nFigure 3.4.1\n147"
+      },
+      "chunk_hash": "125e0e6463144583e18bb273ee75bc789fad3cbd2a77e517a237e3e90fad3538"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p161_c1": {
+      "entities": [
+        {
+          "name": "Google Cloud",
+          "type": "Company",
+          "description": "Supported AI4Bharat"
+        },
+        {
+          "name": "AI4Bharat",
+          "type": "Company",
+          "description": "Indic LLM Arena"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Google Cloud",
+          "predicate": "INVESTS_IN",
+          "object": "AI4Bharat"
+        }
+      ],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p161_c1",
+        "chunk_index": 1,
+        "page_number": 161,
+        "text": "161\nHIGHLIGHT:\n3.7 FAIRNESS AND BIAS | RESPONSIBLE AI | AI INDEX REPORT 2026\nHausaMovieReview\nHausa (+ code-switched English)\nSentiment/review-style benchmark from 5,000\nHausa YouTube comments reflecting common code-\nswitching\nASIA, MENA (ARABIC), CENTRAL ASIA\nBenchmark\nLanguages covered\nFocus\nIndic LLM Arena\nMany Indian languages + English-creoles\nCrowd-sourced, human-in-the-loop leaderboard\nevaluating language, culture, and safety in Indian\ncontexts (AI4Bharat; supported by Google Cloud)\nSEA-HELM\nFilipino, Indonesian, Tamil, Thai, Vietnamese\nSoutheast Asian holistic evaluation of linguistic and\ncultural competence across multiple tasks\nBATAYAN\nTagalog, Taglish\nHolistic Filipino benchmark spanning understanding,\nreasoning, and generation; explicitly covers code-\nswitching\nHELM Arabic\nArabic\nTransparent, reproducible Arabic LLM evaluation\nleaderboard built on established Arabic benchmarks\n(with Arabic.ai)\nBALSAM\nArabic\nCommunity-driven Arabic benchmark and platform\nwith blind evaluation; 78 tasks across 14 categories\n(52K examples)\nCetvel\nTurkish\nUnified Turkish LLM benchmark built from 22 datasets\ncovering 7 tasks, with a side-by-side leaderboard\nTUMLU\nAzerbaijani, Crimean Tatar, Karakalpak, Kazakh,\nKyrgyz, Tatar, Turkish, Uyghur, Uzbek\nNatively developed multilingual language-\nunderstanding benchmark for Turkic languages using\nmiddle-/high-school questions across 11 subjects\nKyrgyz LLM-Bench\nKyrgyz\nSuite for deep understanding and reasoning in Kyrgyz,\ncombining native benchmarks with translated/post-\nedited international tasks\nArmBench-LLM\nArmenian\nArmenian LLM benchmark combining university\nentrance exams with MMLU-Pro-Hy (1,000-question\ntranslated sample)\nGeoLogicQA\nGeorgian\nManually curated 100-question benchmark for logical\nand inferential reasoning, validated by native speakers\nCantoNLU\nCantonese\nSeven-task Cantonese NLU benchmark (syntax/\nsemantics, NLI, sentiment, tagging, parsing)\nTLUE\nTibetan\nLarge-scale benchmark measuring LLM proficiency in\nTibetan language understanding"
+      },
+      "chunk_hash": "9370b65946ea7a836ded67076d219096011b8d09737810bf4cc4c9b4c8d0944a"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p162_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p162_c0",
+        "chunk_index": 0,
+        "page_number": 162,
+        "text": "162\nHIGHLIGHT:\n3.7 FAIRNESS AND BIAS | RESPONSIBLE AI | AI INDEX REPORT 2026\nEUROPE\nBenchmark\nLanguages covered\nFocus\nBenCzechMark\nCzech\nComprehensive Czech-centric benchmark with 50\ntasks, multiple formats/metrics, and significance-\naware aggregation\nCUS-QA\nCzech, Slovak, Ukrainian\nOpen-ended regional QA benchmark with text and\nvisual grounding, curated by native speakers with\nEnglish translations\nCOLE\nFrench\n23-task French natural language understanding (NLU)\nbenchmark emphasizing French-relevant linguistic\nphenomena (used to benchmark 94 LLMs)\nEstonian Benchmark\nEstonian\nBenchmark built from seven datasets covering\nknowledge, grammar/vocabulary, summarization, and\ncontextual comprehension\nIberBench\nBasque, Catalan, Galician, Spanish, Portuguese,\nEnglish\nLarge, extensible benchmark integrating 101\ndatasets across 22 task categories (e.g., toxicity,\nsummarization) with community-driven updates\nIberoBench\nBasque, Catalan, Galician, European Spanish,\nEuropean Portuguese\nMulti-task benchmark (62 tasks; 179 subtasks) built on\nthe LM Evaluation Harness framework\nPolish linguistic and\ncultural competency\nPolish\n600 manually crafted questions evaluating Polish\nhistory, geography, culture/tradition, arts, grammar,\nand vocabulary\nLLMzSz\u0141\nPolish\nExam-based benchmark drawn from Polish national\nexams (~19K closed-ended questions across 154\ndomains)\nITALIC\nItalian\nCulture-aware Italian NLU benchmark with 10,000\nmultiple-choice questions spanning 12 domains\nSloBENCH\nSlovenian\nEvaluation platform with multiple leaderboards,\nincluding DIALECT-COPA (standard vs."
+      },
+      "chunk_hash": "020b2faa1b8da26fe0667964ac9f9f6c23cf0ebf512b1a28a20caaec4500df9e"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p162_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p162_c1",
+        "chunk_index": 1,
+        "page_number": 162,
+        "text": "162\nHIGHLIGHT:\n3.7 FAIRNESS AND BIAS | RESPONSIBLE AI | AI INDEX REPORT 2026\nEUROPE\nBenchmark\nLanguages covered\nFocus\nBenCzechMark\nCzech\nComprehensive Czech-centric benchmark with 50\ntasks, multiple formats/metrics, and significance-\naware aggregation\nCUS-QA\nCzech, Slovak, Ukrainian\nOpen-ended regional QA benchmark with text and\nvisual grounding, curated by native speakers with\nEnglish translations\nCOLE\nFrench\n23-task French natural language understanding (NLU)\nbenchmark emphasizing French-relevant linguistic\nphenomena (used to benchmark 94 LLMs)\nEstonian Benchmark\nEstonian\nBenchmark built from seven datasets covering\nknowledge, grammar/vocabulary, summarization, and\ncontextual comprehension\nIberBench\nBasque, Catalan, Galician, Spanish, Portuguese,\nEnglish\nLarge, extensible benchmark integrating 101\ndatasets across 22 task categories (e.g., toxicity,\nsummarization) with community-driven updates\nIberoBench\nBasque, Catalan, Galician, European Spanish,\nEuropean Portuguese\nMulti-task benchmark (62 tasks; 179 subtasks) built on\nthe LM Evaluation Harness framework\nPolish linguistic and\ncultural competency\nPolish\n600 manually crafted questions evaluating Polish\nhistory, geography, culture/tradition, arts, grammar,\nand vocabulary\nLLMzSz\u0141\nPolish\nExam-based benchmark drawn from Polish national\nexams (~19K closed-ended questions across 154\ndomains)\nITALIC\nItalian\nCulture-aware Italian NLU benchmark with 10,000\nmultiple-choice questions spanning 12 domains\nSloBENCH\nSlovenian\nEvaluation platform with multiple leaderboards,\nincluding DIALECT-COPA (standard vs."
+      },
+      "chunk_hash": "020b2faa1b8da26fe0667964ac9f9f6c23cf0ebf512b1a28a20caaec4500df9e"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p163_c0": {
+      "entities": [
+        {
+          "name": "The Openness Index",
+          "type": "Product",
+          "description": "Artificial Analysis Openness Index scores AI models on a 0 to 100 scale"
+        },
+        {
+          "name": "Artificial Analysis",
+          "type": "Company",
+          "description": "Scores AI models on a 0 to 100 scale"
+        },
+        {
+          "name": "K2 Think",
+          "type": "Product",
+          "description": "Scored the highest on the Openness Index"
+        },
+        {
+          "name": "Olmo 3 32B Think",
+          "type": "Product",
+          "description": "Scored the highest on the Openness Index"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Artificial Analysis",
+          "predicate": "DEVELOPS",
+          "object": "The Openness Index"
+        }
+      ],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p163_c0",
+        "chunk_index": 0,
+        "page_number": 163,
+        "text": "163\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.8 Transparency\nTransparency measures how much developers disclose about how their models are built, trained, and\ndeployed.\n163\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.8 Transparency\nTransparency measures how much developers disclose about how their models are built, trained, and\ndeployed.\nTwo independent indices track this from different angles.\nThe Openness Index\nThe Artificial Analysis Openness Index scores AI models on a 0 to 100 scale based on how freely weights\ncan be accessed and licensed, as well as the level of transparency around training methodology and pre-\nand post-training data.\nScores are low across leading models, with most falling between 2 and 16 out of 100\n(Figure 3.8.1).\nK2 Think and Olmo 3 32B Think scored the highest, and they are also the only two models\nthat scored any points for pre-training data transparency.\nEvery other model in the index scores zero in that\ncategory.\nModel Availability and methodology disclosure account for the bulk of points across all models.\nAs\nChapter 1\u2019s discussion of access and deployment noted, over 90% of notable industry models were released\nwithout training code in 2025."
+      },
+      "chunk_hash": "e7b0ee9981064c90b09e6e05d9e26f8a90742fac630642c2874b42fabab20515"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p163_c1": {
+      "entities": [
+        {
+          "name": "Claude 4.5 Haiku",
+          "type": "Product"
+        },
+        {
+          "name": "K-EXAONE",
+          "type": "Product"
+        },
+        {
+          "name": "Llama 4 Maverick",
+          "type": "Product"
+        },
+        {
+          "name": "Kimi K2.5",
+          "type": "Product"
+        },
+        {
+          "name": "Mistral Large 3",
+          "type": "Product"
+        },
+        {
+          "name": "Qwen3.5 397B A17B",
+          "type": "Product"
+        },
+        {
+          "name": "gpt-oss-120B (high)",
+          "type": "Product"
+        },
+        {
+          "name": "gpt-oss-20B (high)",
+          "type": "Product"
+        },
+        {
+          "name": "GLM-5",
+          "type": "Product"
+        },
+        {
+          "name": "NVIDIA Nemotron 9B V2",
+          "type": "Product"
+        },
+        {
+          "name": "NVIDIA Nemotron 3 Nano",
+          "type": "Product"
+        },
+        {
+          "name": "NVIDIA Nemotron 3 Super",
+          "type": "Product"
+        },
+        {
+          "name": "K2 Think",
+          "type": "Product"
+        },
+        {
+          "name": "Olmo 3 32B Think",
+          "type": "Product"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "NVIDIA",
+          "predicate": "DEVELOPS",
+          "object": "NVIDIA Nemotron 9B V2"
+        },
+        {
+          "subject": "NVIDIA",
+          "predicate": "DEVELOPS",
+          "object": "NVIDIA Nemotron 3 Nano"
+        },
+        {
+          "subject": "NVIDIA",
+          "predicate": "DEVELOPS",
+          "object": "NVIDIA Nemotron 3 Super"
+        }
+      ],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p163_c1",
+        "chunk_index": 1,
+        "page_number": 163,
+        "text": "The Openness Index results suggest that pattern extends beyond code to\ntraining data as well.\n2\n4\n4\n4\n6\n6\n6\n6\n6\n6\n6\n6\n6\n6\n2\n3\n4\n6\n6\n6\n6\n3\n3\n3\n2\n2\n2\n2\n2\n5\n5\n6\n7\n7\n7\n7\n9\n13\n15\n15\n16\n16\nClaude 4.5 Haiku\nK-EXAONE\nLlama 4 Maverick\nKimi K2.5\nMistral Large 3\nQwen3.5 397B A17B\ngpt-oss-120B (high)\ngpt-oss-20B (high)\nGLM-5\nNVIDIA Nemotron 9B V2\nNVIDIA Nemotron 3 Nano\nNVIDIA Nemotron 3 Super\nK2 Think\nOlmo 3 32B Think\n0\n2\n4\n6\n8\n10\n12\n14\n16\n18\nModel availability\nTransparency: methodology\nTransparency: post-training data\nTransparency: pre-training data\nScore\nOpenness index by components\nSource: Artificial Analysis, 2026 | Chart: 2026 AI Index report\nFigure 3.8.1\nFoundation Model Transparency Index\nThe Foundation Model Transparency Index (FMTI) takes a different approach, scoring developers rather than\nindividual models.\nNow in its third year, it evaluates disclosure across three stages of the model lifecycle.\nUpstream covers what goes into building a model, including training data, labor, and compute.\nModel covers"
+      },
+      "chunk_hash": "bceb03126133a42945644531ba5af3f4ef65b34a440081d0501e2676e4adfe1a"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p164_c0": {
+      "entities": [
+        {
+          "name": "IBM",
+          "type": "Company"
+        },
+        {
+          "name": "Writer",
+          "type": "Company"
+        },
+        {
+          "name": "xAI",
+          "type": "Company"
+        },
+        {
+          "name": "Midjourney",
+          "type": "Company"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "average transparency",
+          "predicate": "declined from",
+          "object": "58 in 2024 to 40",
+          "description": "Average transparency declined from 58 in 2024 to 40 in the 2025 edition.",
+          "evidence_text": "In the 2025 edition, average transparency declined from 58 in 2024 to 40 (Figure 3.8.2)."
+        },
+        {
+          "subject": "IBM",
+          "predicate": "leads at",
+          "object": "95",
+          "description": "IBM leads at 95.",
+          "evidence_text": "IBM leads at 95 and"
+        },
+        {
+          "subject": "Writer",
+          "predicate": "follows at",
+          "object": "72",
+          "description": "Writer follows at 72.",
+          "evidence_text": "Writer follows at 72."
+        },
+        {
+          "subject": "xAI",
+          "predicate": "score",
+          "object": "14",
+          "description": "xAI scores just 14.",
+          "evidence_text": "Others, such as xAI and Midjourney score just 14, whereas open model developers,"
+        },
+        {
+          "subject": "Midjourney",
+          "predicate": "score",
+          "object": "14",
+          "description": "Midjourney scores just 14.",
+          "evidence_text": "Others, such as xAI and Midjourney score just 14, whereas open model developers,"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p164_c0",
+        "chunk_index": 0,
+        "page_number": 164,
+        "text": "164\n3.8 TRANSPARENCY | RESPONSIBLE AI | AI INDEX REPORT 2026\nwhat is disclosed about the system itself, and Downstream covers what happens after release, including\nmonitoring and impact reporting.\n164\n3.8 TRANSPARENCY | RESPONSIBLE AI | AI INDEX REPORT 2026\nwhat is disclosed about the system itself, and Downstream covers what happens after release, including\nmonitoring and impact reporting.\nIn the 2025 edition, average transparency declined from 58 in 2024 to 40 (Figure 3.8.2).\nIBM leads at 95 and\nWriter follows at 72.\nOthers, such as xAI and Midjourney score just 14, whereas open model developers,\nB2B enterprise providers, organizations publishing transparency reports, and EU AI Act signatories tend to\nperform better.\nAs with the Openness Index, the weakest area is Upstream, particularly around training data\nand the resources used to build models (Figure 3.8.3)."
+      },
+      "chunk_hash": "85ac1a38ffa549205d2769ccf14d903cb8e70c52ab49a4b3a51bbe68284741cc"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p164_c1": {
+      "entities": [
+        {
+          "name": "Grok 3",
+          "type": "Product"
+        },
+        {
+          "name": "Midjourney V7",
+          "type": "Product"
+        },
+        {
+          "name": "Medium 3",
+          "type": "Product"
+        },
+        {
+          "name": "Qwen 3",
+          "type": "Product"
+        },
+        {
+          "name": "Llama 4",
+          "type": "Product"
+        },
+        {
+          "name": "DeepSeek-R1",
+          "type": "Product"
+        },
+        {
+          "name": "o3",
+          "type": "Product"
+        },
+        {
+          "name": "Nova Premier",
+          "type": "Product"
+        },
+        {
+          "name": "Gemini 2.5",
+          "type": "Product"
+        },
+        {
+          "name": "Claude 4",
+          "type": "Product"
+        },
+        {
+          "name": "Jamba 1.6",
+          "type": "Product"
+        },
+        {
+          "name": "Palmyra X5",
+          "type": "Product"
+        },
+        {
+          "name": "Granite 3.3",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p164_c1",
+        "chunk_index": 1,
+        "page_number": 164,
+        "text": "0\n10\n20\n30\n40\n50\n60\n70\n80\n90\n100\nGrok 3\nMidjourney V7\nMedium 3\nQwen 3\nLlama 4\nDeepSeek-R1\no3\nNova Premier\nGemini 2.5\nClaude 4\nJamba 1.6\nPalmyra X5\nGranite 3.3\nUpstream\nModel\nDownstream\nScore\n14\n14\n18\n26\n31\n32\n35\n39\n41\n46\n66\n72\n95\nFoundation Model Transparency Index Scores by Domain, 2025\nSource: 2025 Foundation Model Transparency Index\n92%\n17%\n17%\n25%\n17%\n33%\n100%\n33%\n0%\n0%\n8%\n58%\n0%\n0%\n20%\n0%\n0%\n20%\n0%\n100%\n20%\n0%\n0%\n0%\n40%\n0%\n22%\n11%\n11%\n0%\n44%\n11%\n100%\n22%\n0%\n0%\n0%\n100%\n11%\n75%\n75%\n0%\n25%\n75%\n0%\n100%\n75%\n0%\n0%\n0%\n75%\n0%\n50%\n50%\n50%\n50%\n50%\n50%\n100%\n50%\n0%\n25%\n0%\n50%\n0%\n75%\n50%\n50%\n25%\n50%\n25%\n75%\n50%\n0%\n25%\n25%\n50%\n25%\n60%\n0%\n40%\n60%\n20%\n20%\n100%\n20%\n0%\n0%\n60%\n40%\n0%\n60%\n0%\n60%\n80%\n20%\n40%\n80%\n0%\n0%\n20%\n80%\n40%\n0%\n88%\n63%\n75%\n75%\n63%\n88%\n100%\n50%\n63%\n38%\n63%\n88%\n50%\n20%\n0%\n20%\n60%\n0%\n0%\n80%\n0%\n20%\n0%\n20%\n100%\n0%\n71%\n0%\n0%\n29%\n0%\n29%\n86%\n14%\n29%\n14%\n14%\n86%\n0%\n71%\n0%\n57%\n57%\n0%\n43%\n100%\n29%\n0%\n43%\n71%\n86%\n0%\n100%\n50%\n75%\n100%\n75%\n75%\n100%\n75%\n25%\n0%\n75%\n50%\n75%\n80%\n60%\n80%\n100%\n60%\n80%\n80%\n40%\n60%\n60%\n60%\n80%\n60%\n100%\n40%\n100%\n100%\n0%\n100%\n100%\n80%\n40%\n80%\n100%\n100%\n40%\nJamba 1.6\nQwen 3\nNova\nPremier\nClaude 4\nDeepSeek-R1 Gemini 2.5\nGranite 3.3\nLlama 4\nMidjourney\nV7\nMedium 3\no3\nPalmyra X5\nGrok 3\nDownstream Mitigations\nAcceptable Use Policy\nModel Behavior Policy\nPost-deployment Monitoring\nImpact\nUsage Data\nRelease\nModel Mitigations\nRisks\nCapabilities\nModel Access\nModel Information\nCompute\nData Properties\nData Acquisition\nMajor Dimensions of Transparency\n64%\n29%\n42%\n52%\n33%\n40%\n93%\n37%\n16%\n20%\n38%\n69%\n17%\nAverage\n31%\n15%\n26%\n38%\n40%\n40%\n32%\n37%\n69%\n25%\n29%\n43%\n67%\n69%\n75%\nAverage\nFoundation Model Transparency Index Scores by Major Dimensions of Transparency, 2025\nSource: 2025 Foundation Model Transparency Index\nFigure 3.8.2\nFigure 3.8.317\n17 Data, labor, compute, and methods were upstream indicators; model basics, access, capabilities, risks, and mitigations were model-level indica-\ntors; and distribution, usage policy, feedback, and impact were downstream indicators."
+      },
+      "chunk_hash": "c8df5d803db0f64656f53d02f5c105a9634b90521780345818ad07763a513936"
+    },
+    "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p165_c0": {
+      "entities": [
+        {
+          "name": "UK",
+          "type": "Location"
+        },
+        {
+          "name": "AI Security Institute",
+          "type": "Company"
+        },
+        {
+          "name": "U.S.",
+          "type": "Location"
+        },
+        {
+          "name": "USAISI at NIST",
+          "type": "Company"
+        },
+        {
+          "name": "Japan",
+          "type": "Location"
+        },
+        {
+          "name": "JAISI",
+          "type": "Company"
+        },
+        {
+          "name": "Singapore",
+          "type": "Location"
+        },
+        {
+          "name": "Digital Trust Centre",
+          "type": "Company"
+        },
+        {
+          "name": "Israel",
+          "type": "Location"
+        },
+        {
+          "name": "AI Security Research Unit",
+          "type": "Company"
+        },
+        {
+          "name": "India",
+          "type": "Location"
+        },
+        {
+          "name": "France",
+          "type": "Location"
+        },
+        {
+          "name": "Current AI",
+          "type": "Company"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Safety",
+          "predicate": "is the responsible AI dimension where institutional infrastructure has grown the fastest",
+          "object": "institutional infrastructure",
+          "description": "Safety is the responsible AI dimension where institutional infrastructure has grown the fastest.",
+          "evidence_text": "Safety is the responsible AI dimension where institutional infrastructure has grown the fastest."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "AI Security Institute",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "UK"
+        },
+        {
+          "subject": "USAISI at NIST",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "U.S."
+        },
+        {
+          "subject": "JAISI",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Japan"
+        },
+        {
+          "subject": "Digital Trust Centre",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Singapore"
+        },
+        {
+          "subject": "AI Security Research Unit",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Israel"
+        }
+      ],
+      "metadata": {
+        "document_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c",
+        "chunk_id": "1a74c3d9eb4b76002132aadef827b61b4d3fd678cdf07145f66021139d6c367c_p165_c0",
+        "chunk_index": 0,
+        "page_number": 165,
+        "text": "165\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.9 Security and Safety\nSafety is the responsible AI dimension where institutional infrastructure has grown the fastest.\n165\n3 RESPONSIBLE AI | AI INDEX REPORT 2026\n3.9 Security and Safety\nSafety is the responsible AI dimension where institutional infrastructure has grown the fastest.\nNew\nevaluation frameworks, government-backed AI safety institutes, and standardized benchmarks have all\nexpanded in the past year.\nThis section traces that growth and the resulting data on how well current models\nhandle safety in practice.\nGlobal AI Safety Institutes\nAI safety institutes (AISIs) are state-backed specialist organisations created to help governments understand\nand manage risks from advanced AI, especially frontier/foundation models.\nThey conduct technical evalua-\ntions and safety research that governments can use to shape policy.\nFully operational institutes now exist in the UK (AI Security Institute), the U.S.\n(USAISI at NIST), Japan (JAISI),\nSingapore (Digital Trust Centre), and Israel (AI Security Research Unit) (Figure 3.9.1).\nIndia and France have\nalso launched AISIs, with India\u2019s AI Safety Institute and France\u2019s Current AI."
+      },
+      "chunk_hash": "946b049130d78002e446d8df4627685f55669b62aa5881ac90d2ffb638dd22b8"
     }
   },
   "skipped_chunks": [

@@ -5,7 +5,7 @@ import logging
 import threading
 from google import genai
 from google.genai import errors, types
-
+import random
 logger = logging.getLogger(__name__)
 
 
@@ -59,11 +59,9 @@ def create_gemini_client():
         raise ValueError("GEMINI_API_KEY is not set")
 
     return genai.Client(api_key=api_key)
-
-
 def generate_content_with_retry(client, prompt: str, config=None, model=None):
     model = model or DEFAULT_MODEL
-    max_attempts = 5
+    max_attempts = 4
 
     for attempt in range(max_attempts):
         try:
@@ -81,16 +79,9 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
             if status_code not in (429, 500, 502, 503, 504):
                 raise
 
-            if attempt == max_attempts - 1:
-                logger.exception("Gemini generation failed after retries")
-                raise
-
-            delay = 2 ** (attempt + 1)
-
             if status_code == 429:
                 error_message = str(exc)
 
-                # Daily quota exhaustion cannot be fixed by short retries.
                 if "PerDay" in error_message or "per day" in error_message.lower():
                     logger.error("Gemini daily quota exhausted.")
                     raise GeminiDailyQuotaExceeded(error_message) from exc
@@ -100,18 +91,26 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
                     error_message
                 )
 
-                if retry_match:
-                    delay = float(retry_match.group(1))
-                else:
-                    delay = 60
+                delay = float(retry_match.group(1)) if retry_match else 60
+
+            else:
+                # Longer recovery window for temporary server overload.
+                base_delay = min(10 * (2 ** attempt), 60)
+                delay = base_delay + random.uniform(0, base_delay * 0.25)
+
+            if attempt == max_attempts - 1:
+                logger.exception(
+                    "Gemini generation failed after %s attempts",
+                    max_attempts
+                )
+                raise
 
             logger.warning(
-                "Gemini returned HTTP %s. Retrying in %s seconds (attempt %s/%s).",
+                "Gemini HTTP %s. Retrying in %.1f seconds "
+                "(attempt %s/%s).",
                 status_code, delay, attempt + 1, max_attempts
             )
             time.sleep(delay)
-
-
 def generate_text(client, prompt: str, config=None, model=None) -> str:
     response = generate_content_with_retry(client, prompt, config, model)
 
