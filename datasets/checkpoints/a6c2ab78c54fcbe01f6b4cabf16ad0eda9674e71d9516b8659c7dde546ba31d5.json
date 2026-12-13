@@ -1,0 +1,581 @@
+{
+  "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+  "completed_chunks": {
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p5_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p5_c2",
+        "chunk_index": 2,
+        "page_number": 5,
+        "text": "Regionalization and market access\nGeopolitical tensions, tariffs, non-tariff barriers, industrial policies, and supply chain risks\nare encouraging manufacturers to diversify production and establish capacity closer\nto their main markets. This does not necessarily increase global robot demand, but it\nchanges where investment takes place. For robot suppliers, regionalization increases\nthe importance of local production, engineering, system integration, and service and\nsupport infrastructure. Where protectionist policies are in place, market access will\nincreasingly depend on local supply chains, local presence, and compliance with national\nrequirements.\nStandardized and modular cells, preconfigured application packages, simpler\nprogramming, and faster commissioning can reduce integration costs and project\nrisks."
+      },
+      "chunk_hash": "fbe7a73e40195de4b786db52f496705ee21fba30cfa807a5db6c60f234754195"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p5_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p5_c3",
+        "chunk_index": 3,
+        "page_number": 5,
+        "text": "Trends in robot technology\nArtificial intelligence is becoming a fundamental enabling technology across\nrobotics. Improvements in computing power, data availability, and AI models are\nexpanding both the range and the sophistication of its applications.\nThe degree of maturity differs considerably by application. Machine vision for\ndetection and robot guidance is already established and industry-grade. Predictive\nmaintenance, process optimization and AI-based inspection are also increasingly used"
+      },
+      "chunk_hash": "c18112ae65c968d8e3cad7fa1d611ffddc781da4e38ab93fcc7c32c5a748c27d"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p6_c0": {
+      "entities": [
+        {
+          "name": "World Robotics 2026 Industrial Robots",
+          "type": "Product",
+          "description": "Source publication"
+        },
+        {
+          "name": "World Robotics 2026",
+          "type": "Product",
+          "description": "Source"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "World Robotics 2026 Industrial Robots",
+          "predicate": "mentions",
+          "object": "17",
+          "description": "World Robotics 2026 Industrial Robots mentions the page number 17.",
+          "evidence_text": "Executive Summary World Robotics 2026 Industrial Robots\n17"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p6_c0",
+        "chunk_index": 0,
+        "page_number": 6,
+        "text": "Executive Summary World Robotics 2026 Industrial Robots\n17\n\nin industry. General-purpose Physical AI systems and learning from simulation and\nexperience, are not yet industry-grade.\nMost humanoids remain prototypes or pilot-stage technologies rather than industrial-\ngrade products. At the current stage of technology, industrial robots are economically\nsuperior for industrial production tasks. Humanoids may eventually complement these\nsystems in selected applications, but widespread industrial deployment will depend on\nsubstantial improvements in reliability, safety, operating time, and economic viability.\n\n160\n199\n280\n284\n254\n273\n384\n404\n381\n401\n457\n50\n56\n67\n76\n74\n66\n82\n85\n92\n85\n73\n38\n41\n46\n55\n47\n39\n52\n56\n55\n50\n57\n2015\n2016\n2017\n2018\n2019\n2020\n2021\n2022\n2023\n2024\n2025\nAnnual installations of industrial robots\n('000 of units)\nAsia\nEurope\nAmericas\nSource: World Robotics 2026, Figure 2.2"
+      },
+      "chunk_hash": "b78b9331432f6155b417f65193d83bd4b5b826ca0e2ec599de2706e08fd51825"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p1_c0": {
+      "entities": [
+        {
+          "name": "World Robotics 2026",
+          "type": "Product",
+          "description": "Industrial Robots Statistics, Market Analysis, Forecasts and Case Studies"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p1_c0",
+        "chunk_index": 0,
+        "page_number": 1,
+        "text": "World\nRobotics\n2 0 2 6\nI n d u s t r i a l R o b o t s\nStatistics, Market Analysis, Forecasts and Case Studies"
+      },
+      "chunk_hash": "bfe14f6388c7228abdcafe471d6ddf1239cf8f81026ee9b1e7f7ec7b0e2cca12"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p2_c0": {
+      "entities": [
+        {
+          "name": "World Robotics 2026 \u2013 Industrial Robots",
+          "type": "Product",
+          "description": "Industrial Robots publication"
+        },
+        {
+          "name": "VDMA Services GmbH",
+          "type": "Company",
+          "description": "Producer of World Robotics 2026 \u2013 Industrial Robots"
+        },
+        {
+          "name": "Frankfurt",
+          "type": "Location",
+          "description": "City in Germany where VDMA Services GmbH is located"
+        },
+        {
+          "name": "Germany",
+          "type": "Location",
+          "description": "Country where VDMA Services GmbH is located"
+        },
+        {
+          "name": "North America",
+          "type": "Location",
+          "description": "Region with national robotics association A3"
+        },
+        {
+          "name": "A3",
+          "type": "Company",
+          "description": "National robotics association of North America"
+        },
+        {
+          "name": "Spain",
+          "type": "Location",
+          "description": "Country with national robotics association AER"
+        },
+        {
+          "name": "AER",
+          "type": "Company",
+          "description": "National robotics association of Spain"
+        },
+        {
+          "name": "United Kingdom",
+          "type": "Location",
+          "description": "Country with national robotics association BARA"
+        },
+        {
+          "name": "BARA",
+          "type": "Company",
+          "description": "National robotics association of United Kingdom"
+        },
+        {
+          "name": "People\u2019s Republic of China",
+          "type": "Location",
+          "description": "Country with national robotics association CRIA"
+        },
+        {
+          "name": "CRIA",
+          "type": "Company",
+          "description": "National robotics association of People\u2019s Republic of China"
+        },
+        {
+          "name": "Denmark",
+          "type": "Location",
+          "description": "Country with national robotics association DIRA"
+        },
+        {
+          "name": "DIRA",
+          "type": "Company",
+          "description": "National robotics association of Denmark"
+        },
+        {
+          "name": "Japan",
+          "type": "Location",
+          "description": "Country with national robotics association JARA"
+        },
+        {
+          "name": "JARA",
+          "type": "Company",
+          "description": "National robotics association of Japan"
+        },
+        {
+          "name": "Republic of Korea",
+          "type": "Location",
+          "description": "Country with national robotics association KAR"
+        },
+        {
+          "name": "KAR",
+          "type": "Company",
+          "description": "National robotics association of Republic of Korea"
+        },
+        {
+          "name": "Italy",
+          "type": "Location",
+          "description": "Country with national robotics association SIRI"
+        },
+        {
+          "name": "SIRI",
+          "type": "Company",
+          "description": "National robotics association of Italy"
+        },
+        {
+          "name": "Sweden",
+          "type": "Location",
+          "description": "Country with national robotics association SWIRA"
+        },
+        {
+          "name": "SWIRA",
+          "type": "Company",
+          "description": "National robotics association of Sweden"
+        },
+        {
+          "name": "Chinese Taipei",
+          "type": "Location",
+          "description": "Region with national robotics association TAIROA"
+        },
+        {
+          "name": "TAIROA",
+          "type": "Company",
+          "description": "National robotics association of Chinese Taipei"
+        },
+        {
+          "name": "Estun Robotics Europe AG",
+          "type": "Company",
+          "description": "Sponsor of the cover and the editorial"
+        },
+        {
+          "name": "Nina Kutzbach",
+          "type": "Person",
+          "description": "Assists in statistics evaluation, text and charts processing at IFR"
+        },
+        {
+          "name": "IFR",
+          "type": "Company",
+          "description": "Organization associated with Nina Kutzbach and Dr. Christopher M\u00fcller"
+        },
+        {
+          "name": "Dr. Christopher M\u00fcller",
+          "type": "Person",
+          "description": "Director of IFR Statistical Department"
+        },
+        {
+          "name": "IFR Statistical Department",
+          "type": "Company",
+          "description": "Department directed by Dr. Christopher M\u00fcller"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "VDMA Services GmbH",
+          "predicate": "produced",
+          "object": "World Robotics 2026 \u2013 Industrial Robots",
+          "description": "World Robotics 2026 \u2013 Industrial Robots is produced by VDMA Services GmbH, located at Lyoner Str. 18, 60528 Frankfurt, Germany.",
+          "evidence_text": "Produced by VDMA Services GmbH, Lyoner Str. 18, 60528 Frankfurt,\nGermany."
+        },
+        {
+          "subject": "Estun Robotics Europe AG",
+          "predicate": "sponsored",
+          "object": "cover and the editorial",
+          "description": "The cover and the editorial are sponsored by Estun Robotics Europe AG.",
+          "evidence_text": "The cover and the editorial are sponsored by Estun Robotics Europe\nAG."
+        },
+        {
+          "subject": "Dr. Christopher M\u00fcller",
+          "predicate": "position",
+          "object": "Director",
+          "description": "Dr. Christopher M\u00fcller is the Director of the IFR Statistical Department.",
+          "evidence_text": "Dr. Christopher M\u00fcller\nDirector\nIFR Statistical Department"
+        },
+        {
+          "subject": "Dr. Christopher M\u00fcller",
+          "predicate": "phone number",
+          "object": "+49 69 66 03-11 91",
+          "description": "The telephone number for Dr. Christopher M\u00fcller is +49 69 66 03-11 91.",
+          "evidence_text": "Tel:\n+49 69 66 03-11 91"
+        },
+        {
+          "subject": "Dr. Christopher M\u00fcller",
+          "predicate": "email",
+          "object": "statistics@ifr.org",
+          "description": "The email address provided is statistics@ifr.org.",
+          "evidence_text": "E-Mail:\nstatistics@ifr.org"
+        },
+        {
+          "subject": "Dr. Christopher M\u00fcller",
+          "predicate": "internet",
+          "object": "http://www.worldrobotics.org",
+          "description": "The internet address provided is http://www.worldrobotics.org.",
+          "evidence_text": "Internet:\nhttp://www.worldrobotics.org"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "VDMA Services GmbH",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Frankfurt"
+        },
+        {
+          "subject": "VDMA Services GmbH",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Germany"
+        },
+        {
+          "subject": "VDMA Services GmbH",
+          "predicate": "DEVELOPS",
+          "object": "World Robotics 2026 \u2013 Industrial Robots"
+        },
+        {
+          "subject": "Estun Robotics Europe AG",
+          "predicate": "PARTNERS_WITH",
+          "object": "World Robotics 2026 \u2013 Industrial Robots"
+        },
+        {
+          "subject": "Nina Kutzbach",
+          "predicate": "WORKS_FOR",
+          "object": "IFR"
+        },
+        {
+          "subject": "Dr. Christopher M\u00fcller",
+          "predicate": "WORKS_FOR",
+          "object": "IFR Statistical Department"
+        }
+      ],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p2_c0",
+        "chunk_index": 0,
+        "page_number": 2,
+        "text": "World Robotics 2026 \u2013 Industrial Robots\nProduced by VDMA Services GmbH, Lyoner Str. 18, 60528 Frankfurt,\nGermany.\nThe robot statistics are based on consolidated world data reported by\nrobot suppliers as well as on the statistics and support of the national\nrobotics associations of North America (A3), Spain (AER), United\nKingdom (BARA), People\u2019s Republic of China (CRIA), Denmark (DIRA),\nJapan (JARA), Republic of Korea (KAR), Italy (SIRI), Sweden (SWIRA),\nand Chinese Taipei (TAIROA).\nThe cover and the editorial are sponsored by Estun Robotics Europe\nAG.\nAssisting in statistics evaluation, text and charts processing: Nina\nKutzbach, IFR\nWe express our most sincere gratitude to all partners!\nDr. Christopher M\u00fcller\nDirector\nIFR Statistical Department\nTel:\n+49 69 66 03-11 91\nE-Mail:\nstatistics@ifr.org\nInternet:\nhttp://www.worldrobotics.org"
+      },
+      "chunk_hash": "dc0e75716bd0b5fe7bd386a7543dca7aa9953842ad53550ad6576b5369f65e98"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p3_c0": {
+      "entities": [
+        {
+          "name": "VDMA Services GmbH",
+          "type": "Company",
+          "description": "Publisher of World Robotics 2026 \u2013 Industrial Robots"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p3_c0",
+        "chunk_index": 0,
+        "page_number": 3,
+        "text": "Copyright \u00a92026 VDMA Services GmbH\nAll rights reserved.\nSuggested citation: M\u00fcller, Christopher: World Robotics 2026 \u2013 Industrial Robots, IFR Statistical\nDepartment, VDMA Services GmbH, Frankfurt am Main, Germany, 2026.\nShort citation: World Robotics 2026 \u2013 Industrial Robots\nNo part of this publication may, for sales purposes, be reproduced, stored in a retrieval system or transmitted\nin any form or by any means, electronic, electrostatic, magnetic tape, mechanical, photocopying or\notherwise, without prior permission in writing from VDMA Services GmbH (contact via IFR Statistical\nDepartment).\nISBN 978-3-8163-0778-5"
+      },
+      "chunk_hash": "318a9e88fd15d6e07d85f270eba5a4770c611aa099fc6e8c7e4cb01d6c0b26a7"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p4_c0": {
+      "entities": [
+        {
+          "name": "Worldwide annual installations of industrial robots",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Worldwide annual installations of industrial robots",
+          "predicate": "had installations in 2025",
+          "object": "603,307 units (+11%)",
+          "description": "Worldwide annual installations of industrial robots in 2025 were 603,307 units (+11%).",
+          "evidence_text": "2025: 603,307 units (+11%)"
+        },
+        {
+          "subject": "Worldwide annual installations of industrial robots",
+          "predicate": "had installations in 2026",
+          "object": "655,000 units (+9%)",
+          "description": "Worldwide annual installations of industrial robots in 2026 are projected/stated at 655,000 units (+9%).",
+          "evidence_text": "2026: 655,000 units (+9%)"
+        },
+        {
+          "subject": "Worldwide annual installations of industrial robots",
+          "predicate": "had installations in 2029",
+          "object": "806,000 units (+7% CAGR from 2026 to 2029)",
+          "description": "Worldwide annual installations of industrial robots in 2029 are projected/stated at 806,000 units (+7% CAGR from 2026 to 2029).",
+          "evidence_text": "2029: 806,000 units (+7% CAGR from 2026 to 2029)"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p4_c0",
+        "chunk_index": 0,
+        "page_number": 4,
+        "text": "Executive Summary World Robotics 2026 Industrial Robots\n15\n\nExecutive Summary World Robotics 2026 Industrial Robots\nWorldwide annual installations of industrial robots:\n\u2022\n2025: 603,307 units (+11%)\n\u2022\n2026: 655,000 units (+9%)\n\u2022\n2029: 806,000 units (+7% CAGR from 2026 to 2029)"
+      },
+      "chunk_hash": "f52c3b461f5a15eecc24b7590acd786f541cf564b9875e35df2fd7089ae1375d"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p4_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Global robot demand",
+          "predicate": "installed_units",
+          "object": "603,307 robots",
+          "description": "603,307 robots were installed in 2025.",
+          "evidence_text": "603,307 robots installed in 2025."
+        },
+        {
+          "subject": "Industrial robot installations",
+          "predicate": "previous_record_level",
+          "object": "552,946 units",
+          "description": "The previous record level of 552,946 units achieved in 2022 was exceeded by 9%.",
+          "evidence_text": "The previous record level of 552,946 units achieved in 2022 was\nexceeded by 9%."
+        },
+        {
+          "subject": "Unit installations",
+          "predicate": "year_over_year_growth_2025",
+          "object": "11%",
+          "description": "Strong demand yielded an 11% year-over-year growth of unit installations in 2025.",
+          "evidence_text": "Strong demand from the electronics industry, the automotive\nindustry, and from most parts of the general industry yielded an 11% year-over-year\ngrowth of unit installations in 2025."
+        },
+        {
+          "subject": "Installations",
+          "predicate": "forecast_2026",
+          "object": "655,000 units",
+          "description": "Installations are forecast to rise by 9% to 655,000 units in 2026.",
+          "evidence_text": "Installations are forecast to rise by 9% to 655,000 units in 2026"
+        },
+        {
+          "subject": "Installations",
+          "predicate": "forecast_2029",
+          "object": "806,000 units",
+          "description": "Installations are forecast to reach 806,000 units in 2029.",
+          "evidence_text": "and to reach 806,000\nunits in 2029, corresponding to average annual growth of 7% from 2026 to 2029."
+        },
+        {
+          "subject": "Global operational stock of industrial robots",
+          "predicate": "growth_2025",
+          "object": "5,079,078 units",
+          "description": "The global operational stock of industrial robots grew by 9% to 5,079,078 units in 2025.",
+          "evidence_text": "The global operational stock of industrial robots grew by 9% to 5,079,078 units in\n2025."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p4_c1",
+        "chunk_index": 1,
+        "page_number": 4,
+        "text": "Robot installations 2025: from plateau to new record\n603,307 robots installed in 2025.\nRobot installations 2025: from plateau to new record\n603,307 robots installed in 2025.\nAnnual robot installations leap beyond the\n600,000-unit mark.\nAfter four years of around 550,000 new industrial robot installations, global robot demand\naccelerated in 2025.\nThe previous record level of 552,946 units achieved in 2022 was\nexceeded by 9%.\nStrong demand from the electronics industry, the automotive\nindustry, and from most parts of the general industry yielded an 11% year-over-year\ngrowth of unit installations in 2025.\nDespite substantial regional differences, the global outlook remains positive.\nInstallations are forecast to rise by 9% to 655,000 units in 2026 and to reach 806,000\nunits in 2029, corresponding to average annual growth of 7% from 2026 to 2029.\nThere\nis no indication that the overall long-term growth trend will come to an end any\ntime soon.\nThe global operational stock of industrial robots grew by 9% to 5,079,078 units in\n2025.\nIt is expected to grow by 7% on average each year from 2026 to 2029."
+      },
+      "chunk_hash": "2acaa09845df7743fcbe9586de418c5967f2146c76f34fcfb55bb2fb804a51c4"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p4_c2": {
+      "entities": [
+        {
+          "name": "China",
+          "type": "Location",
+          "description": "Largest market for industrial robots"
+        },
+        {
+          "name": "Europe",
+          "type": "Location",
+          "description": "Second largest market for industrial robots"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Operational stock of industrial robots",
+          "predicate": "exceed_million_units_2028",
+          "object": "six million units",
+          "description": "The operational stock of industrial robots will exceed six million units in 2028.",
+          "evidence_text": "the operational stock of industrial robots will\nexceed six million units in 2028."
+        },
+        {
+          "subject": "Market value",
+          "predicate": "increase_2025",
+          "object": "US$18.6bn",
+          "description": "In 2025, the market value increased by 11% to US$18.6bn.",
+          "evidence_text": "In 2025, the market value increased by 11% to US$18.6bn."
+        },
+        {
+          "subject": "Robot demand in Asia",
+          "predicate": "units_installed_2025",
+          "object": "457,315 units",
+          "description": "In 2025, 457,315 units were installed in Asia, up 14% year-over-year.",
+          "evidence_text": "In 2025, 457,315 units were installed, up 14% year-\nover-year."
+        },
+        {
+          "subject": "China",
+          "predicate": "units_installed_2025",
+          "object": "354,226 units",
+          "description": "China is the growth driver and by far the largest market with 354,226 units installed in 2025.",
+          "evidence_text": "China is\nthe growth driver and by far the largest market with 354,226 units (+20%) installed\nin 2025."
+        },
+        {
+          "subject": "Europe",
+          "predicate": "units_installed_2025",
+          "object": "73,054 units",
+          "description": "Europe experienced a weak year with a 14% contraction of robot demand down to 73,054 units in 2025.",
+          "evidence_text": "Europe, experienced a weak year with a 14% contraction\nof robot demand down to 73,054 units in 2025."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "China",
+          "predicate": "PART_OF",
+          "object": "Asia"
+        }
+      ],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p4_c2",
+        "chunk_index": 2,
+        "page_number": 4,
+        "text": "After\nbreaking the five-million-unit mark in 2025, the operational stock of industrial robots will\nexceed six million units in 2028.\nIn 2025, the market value increased by 11% to US$18.6bn.\n\nGrowth in Asia and in the Americas, contraction in Europe\nRobot demand in Asia is booming: In 2025, 457,315 units were installed, up 14% year-\nover-year. 76% of all newly deployed robots were installed in Asia, up 2 percentage\npoints from 2024. Three of the top five markets for industrial robots are in Asia: China is\nthe growth driver and by far the largest market with 354,226 units (+20%) installed\nin 2025. The share of domestic suppliers was around 30% from 2019 to 2021 and began\nto accelerate steeply in 2022. Since 2024, more than half of the Chinese installations\nare from Chinese brands.\nThe second largest market, Europe, experienced a weak year with a 14% contraction\nof robot demand down to 73,054 units in 2025. Robot demand in this region also\nbenefited from the nearshoring trend but recently suffered from weak demand by the\nautomotive industry."
+      },
+      "chunk_hash": "1d71f08b93c9db68c22b9e61aa067deff1471f3e5814b4183932bae025b3cd40"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p5_c0": {
+      "entities": [
+        {
+          "name": "The United States",
+          "type": "Location",
+          "description": "Largest American market for industrial robots"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Installations in the Americas",
+          "predicate": "units_installed_2025",
+          "object": "57,044 units",
+          "description": "In the Americas, installations were up by 14% to a new record level of 57,044 units.",
+          "evidence_text": "In the Americas, installations were up by 14% to a new record level of 57,044 units."
+        },
+        {
+          "subject": "The United States",
+          "predicate": "units_installed_2025",
+          "object": "38,428 units",
+          "description": "The United States accounted for 38,428 units in 2025.",
+          "evidence_text": "The United States is the largest American market and accounted for 67% (-1 pp) of the\ninstallations (38,428 units; +12%) in 2025."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p5_c0",
+        "chunk_index": 0,
+        "page_number": 5,
+        "text": "16\nExecutive Summary World Robotics 2026 Industrial Robots\n\nIn the Americas, installations were up by 14% to a new record level of 57,044 units.\nThe United States is the largest American market and accounted for 67% (-1 pp) of the\ninstallations (38,428 units; +12%) in 2025."
+      },
+      "chunk_hash": "debc4f2b5df98d7132775640c4bf620d4150e3f8c89c9e5d52b844a0dd282bf9"
+    },
+    "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p5_c1": {
+      "entities": [
+        {
+          "name": "China",
+          "type": "Location",
+          "description": "Asian country"
+        },
+        {
+          "name": "Japan",
+          "type": "Location",
+          "description": "Asian country"
+        },
+        {
+          "name": "Republic of Korea",
+          "type": "Location",
+          "description": "Asian country"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Electrical/electronics industry",
+          "predicate": "installations_2024_2025",
+          "object": "142,235 units",
+          "description": "Installations were up 10% to 142,235 units for the electrical/electronics industry in 2025.",
+          "evidence_text": "Installations were up 10% to 142,235 units."
+        },
+        {
+          "subject": "Metal and machinery industry",
+          "predicate": "installations_2025",
+          "object": "108,571 units",
+          "description": "In 2025, installations were up 22% to a new peak level of 108,571 units for the metal and machinery industry.",
+          "evidence_text": "In 2025, installations were up 22% to a new peak level of 108,571 units."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5",
+        "chunk_id": "a6c2ab78c54fcbe01f6b4cabf16ad0eda9674e71d9516b8659c7dde546ba31d5_p5_c1",
+        "chunk_index": 1,
+        "page_number": 5,
+        "text": "Installations and stock of industrial robots from 2020\u20132025 by customer industries\nFor many years, the automotive industry\u2019s pattern of purchasing robots largely\ndetermined the overall investment pattern in robot installations. This has changed on a\nglobal scale and at least in some Asian countries (China, Japan, and the Republic of\nKorea), where the electrical/electronics industry has become the largest customer\nindustry.\nThe latest switch took place in 2024, when the electrical/electronics industry reclaimed\nthe lead that it maintained in 2025. Installations were up 10% to 142,235 units. The\nautomotive industry remained the second largest customer of industrial robots in 2025,\njust around 3,800 units shy of the electronics industry. Demand was up 10% to a new\npeak level of 138,429 units. The metal and machinery industry established itself as\nthe third largest customer industry and accounted for 18% (+2 pp) of all installations in\n2025. In 2025, installations were up 22% to a new peak level of 108,571 units."
+      },
+      "chunk_hash": "f3f94838f5cfbaacf2fa088f363ba5a97ce5ee2b143336ef08a5df9db0f45f3f"
+    }
+  },
+  "skipped_chunks": [],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 11,
+    "selected_count": 11,
+    "skipped_count": 0
+  }
+}
