@@ -50,14 +50,19 @@ Documents in Neo4j (SHA-256 prefix → evidence count):
 
 - Raw file: `datasets/raw/company_reports/nvidia_2025_10k.pdf` — SHA-256 matches document_id ✅
 - Checkpoint exists at `datasets/checkpoints/b67bd67a...json`
-- Selection: 556 total chunks, 523 selected, 33 skipped
-- Completed: 336 chunks
-- Failed: 8 chunks (all 503 UNAVAILABLE temporary errors on pages 71-73)
-- Pending (never attempted): 179 chunks
-- Neo4j records: ZERO (no source, evidence, or claim records)
-- Registry: NOT registered
+- Selection: 556 total chunks, 523 selected, 33 skipped (all legitimate: very_short_chunk or duplicate_chunk)
+- Completed: 523/523 chunks (100% of selected chunks)
+- Failed: 0 chunks (previously reported 8 failures on pages 71-73 have been retried and completed)
+- Pending (never attempted): 0 chunks
+- Neo4j source: EXISTS — title: "NVIDIA Corporation Form 10-K Annual Report (fiscal year ended January 26, 2025)"
+- Neo4j evidence: 160 records
+- Neo4j claims: 183 claims, all supported by evidence via SUPPORTS relationships
+- Provenance links: 160 EXTRACTED_FROM relationships
+- Registry: REGISTERED ✅
+- Embeddings: 147/160 embedded (768-dim), 13 unembedded
 
-**Action required:** Resume extraction (retry 8 failed + process 179 pending), persist to Neo4j, generate embeddings, verify.
+**Status:** Extraction and persistence complete. 13 evidence embeddings pending Gemini daily quota.
+**Action required:** Embed 13 remaining evidence records when Gemini quota resets. Then mark NVIDIA fully verified.
 
 ## 4. Topic Coverage Analysis (20 docs)
 
@@ -71,8 +76,41 @@ Documents in Neo4j (SHA-256 prefix → evidence count):
 - Company diversity: Microsoft, Amazon, TSMC, Intel, Salesforce not represented
 - NIST overrepresented (4 of 20 docs)
 
-## 5. Plan
+## 5. Current Status and Plan
 
-Phase 1: Resume and complete NVIDIA 2025 10K (brings total to 21)
-Phase 2: Add ~10 diverse documents targeting gaps (open-source, energy, China, healthcare, more semiconductor companies)
-Target: 30+ fully verified documents
+**Current verified documents: 20** (fully embedded, 0 unembedded)
+**NVIDIA 2025 10K: 147/160 embedded** (13 pending Gemini daily quota)
+**Total documents with evidence in Neo4j: 21**
+**Total evidence records: 2,687**
+**Total embedded evidence: 2,674**
+**Total unembedded evidence: 13 (all NVIDIA)**
+
+Phase 1: Embed NVIDIA's 13 remaining evidence records (BLOCKED by Gemini daily quota).
+Phase 2: Ingest 8 registered candidate documents (when quota resets) to reach 29 verified.
+Phase 3: Find + ingest 1 additional document to reach 30 total verified documents.
+
+Candidate PDFs already downloaded and registered (pending ingestion):
+- datasets/raw/company_reports/microsoft_2025_10k.pdf (159 pages) — Microsoft 10-K
+- datasets/raw/company_reports/amazon_2025_10k.pdf (86 pages) — Amazon 10-K
+- datasets/raw/company_reports/salesforce_2025_10k.pdf (175 pages) — Salesforce 10-K
+- datasets/raw/company_reports/tsmc_2025_20f.pdf (244 pages) — TSMC 20-F
+- datasets/raw/infrastructure_reports/iea_energy_ai_2025.pdf (94 pages) — IEA Energy & AI
+- datasets/raw/infrastructure_reports/oecd_ai_science_2023.pdf (300 pages) — OECD AI in Science
+- datasets/raw/infrastructure_reports/oecd_sti_outlook_2025.pdf (251 pages) — OECD STI Outlook 2025
+- datasets/raw/company_reports/intel_2025_10k.pdf (126 pages) — Intel 10-K
+
+All candidates verified: non-duplicate SHA-256, valid PDF, not already in Neo4j.
+One additional document needed to reach 30 (consider: amazon_2025_annual_report.pdf as 9th candidate, or find open-source AI / global AI document).
+
+Topic gaps to fill: open-source AI, energy/environmental (IEA covers), global AI landscape (China/India/Middle East), AI applications (healthcare/education/manufacturing/scientific discovery — OECD AI in Science covers), company diversity (Microsoft, Amazon, TSMC, Intel, Salesforce).
+
+## Resume Instructions
+
+When Gemini daily quota resets:
+1. Run: `python3 scripts/test_neo4j_gemini.py --document-id b67bd67a64488a54886de001c788bc5059a965fc6ef5b4d8b71624951e13df8e`
+   (embeds NVIDIA's 13 remaining evidence records)
+2. Verify NVIDIA: 160/160 embedded, then mark complete.
+3. For each candidate document, run ingestion pipeline:
+   `python3 scripts/ingest_document.py --file <path> --url <url> --title <title> --publisher <publisher> --published-at <date> --document-id <sha256>`
+4. Then run embedding: `python3 scripts/test_neo4j_gemini.py --document-id <sha256>`
+5. Repeat until 30 verified documents.
