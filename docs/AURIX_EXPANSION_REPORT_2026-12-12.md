@@ -97,3 +97,129 @@ No extraction failures were silently marked complete. Transient 503s during Gemi
     - Alphabet: `… ingest_document.py --file datasets/raw/company_reports/alphabet_2025_annual_report.pdf --url 'https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm' --title 'Alphabet Inc. Form 10-K (fiscal year ended December 31, 2025)' --publisher 'Alphabet Inc.' --published-at 2026-02`
     - A post-reset resume was also scheduled in this session for 2026-12-13 08:30 UTC (cron `wku_26b1daa3e001ZuoOEjuCSzgxfB`).
 
+## 6. Addendum 2026-12-13 — §22 resume completed
+
+Quotas verified reset (1 generation probe OK; 1 embedding probe OK, 768-dim). All §22 commands were then executed sequentially (existing commands only, no code/config changes, no commit by this operator):
+
+- **NIST AI 600-1 (`6e73620a…`)**: embedded 317/317 (first pass 315 + 2 failed, one document-specific re-run embedded those 2; existing NULL-only guard preserved the 58 pre-existing vectors). Now 375/375, fully verified.
+- **Batch-1 embeddings**: IFR 25/25, GPT-4o 14/14, NIST AI RMF 13/13, Gemini 2.5 25/25 — all remaining=0.
+- **Anthropic Claude Opus 4 & Sonnet 4 (`48d4d98c…`)**: resumed from checkpoint (232 done → 276/276 selected chunks, 0 failed), persisted (78 evidence, provenance `EXTRACTED_FROM` = 78), registry → `processed`, embedded 78/78.
+- **Verizon DBIR 2025 (`6e0affcc…`)**: extracted 290/309 selected chunks, persisted (104 evidence, provenance ✅), embedded 104/104.
+- **Alphabet Form 10-K 2025 (`9953e8d2…`)**: first pass 366/374 (8 chunks on pp.61–63 failed with “Gemini returned invalid JSON” after built-in retries); one checkpoint re-run retried only those 8 and succeeded → 374/374, persisted (188 evidence, provenance ✅), embedded 188/188 (180 + final 8 re-run).
+
+**Final verified state (2026-12-13):** 9 PDF documents fully verified (extraction + persistence + provenance + embeddings, 0 remaining each): Stanford AI Index 2026 (858), NIST AI 600-1 (375), NVIDIA Q3 FY27 presentation (42), IFR WR2026 (25), GPT-4o System Card (14), NIST AI RMF 1.0 (13), Gemini 2.5 (25), Anthropic Claude 4 card (78), Verizon DBIR 2025 (104), Alphabet 10-K (188) — i.e. 10 incl. NVDA; total embedded evidence 1730, all 768-dim, `evidence_embedding_index` ONLINE. Neo4j totals: 6464 nodes (claim 1926, evidence 1730, product 1368, company 845, person 412, location 155, source 17, investment 11), 4928 relationships. Vector retrieval spot-check returned relevant IFR evidence at top (score 0.898) for “industrial robots installed worldwide in 2025”. Remaining-unembedded evidence: **0**.
+
+Still outstanding vs the 50–60 target: further batches of new documents (not started in this resume; documented §22 work is complete). Daily quotas remain the pacing constraint (~766 embedding requests used 2026-12-13). Git (operator made no commits): `M datasets/checkpoints/6e0affcc…json` (completed DBIR checkpoint vs the owner’s intervening commit `72c68d1`), `?? datasets/checkpoints/9953e8d2…json` (Alphabet checkpoint), plus this report update; registry/raw files are gitignored. Note: interim owner commits `72c68d1 ingestion of 7 docs` / `b623516 embeddings for 2 more docs` appeared between the two runs and were preserved untouched.
+
+## 7. Final read-only audit (2026-12-13)
+
+Method: live Cypher read queries + registry read + one vector-retrieval probe. No application code, schema, or Neo4j data modified; nothing committed.
+
+**Reconciliation of 1,730 embeddings (exact):** 10-document evidence sums to **1,722**, plus **8 pre-existing evidence nodes with `document_id IS NULL`** (seed sources SRC001–SRC006/SRC_TEST_001, all embedded) = **1,730**. Global query: `count(evidence)=1730, embedded=1730, unembedded=0`.
+
+| Document (source_id = SHA-256) | Evidence | Embedded 768-d | Provenance `EXTRACTED_FROM` | Registry |
+|---|---:|---:|---:|---|
+| Stanford AI Index 2026 (`1a74c3d9…`) | 858 | 858 | 858 ✅ | processed |
+| NIST AI 600-1 (`6e73620a…`) | 375 | 375 | 375 ✅ | processed |
+| NVIDIA Q3 FY27 presentation (`7688f888…`) | 42 | 42 | **32 — 10 pre-existing orphans ⚠️** | processed |
+| IFR World Robotics 2026 (`a6c2ab78…`) | 25 | 25 | 25 ✅ | processed |
+| GPT-4o System Card (`e2579ecb…`) | 14 | 14 | 14 ✅ | processed |
+| NIST AI RMF 1.0 (`7576edb5…`) | 13 | 13 | 13 ✅ | processed |
+| Gemini 2.5 report (`b4cfe19f…`) | 25 | 25 | 25 ✅ | processed |
+| Anthropic Claude 4 card (`48d4d98c…`) | 78 | 78 | 78 ✅ | processed |
+| Verizon DBIR 2025 (`6e0affcc…`) | 104 | 104 | 104 ✅ | processed |
+| Alphabet 10-K 2025 (`9953e8d2…`) | 188 | 188 | 188 ✅ | processed |
+| **Subtotal (10 docs)** | **1,722** | **1,722** | 1,712 (+8 seed-source) | |
+| Seed evidence (`document_id` NULL) | 8 | 8 | 8 ✅ | — |
+| **Total** | **1,730** | **1,730** | | |
+
+- **Dimensions:** every embedded vector is exactly 768 (`size(embedding)=768` count = 1,730; no other dimension present).
+- **Vector index:** `evidence_embedding_index` type VECTOR, state **ONLINE**, `populationPercent = 100.0`; all other indexes ONLINE.
+- **Retrieval:** vector query (“Alphabet Google Cloud revenue growth 2025 capex…”) returned Alphabet evidence top-ranked (score 0.894, “>$150 billion annual capex in 2025”); graph check: Alphabet evidence has 196 `SUPPORTS` links to 196 claims. Every evidence node in the graph has ≥1 `SUPPORTS` claim (`ev_no_supports = 0`).
+- **Duplicates:** no duplicate `source_id`, `url`, or `title` among the 17 sources; no duplicate `evidence_id`. (Within NIST 600-1 only, one repeated evidence text occurs ×6 and another ×4 — pre-existing extraction repetition, e.g. boilerplate; flagged, not modified.)
+- **Orphans/caveats (pre-existing, untouched per read-only instruction):** (a) **10 NVIDIA-presentation evidence nodes lack `EXTRACTED_FROM` provenance** (32/42 linked) — this document pre-dates the expansion run; §6’s “fully verified” wording for NVDA correction: embeddings/provenance-via-claims are present, but source-provenance links are incomplete for those 10. Repair would require a data write and was **not** performed. (b) 46 claims graph-wide have no supporting evidence. (c) The 7 seed web sources (SRC001–006, SRC_TEST_001) have evidence with NULL `document_id` — expected pre-existing pattern, not orphans.
+- **Unembedded evidence remaining: 0** (confirmed globally and per document).
+- **Verified document count:** 9 documents fully verified on all four checks (source + evidence + provenance + embeddings); NVIDIA presentation verified except the 10 provenance links above. Count toward the 50–60 target remains subject to the owner’s decision on (a).
+
+## 8. Read-only investigation of §7 data-quality findings (2026-12-13)
+
+Scope obeyed: Neo4j/code/checkpoints/registry/PDFs untouched (queries + git-history reads only); only this report modified. **No fixes implemented — awaiting approval.**
+
+### 8.1 NVIDIA provenance orphans (10 evidence nodes)
+
+All 10 are in document `7688f8881a6226dce3212253076e7feb8cd63ed952f9aeea8e9a77c6bc939261` (NVDA F3Q27 deck, source persisted 2026-12-03T06:43Z; publisher in graph = PDF author “Sophie Nguyen”, title = PDF metadata “PowerPoint Presentation”, `source_type='pdf'` — i.e. ingested via the Dec-3 ad-hoc path `scripts/test_real_extraction.py`, which extracts only pages {3,4,9,11}; **no checkpoint file exists** for this document — it predates the checkpoint pipeline. All 10 already have `SUPPORTS` claim links and embeddings; only `EXTRACTED_FROM` is missing):
+
+| evidence_id | chunk | page | text (verified verbatim in PDF page) |
+|---|---|---|---|
+| `evidence_acd8d18c9f52fdd6` | `_p3_c0` | 3 | “Vera Rubin is off to an extraordinary start, the fastest product ramp in NVIDIA’s history” |
+| `evidence_69514cad5b361425` | `_p3_c0` | 3 | “NVIDIA compute remains fully utilized, underscoring the productivity, durability and fungibility of our infrastructure” |
+| `evidence_217dcf2ce407eb82` | `_p3_c0` | 3 | “Vera Rubin NVL72 delivered up to 2x the performance per GPU of Blackwell Ultra in its MLPerf Training debut” |
+| `evidence_dcb19e8e5ad478db` | `_p9_c0` | 9 | “Revenue $115.8 103% $57.0” |
+| `evidence_d537933e05b82b31` | `_p9_c0` | 9 | “Gross Margin % 74.8% +1.4 pts 73.4%” |
+| `evidence_e553826a9699fab1` | `_p9_c0` | 9 | “Operating Expenses $9.2 57% $5.8” |
+| `evidence_22e6ffd13fe5fa2e` | `_p9_c0` | 9 | “Operating Income $77.5 115% $36.0” |
+| `evidence_82ce7373e80a74cd` | `_p9_c0` | 9 | “Net Income $65.3 105% $31.9” |
+| `evidence_320245a38510f1c6` | `_p9_c0` | 9 | “Diluted EPS $2.70 108% $1.30” |
+| `evidence_7aebf84aa18410bf` | `_p11_c0` | 11 | “Revenue $130.0 billion\*” |
+
+**Root cause (evidence-backed; exact Dec-3 run sequence not fully recoverable — no checkpoint/logs retained):** The same chunks contain a second, differently-segmented evidence set that *is* provenance-linked — e.g. `_p9_c0` also has 18 linked fragmented cell texts (“Revenue\n$115.8”, “103%”, “$57.0”, …: 3 per metric), `_p3_c0` has 4 linked variants, `_p11_c0` 5 linked variants — while the 10 orphans are whole-row/whole-sentence texts. Page 4 (`_p4_c0`, 5 evidence) has no orphans. Two extraction granularities for identical chunks prove **at least two extraction/persistence passes were merged** (deterministic-ID `MERGE`s) with different prompts/settings, and the `EXTRACTED_FROM` stage of one pass did not cover the other pass’s evidence nodes. Timing fits: source created 06:43Z Dec 3; commit `f3dae5c` “bug fixes” landed 06:57Z Dec 3 changing extraction prompts (`ingestion/extractors/prompts.py`) and the claim mapper’s unresolved-entity fallback — i.e. persistence straddled a prompt/mapper change. The link-writer code itself is materially unchanged Dec 3 → Dec 12 (only the Dec-12 batching wrapper differs), which is why all Dec 10–13 documents have complete provenance. Confidence: high that this is a two-pass/partial-link artefact of the Dec-3 ingestion; medium on the precise pass order.
+
+**Reconstruction reliability: high.** Each orphan’s `document_id` equals the source’s `source_id`; `chunk_id` follows `{doc_id}_p{page}_c0`; text verified verbatim on PDF pages 3/9/11; the source node exists. Proposed remediation (separate approval): one idempotent statement MERGEing `EXTRACTED_FROM` for exactly the 10 IDs above. Risks/side effects: minimal — no node/property changes, links are the same type/direction every other evidence node in the graph has; retrieval/citation queries would then include these 10 (intended). Do **not** re-ingest the deck (new LLM pass would add claim variants and consume quota; deterministic IDs would still leave the variant-duplication problem).
+
+### 8.2 The 46 unsupported claims
+
+All 46 are NVIDIA-deck claims (subjects: Revenue / Gross Margin % / Operating Expenses / Operating Income / Net Income / Diluted EPS / Q4 FY27 outlook items / Vera Rubin / Rubin / Blackwell / Shareholders). Every one has **no relationships at all** (no `SUPPORTS`, and no `SUBJECT_OF`/`OBJECT_OF` — their subject/object texts are metric/phrase nouns that were never extracted/resolved as entities, so they were saved via the claim mapper’s unresolved fallback, claim_id derived from raw subject/object text). Classification after mapping each claim to evidence text in the graph + PDF (pages 3/4/9/11 text re-verified):
+
+- **Category A — evidence exists (whole-row orphan node), `SUPPORTS` link missing: 28 claims.** Page-9 metrics (24): four claim variants per metric row — `HAS_VALUE_FOR_PERIOD` (FY27), `HAS_VALUE_FOR_PERIOD` (FY26), `HAS_YOY_GROWTH_FOR_PERIOD`, and free-text “had YoY percentage/% change” — mapping unambiguously by metric+values to the six whole-row orphan evidence above (`dcb19e8e…` Revenue, `d537933e…` Gross Margin, `e553826a…` Operating Expenses, `22e6ffd1…` Operating Income, `82ce7373…` Net Income, `320245a3…` Diluted EPS; e.g. `claim_f41a6511effac03e`, `claim_d616a21404b97e49`, `claim_29cdddaecc4f781a`… full ID list in audit dump). Page-11 revenue (3): `claim_c14b29dcd198e5b9`, `claim_d2f1c2ebaf55a849`, `claim_f2f7811c3087017a` → `evidence_7aebf84aa18410bf`. Page-3 (1): `claim_8b800d53b575ad66` → `evidence_217dcf2ce407eb82`.
+- **Category B — evidence exists (provenance-linked variant node), `SUPPORTS` link missing for this claim variant: 18 claims.** Page-11 outlook (8): Q4 Operating Expenses $10.7B ×2 (`claim_32f3533a3f00d114`, `claim_b916452ee3cef1d0`), Q4 Gross Margin 71–72% ×2 (`claim_3ab0aeecf8069512`, `claim_5509090910e1b233`), tax rates ×2 (`claim_903441ede15a1801`, `claim_9ef8f1e23f59033e`), “excludes China” (`claim_519380d70dbeb2a3`), “additional week” (`claim_eef1a1b1c7a6db1f`) — evidence texts present as linked `_p11_c0` nodes. Page-3/4 (10): Rubin “extraordinary start/fastest ramp” variants ×5 (`claim_02c373d17f6537f4`, `claim_6cf28186d4fa173e`, `claim_8a2fe31142e147a1`, `claim_8fbbe255c25e3d34`, `claim_be963c4a674f0482` — candidates: orphan `acd8d18c…` and its linked full-sentence twin), Vera Rubin “~$20B” ×2 (`claim_8986c65683480141`, `claim_c789468e48b3343e` → linked `_p3_c0` sentences), “record ~$28B to shareholders” ×2 (`claim_e12b1e7a4b146e5e`, `claim_fb67cdc12bd4ace1` → linked `_p3_c0`), Blackwell sustained strength (`claim_c69b943465eda78d` → linked `_p4_c0` “Sustained strength for Blackwell”).
+- **Genuinely unsupported (no matching evidence/PDF text): 0.** Every description is entailed by text on PDF pages 3/9/11 verified above (two tax-rate claims paraphrase “expect”→“are expected”, still supported).
+- **Extraction-error aspect (applies across A+B):** the 46 are largely *redundant variants* of fewer facts (same fact as `HAS_VALUE…`/`IS`/`IS_VALUE` and invented free-text predicates such as “had YoY percentage”, across the two Dec-3 passes). This is extraction redundancy, not fabrication.
+
+**Safest remediation per category:** A: MERGE `SUPPORTS` from the mapped whole-row evidence (mapping is deterministic by metric+values+chunk). B: MERGE `SUPPORTS` from the mapped linked evidence (choose one candidate per claim where twins exist; chunk/page must match the claim’s page). Do not create/delete claim nodes; do not merge duplicate-variant claims (deletion/merge would be a data-model change with citation-risk). Residual side effect of linking: duplicate-variant facts become visible to evidence-grounded retrieval (already partially true via their twin claims) — acceptable, and strictly better than unsupported claims. If the owner prefers minimal change, link Category A only and leave B documented as known-redundant.
+
+### 8.3 Repeated NIST evidence (“Information Integrity” ×6)
+
+The 6 nodes are **legitimate separate occurrences, not accidental duplicates**: distinct chunks/pages (`_p23_c1`, `_p28_c1`, `_p28_c2`, `_p29_c0`, `_p38_c1`, `_p44_c1`), distinct deterministic IDs (`evidence_21cd5a21bccf689b`, `91fe625eba15f7bf`, `02d555f8a34de46e`, `ab0918e1a9258308`, `d57b58d113df6fd4`, `87e33dea6498c977` — ID = hash(doc, chunk, text), so differing chunks ⇒ differing IDs by design), and **8 distinct claims with zero overlap** (checkpoint `6e73620a…json` confirms: subcategory claims GV4.3--001, MP-2.2-002, MP-2.3-001, MP-2.3-003, MP-2.3-004, MS-2.8-003, MG-2.2-002, MG-2.2-003 each cite the heading on their own page; 2 chunks legitimately have 2 claims sharing one evidence node = 8 claims / 6 nodes). “Information Integrity” is a NIST AI 600-1 risk-category heading occurring on 28 PDF pages. Embeddings are near-identical (same text; two micro-variants, first-5 components differing ~1e-4, consistent with the Dec-12/Dec-13 split embedding batches) — expected for identical input text. Same pattern (smaller counts) for “Human-AI Configuration” ×4, “Information Security” ×3, etc.
+
+**Recommendation: do not deduplicate.** Deleting/merging would destroy page-level provenance for 8 distinct claims, break deterministic-ID expectations, and save nothing material (6 nodes). Optional future extraction hygiene (heading-only evidence filtering) is a code change outside this investigation.
+
+### 8.4 Recommended fix order (on approval; none applied)
+
+1. **NVIDIA provenance MERGE (10 links)** — exact IDs in §8.1; deterministic, idempotent, lowest risk; restores citation completeness for evidence that already supports claims.
+2. **Category-A `SUPPORTS` MERGEs (28 claims)** — unambiguous metric/page mappings.
+3. **Category-B `SUPPORTS` MERGEs (18 claims)** — after confirming the one-candidate choice where twin evidence variants exist (list in §8.2).
+4. **NIST repeats: no action.**
+5. Post-fix verification (read-only): re-run §7 queries (orphan count 10→0 for NVDA, unsupported 46→0; embeddings/index untouched), then update §5/§7 counts. No re-ingestion, no embedding regeneration, no code change required for items 1–3.
+
+## 9. Remediation execution (2026-12-13) — Phase 1 applied; Phases 2–3 HELD pending approval of corrected mappings
+
+Approved scope: Phase 1 = 10 `EXTRACTED_FROM`; Phase 2 (Category A) = 28 `SUPPORTS`; Phase 3 (Category B) = 18 `SUPPORTS` (total 56 relationships). Pre-write validation (read-only, exact node IDs fetched from Neo4j, links asserted absent, claim-number/phrase tokens asserted present in assigned evidence text) **failed for Phases 2–3 as documented**; per the stop-on-validation-failure safeguard, only Phase 1 was applied.
+
+**Phase 1 — APPLIED ✅.** Idempotent `MERGE` of `EXTRACTED_FROM` for the exact 10 IDs in §8.1 to source `7688f888…9261`. Result: merged=10, orphan evidence 10→**0**, NVIDIA provenance 32→**42/42**, `EXTRACTED_FROM` total 1720→**1730** (+10 exactly), nodes unchanged (6464), embeddings unchanged (1730, 0 unembedded, all 768-dim), index ONLINE.
+
+**Validation findings holding Phases 2–3 (all corrections validated read-only in a second pass — VALIDATION_V2 PASS — but they DEVIATE from the approved §8.2 mappings, so they were NOT applied):**
+1. **Claim-ID typo:** §8.2 lists `claim_29cdddaecc4f781a`; the actual node is `claim_29cdddaecc4f751a` (Revenue YoY 103% variant → `evidence_dcb19e8e5ad478db`). Correction unambiguous.
+2. **Two claims token-fail against their approved Category-A assignment:** `claim_c14b29dcd198e5b9` and `claim_d2f1c2ebaf55a849` (“…$130.0 billion plus or minus 3%”) were assigned to orphan `evidence_7aebf84aa18410bf` (“Revenue $130.0 billion\*”) which does **not** contain “3%”. The graph’s linked variant `evidence_108a528121db3f53` (“Revenue $130.0 billion\* + / - 3%”, `_p11_c0`, provenance-linked) contains the full claim text. Corrected mapping moves these 2 claims from Category A (orphan evidence) to Category B (linked evidence).
+3. **Three Category-B expected texts in the remediation script were mistranscribed** (trailing periods / truncated endings from §8 prints); exact graph texts resolve uniquely: `claim_8986c65683480141` → `evidence_b61dc0304b8ec0b5` (“Vera Rubin added nearly $20B in revenue q/q, with strong and diverse contribution across both Hyperscale and ACIE” — no trailing period), `claim_e12b1e7a4b146e5e` + `claim_fb67cdc12bd4ace1` → `evidence_0ee7ccbb5f92e040` (“Returned a record ~$28B to shareholders, while executing strategic investments in R&D, critical supply and capacity, and our ecosystem” — no trailing period). All other 40 mappings validated exactly as documented, including Rubin-group claims → `evidence_acd8d18c9f52fdd6` (phrase-candidate scan: the p3 sentence exists only in this node; the two p4 phrase matches are different-chunk/different-pass evidence already supporting their own claims, so chunk-coherent mapping to the p3 node is the §8.2 intent).
+
+**Corrected counts if approved:** Phase 2 = **26** `SUPPORTS`, Phase 3 = **20** `SUPPORTS`, total still 46 (Phase 1 already applied separately). Exact corrected claim→evidence list is deterministic from §8.2 with the 5 substitutions above (1 typo ID, 2 claims reassigned to `evidence_108a528121db3f53`, 3 claims assigned to the exact-text nodes `b61dc030…`/`0ee7ccbb…`).
+
+**State at stop:** orphans = 0 ✅; unsupported claims = **46** (unchanged — Phases 2–3 not applied); nodes 6464; `EXTRACTED_FROM` 1730; `SUPPORTS` 1897; embeddings 1730/1730 at 768-dim; `evidence_embedding_index` ONLINE. No nodes created/modified/deleted; no texts/claims/embeddings/checkpoints/code touched; nothing committed. **Awaiting approval to apply the corrected Phase 2 (26) + Phase 3 (20) mappings.**
+
+## 10. Remediation completion — Phases 2–3 applied with corrected mappings (2026-12-13)
+
+Owner approved the §9 corrected mappings. Final pre-write validation (fresh read-only pass: all 46 claims still unsupported, all evidence/claim nodes exist, all mapped links absent, numeric-token + phrase checks pass, Phase-1 provenance present 10/10) returned **zero errors** for the expected **26 + 20** relationships; writes proceeded only after that pass.
+
+- **Phase 2 (corrected Category A, 26 `SUPPORTS` MERGEs): applied.** Returned set matched the intended pairs exactly (26/26, no missing/extra). `SUPPORTS` 1897→1923; unsupported claims 46→20.
+- **Phase 3 (corrected Category B, 20 `SUPPORTS` MERGEs): applied.** Returned set matched exactly (20/20). `SUPPORTS` 1923→**1943**; unsupported claims 20→**0**.
+
+**Post-remediation verification (all pass):**
+- All **46/46 intended claim→evidence `SUPPORTS` pairs present** (set-compare against the corrected mapping list; missing = ∅).
+- Unsupported-claims audit re-run: **0** (was 46). Orphan evidence without provenance: **0** (Phase-1 links retained, 10/10; NVIDIA provenance 42/42).
+- Node count unchanged: **6464** (labels identical: claim 1926, company 845, evidence 1730, investment 11, location 155, person 412, product 1368, source 17). No nodes created/deleted/modified.
+- Relationships: `SUPPORTS` 1897→1943 (**+46**), `EXTRACTED_FROM` 1720→1730 (**+10**, Phase 1); every other type identical to the pre-remediation snapshot (COMPETES_WITH 21, DEVELOPS 189, HEADQUARTERED_IN 36, HEADQUATERED_IN 13, INTO 9, INVESTS_IN 2, MADE 9, OBJECT_OF 38, OUTPERFORMS 31, PARTNERS_WITH 13, PART_OF 28, SUBJECT_OF 780, WORKS_FOR 62) — total relationships 4848→4904 (+56, exactly the approved repairs; no unrelated changes).
+- Embeddings intact: **1730/1730 embedded, 0 unembedded, all 768-dimensional**; `evidence_embedding_index` VECTOR **ONLINE**, population 100.0%; all indexes ONLINE.
+- NIST untouched (375 evidence; “Information Integrity” still ×6 — no deduplication performed, per §8.3 recommendation). No evidence text, claim, source metadata, checkpoint, code, config, or schema modified; no re-ingestion; nothing committed.
+
+**Net effect vs §7:** NVIDIA-deck findings (a)–(c) for provenance and (b) unsupported claims are now resolved (evidence-text repetition in NIST 600-1 intentionally retained). All 10 documents now pass source + evidence + provenance + embeddings checks. (§6 addendum’s “4928 relationships” was an arithmetic slip; the queried pre-remediation total was 4848.)
+
