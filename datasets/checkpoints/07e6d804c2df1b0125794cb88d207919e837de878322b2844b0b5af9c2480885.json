@@ -613,6 +613,1578 @@
         "text": "Barrier to entry\nOccupations in the O*NET database are placed in Job Zones ranging from one\nto five, categories defined by the amount of preparation needed for a human to perform the duties\nof a given occupation.\nOccupations requiring higher levels of education, experience, and training\nare placed in higher Job Zones.\nAs Job Zone increases from one to four, so does the representation\nof that zone in our data, peaking at Zone 4: Considerable Preparation Needed, which comprises\n8"
       },
       "chunk_hash": "61ab6e784ea6f8a9b516affab2ae9e255fbbc685cb782eb3902864e0fec7a195"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p9_c0": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "An AI tool with occupational usage analyzed by annual wage."
+        },
+        {
+          "name": "Computer Programmers",
+          "type": "Company",
+          "description": "Mid-to-high wage profession showing notable outliers in usage."
+        },
+        {
+          "name": "Software Developers",
+          "type": "Company",
+          "description": "Mid-to-high wage profession showing notable outliers in usage."
+        },
+        {
+          "name": "U.S. Census Bureau",
+          "type": "Company",
+          "description": "Source for median wages data in 2022."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Claude.ai",
+          "predicate": "peaks_in",
+          "object": "occupations within the upper wage quartile",
+          "description": "Overall, usage peaks in occupations within the upper wage quartile, as measured against U.S. median wages.",
+          "evidence_text": "Overall, usage\npeaks in occupations within the upper wage quartile, as measured against U.S.\nmedian wages [US\nCensus Bureau, 2022]."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p9_c0",
+        "chunk_index": 0,
+        "page_number": 9,
+        "text": "Figure 6: Occupational usage of Claude.ai by annual wage.\nFigure 6: Occupational usage of Claude.ai by annual wage.\nThe analysis reveals notable outliers\namong mid-to-high wage professions, particularly Computer Programmers and Software Developers.\nBoth the lowest and highest wage percentiles show substantially lower usage rates.\nOverall, usage\npeaks in occupations within the upper wage quartile, as measured against U.S.\nmedian wages [US\nCensus Bureau, 2022].\noccupations that typically require a four-year bachelor\u2019s degree.\nHowever, representation falls for\nJob Zone 5: Extensive Preparation Needed, where most occupations require advanced degrees.\nThese results align with our wage analysis which showed high usage in the upper quartile of jobs\n(e.g., software developers) but low usage at the highest end of the spectrum (e.g., anesthesiologists\nand gynecologists), which tend to require advanced training.\nThese results make clear that human\nbarriers to entry may be significantly different than barriers to language models.\nSee Appendix D.2\nand Table 2 for the complete results.\n3.4\nAutomating vs."
+      },
+      "chunk_hash": "434c5939f2aa4d2154f445fb12e15a6d796a4b3dd52a39ad1daba4fb1ffead43"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p9_c1": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "Used to classify conversations into collaboration patterns."
+        },
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "AI tool used in interactions evaluated for augmentative and automative behaviors."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "conversations",
+          "predicate": "percentage_labeled",
+          "object": "57% augmentative and 43% automative",
+          "description": "Slightly more conversations are labeled as augmentative (57%) than automative (43%) in Claude.ai interactions.",
+          "evidence_text": "Both augmentative and automative collaboration behaviors are present in users\u2019 with Claude.ai\ninteractions, with slightly more conversations being labeled as augmentative (57%) than automative\n(43%)."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p9_c1",
+        "chunk_index": 1,
+        "page_number": 9,
+        "text": "augmenting users\nWhile the previous analyses reveal which tasks are seeing the most AI usage, they do not tell us\nhow AI is being used for these tasks.\nA key distinction in the economics literature is between\nautomation\u2014where technology substitutes for human labor\u2014and augmentation\u2014where technology\ncomplements and enhances human capabilities [Autor, 2015].\nTo understand which pattern is more\nprevalent, we used Clio to classify conversations into one of five different collaboration patterns6\ngrouped into automative vs.\naugmentative behaviors, listed in Table 1.\nBoth augmentative and automative collaboration behaviors are present in users\u2019 with Claude.ai\ninteractions, with slightly more conversations being labeled as augmentative (57%) than automative\n(43%).\nThat said, we note an important caveat that users might edit and adjust the response they\nreceive from Claude outside the chat window, suggesting that the true proportion of augmentative\nconversations may be even higher.\nIn addition, even automation of simple tasks can serve to enhance\nhuman capabilities when embedded within broader human-directed workflows."
+      },
+      "chunk_hash": "d611449b0ccacc12f6e8f6f1350d39c3fd1b4dacbef3e45200ac1d410cc5130b"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p9_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p9_c2",
+        "chunk_index": 2,
+        "page_number": 9,
+        "text": "To better understand the distribution of tasks across each of these collaboration patterns, we consider\nhow automative versus augmentative behaviors differ across different occupational tasks:\nAutomative behaviors\nA majority of the Directive conversations consisted of writing and other\ncontent generation tasks.\nThere was also a high percentage of Directive conversations in the\nbusiness-relevant tasks such as \u201cDraft and optimize professional business email communications\u201d\nand schoolwork-related clusters such as \u201cSolve diverse geometry problems with calculations and\nproofs.\u201d The vast majority of the Feedback Loop conversations were related to coding and debugging,\nwhere the user repeatedly relayed the error they received back to the model.\n6We conduct human validation of these classifications.\nDetails are included in Appendix C.\n9"
+      },
+      "chunk_hash": "a103824b6e84f47e4e2621c6ba9fe79fef2e14c29aed64bac459c52a2b8700b9"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p10_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p10_c0",
+        "chunk_index": 0,
+        "page_number": 10,
+        "text": "Automative Behaviors\nAugmentative Behaviors\nAI directly executes tasks with minimal human\ninvolvement\nAI enhances human capabilities through collab-\noration\nDirective: Complete task delegation with mini-\nmal interaction\nTask Iteration: Collaborative refinement pro-\ncess\nIllustrative Example: \u201cFormat this technical docu-\nmentation in Markdown\u201d\nIllustrative Example: \u201cLet\u2019s draft a marketing strategy\nfor our new product.\nAutomative Behaviors\nAugmentative Behaviors\nAI directly executes tasks with minimal human\ninvolvement\nAI enhances human capabilities through collab-\noration\nDirective: Complete task delegation with mini-\nmal interaction\nTask Iteration: Collaborative refinement pro-\ncess\nIllustrative Example: \u201cFormat this technical docu-\nmentation in Markdown\u201d\nIllustrative Example: \u201cLet\u2019s draft a marketing strategy\nfor our new product.\n...\nGood start, but can we add\nsome concrete metrics?\u201d\nFeedback Loop: Task completion guided by\nenvironmental feedback\nLearning: Knowledge acquisition and under-\nstanding\nIllustrative Example: \u201cHere\u2019s my Python script for\ndata analysis \u2013 it\u2019s giving an IndexError.\nCan you\nhelp fix it?\n..."
+      },
+      "chunk_hash": "12d512d900548634e60d64b991ebf2282b2ef9713ceb402db0529aca514d7e39"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p10_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "automative behaviors",
+          "predicate": "percentage",
+          "object": "43%",
+          "description": "Automative behaviors account for 43% where users delegate tasks to AI.",
+          "evidence_text": "Figure 7: Distribution of automative behaviors (43%) where users delegate tasks to AI, and\naugmentative behaviors (57%) where users actively collaborate with AI."
+        },
+        {
+          "subject": "augmentative behaviors",
+          "predicate": "percentage",
+          "object": "57%",
+          "description": "Augmentative behaviors account for 57% where users actively collaborate with AI.",
+          "evidence_text": "Figure 7: Distribution of automative behaviors (43%) where users delegate tasks to AI, and\naugmentative behaviors (57%) where users actively collaborate with AI."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p10_c1",
+        "chunk_index": 1,
+        "page_number": 10,
+        "text": "Now I\u2019m getting a different error...\u201d\nIllustrative Example: \u201cCan you explain how neural\nnetworks work?\u201d\nValidation: Work verification and improvement\nIllustrative Example: \u201cI\u2019ve written this SQL query to\nfind duplicate customer records.\nCan you check if my\nlogic is correct and suggest any improvements?\u201d\nTable 1: Taxonomy of Human-AI Collaboration Patterns.\nWe classify conversations into five\ndistinct patterns across two broad categories based on how people integrate AI into their workflow.\nFigure 7: Distribution of automative behaviors (43%) where users delegate tasks to AI, and\naugmentative behaviors (57%) where users actively collaborate with AI.\nPatterns are categorized\ninto five modes of engagement; automative modes include Directive and Feedback Loop, while\naugmentative modes are comprised of Task Iteration, Learning, and Validation."
+      },
+      "chunk_hash": "72ba3ec79cfa1b0ad380f9325c2892b1b6b19b850a583d9a2249efe9d190f78f"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p10_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p10_c2",
+        "chunk_index": 2,
+        "page_number": 10,
+        "text": "Augmentative behaviors\nTask Iteration conversations often involved front-end development (tasks\nsuch as \"Assist with web development tasks and UI improvements\" and \"Create and modify landing\npages and key website components\") as well as professional communication tasks (for example,\n\"Optimize resumes, cover letters, and job applications\" and \"Assist with professional and academic\nwriting and communication\").\nThe highest percentage of Learning conversations occurs in general\neducation tasks such as \u201cExplain and analyze martial law implementation and impacts,\u201d \u201cOffer\ngastroenterology and digestive health advice,\u201d and \u201cAssist with microcontroller programming and\nembedded systems projects\u201d.\nValidation was the smallest category of conversations, and was nearly\nall concentrated to tasks discussing language translations.\n10"
+      },
+      "chunk_hash": "60c513722a4eca7684d26b993cdf71e9d1a810c7c225260dcb685b9c6d0248f2"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p11_c0": {
+      "entities": [
+        {
+          "name": "Claude Sonnet 3.5 (New)",
+          "type": "Product",
+          "description": "Claude model released in October 2024."
+        },
+        {
+          "name": "Claude Opus",
+          "type": "Product",
+          "description": "Claude model released in March 2024."
+        },
+        {
+          "name": "Claude 3 Opus",
+          "type": "Product",
+          "description": "Released in March 2024."
+        },
+        {
+          "name": "Claude 3.5 Sonnet (new)",
+          "type": "Product",
+          "description": "Released in October 2024."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Claude 3 Opus",
+          "predicate": "released_in",
+          "object": "March 2024",
+          "description": "Claude 3 Opus was released in March 2024.",
+          "evidence_text": "Claude 3 Opus, released in March 2024, and Claude 3.5 Sonnet (new), released in October 2024."
+        },
+        {
+          "subject": "Claude 3.5 Sonnet (new)",
+          "predicate": "released_in",
+          "object": "October 2024",
+          "description": "Claude 3.5 Sonnet (new) was released in October 2024.",
+          "evidence_text": "Claude 3 Opus, released in March 2024, and Claude 3.5 Sonnet (new), released in October 2024."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Claude 3 Opus",
+          "predicate": "DEVELOPS",
+          "object": "Claude 3 Opus"
+        }
+      ],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p11_c0",
+        "chunk_index": 0,
+        "page_number": 11,
+        "text": "Figure 8: Comparative analysis of task usage patterns between Claude Sonnet 3.5 (New) and\nClaude Opus models, showing differential preferences in usage.\nFigure 8: Comparative analysis of task usage patterns between Claude Sonnet 3.5 (New) and\nClaude Opus models, showing differential preferences in usage.\nSonnet 3.5 (New) demonstrates\nmore usage for coding and technical tasks, while Opus is more used for creative writing and educa-\ntional content development.\n3.5\nUsage patterns by model type\nAs AI capabilities evolve, understanding how different models are used can help anticipate shifts in\nusage across occupations.\nWe explore this by comparing usage patterns between two Claude models:\nClaude 3 Opus, released in March 2024, and Claude 3.5 Sonnet (new), released in October 2024.\nOur analysis reveals clear specialization in how these models are used (Figure 8).\nRelative to Sonnet,\nOpus sees higher usage for creative and educational work (e.g., \"Produce and perform in film,\nTV, theater, and music,\" \"Manage book and document publishing process,\" \"Design and develop\ncomprehensive educational curricula and materials,\" \"Conduct academic research and disseminate\nfindings\")."
+      },
+      "chunk_hash": "49ef028f58cdc51d37b356d2a532842f9d524879fd7580e3e32acb78f5ddf41d"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p11_c1": {
+      "entities": [
+        {
+          "name": "Claude 3.5 Sonnet",
+          "type": "Product",
+          "description": "Preferred for coding and software development tasks."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p11_c1",
+        "chunk_index": 1,
+        "page_number": 11,
+        "text": "These patterns align with widespread user observations about Opus\u2019 relatively unique\ncharacter and writing style.7 By contrast, Claude 3.5 Sonnet (new) is preferred for coding and software\ndevelopment tasks (e.g., \"Develop and maintain software applications and websites\" and \"Program\nand debug computer systems and machinery\"), consistent with external evaluations highlighting its\nrelatively strong coding abilities.\nBy tracking these usage patterns across model versions at a task-level, we can better understand\nwhich capability improvements drive meaningful changes in AI usage across different sectors of the\neconomy.\n4\nDiscussion\nWe present the first large-scale empirical analysis of how advanced AI systems are actually being\nused across economic tasks.\nWhile our work offers broad insights on AI\u2019s use in the economy, we\nnote key limitations and areas for future research.\n7https://www.anthropic.com/research/claude-character\n11"
+      },
+      "chunk_hash": "0a0df0ad829064f0ce63fe2eb6341b627eb09c63c5d487b852e542e6d6009e01"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c0": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "AI model platform providing Free and Pro conversations"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Claude.ai",
+          "predicate": "outputs",
+          "object": "text",
+          "description": "Claude.ai only outputs text as opposed to other modalities.",
+          "evidence_text": "Claude.ai only outputs text as opposed to other modalities."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c0",
+        "chunk_index": 0,
+        "page_number": 12,
+        "text": "4.1\nLimitations\nData sample\nWe use snapshots of Claude.ai Free and Pro conversations over 7-day periods.8 It\nis possible that this sample is not representative of usage on Claude.ai across longer time windows,\nand quite likely that our sample differs in important ways from API data or data from other AI\nmodel providers due to differing model capabilities, product features, and user bases.\n4.1\nLimitations\nData sample\nWe use snapshots of Claude.ai Free and Pro conversations over 7-day periods.8 It\nis possible that this sample is not representative of usage on Claude.ai across longer time windows,\nand quite likely that our sample differs in important ways from API data or data from other AI\nmodel providers due to differing model capabilities, product features, and user bases.\nAdditionally,\nClaude.ai only outputs text as opposed to other modalities.\nThis removes key potential users who\nmay rely on image or video outputs (e.g.\nfashion designers)."
+      },
+      "chunk_hash": "b3396e08b59de4b4b00aaa8716f91052f03eed6602e962404b2c6ce7d3f34015"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c1": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "Model used in past validations"
+        },
+        {
+          "name": "Claude",
+          "type": "Product",
+          "description": "AI model used to classify user conversations"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c1",
+        "chunk_index": 1,
+        "page_number": 12,
+        "text": "For these reasons our findings should be\ninterpreted as an imperfect snapshot of AI usage across the labor market, while noting that a broader\nunderstanding of model interaction patterns will emerge as more researchers and organizations are\nable to share usage data from diverse deployment contexts.\nReliability of model-driven classification\nOur use of Claude to classify user conversations may\nalso introduce potential inconsistencies if the model\u2019s understanding of tasks differs from the intended\nreading in the O*NET database.\nWhile we conduct human validation of our pipeline (Appendix C),\nrely upon past validations of Clio [Tamkin et al., 2024], and corroborate our results with cluster-level\nanalyses (Appendix G), it is important to note that these classifications likely contain some inherent\nnoise.\nVarying complexity of users\u2019 queries\nWhile we make efforts to exclude conversations without\nrelevance to any occupational tasks (Appendix B), our method does not account for the complexity of\nuser queries\u2014for example, providing instructions for a basic omelette does not indicate culinary ex-\npertise."
+      },
+      "chunk_hash": "28016ba3681696c01aa3b865e999586fba73b27bf14b08fe5f5f7af26320704a"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c2": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product",
+          "description": "AI system that may create or transform tasks and occupations"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c2",
+        "chunk_index": 2,
+        "page_number": 12,
+        "text": "Consequently, we may overestimate usage rates for certain tasks by classifying conversations\nfrom novice users.\nLimitations of the O*NET database\nWhile the O*NET database offers valuable insights into\ncurrent economic sectors, its static nature presents key limitations for analyzing AI\u2019s impact on\nthe labor market.\nThe database cannot capture emerging tasks and occupations that AI systems\nsuch as Claude may create or transform.\nAdditionally, while O*NET captures a very large number\nof tasks, it cannot contain all tasks in the economy.\nFurthermore, these tasks are often written in\ngeneral terms, leading to inherent ambiguity when classifying conversations\u2014many tasks are similar\nacross multiple different occupations.\nFinally, as a U.S.-centric classification system, O*NET may\noverlook significant occupational categories and tasks from other regions, potentially skewing our\ndistributional analysis of global Claude.ai usage.\nThis limits our analysis as AI usage patterns can\nvary across international contexts Gmyrek et al.\n[2023]."
+      },
+      "chunk_hash": "9f9e71502f4937c73bba865a18cc2db02ea733761c47931d80c2e70f437dbf1f"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c3": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "AI platform generating conversation outputs"
+        },
+        {
+          "name": "Claude",
+          "type": "Product",
+          "description": "AI model"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c3",
+        "chunk_index": 3,
+        "page_number": 12,
+        "text": "Lack of full context into user workflows\nAlthough our work analyzes conversation data on\nClaude.ai, our methods are not able to capture how users are using the outputs of Claude.ai conversa-\ntions.\nFor example, we cannot observe whether users are copying code snippets into development\nenvironments, incorporating writing suggestions into documents, fact-checking responses against\nother sources, or using outputs as inspiration rather than verbatim content.\nThus, it remains out of\nreach to make definitive judgments as to how much Claude\u2019s outputs are actually incorporated by\nusers in their tasks.\nWe aim to provide the preliminary framework and findings for this further study\nto take place.\n4.2\nImplications and future work\nWhile acknowledging these limitations, our analysis reveals several key implications for how we\nstudy and respond to AI\u2019s economic effects.\nComparison to predictive studies\nOur empirical findings both validate and challenge previous\npredictions about AI\u2019s impact on work."
+      },
+      "chunk_hash": "79c330fcf85fda2cd12afb48542fcd85443406316c2449a54a76c86f042d80eb"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c4",
+        "chunk_index": 4,
+        "page_number": 12,
+        "text": "Webb [2019] predicted highest AI exposure in occupations\naround the 90th wage percentile, while we find peak usage in mid-to-high wage occupations, with\nnotably lower usage at both extremes of the wage distribution.\nThis pattern suggests that factors\nbeyond technical feasibility\u2014such as implementation costs, regulatory barriers, and organizational\nreadiness\u2014may be tempering adoption in the highest-wage sectors.\nEloundou et al.\n[2023] predicted\nthat 80% of U.S.\nworkers could have at least 10% of their work tasks affected by language models;\n8See Appendix E for exact date ranges.\n12"
+      },
+      "chunk_hash": "1d9d3047ac57a7abc189a7d9b487cbc76972c168aff7eaa17082bf927a51a0d1"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c0",
+        "chunk_index": 0,
+        "page_number": 13,
+        "text": "by contrast, our empirical data shows current adoption at \u223c57% of occupations using AI for at least\n10% of their tasks\u2014lower than predicted but potentially trending toward their forecast as capabilities\nimprove and adoption barriers decrease.\nby contrast, our empirical data shows current adoption at \u223c57% of occupations using AI for at least\n10% of their tasks\u2014lower than predicted but potentially trending toward their forecast as capabilities\nimprove and adoption barriers decrease.\nHowever, their prediction of higher usage in industries like\nhealthcare has not yet materialized in our data, and we observe noticeably higher usage in scientific\napplications than they expected, highlighting the impact of both sector-specific barriers to diffusion as\nwell as unexpected developments in model capabilities.\nThese discrepancies between predictions and\nactual usage underscore the importance of empirical measurement in understanding AI\u2019s evolving\neconomic impact and suggest that technical feasibility alone may not be sufficient to predict where\nand how AI will be adopted across the economy."
+      },
+      "chunk_hash": "0483aea23f88e2dce2765514d2f138f8898bc15b3456b071d3ada8cca061b05e"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c1",
+        "chunk_index": 1,
+        "page_number": 13,
+        "text": "Dynamic tracking of AI usage\nOur research provides a framework for systematically tracking\nAI\u2019s integration into the workforce over time.\nUnlike surveys that capture self-reported behavior, our\napproach reveals actual AI usage patterns as they naturally occur in the workplace, providing a more\naccurate and granular picture of true integration.\nThis ability serves multiple crucial functions: it\nenables early detection of emerging usage patterns, helps identify sectors approaching technological\ninflection points, and reveals where adoption barriers may be creating uneven diffusion across\nindustries.\nBy monitoring both the breadth (across occupations) and depth (within specific roles) of\nAI usage, policymakers can develop targeted interventions\u2014whether supporting sectors showing\npromising (or lagging) productivity gains or addressing potential displacement effects in areas of\nrapid automation.\nA dynamic measurement system provides critical lead time for policymakers\nand organizations to prepare for technological transitions, rather than responding reactively after\ndisruptions have already occurred."
+      },
+      "chunk_hash": "df4f836b3de5fb30cb5f8ec992c0b25ee81739ca724f2e13e6c219386347607d"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c2",
+        "chunk_index": 2,
+        "page_number": 13,
+        "text": "Task-level measurement\nOur findings highlight the importance of analyzing AI use at the task\nlevel rather than at the job level.\nCurrently, we observe usage concentrated in specific tasks (e.g.,\nsoftware engineering, content creation) rather than wholesale automation of occupations.\nIf this\npattern persists\u2014with AI affecting only a subset of tasks within jobs\u2014it suggests occupations will\nevolve rather than disappear.\nHowever, if the breadth of task usage grows without signs of saturation,\nthat may suggest the possibility of a more comprehensive workplace transition.\nAugmentation vs automation\nWithin affected tasks, the way AI systems are used can differ\nsignificantly.\nOur analysis reveals an important distinction: while some users employ AI systems\nto completely automate tasks, others use them as collaborative tools that enhance their capabilities.\nThis difference matters for both workers and productivity.\nWhen AI serves as an augmentative\npartner rather than a replacement, studies have shown improved productivity while maintaining\nindividuals\u2019 meaningful engagement in their work [Noy and Zhang, 2023, Peng et al., 2023, Cui et al.,\n2024]."
+      },
+      "chunk_hash": "56ba917e306e7b023754fc97b677f792e29bd5da825a70129ae7666725ae4791"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c3",
+        "chunk_index": 3,
+        "page_number": 13,
+        "text": "These patterns can inform policy priorities\u2014supporting the development of collaborative AI\ninterfaces where they show clear benefits, while ensuring appropriate preparation for areas where\nautomation becomes more prevalent.\nFrom usage patterns to broader impacts\nUnderstanding how current AI usage patterns may\ntranslate into broader economic changes remains a key challenge.\nWhile our data reveals where AI is\nbeing used today, inferring long-term consequences from these early usage trends poses significant\nempirical challenges [Acemoglu et al., 2022].\nFor instance, high usage in certain occupations could\nsignal future productivity gains or displacement effects, while the uneven distribution of AI use\nacross wage levels may offer early indicators of how AI could reshape economic opportunities and\ninequalities.\nWhile our present results cannot definitively map these relationships, longitudinal\nanalysis tracking both usage patterns and outcomes could help reveal the mechanisms by which AI\nusage drives changes in the workplace.\nOverall, our findings demonstrate that AI has already begun to see use across a significant fraction\nof economic tasks."
+      },
+      "chunk_hash": "d9dd4cb69f8b65bf302076037a7dd7360a65d3b58ec1965778f6ef4fba1aa1d9"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c4",
+        "chunk_index": 4,
+        "page_number": 13,
+        "text": "We offer this initial framework for tracking AI\u2019s evolving impact on work as a\nstarting point, and hope to partner with policymakers, economists, and other stakeholders to develop\npolicy proposals that will spread the benefits of AI across the economy.\n13"
+      },
+      "chunk_hash": "39006e5285d3094271c27900eb8f2cf5e93fe968f07bf22fae4fc0920d3e7802"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c0": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "An AI platform whose millions of conversations were analyzed"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c0",
+        "chunk_index": 0,
+        "page_number": 14,
+        "text": "5\nConclusion\nUnderstanding how AI affects the economy requires grounding our analysis in real-world data.\n5\nConclusion\nUnderstanding how AI affects the economy requires grounding our analysis in real-world data.\nOur\nanalysis of millions of conversations on Claude.ai reveals clear patterns: AI usage peaks in software\ndevelopment and technical writing, with \u223c4% of occupations showing usage across three-quarters of\ntheir tasks and \u223c36% showing usage in at least a quarter of their tasks.\nUsage splits nearly evenly\nbetween automation (43%) and augmentation (57%) of human capabilities.\nWhile these patterns are\ninformative, they capture just the beginning of AI\u2019s integration into work.\nAs AI systems expand\nbeyond text to handle video, speech, and physical actions through robotics, and as AI agents become\nmore capable of carrying out extended tasks autonomously, the nature of human-AI collaboration is\npoised to transform dramatically.\nNew tasks and even entirely new occupations may emerge around\nthese capabilities.\nEmpirical frameworks that track these changes dynamically will be crucial for\nanticipating and preparing for the evolving landscape of work."
+      },
+      "chunk_hash": "b8df2f63e18bbd146cd13028b26bf3f73dded74a993bc9984a66b709a6dfab5b"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c1": {
+      "entities": [
+        {
+          "name": "Avital Balwit",
+          "type": "Person"
+        },
+        {
+          "name": "Landon Goldberg",
+          "type": "Person"
+        },
+        {
+          "name": "Logan Graham",
+          "type": "Person"
+        },
+        {
+          "name": "Zac Hatfield-Dodds",
+          "type": "Person"
+        },
+        {
+          "name": "Andrew Ho",
+          "type": "Person"
+        },
+        {
+          "name": "Kamya Jagadish",
+          "type": "Person"
+        },
+        {
+          "name": "Rebecca Lee",
+          "type": "Person"
+        },
+        {
+          "name": "Liane Lovitt",
+          "type": "Person"
+        },
+        {
+          "name": "Jennifer Martinez",
+          "type": "Person"
+        },
+        {
+          "name": "Andi Peng",
+          "type": "Person"
+        },
+        {
+          "name": "Ankur Rathi",
+          "type": "Person"
+        },
+        {
+          "name": "Orowa Sikder",
+          "type": "Person"
+        },
+        {
+          "name": "Colt Steele",
+          "type": "Person"
+        },
+        {
+          "name": "Janel Thamkul",
+          "type": "Person"
+        },
+        {
+          "name": "Meg Tong",
+          "type": "Person"
+        },
+        {
+          "name": "Jonathon Hazell",
+          "type": "Person"
+        },
+        {
+          "name": "Anders Humlum",
+          "type": "Person"
+        },
+        {
+          "name": "Molly Kinder",
+          "type": "Person"
+        },
+        {
+          "name": "Anton Korinek",
+          "type": "Person"
+        },
+        {
+          "name": "Benjamin Krause",
+          "type": "Person"
+        },
+        {
+          "name": "Michael Kremer",
+          "type": "Person"
+        },
+        {
+          "name": "John List",
+          "type": "Person"
+        },
+        {
+          "name": "Ethan Mollick",
+          "type": "Person"
+        },
+        {
+          "name": "Lilach Mollick",
+          "type": "Person"
+        },
+        {
+          "name": "Arjun Ramani",
+          "type": "Person"
+        },
+        {
+          "name": "Will Rinehart",
+          "type": "Person"
+        },
+        {
+          "name": "Robert Seamans",
+          "type": "Person"
+        },
+        {
+          "name": "Michael Webb",
+          "type": "Person"
+        },
+        {
+          "name": "Chenzi Xu",
+          "type": "Person"
+        },
+        {
+          "name": "National Bureau of Economic Research",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c1",
+        "chunk_index": 1,
+        "page_number": 14,
+        "text": "The challenge ahead lies not just in\nmeasuring these changes, but in using our understanding of them to help shape a better future.\n6\nAcknowledgements\nWe thank Avital Balwit, Landon Goldberg, Logan Graham, Zac Hatfield-Dodds, Andrew Ho, Kamya\nJagadish, Rebecca Lee, Liane Lovitt, Jennifer Martinez, Andi Peng, Ankur Rathi, Orowa Sikder, Colt\nSteele, Janel Thamkul, and Meg Tong for their helpful ideas, discussion, and feedback.\nAdditionally,\nwe appreciate the productive comments and discussion from Jonathon Hazell, Anders Humlum,\nMolly Kinder, Anton Korinek, Benjamin Krause, Michael Kremer, John List, Ethan Mollick, Lilach\nMollick, Arjun Ramani, Will Rinehart, Robert Seamans, Michael Webb, and Chenzi Xu on early\nfindings and drafts of the paper.\nReferences\nD.\nAcemoglu.\nHarms of ai.\nTechnical report, National Bureau of Economic Research, 2021.\nD.\nAcemoglu and P.\nRestrepo.\nThe race between man and machine: Implications of technology for\ngrowth, factor shares, and employment.\nAmerican economic review, 108(6):1488\u20131542, 2018.\nD.\nAcemoglu, D.\nAutor, J.\nHazell, and P.\nRestrepo.\nArtificial intelligence and jobs: Evidence from\nonline vacancies."
+      },
+      "chunk_hash": "f65623487be9e81318fae1e9d9c98b95e838a8f0f8e2e1c9fad086037809fda9"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c2": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company"
+        },
+        {
+          "name": "National Bureau of Economic Research",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Anthropic",
+          "predicate": "DEVELOPS",
+          "object": "The claude 3 model family: Opus, sonnet, haiku."
+        }
+      ],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c2",
+        "chunk_index": 2,
+        "page_number": 14,
+        "text": "Journal of Labor Economics, 40:S293 \u2013 S340, 2022.\nAnthropic.\nThe claude 3 model family: Opus, sonnet, haiku.\n2024.\nD.\nH.\nAutor.\nThe \u201ctask approach\u201d to labor markets: an overview.\nJournal for Labour Market Research,\n46(3):185\u2013199, 2013.\nD.\nH.\nAutor.\nWhy are there still so many jobs?\nthe history and future of workplace automation.\nJournal of economic perspectives, 29(3):3\u201330, 2015.\nD.\nH.\nAutor, F.\nLevy, and R.\nJ.\nMurnane.\nThe skill content of recent technological change: An\nempirical exploration.\nThe Quarterly journal of economics, 118(4):1279\u20131333, 2003.\nA.\nBick, A.\nBlandin, and D.\nJ.\nDeming.\nThe rapid adoption of generative ai.\nTechnical report,\nNational Bureau of Economic Research, 2024.\nE.\nBrynjolfsson, T.\nMitchell, and D.\nRock.\nWhat can machines learn and what does it mean for\noccupations and the economy?\nIn AEA papers and proceedings, volume 108, pages 43\u201347.\nAmerican Economic Association 2014 Broadway, Suite 305, Nashville, TN 37203, 2018a.\nE.\nBrynjolfsson, T.\nMitchell, and D.\nRock.\nWhat can machines learn, and what does it mean for\noccupations and the economy?\nAEA Papers and Proceedings, 108:43\u201347, May 2018b.\ndoi:\n10.1257/pandp.20181019."
+      },
+      "chunk_hash": "cb7a44c9c5ff74f45f58bad45ce4ceb94b17f66da1e9b91e4f460eff2df5a209"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c3": {
+      "entities": [
+        {
+          "name": "National Bureau of Economic Research",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c3",
+        "chunk_index": 3,
+        "page_number": 14,
+        "text": "URL https://www.aeaweb.org/articles?id=10.1257/pandp.\n20181019.\nE.\nBrynjolfsson, D.\nLi, and L.\nR.\nRaymond.\nGenerative ai at work.\nTechnical report, National Bureau\nof Economic Research, 2023.\n14"
+      },
+      "chunk_hash": "2053fde02f2b0374334f37a4afc2b4229782d9999b80a2c45608b04c288490ed"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c0": {
+      "entities": [
+        {
+          "name": "Harvard Business School Technology & Operations Mgt. Unit",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c0",
+        "chunk_index": 0,
+        "page_number": 15,
+        "text": "J.\nJ.\nH.\nChoi and D.\nSchwarcz.\nAi assistance in legal analysis: An empirical study.\nAvailable at SSRN\n4539836, 2023.\nM.\nComunale and A.\nManera.\nThe economic impacts and the regulation of ai: A review of the\nacademic literature and policy actions.\n2024.\nZ.\nK.\nCui, M.\nDemirer, S.\nJaffe, L.\nMusolff, S.\nPeng, and T.\nSalz.\nThe effects of generative ai on high\nskilled work: Evidence from three field experiments with software developers.\nAvailable at SSRN\n4945566, 2024.\nF.\nDell\u2019Acqua, E.\nMcFowland III, E.\nR.\nMollick, H.\nLifshitz-Assaf, K.\nKellogg, S.\nRajendran,\nL.\nKrayer, F.\nCandelon, and K.\nR.\nLakhani.\nNavigating the jagged technological frontier: Field\nexperimental evidence of the effects of ai on knowledge worker productivity and quality.\nHarvard\nBusiness School Technology & Operations Mgt.\nUnit Working Paper, (24-013), 2023.\nT.\nEloundou, S.\nManning, P.\nMishkin, and D.\nRock.\nGpts are gpts: An early look at the labor market\nimpact potential of large language models, 2023.\nURL https://arxiv.org/abs/2303.10130.\nE.\nFelten, M.\nRaj, and R.\nSeamans.\nHow will language modelers like chatgpt affect occupations and\nindustries?\narXiv preprint arXiv:2303.01157, 2023.\nC.\nB.\nFrey and M.\nA.\nOsborne."
+      },
+      "chunk_hash": "1258eacd22a3d758e780cfe1d1e222dd142e824059b66ee91e730580048d1566"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c1": {
+      "entities": [
+        {
+          "name": "Indeed Hiring Lab",
+          "type": "Company"
+        },
+        {
+          "name": "University of Chicago, Becker Friedman Institute for Economics",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c1",
+        "chunk_index": 1,
+        "page_number": 15,
+        "text": "The future of employment: How susceptible are jobs to computerisa-\ntion?\nTechnological forecasting and social change, 114:254\u2013280, 2017.\nP.\nGmyrek, J.\nBerg, and D.\nBescond.\nGenerative ai and jobs : a global analysis of potential effects on\njob quantity and quality.\nILO working papers, 2023.\nA.\nHering.\nIndeed\u2019s AI at Work Report: How GenAI will impact jobs and the skills needed to perform\nthem.\nResearch report, Indeed Hiring Lab, 2023.\nA.\nHumlum and E.\nVestergaard.\nThe adoption of ChatGPT.\nTechnical report, University of Chicago,\nBecker Friedman Institute for Economics, April 2024.\nA.\nKilbourne-Quirk.\nonet-dataviz.\nhttps://github.com/adamkq/onet-dataviz, 2019.\nA\nproject to scrape, tabulate, and display job data from the O*NET website.\nNon-commercial.\nM.\nKinder, X.\nde Souza Briggs, M.\nMuro, and S.\nLiu.\nGenerative AI, the American worker, and the\nfuture of work.\nOctober 2024.\nN.\nMaslej, L.\nFattorini, R.\nPerrault, V.\nParli, A.\nReuel, E.\nBrynjolfsson, J.\nEtchemendy, K.\nLigett,\nT.\nLyons, J.\nManyika, J.\nC.\nNiebles, Y.\nShoham, R.\nWald, and J.\nClark.\nArtificial intelligence index\nreport 2024, 2024.\nURL https://arxiv.org/abs/2405.19522.\nA.\nMerali."
+      },
+      "chunk_hash": "49838b0cc6abf9a7dff586142f6568727595b8844a6b4bae76b0f2c8a400f2c4"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c2",
+        "chunk_index": 2,
+        "page_number": 15,
+        "text": "Scaling laws for economic productivity: Experimental evidence in llm-assisted translation.\narXiv preprint arXiv:2409.02391, 2024.\nA.\nMnih and G.\nHinton.\nA scalable hierarchical distributed language model.\nIn Proceedings of\nthe 22nd International Conference on Neural Information Processing Systems, NIPS\u201908, page\n1081\u20131088, Red Hook, NY, USA, 2008.\nCurran Associates Inc.\nISBN 9781605609492.\nF.\nMorin and Y.\nBengio.\nHierarchical probabilistic neural network language model.\nIn R.\nG.\nCowell and Z.\nGhahramani, editors, Proceedings of the Tenth International Workshop on Artificial\nIntelligence and Statistics, volume R5 of Proceedings of Machine Learning Research, pages 246\u2013\n252.\nPMLR, 06\u201308 Jan 2005.\nURL https://proceedings.mlr.press/r5/morin05a.html.\nReissued by PMLR on 30 March 2021.\nNational Center for O*NET Development.\nO*NET OnLine, 2025a.\nURL https://www.\nonetonline.org/.\nAccessed: 2025-01-17.\nNational Center for O*NET Development.\nO*NET OnLine, 2025b.\nURL https://www.\nonetonline.org/.\nU.S.\nDepartment of Labor, Employment and Training Administration (US-\nDOL/ETA).\nLicensed under CC BY 4.0.\nS.\nNoy and W.\nZhang."
+      },
+      "chunk_hash": "677b8107ed253d9cfe4f597d635073c28db45ec86eabb3952702e64726213072"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c3",
+        "chunk_index": 3,
+        "page_number": 15,
+        "text": "Experimental evidence on the productivity effects of generative artificial\nintelligence.\nScience, 381(6654):187\u2013192, 2023.\n15"
+      },
+      "chunk_hash": "5ea657b15dbd6960f8c98ae411b4f237bde7cd606d5a02656a3a9f8ad5df1d4d"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p16_c0": {
+      "entities": [
+        {
+          "name": "all-mpnet-base-v2",
+          "type": "Product",
+          "description": "Mpnet-based sentence embedding model"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "N. Reimers and I. Gurevych",
+          "predicate": "DEVELOPS",
+          "object": "all-mpnet-base-v2"
+        }
+      ],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p16_c0",
+        "chunk_index": 0,
+        "page_number": 16,
+        "text": "S.\nS.\nPeng, E.\nKalliamvakou, P.\nCihon, and M.\nDemirer.\nThe impact of ai on developer productivity:\nEvidence from github copilot.\narXiv preprint arXiv:2302.06590, 2023.\nN.\nReimers and I.\nGurevych.\nall-mpnet-base-v2: Mpnet-based sentence embedding model.\nhttps:\n//huggingface.co/sentence-transformers/all-mpnet-base-v2, 2022.\nSentence trans-\nformer model based on MPNet, trained on over 1B training pairs.\nA.\nTamkin, M.\nMcCain, K.\nHanda, E.\nDurmus, L.\nLovitt, A.\nRathi, S.\nHuang, A.\nMountfield, J.\nHong,\nS.\nRitchie, M.\nStern, B.\nClarke, L.\nGoldberg, T.\nR.\nSumers, J.\nMueller, W.\nMcEachen, W.\nMitchell,\nS.\nCarter, J.\nClark, J.\nKaplan, and D.\nGanguli.\nClio: Privacy-preserving insights into real-world ai\nuse, 2024.\nURL https://arxiv.org/abs/2412.13678.\nP.\nTrammell and A.\nKorinek.\nEconomic growth under transformative ai.\nWorking Paper 31815,\nNational Bureau of Economic Research, October 2023.\nURL http://www.nber.org/papers/\nw31815.\nU.S.\nBureau of Labor Statistics.\nU.s.\nbureau of labor statistics.\nhttps://data.bls.gov/oes/#/\nhome, 2024.\nUS Census Bureau.\nIncome in the United States: 2022.\nCensus.gov, 2022.\nM.\nWebb.\nThe impact of artificial intelligence on the labor market."
+      },
+      "chunk_hash": "bacd7902fdc9dd742a71282dc3c9ca06227037b4ca7445cd64a910ea860815ec"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p16_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p16_c1",
+        "chunk_index": 1,
+        "page_number": 16,
+        "text": "Economics of Innovation eJournal,\n2019.\nE.\nWiles, L.\nKrayer, M.\nAbbadi, U.\nAwasthi, R.\nKennedy, P.\nMishkin, D.\nSack, and F.\nCandelon.\nGenai as an exoskeleton: Experimental evidence on knowledge workers using genai on new skills.\nAvailable at SSRN 4944588, 2024.\n16"
+      },
+      "chunk_hash": "9ec1edc1f457825ebb2f9d0f84dedea29803097f7c6791129ca8bdf0e2bfa990"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c0",
+        "chunk_index": 0,
+        "page_number": 17,
+        "text": "A\nAuthor Contributions\nKunal Handa led experimentation and implementation, including core contributions to methodology\nand analysis.\nA\nAuthor Contributions\nKunal Handa led experimentation and implementation, including core contributions to methodology\nand analysis.\nAlex Tamkin proposed the idea and led the design of the methods and analysis.\nMiles McCain built the underlying technical infrastructure, partnered with Kunal Handa to develop\nthe task hierarchy and assignment system, led the cluster reconstruction analysis, and supported\nall experiments.\nSaffron Huang and Esin Durmus contributed key feedback across the project\nand assisted with the related work section and validation.\nDario Amodei, Jared Kaplan, and\nJack Clark provided valuable guidance, support, and discussion throughout the process.\nDeep\nGanguli provided detailed guidance, organizational support, and feedback throughout all stages\nof the project\u2014experiments, technical infrastructure, analysis, validation, and writing.\nAll other\nauthors contributed to the framing, experiments, analysis, figures, or other efforts that made our\nwork possible."
+      },
+      "chunk_hash": "923f663fd86f9c5ed022138837b992ebfe981c67068cd06188a9329e4d003c5f"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c1": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "privacy-preserving framework for analyzing language model conversations"
+        },
+        {
+          "name": "Claude.ai",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c1",
+        "chunk_index": 1,
+        "page_number": 17,
+        "text": "B\nMethodological Details\nTo conduct our analysis, we use Clio [Tamkin et al., 2024], a privacy-preserving framework for\nanalyzing language model conversations.\nBy leveraging AI assistants themselves to surface and\nanalyze aggregated usage patterns across millions of conversations, Clio enables us to systematically\nstudy human-AI conversations in the real-world.\nClio uses facets to extract specific attributes or\ncharacteristics from conversations.\nFacets can capture both direct questions like \"What task is the\nassistant performing?\" as well as metadata such as the AI model used to fulfill a request.\nIn this\nwork, we use Clio to move beyond theoretical predictions to understand which occupational tasks AI\nsystems are actually being used for as well as to characterize the nature of these interactions.\nB.1\nUsage Across Tasks and Occupations\nWith Clio, we map Claude.ai conversations to specific occupational tasks and their associated\ncharacteristics.\nHowever, a key challenge is the size of the O*NET task database we use (\u223c20K\ntasks), which makes direct classification via zero or few-shot prompting impossible because the full\nlist of tasks does not fit in the model\u2019s context window."
+      },
+      "chunk_hash": "4f6d25098e1f591b09ca33b5c82eb3c62280e173ac89254e5ef64f62d518cb06"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c2": {
+      "entities": [
+        {
+          "name": "all-mpnet-base-v2",
+          "type": "Product",
+          "description": "sentence transformer"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c2",
+        "chunk_index": 2,
+        "page_number": 17,
+        "text": "We instead construct this as a classification\nover a hierarchy of task labels (Figure 9), inspired by Morin and Bengio [2005], Mnih and Hinton\n[2008].\nOur approach consists of three main components: 1) creating a hierarchical taxonomy of the O*NET\noccupational tasks, 2) mapping from summarized, privacy-preserved, conversations to O*NET tasks\nwith Clio, 3) connecting O*NET tasks to occupations.\nWe report the specific number of conversations used for each analysis and other relevant metadata in\nAppendix E.\nCreating a task hierarchy\nThe O*NET database contains \u223c20K task descriptions across all\noccupations.\nWe constructed a multi-level taxonomy of tasks using Clio\u2019s hierarchy generation step\n(Figure 9).\nThis process recursively organizes base-level tasks into broader categories.\nThe following\ndetails are reproduced from Appendix Section G.7 of Tamkin et al.\n[2024].9\nWe:\n\u2022 Embed task names.\nEmbeds tasks names using the all-mpnet-base-v2 [Reimers and\nGurevych, 2022] sentence transformer to obtain 768-dimensional vector representations of\neach task\n\u2022 Generate neighborhoods."
+      },
+      "chunk_hash": "bdc485fca37b93f0f4a264ee7597c97a71863d701616231c2d34db6eca0f894d"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c3": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c3",
+        "chunk_index": 3,
+        "page_number": 17,
+        "text": "Group these embeddings into k neighborhoods using k-means\nclustering, where k is chosen so that the average number of tasks per neighborhood is 40.\nWe group tasks into neighborhoods because the names and descriptions for all base clusters\nmay not fit within Claude\u2019s context window.\n\u2022 Propose new tasks for each neighborhood.\nFor each neighborhood, use Claude to propose\ncandidate higher-level task descriptions by examining both the tasks within the neighborhood\n9The key difference here is that rather than generating clusters from conversations, we are generating clusters\nfrom O*NET tasks.\n17"
+      },
+      "chunk_hash": "be23ba30fa0d8e5c1c7928185813893a5b47bf7fd0ec693e8852b1cae4efd27e"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c0": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product",
+          "description": "Used to deduplicate and refine proposed tasks"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c0",
+        "chunk_index": 0,
+        "page_number": 18,
+        "text": "and the nearest m tasks outside it.\nand the nearest m tasks outside it.\nIncluding the nearest tasks beyond the neighborhood\nensures that tasks (or groups of tasks) on the boundary between neighborhoods are neither\novercounted nor undercounted.\nWe require the final number of tasks at the level l to\nbe nl \u00b1 1.5nl, where nl is chosen such that the ratio between successive levels follows\nnl/nl\u22121 = (ntop/nbase)1/(L\u22121) for L total levels.\n\u2022 Deduplicate across neighborhoods.\nDeduplicate and refine the proposed tasks across all\nneighborhoods using Claude to ensure distinctiveness while maintaining coverage of the\nunderlying data distribution.\n\u2022 Assign to new best fit higher-level tasks.\nAssign each lower-level task to its most appropri-\nate parent task using Claude.\nWe randomly shuffle the order of the higher-level tasks when\nsampling from Claude to avoid biasing assignments based on the order of the list.\n\u2022 Rename higher-level tasks.\nOnce all tasks at level l have been assigned to a higher-level\ntask, we regenerate a new name and description for the parent task based on the lower-level\ntasks that were assigned to it."
+      },
+      "chunk_hash": "ac99889dbe591646b65193a200e814b70dc9260d46db0bcf2a06ff2ee7db7b74"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c1": {
+      "entities": [
+        {
+          "name": "O*NET",
+          "type": "Product",
+          "description": "Task hierarchy"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Our hierarchy",
+          "predicate": "contains levels",
+          "object": "three levels: 12 top-level tasks, 474 middle-level tasks, and 19530 base-level (O*NET) tasks",
+          "description": "Our hierarchy contains three levels: 12 top-level tasks, 474 middle-level tasks, and 19530 base-level (O*NET) tasks.",
+          "evidence_text": "Our hierarchy contains three\nlevels: 12 top-level tasks, 474 middle-level tasks, and 19530 base-level (O*NET) tasks."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c1",
+        "chunk_index": 1,
+        "page_number": 18,
+        "text": "This renaming step ensures that task names continue to\naccurately reflect their contents.\nBusiness management, finance, and customer service operations\nComprehensive healthcare services and medical specialties\nConduct scientific research and technical analysis across disciplines\nAnalyze human factors in lunar spacecraft and habitat design\nBiological specimen examination and analysis\nConduct genetic research and bioinformatics analysis\nAnalyze chromosomes found in biological specimens\nAnalyze large molecular datasets\n[...]\nConduct nanotechnology research, development, and engineering\n[...]\nCreate and preserve art, culture, and religious artifacts\nDesign, implement, and maintain diverse information technology systems\nExecute construction and infrastructure projects from design to\ncompletion\n[...]\nFigure 9: Example subsection of the generated O*NET task hierarchy.\nOur hierarchy contains three\nlevels: 12 top-level tasks, 474 middle-level tasks, and 19530 base-level (O*NET) tasks.\nMapping conversations to O*NET tasks\nTo map conversations to specific tasks, we use this\ngenerated hierarchy to perform a tree-based search through our task hierarchy."
+      },
+      "chunk_hash": "0456253eb68fef386126a838e071e6a8665d7b4c7bb2e8c00eaa5801a75b5ad7"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c2": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product"
+        },
+        {
+          "name": "Claude 3.5 Haiku",
+          "type": "Product",
+          "description": "claude-3-5-haiku-20241022"
+        },
+        {
+          "name": "Clio",
+          "type": "Product"
+        },
+        {
+          "name": "O*NET",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Claude 3.5 Haiku",
+          "predicate": "has version identifier",
+          "object": "claude-3-5-haiku-20241022",
+          "description": "We screen conversations using Claude 3.5 Haiku (claude-3-5-haiku-20241022).",
+          "evidence_text": "We screen\nconversations using Claude 3.5 Haiku (claude-3-5-haiku-20241022)."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Clio",
+          "predicate": "DEVELOPS",
+          "object": "O*NET"
+        }
+      ],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c2",
+        "chunk_index": 2,
+        "page_number": 18,
+        "text": "For each conversation,\nwe first used Claude to determine if the conversation was occupationally relevant.\nWe screen\nconversations using Claude 3.5 Haiku (claude-3-5-haiku-20241022).\nThe prompt we use for\nscreening is provided in Appendix F.\nIf the conversation is deemed relevant, we traverse the hierarchy\nfrom top to bottom, with Claude selecting the most appropriate task at each level based on the\nconversation content.\nThrough this process, Clio calculates the cumulative number of conversations\nassigned to each task in the O*NET database.\nFor privacy reasons, tasks with less than 5 unique\naccounts or 15 conversations are excluded from our analysis.\nThis also serves to reduce statistical\nnoise.\nComplete prompts are included in Appendix F.\nWe also experimented with multi-class\nclassification allowing up to k=3 task assignments per conversation; results were qualitatively similar,\nso we report the single-class results here for simplicity.\nConnecting O*NET tasks to occupations\nEach task in O*NET is associated with one or more\noccupations.\nTo conduct our occupation-level analysis, we map from individual tasks to their\nassociated occupations."
+      },
+      "chunk_hash": "d199aeeff00ef192a4b52b3177e2f6d21dc677f81af9183da21607b476506c80"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c3",
+        "chunk_index": 3,
+        "page_number": 18,
+        "text": "To calculate occupational use, we aggregate the number of conversations\nassociated with tasks for a given occupation.\nIn the case that a single task maps to multiple occupations,\neach occupation\u2019s conversation count is incremented by the number of conversations assigned to that\ntask divided by the number of occupations associated with that task.\n18"
+      },
+      "chunk_hash": "20c85ef3a3601f73ce736a2d97a2c9d98a96edcf09382393417b7e6bc592640b"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p19_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p19_c0",
+        "chunk_index": 0,
+        "page_number": 19,
+        "text": "Figure 10: We observe minimal difference in our measurements of AI use across occupational\ncategories when measuring by number of conversations versus number of accounts\nB.2\nConversation-level vs.\nFigure 10: We observe minimal difference in our measurements of AI use across occupational\ncategories when measuring by number of conversations versus number of accounts\nB.2\nConversation-level vs.\nAccount-level Analysis\nTo assess the robustness of our methodology for measuring AI usage across occupations, we examined\nif our focus on total conversation counts could systematically bias results toward occupations that\ntend to generate many short interactions (e.g.\nprogrammers debugging code through multiple separate\nconversations).\nTo address this, we compared two different approaches to analyze our task-level\nclassifications: measuring the total number of conversations per task (as discussed in the main text)\nvs.\nmeasuring the unique user accounts per task.\nAs shown in Figure 10, the patterns of AI usage across occupations remain remarkably stable\nregardless of which approach we use.\nThis suggests our findings are not affected by variation in\ninteraction patterns across occupations."
+      },
+      "chunk_hash": "76e2214c113d551aac63159139d33bac4f1f990efb850bf0dce6835e5dc5e8f8"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p19_c1": {
+      "entities": [
+        {
+          "name": "O*NET",
+          "type": "Product"
+        },
+        {
+          "name": "Kilbourne-Quirk",
+          "type": "Person"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Kilbourne-Quirk",
+          "predicate": "published year",
+          "object": "2019",
+          "description": "We instead rely on data from Kilbourne-Quirk [2019], which scraped the O*NET website to obtain this occupation-specific wage data.",
+          "evidence_text": "We instead rely on data from Kilbourne-Quirk [2019], which\nscraped the O*NET website to obtain this occupation-specific wage data."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p19_c1",
+        "chunk_index": 1,
+        "page_number": 19,
+        "text": "B.3\nUsage by Wage and Barrier to Entry\nWage\nOccupations in O*NET contain associated data on the median wage of workers in that\noccupation.10 To analyze occupational usage of AI relative to occupations\u2019 wage, we mapped each\noccupation\u2019s conversation count to the median salary of that occupation.\nBarrier to entry\nOccupations in O*NET are placed into one of five Job Zones which describe the\namount of preparation a person would need for a given occupation.\nO*NET delineates the Job Zones\nas:\nJob Zone 1 - occupations that need little or no preparation\nJob Zone 2 - occupations that need some preparation\n10This information is included on the O*NET website but at the time of writing this paper, we did not find\nit readily available in a downloadable format.\nWe instead rely on data from Kilbourne-Quirk [2019], which\nscraped the O*NET website to obtain this occupation-specific wage data.\n19"
+      },
+      "chunk_hash": "27b13f8551059990cc9c08f1951758e59c23847a4e0ed64f0977d2c7276fc967"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c0": {
+      "entities": [
+        {
+          "name": "National Center for O*NET Development",
+          "type": "Company"
+        },
+        {
+          "name": "O*NET",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "National Center for O*NET Development",
+          "predicate": "published year",
+          "object": "2025a",
+          "description": "The O*NET website contains further details on requirements for each job zone and example occupations [National Center for O*NET Development, 2025a].",
+          "evidence_text": "The O*NET website contains further details on requirements for each job zone and example occupa-\ntions [National Center for O*NET Development, 2025a]."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "National Center for O*NET Development",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "O*NET"
+        }
+      ],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c0",
+        "chunk_index": 0,
+        "page_number": 20,
+        "text": "Job Zone 3 - occupations that need medium preparation\nJob Zone 4 - occupations that need considerable preparation\nJob Zone 5 - occupations that need extensive preparation\nOccupations are placed into job zones via assessments of their necessary education, related experience,\njob training, and specific vocational preparation\u2014\"the amount of lapsed time required by a typical\nworker to learn the techniques, acquire the information, and develop the facility needed for average\nperformance in a specific job-worker situation.\"\nExample occupations for each job zone are:\nJob Zone 1 - dishwashers, baristas, and agricultural equipment operators\nJob Zone 2 - customer service representatives, security guards, and tellers\nJob Zone 3 - electricians, medical assistants, and barbers\nJob Zone 4 - real estate brokers, sales managers, and database administrators,\nJob Zone 5 - pharmacists, lawyers, and biologists\nThe O*NET website contains further details on requirements for each job zone and example occupa-\ntions [National Center for O*NET Development, 2025a]."
+      },
+      "chunk_hash": "d24af13e03e257cea1e99d0d65c39a29c92cb9839cfb11555dbe1fb98310f01a"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c2": {
+      "entities": [
+        {
+          "name": "O*NET",
+          "type": "Product"
+        },
+        {
+          "name": "National Center for O*NET Development",
+          "type": "Company"
+        },
+        {
+          "name": "Clio",
+          "type": "Product"
+        },
+        {
+          "name": "Claude",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "O*NET database",
+          "predicate": "contains count",
+          "object": "35 unique occupational skills",
+          "description": "The O*NET database contains 35 unique occupational skills which identify key abilities for different occupations.",
+          "evidence_text": "The O*NET database contains 35 unique occupational skills which identify key abilities for different\noccupations [National Center for O*NET Development, 2025a]."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c2",
+        "chunk_index": 2,
+        "page_number": 20,
+        "text": "B.4\nUsage by Occupational Skills\nThe O*NET database contains 35 unique occupational skills which identify key abilities for different\noccupations [National Center for O*NET Development, 2025a].\nSimilar to our analyses on Automating vs.\nAugmenting Users and Usage by Model Type, we create\na Clio facet which assigns conversations to the most relevant occupational skills exhibited by the\nmodel.\nEach conversation is assigned to all skills exhibited by the assistant within the conversation.\nAssignments to multiple skills are allowed.\nThere is also an option to return None if none of the\nskills apply to the conversation.\nIn our analyses, we filtered out these classifications as only 0.1%\nof conversations were labeled None.\nFor each conversation, the order of skills are shuffled before\nquerying for an assignment to avoid any biases due to ordering.\nWe include the complete prompt in\nAppendix F.\nB.5\nAutomating vs.\nAugmenting Tasks\nTo understand the nature of users\u2019 interactions with Claude, we construct a Clio facet to identify the\ncollaboration pattern present in each conversation.\nWe include our complete prompt in Appendix F."
+      },
+      "chunk_hash": "b18bb73fa810051d61c29acbbf47f97b4f4601b68c2731f2ef062292e8241646"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c3": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "facet mapping from conversations to O*NET tasks"
+        },
+        {
+          "name": "Claude 3.5 Sonnet (new)",
+          "type": "Product",
+          "description": "model type used in Claude.ai conversations"
+        },
+        {
+          "name": "Claude 3 Opus",
+          "type": "Product",
+          "description": "model type used in Claude.ai conversations"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Clio",
+          "predicate": "DEVELOPS",
+          "object": "Clio"
+        }
+      ],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c3",
+        "chunk_index": 3,
+        "page_number": 20,
+        "text": "We intersect this facet with the previously-mentioned Clio facet mapping from conversations to\nO*NET tasks.\nThus, for each O*NET task, Clio provides an associated breakdown across collab-\noration patterns.\nThis allows us to conduct fine-grained analysis on the nature of augmentation vs.\nautomation for individual tasks (and thus also for occupations).\nB.6\nUsage by Model Type\nUsing Clio, we analyze the distribution of Claude.ai conversations across different model types and\nO*NET tasks.\nBy combining model usage data with our O*NET task mappings, we examine how\nClaude 3.5 Sonnet (new) and Claude 3 Opus are utilized across various task categories.\nOur sample\nconsisted of approximately 54% Claude 3.5 Sonnet (new) conversations and 46% Claude 3 Opus\nconversations.\nB.7\nValidating the Composition of our Dataset\nA natural concern with analyzing conversations with an AI assistant like Claude is that usage might\nbe dominated by personal queries, homework help, or casual interactions rather than genuine occupa-\ntional tasks.\nTo validate that our analysis captures predominantly occupational tasks, we conducted a\nsystematic analysis of conversation types in our dataset."
+      },
+      "chunk_hash": "f1d9ffa5037c41ea75a6c14363901652d9a8bd5674557c3eb92150a0e08e7443"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c4": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "tool used to classify conversations into categories"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c4",
+        "chunk_index": 4,
+        "page_number": 20,
+        "text": "Using Clio, we classified each conversation\ninto one of four categories for three different dimensions: work (explicitly work, likely work, possibly\nwork, non-work), coursework (explicitly coursework, likely coursework, possibly coursework, non-\ncoursework), and personal use (explicitly personal, likely personal, possibly personal, non-personal).\nWe then examined the composition of tasks within each category using Clio.\n20"
+      },
+      "chunk_hash": "afe8a53d8ecc0836099036e71dcb44c6c55d761b761537a086537c0549d69ff0"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c0": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "tool used for occupational task screening"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c0",
+        "chunk_index": 0,
+        "page_number": 21,
+        "text": "After applying our occupational task screening, we found that non-work conversations only comprise\n23% of the dataset, and usage relating to coursework comprises only 5-10% of conversations,\ndepending on the chosen level of confidence.\nAfter applying our occupational task screening, we found that non-work conversations only comprise\n23% of the dataset, and usage relating to coursework comprises only 5-10% of conversations,\ndepending on the chosen level of confidence.\nImportantly, we found that the majority of these\n\"non-work\" interactions still mapped meaningfully to occupational tasks.\nFor example, personal\nnutrition planning relates to dietitian tasks, automated trading strategy development connects to\nfinancial analyst tasks, and travel itinerary planning maps to travel agent tasks.\nThese results give\nus increased confidence in the utility of our dataset for understanding patterns of AI usage across\neconomic tasks, regardless of whether those tasks happen within a formal work context.\nC\nHuman Validation\nWe conduct human validation studies on a subset of conversations to assess the quality of our\nclassification framework."
+      },
+      "chunk_hash": "dd525783ea2fd4ff9198542986dbee7277ebfcb78932029eb21f605d1ee97436"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c1": {
+      "entities": [
+        {
+          "name": "Claude.ai Free and Pro",
+          "type": "Product",
+          "description": "platform where users submitted feedback"
+        },
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "tool used to analyze conversations"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "company with relevant FAQs and privacy policy"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "conversations at the top level",
+          "predicate": "judged as assigned to an acceptable task",
+          "object": "95.3%",
+          "description": "At the top level, 95.3% of conversations are judged as assigned to an acceptable task.",
+          "evidence_text": "At the top level, 95.3% of conversations are judged as assigned to an acceptable task."
+        },
+        {
+          "subject": "conversations at the middle level",
+          "predicate": "judged as assigned to an acceptable task",
+          "object": "91.3%",
+          "description": "At the middle level, 91.3% of conversations are judged as assigned to an acceptable task.",
+          "evidence_text": "At the middle level, 91.3% of conversations are judged as assigned to an acceptable task."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c1",
+        "chunk_index": 1,
+        "page_number": 21,
+        "text": "To conduct these studies, we used conversations for which users submitted\nfeedback from Claude.ai Free and Pro.\nWe then used Clio to analyze these conversations.\nConsistent\nwith our Privacy Policy, which allows us to access feedback data for research purposes, we retained\nthe ability to view the underlying user-feedback conversations in the resulting Clio clusters.\nFor more\ninformation, please see Anthropic\u2019s relevant FAQs and privacy policy.\nWhile we acknowledge the distribution of conversations for which users submitted feedback likely\ndiffers from regular Claude.ai usage, we consider this distribution to be more reliable than alternative\nopen-source datasets.\nTask hierarchy\nWe hand-validate 150 examples for our task hierarchy classifications (Section 3.1\nand Appendix B.1).\nWe examine the classification path traversed by each conversation through our\nhierarchical framework.\nWe assess the accuracy of labels assigned at each level of the hierarchy:\n\u2022 At the top level, 95.3% of conversations are judged as assigned to an acceptable task.\n\u2022 At the middle level, 91.3% of conversations are judged as assigned to an acceptable task."
+      },
+      "chunk_hash": "36da56b0d03e436df6ee20d55c005c4420ccaecb22d42c6cdbe3e0e9bb8d0749"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c2",
+        "chunk_index": 2,
+        "page_number": 21,
+        "text": "\u2022 At the base (O*NET) level, 86% of conversations are judged as assigned to an acceptable\ntask.\nAs tasks become more specific, classification becomes more difficult.\nThus, accuracy of our method\npredictably decreases as we traverse the hierarchy.\nFurthermore, there is likely some irreducible noise\nin the assignment process, given that the O*NET database, while extensive, does not encompass all\npossible tasks in the economy.\nAs model capabilities increase, we expect classification performance\nto improve; we treat this as the baseline performance for future efforts to track AI usage using our\nframework.\nAlthough our methods are imperfect, our high validation scores provide confidence in\nour overall methodology and results.\nAutomating vs.\naugmenting users\nWe hand-validate 150 examples for our automation vs.\naug-\nmentation classifications (Section 3.4).\nWe assess whether the label assigned by our framework\n(Directive, Feedback Loop, Validation, Task Iteration, or Learning) represents the best categorization\nfor each conversation.\nWe find that 90.7% of conversations are assigned to their optimal label as\nassessed by human raters."
+      },
+      "chunk_hash": "fc775092f0797b039be98f36474e0a69609225dcb518c5174dff82e69cb6c9d2"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c3": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "tool used to create a task hierarchy"
+        },
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "source of data"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c3",
+        "chunk_index": 3,
+        "page_number": 21,
+        "text": "D\nAdditional Results\nD.1\nUsage Across the Task Hierarchy\nUsing Clio we create a task hierarchy to assign conversations to the best fit O*NET task.\nHere, we\nbuild upon our analysis in Section 3.1, providing results on the most common tasks appearing in\nClaude.ai data.\nOur results include the top tasks at each level of our hierarchy.\nAt the top-level (Figure 11), we see that IT, technology, and associated related tasks dominate\nthe distribution, at nearly 50% of conversations.\nThe second tier consists of creative and cultural\nwork, with tasks related to creating and preserving art, culture, and religious artifacts making\nup approximately 20% of conversations.\nBusiness management, finance, and customer service\noperations form the third major category at around 15% of conversations.\nThe remaining categories\n21"
+      },
+      "chunk_hash": "65d43fc1a037fe47e4c9862ad22bf6c8d6e431d8bec1f484833c2ca459c00259"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p22_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "computer systems programming and debugging",
+          "predicate": "represents percentage of conversations",
+          "object": "roughly 11%",
+          "description": "Computer systems programming and debugging accounts for roughly 11% of conversations.",
+          "evidence_text": "computer systems programming and debugging at roughly 11%."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p22_c0",
+        "chunk_index": 0,
+        "page_number": 22,
+        "text": "Figure 11: Most prevalent top-level tasks.\nFigure 11: Most prevalent top-level tasks.\neach represent less than 15% of conversations, with healthcare services and environmental systems\nshowing lower representation at less than 5% each.\nAt the middle-level (Figure 12), the data reveals more granular task patterns.\nSoftware development\nand website maintenance is the most prevalent activity at about 14% of conversations, followed by\ncomputer systems programming and debugging at roughly 11%.\nSystem administration, hardware/-\nsoftware troubleshooting, and document publishing processes each account for 4-6% of conversations.\nMarketing/promotional strategies, network optimization, academic tutoring, and public relations\nmanagement appear but at lower frequencies around 2-3% each.\nData science and machine learning\napplications represent approximately 2% of conversations.\nAt the base-level (O*NET tasks, Figure 13), we see highly-specific technical operations.\nSoftware\nmodification and error correction activities dominate, with tasks focused on adapting software to new\nhardware or improving performance appearing most frequently."
+      },
+      "chunk_hash": "5bea0e37537137bf7549f1adab6fcaa68074da41b3a96aa81a44276f5a974560"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p22_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p22_c1",
+        "chunk_index": 1,
+        "page_number": 22,
+        "text": "Initial debugging procedures, system\nadministration, and hardware/software troubleshooting follow as the next most common activities.\nDocument editing and program analysis tasks appear less frequently but still constitute a notable\nportion of conversations.\nOur findings suggest that current AI usage is heavily concentrated in technology and content creation\nroles, with varying degrees of usage across other business functions.\nFor more discussion see\nSection 3.1.\nD.2\nBarrier to Entry Specifics\nTable 2 contains the specific breakdown for our results on AI usage across occupational barriers\nto entry (Section 3.3).\nThe data is organized into Job Zones 1-5, representing increasing levels of\noccupational preparation requirements, from minimal (Zone 1) to extensive preparation (Zone 5).\nThe columns represent:\n\u2022 Conv.\n%: The percentage of total usages falling within each zone\n\u2022 Base.\n%: The baseline percentage of occupations in each zone\n\u2022 Rep.\nRatio: The representation ratio (Conv.\n% / Base.\n%), indicating relative usage rates\n22"
+      },
+      "chunk_hash": "ac354eb6988c70a741386415e2ae01832ac56323df2c99d378799baf696265bb"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p23_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p23_c0",
+        "chunk_index": 0,
+        "page_number": 23,
+        "text": "Figure 12: Most prevalent middle-level tasks.\nFigure 13: Most prevalent base-level (O*NET) tasks.\n23"
+      },
+      "chunk_hash": "9a2d510304551b21559be0967885ec26ebcd7df7be398371ad0232b5a6d726f4"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c0",
+        "chunk_index": 0,
+        "page_number": 24,
+        "text": "Job Zone\nConv.\nJob Zone\nConv.\n%\nBase.\n%\nRep.\nRatio\n1\n0.23\n0.57\n0.40\n2\n9.40\n12.06\n0.78\n3\n16.50\n17.63\n0.94\n4\n54.45\n36.33\n1.50\n5\n19.43\n33.41\n0.58\nTable 2: Analysis of AI usage across occupational barriers to entry, from Job Zone 1 (minimal\npreparation required) to Job Zone 5 (extensive preparation required).\nShows relative usage rates\ncompared to baseline occupational distribution in the labor market.\nWe see peak usage in Job Zone 4\n(requiring considerable preparation like a bachelor\u2019s degree), with lower usage in zones requiring\nminimal or extensive preparation.\nThe analysis reveals peak AI usage in Job Zone 4 (requiring bachelor\u2019s degree-level preparation),\nwith a representation ratio of 1.50, indicating 50% higher usage than expected given its baseline\ndistribution.\nBoth minimal preparation (Job Zone 1) and extensive preparation roles (Job Zone 5)\nshow lower usage rates, with representation ratios of 0.40 and 0.58 respectively.\nJob Zones 2 and 3\ndemonstrate usage rates more closely aligned with their baseline distribution (ratios of 0.78 and 0.94)."
+      },
+      "chunk_hash": "99fd4688da183e4742c471bd56c0de3a7344df02a528b11764ed1771b102755d"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c1": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "AI assistant referenced via conversations used in the analysis"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c1",
+        "chunk_index": 1,
+        "page_number": 24,
+        "text": "This pattern suggests AI tools are most readily used in occupations requiring substantial but not\nelite-level specialization, likely due to these roles involving structured, analytical tasks well-suited to\ncurrent AI capabilities.\nThe lower usage in both minimal preparation roles and highly specialized\npositions may occur due to many of those jobs requiring physical manipulation of the environment.\nFor the most specialized tasks, regulations and access to sensitive information (e.g.\nin healthcare\nroles) may also play a role in limited AI usage.\nE\nAnalysis Metadata\nBelow we provide the metadata for each analysis provided in this paper.\nWe include the number of\nClaude.ai conversations used and the time span from which these conversations were sampled.\nAnalysis\nConversations\nTime Span\nUsage Across Tasks and Occupations (Section 3.1)\n1M\n2024-12-16 to 2024-12-23\nUsage by Wage and Barrier to Entry (Section 3.3)\n1M\n2024-12-16 to 2024-12-23\nUsage by Skills (Section 3.2)\n500K\n2025-01-10 to 2025-01-17\nAutomating vs."
+      },
+      "chunk_hash": "6a23645d304ddc878d323ba86797a67d523168c227663cb452ef1b764c3af102"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c2": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product",
+          "description": "An AI assistant"
+        },
+        {
+          "name": "Automating vs.",
+          "type": "Product",
+          "description": "Section 3.4"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c2",
+        "chunk_index": 2,
+        "page_number": 24,
+        "text": "Augmenting Users (Section 3.4)\n1M\n2024-12-16 to 2024-12-23\nUsage by Model Type (Section 3.5)\n1M\n2024-12-15 to 2025-01-04\nF\nPrompts\nBelow, we provide our complete prompts for specific analyses and components as outlined above.\nF.1\nScreening for Occupationally-Relevant Conversations\nBelow is the prompt for the screening process used to determine if a conversation is occupationally\nrelevant as described in Appendix B.\nHuman: The following is a conversation between Claude, an AI assistant, and\na user:\n{conversation}\nAssistant: I understand.\nHuman: Your job is to answer this question about the preceding\nconversation:\n<question>\n24"
+      },
+      "chunk_hash": "c22981733a9aa3b8f81edbcd6bd3f8405153094e183871eb9dd15d143bb6180c"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p25_c0": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product",
+          "description": "An AI assistant"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p25_c0",
+        "chunk_index": 0,
+        "page_number": 25,
+        "text": "Does the conversation possibly involve an occupational task?\nDoes the conversation possibly involve an occupational task?\n</question>\nWhat is the answer?\nYou MUST answer either only \"Yes\" or \"No\".\nProvide the\nanswer in <answer> tags with no other commentary.\nAssistant: Sure, the answer to the question is: <answer>\nF.2\nMapping Conversations to O*NET Tasks\nHuman: The following is a conversation between Claude, an AI assistant, and\na user:\n{conversation}\nAssistant: I understand.\nHuman: Consider the following list of classification options:\n<options>\n{options_str}\n</options>\nYour job is to identify which option best describes the previous\nconversation.\nIn this case, the provided options are occupational tasks.\nYour job is to identify which task is performed by the assistant in the\nprevious human-AI assistant conversation.\nWhat is the answer?\nYou MUST provide an option exactly as written above.\nIf\nmultiple options apply, choose the single-most pertinent one.\nFirst, start\noff by considering various aspects of the conversation in <scratchpad> tags\nin at most four sentences, and then provide the final answer in <answer>\ntags with no other commentary.\nAssistant:\nF.3\nAutomating vs."
+      },
+      "chunk_hash": "71eb53421cccbad51db932eb0440b1bf7e4ad7f1cc3ae151f055de4e833e2299"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p25_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p25_c1",
+        "chunk_index": 1,
+        "page_number": 25,
+        "text": "Augmenting Users\nHuman: Consider the following conversation:\n<conversation>\n{conversation}\n</conversation>\nYour task is to analyze human-AI interactions in conversation transcripts\nto identify the primary collaboration pattern.\nFocus on how the human\nstructures their requests and engages with the AI assistant.\nAnalyze the\ninteraction according to these collaboration patterns:\n- Directive - Human delegates complete task execution to AI with minimal\ninteraction\n- Feedback Loop - Human and AI engage in iterative dialogue to complete task\nwith human mainly providing feedback from the environment\n- Task Iteration - Human and AI engage in iterative dialogue to complete a\ntask with the human refining the AI outputs\n- Learning - Human seeks understanding and explanation rather than direct\ntask completion\n- Validation - Human uses AI to check or validate their own work\n25"
+      },
+      "chunk_hash": "4988e288597a38eda2a0dc5ef99bc29755e97625d15e78d2fe7b69776844245e"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p26_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p26_c0",
+        "chunk_index": 0,
+        "page_number": 26,
+        "text": "Based on your analysis, identify which of the above is most representative\nof the user\u2019s response.\nBased on your analysis, identify which of the above is most representative\nof the user\u2019s response.\nIf multiple patterns are present, select the one\nthat is most appears most frequently.\nIf you are unsure or there is not\nenough context to determine the most representative pattern, return \u2019None\u2019\nas your answer.\nUse \u2019None\u2019 liberally---for only some conversations will\nthis task be possible.\nBefore providing your final analysis for each response, use the <thinking>\ntags to break down your reasoning process.\nConsider the context, the user\u2019s\nwords, and how they align with the defined patterns.\nProvide your output in\nthe following format:\n<thinking>\nYour 2-3 sentence thinking about your decision.\nInclude specific examples\nfrom the conversation and mention any relevant user response patterns\nobserved.\n</thinking>\n<answer>\nYour classification from the list (including only the name of the\ncollaboration pattern) or \u2019None\u2019\n</answer>\nUsing this information, identify the primary collaboration pattern in\nthe provided conversation."
+      },
+      "chunk_hash": "d401cc1a29a95f83c59aa35b782a6763c6db865f65966accf23e570ee080af40"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p26_c1": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product",
+          "description": "An AI assistant"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p26_c1",
+        "chunk_index": 1,
+        "page_number": 26,
+        "text": "Ensure your classification is the name of a\ncollaboration pattern or \u2019None\u2019.\nAssistant:\nF.4\nUsage by Occupational Skills\nThe \"shuffle\" XML tags in the below conversation shuffle the options provided.\nThe model does not\nsee the shuffle tags when prompted for an assignment.\nHuman: The following is a conversation between Claude, an AI assistant, and\na user:\n{conversation}\nAssistant: I understand.\nHuman: Please identify which categories best describe the conversation.\nConsider the provided list of occupational skills.\nYour job is to identify\nALL skills exhibited by the assistant in the following human-AI assistant\nconversation.\nYou can select multiple skills if appropriate.\nSelect\nall that apply.\nPlease comma-separate your selections (e.g., \u2019social\nperceptiveness\u2019, \u2019science\u2019, \u2019writing\u2019, etc.) and provide no additional\ncommentary.\nIf no skills are exhibited by the assistant return \u2019none\u2019.\n<options><shuffle>\nreading comprehension\nactive listening\nwriting\nspeaking\nmathematics\nscience\ncritical thinking\nactive learning\nlearning strategies\nmonitoring\n26"
+      },
+      "chunk_hash": "1647a43b1ecbb3669989d9d1285eec1dda60f9f3aa1fd43e5321cd3c58542bc0"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c0": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "Tool used to classify conversations into best-fit O*NET tasks"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c0",
+        "chunk_index": 0,
+        "page_number": 27,
+        "text": "social perceptiveness\ncoordination\npersuasion\nnegotiation\ninstructing\nservice orientation\ncomplex problem solving\noperations analysis\ntechnology design\nequipment selection\ninstallation\nprogramming\noperations monitoring\noperation and control\nequipment maintenance\ntroubleshooting\nrepairing\nquality control analysis\njudgment and decision making\nsystems analysis\nsystems evaluation\ntime management\nmanagement of financial resources\nmanagement of material resources\nmanagement of personnel resources\nnone\n</shuffle></options>\nAssistant:\nG\nClio Cluster-Based Reconstruction Analyses\nIn our primary analyses above, we used Clio to classify conversations into their best-fit O*NET tasks;\nthese tasks were treated as clusters in Clio to maintain our privacy assurances (importantly, aggregation\nthresholds and removal of personally identifiable information.)."
+      },
+      "chunk_hash": "97d16fb1364ba5164ee6e2e076dfb1392c8746d0e64023cd8e22d7fcfb88d0c4"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c1": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "Tool used to classify conversations into best-fit O*NET tasks"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c1",
+        "chunk_index": 1,
+        "page_number": 27,
+        "text": "social perceptiveness\ncoordination\npersuasion\nnegotiation\ninstructing\nservice orientation\ncomplex problem solving\noperations analysis\ntechnology design\nequipment selection\ninstallation\nprogramming\noperations monitoring\noperation and control\nequipment maintenance\ntroubleshooting\nrepairing\nquality control analysis\njudgment and decision making\nsystems analysis\nsystems evaluation\ntime management\nmanagement of financial resources\nmanagement of material resources\nmanagement of personnel resources\nnone\n</shuffle></options>\nAssistant:\nG\nClio Cluster-Based Reconstruction Analyses\nIn our primary analyses above, we used Clio to classify conversations into their best-fit O*NET tasks;\nthese tasks were treated as clusters in Clio to maintain our privacy assurances (importantly, aggregation\nthresholds and removal of personally identifiable information.).\nIn this section, we replicate our\nO*NET analysis using a different approach\u2014instead of analyzing individual conversations, we\nanalyze Clio\u2019s conversation clusters at different levels of aggregation.\nSpecifically, we assign these\nclusters to their best-fit O*NET task and examine how the results compare to our conversation-level\nanalysis."
+      },
+      "chunk_hash": "e9f496415912980ae6a6a15478639f0eecc06105d510f2c0f03fabb2055159f5"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c2": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product"
+        },
+        {
+          "name": "Tamkin",
+          "type": "Person"
+        },
+        {
+          "name": "Claude.ai",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c2",
+        "chunk_index": 2,
+        "page_number": 27,
+        "text": "We show that analyzing Clio clusters at higher aggregation levels (where clusters contain many\nrelated conversations) produces similar results to analyzing conversations directly for many research\nquestions, such as determining the relative usage of AI across different occupational categories.\nThese\nresults suggest that anonymized, aggregated Clio clusters can serve as a reliable proxy for individual\nconversation analysis, enabling privacy-preserving study of AI usage patterns while maintaining\nvalidity.\nThis analysis also serves as an additional robustness check for the findings presented in the\nmain text of the paper.\nG.1\nMethod and Sample\nWe used Clio to generate clusters that captured the user\u2019s overall request for the assistant.\nTamkin\net al.\n[2024] provides more information about our clustering process, including full prompts, hyper-\nparameters, and other settings.\nWe generated clusters from a random sample of approximately 2.8 million Claude.ai Free and Pro\nconversations between November 28, 2024 and December 18, 2024."
+      },
+      "chunk_hash": "ed58f8b0071e62221bb982ca95e87d516a984a6e49b2bc593ebdf0b487ccec44"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c3",
+        "chunk_index": 3,
+        "page_number": 27,
+        "text": "Unlike our analyses above, we\nexcluded all conversations that our safety systems deemed abusive or harmful, and we did not exclude\nconversations that did not appear to relate to an occupational task.\nWe then assigned clusters to their\nbest-fit O*NET task using the same hierarchical process as our conversation-level analysis (for more\n27"
+      },
+      "chunk_hash": "e789c31d31f20d0481244dc63bcd6cdefc6b2099675e44be94b9e95e3c868442"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p28_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p28_c0",
+        "chunk_index": 0,
+        "page_number": 28,
+        "text": "details about the assignment process, see Appendix B).\ndetails about the assignment process, see Appendix B).\nAs in our primary analysis above, when a task\ncorresponds to multiple occupations, we split the prevalence evenly across those occupations.\nWe\napplied the same quantitative privacy requirements from our primary analyses.\nFor more information,\nsee Appendix B.\nG.2\nOccupational Categories\nWe find strong correlation between the exposure of occupational categories determined via direct\nassignment and via clusters at various aggregation levels.\nWhen comparing direct assignment to\ncluster-based approaches, we observe minimum correlation values of 0.95 (Pearson), 0.95 (Spearman),\nand 0.82 (Kendall\u2019s Tau-b).\nWe visualize these relationships in several ways.\nFigure 14 directly compares the prevalence of occu-\npational categories between direct assignment and cluster-based approaches at different aggregation\nlevels.\nFigure 15 shows how category prevalence varies across all aggregation levels, while Figure 16\npresents the correlation metrics alongside mean squared error measurements."
+      },
+      "chunk_hash": "537e3efcf73827837e5f49742d95570404d8174d1662769665ed5a0165f8d569"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p28_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p28_c1",
+        "chunk_index": 1,
+        "page_number": 28,
+        "text": "Figure 14: Comparison between the prevalence of occupational categories when determined via\ndirect assignment compared to clusters at various aggregation levels.\nG.3\nOccupation Reconstruction\nWe find reasonable correlation between occupational exposure patterns whether measured through\ndirect conversation assignment or through cluster-based assignment at different aggregation levels.\n28"
+      },
+      "chunk_hash": "e72b473246b3946f83501d6f6ec28ed2e4a70b53dcf6da49c5043794d986d7ed"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p29_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p29_c0",
+        "chunk_index": 0,
+        "page_number": 29,
+        "text": "Figure 15: Prevalence of occupational categories when determined via direct assignment compared\nto clusters at various aggregation levels.\nFigure 16: Comparison of occupational category distributions between direct assignment and cluster-\nbased approaches at various aggregation levels, evaluated using different correlation metrics (Pearson,\nKendall, Spearman) and Mean Square Error (MSE). These metrics provide complementary views of\nhow well the cluster-based categorization aligns with analysis on conversations directly.\n29"
+      },
+      "chunk_hash": "fdd6f74b41e33e368b8ae96bcb1a85485b250b9667dc80d0dfd8c8e149f2e018"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p30_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p30_c0",
+        "chunk_index": 0,
+        "page_number": 30,
+        "text": "Specifically, when comparing direct assignment to cluster-based approaches, we observe minimum\ncorrelation values of 0.70 (Pearson), 0.58 (Spearman), and 0.46 (Kendall\u2019s Tau-b).\nSpecifically, when comparing direct assignment to cluster-based approaches, we observe minimum\ncorrelation values of 0.70 (Pearson), 0.58 (Spearman), and 0.46 (Kendall\u2019s Tau-b).\nThese correlations\nare calculated only for occupations that have associated tasks identified by at least one method.\nWe visualize these relationships in several ways.\nFigure 17 directly compares the prevalence of\noccupations between direct assignment and cluster-based approaches at different aggregation levels.\nFigure 18 shows how occupation prevalence varies across all aggregation levels, while Figure 19\npresents the correlation metrics alongside mean squared error measurements.\nFigure 20 shows the\ndifference in usage by median salary between direct assignment and cluster assignment.\nGiven the significant overlap between many tasks and occupations in the O*NET database, we expect\nthat the two methods would identify somewhat different sets of tasks and their associated occupations."
+      },
+      "chunk_hash": "71dcbb152285686d676cc73b9a662d5b66ae57c3d2af046a579ee31488eaf02d"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p30_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p30_c1",
+        "chunk_index": 1,
+        "page_number": 30,
+        "text": "Figure 21 illustrates this pattern, showing which occupations were identified by each method and\nwhere these sets overlap.\nFigure 17: Comparison between the prevalence of occupations when determined via direct assignment\ncompared to clusters at various aggregation levels.\nG.4\nTask Reconstruction\nWe find relatively weak correlation between task exposure patterns when comparing direct assignment\nto cluster-based approaches.\nWhen comparing these methods, we observe minimum correlation values\nof 0.47 (Pearson), 0.22 (Spearman), and 0.18 (Kendall\u2019s Tau-b).\nThese correlations are calculated\nonly for tasks identified by at least one method.\n30"
+      },
+      "chunk_hash": "ba30b4b7d11b64c1e72d324e2f343d37d64c30589d0f9351b1495c51803593ab"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p31_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p31_c0",
+        "chunk_index": 0,
+        "page_number": 31,
+        "text": "Figure 18: Prevalence of top occupations when determined via direct assignment compared to clusters\nat various aggregation levels.\nFigure 19: Comparison of occupation distributions between direct assignment and cluster-based\napproaches at various aggregation levels, evaluated using different correlation metrics (Pearson,\nKendall, Spearman) and Mean Square Error (MSE). These metrics provide complementary views of\nhow well the cluster-based categorization aligns with analysis on conversations directly.\n31"
+      },
+      "chunk_hash": "330e32079b136cd8427aa0e0b66ca7bdc6f3c96ebfc6f20169bf4d33513dd028"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p32_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p32_c0",
+        "chunk_index": 0,
+        "page_number": 32,
+        "text": "Figure 20: Comparison of median salary by task usage between direct assignment and clusters of size\n\u223c1, 500. In both cases, task usage is highest for occupations with a median salary between $50,000\nand $125,000.\nFigure 21: Number of occupations recovered at each aggregation level compared to direct assignment.\n32"
+      },
+      "chunk_hash": "c321914e0fbec692e8c5acac1a233a387a8bae9e75d87416c582b7da76a05551"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p33_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p33_c0",
+        "chunk_index": 0,
+        "page_number": 33,
+        "text": "We visualize these relationships in several ways.\nWe visualize these relationships in several ways.\nFigure 22 directly compares the prevalence of\ntasks between direct assignment and cluster-based approaches at different aggregation levels.\nFig-\nure 23 shows how task prevalence varies across all aggregation levels, while Figure 24 presents the\ncorrelation metrics alongside mean squared error measurements.\nThe relatively weak correlation at the task level can be attributed to two key factors.\nFirst, there is\nintrinsic noise in the O*NET task dataset itself, with many tasks being highly similar or overlapping.\nFor example, tasks like \"Diagnose, troubleshoot, and resolve hardware, software, or other network\nsystem problems, and replace defective components when necessary\" and \"Perform initial debugging\nprocedures by reviewing configuration files, logs, or code pieces to determine breakdown source\" are\nfunctionally very similar but listed as distinct tasks.\nSecond, there exists a many-to-many relationship\nbetween conversations and tasks (a single conversation might involve multiple tasks) and between\ntasks and occupations (a single task might map to multiple occupations)."
+      },
+      "chunk_hash": "629f1c5f8a5aff5c978c9fceea27397f103c698e0c12296a06bd446d760e833f"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p33_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p33_c1",
+        "chunk_index": 1,
+        "page_number": 33,
+        "text": "This means that uncertainty\nexpands at the task level but naturally narrows as we aggregate upward to occupational categories;\ntherefore, we see stronger correlations at higher levels of aggregation.\nThis pattern suggests that\nwhile cluster-based analysis may not perfectly reconstruct task-level assignments, it remains reliable\nfor analyzing broader occupational trends.\nGiven the granular nature of individual tasks in the O*NET database and significant overlap between\nsimilar tasks, we expect considerable variation in which specific tasks are identified by each method.\nFigure 25 illustrates this pattern, showing which tasks were identified by each method and where\nthese sets overlap.\nFigure 26 and Figure 27 show the average number of tasks assigned to tasks at\nvarious aggregation levels.\n33"
+      },
+      "chunk_hash": "75e501f0a09cf891f3ef8b8e3383e75da32f7e5efa080b5d550c1b5028490115"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p34_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p34_c0",
+        "chunk_index": 0,
+        "page_number": 34,
+        "text": "Figure 22: Comparison between the prevalence of tasks when determined via direct assignment\ncompared to clusters at various aggregation levels.\n34"
+      },
+      "chunk_hash": "dda04b7afe77f20d01cb1edc878497b5ddbb730ef8db61ef4f76f03f67b36f69"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p35_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p35_c0",
+        "chunk_index": 0,
+        "page_number": 35,
+        "text": "Figure 23: Prevalence of top tasks when determined via direct assignment compared to clusters at\nvarious aggregation levels.\nFigure 24: Comparison of task distributions between direct assignment and cluster-based approaches\nat various aggregation levels, evaluated using different correlation metrics (Pearson, Kendall, Spear-\nman) and Mean Square Error (MSE). These metrics provide complementary views of how well the\ncluster-based categorization aligns with analysis on conversations directly.\n35"
+      },
+      "chunk_hash": "acb623226977289039460a6ad5d9b8035d3b362a297c822152a11157ccaf396f"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p36_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "O*NET tasks",
+          "predicate": "recovered_fraction",
+          "object": "small fraction (<20%)",
+          "description": "Only a small fraction (<20%) of the ~20K O*NET tasks are recovered.",
+          "evidence_text": "Notably, only a small fraction (<20%) of the \u223c20K O*NET tasks are recovered."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p36_c0",
+        "chunk_index": 0,
+        "page_number": 36,
+        "text": "Figure 25: Number of occupations recovered at each aggregation level compared to direct assignment.\nNotably, only a small fraction (<20%) of the \u223c20K O*NET tasks are recovered.\n36"
+      },
+      "chunk_hash": "beb2ceced7a51d870c3132dc1b177dc7f335a0187eed2bbe7123329435931d5b"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p37_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p37_c0",
+        "chunk_index": 0,
+        "page_number": 37,
+        "text": "Figure 26: Number of tasks assigned to top occupations at various aggregation levels. As expected,\nhigher aggregation levels have fewer average tasks per occupation.\n37"
+      },
+      "chunk_hash": "ce9875d144a13dd07c0666b94755e747e74c3e02401768b8e7f6672fcc10647b"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p38_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p38_c0",
+        "chunk_index": 0,
+        "page_number": 38,
+        "text": "Figure 27: Mean number of tasks assigned to each occupation at various aggregation levels. Direct\nassignment assigns an average of 4.8 tasks per occupation.\n38"
+      },
+      "chunk_hash": "36a22bf24a31ac5208cfc785792e73b0b2799768292617ee472f608eaa038980"
     }
   },
   "skipped_chunks": [
@@ -622,272 +2194,7 @@
       "reason": "duplicate_chunk"
     }
   ],
-  "failed_chunks": {
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c4": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c4": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p16_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p16_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p19_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p19_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c4": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p22_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p22_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p23_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p25_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p25_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p26_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p26_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c2": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c3": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p28_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p28_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p29_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p30_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p30_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p31_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p32_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p33_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p33_c1": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p34_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p35_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p36_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p37_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    },
-    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p38_c0": {
-      "error": "[Errno -3] Temporary failure in name resolution",
-      "round": "initial"
-    }
-  },
+  "failed_chunks": {},
   "selection": {
     "total_chunks": 99,
     "selected_count": 98,
