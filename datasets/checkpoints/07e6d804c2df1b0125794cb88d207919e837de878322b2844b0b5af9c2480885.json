@@ -1,0 +1,896 @@
+{
+  "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+  "completed_chunks": {
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p1_c0": {
+      "entities": [
+        {
+          "name": "Kunal Handa",
+          "type": "Person"
+        },
+        {
+          "name": "Alex Tamkin",
+          "type": "Person"
+        },
+        {
+          "name": "Miles McCain",
+          "type": "Person"
+        },
+        {
+          "name": "Saffron Huang",
+          "type": "Person"
+        },
+        {
+          "name": "Esin Durmus",
+          "type": "Person"
+        },
+        {
+          "name": "Sarah Heck",
+          "type": "Person"
+        },
+        {
+          "name": "Jared Mueller",
+          "type": "Person"
+        },
+        {
+          "name": "Jerry Hong",
+          "type": "Person"
+        },
+        {
+          "name": "Stuart Ritchie",
+          "type": "Person"
+        },
+        {
+          "name": "Tim Belonax",
+          "type": "Person"
+        },
+        {
+          "name": "Kevin K. Troy",
+          "type": "Person"
+        },
+        {
+          "name": "Dario Amodei",
+          "type": "Person"
+        },
+        {
+          "name": "Jared Kaplan",
+          "type": "Person"
+        },
+        {
+          "name": "Jack Clark",
+          "type": "Person"
+        },
+        {
+          "name": "Deep Ganguli",
+          "type": "Person"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company"
+        },
+        {
+          "name": "Claude.ai",
+          "type": "Product"
+        },
+        {
+          "name": "U.S. Department of Labor\u2019s O*NET Database",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Kunal Handa",
+          "predicate": "WORKS_FOR",
+          "object": "Anthropic"
+        },
+        {
+          "subject": "Alex Tamkin",
+          "predicate": "WORKS_FOR",
+          "object": "Anthropic"
+        },
+        {
+          "subject": "Deep Ganguli",
+          "predicate": "WORKS_FOR",
+          "object": "Anthropic"
+        }
+      ],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p1_c0",
+        "chunk_index": 0,
+        "page_number": 1,
+        "text": "Which Economic Tasks are Performed with AI?\nWhich Economic Tasks are Performed with AI?\nEvidence from Millions of Claude Conversations\nKunal Handa\u2217, Alex Tamkin\u2217, Miles McCain, Saffron Huang, Esin Durmus\nSarah Heck, Jared Mueller, Jerry Hong, Stuart Ritchie, Tim Belonax, Kevin K.\nTroy\nDario Amodei, Jared Kaplan, Jack Clark, Deep Ganguli\nAnthropic\nAbstract\nDespite widespread speculation about artificial intelligence\u2019s impact on the future of\nwork, we lack systematic empirical evidence about how these systems are actually\nbeing used for different tasks.\nHere, we present a novel framework for measuring\nAI usage patterns across the economy.\nWe leverage a recent privacy-preserving\nsystem [Tamkin et al., 2024] to analyze over four million Claude.ai conversations\nthrough the lens of tasks and occupations in the U.S.\nDepartment of Labor\u2019s\nO*NET Database.\nOur analysis reveals that AI usage primarily concentrates in\nsoftware development and writing tasks, which together account for nearly half of\nall total usage.\nHowever, usage of AI extends more broadly across the economy,\nwith \u223c36% of occupations using AI for at least a quarter of their associated\ntasks."
+      },
+      "chunk_hash": "e8402bae6db5501dae688f49638ec64470d7d18a67588cff826a733a310145ee"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p1_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p1_c1",
+        "chunk_index": 1,
+        "page_number": 1,
+        "text": "We also analyze how AI is being used for tasks, finding 57% of usage\nsuggests augmentation of human capabilities (e.g., learning or iterating on an\noutput) while 43% suggests automation (e.g., fulfilling a request with minimal\nhuman involvement).\nWhile our data and methods face important limitations and\nonly paint a picture of AI usage on a single platform, they provide an automated,\ngranular approach for tracking AI\u2019s evolving role in the economy and identifying\nleading indicators of future impact as these technologies continue to advance.\n1\nIntroduction\nRapid advances in artificial intelligence suggest profound implications for the evolution of labor\nmarkets [Brynjolfsson et al., 2018b, Acemoglu, 2021, Trammell and Korinek, 2023, Hering, 2023,\nComunale and Manera, 2024, Maslej et al., 2024].\nDespite the importance of anticipating and\npreparing for these changes, we lack systematic empirical evidence about how AI systems are actually\nbeing integrated into the economy."
+      },
+      "chunk_hash": "c3c0d5116bc78867fcdf1137c5ed57ed6072f440742fef64a6e5669af34aabdb"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p1_c2": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product"
+        },
+        {
+          "name": "U.S. Department of Labor\u2019s O*NET Database",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p1_c2",
+        "chunk_index": 2,
+        "page_number": 1,
+        "text": "Existing methodologies\u2014whether developing predictive models\n[Webb, 2019, Eloundou et al., 2023, Kinder et al., 2024], conducting controlled studies of productivity\neffects [Peng et al., 2023, Noy and Zhang, 2023], or administering periodic surveys of users [Humlum\nand Vestergaard, 2024, Bick et al., 2024]\u2014cannot track the dynamic relationship between advancing\nAI capabilities and their direct, real-world use across the economy.\nHere, we present a novel empirical framework for measuring AI usage across different tasks in\nthe economy, drawing on privacy-preserving analysis of millions of real-world conversations on\nClaude.ai [Tamkin et al., 2024].\nBy mapping these conversations to occupational categories in the\nU.S.\nDepartment of Labor\u2019s O*NET Database, we can identify not just current usage patterns, but\n\u2217Equal contribution.\nAuthors above the line break are core contributors.\nAuthor contributions are listed in\nAppendix A.\nDirect correspondence to {kunal, atamkin, deep} @anthropic.com."
+      },
+      "chunk_hash": "a7d2b467476ce0d07c99ab16c74b8e54bdca831d9697ca90a97f85a1e58e119e"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p2_c0": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product"
+        },
+        {
+          "name": "U.S. Department of Labor\u2019s O*NET Database",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p2_c0",
+        "chunk_index": 0,
+        "page_number": 2,
+        "text": "Figure 1: Measuring AI use across the economy.\nFigure 1: Measuring AI use across the economy.\nWe introduce a framework to measure the amount\nof AI usage for tasks across the economy .\nWe map conversations from Claude.ai to occupational\ncategories in the U.S.\nDepartment of Labor\u2019s O*NET Database to surface current usage patterns.\nOur\napproach provides an automated, granular, and empirically grounded methodology for tracking AI\u2019s\nevolving role in the economy.\n(Note: figure contains illustrative conversation examples only.)\nalso early indicators of which parts of the economy may be most affected as these technologies\ncontinue to advance.2\nWe use this framework to make five key contributions:\n1.\nProvide the first large-scale empirical measurement of which tasks are seeing AI use\nacross the economy (Figure 1, Figure 2, and Figure 3) Our analysis reveals highest use for\ntasks in software engineering roles (e.g., software engineers, data scientists, bioinformatics\ntechnicians), professions requiring substantial writing capabilities (e.g., technical writers,\ncopywriters, archivists), and analytical roles (e.g., data scientists)."
+      },
+      "chunk_hash": "8d10371fc68af976c60e3e70bd44f4202e4b11303325767817a96175f16a9254"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p2_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p2_c1",
+        "chunk_index": 1,
+        "page_number": 2,
+        "text": "Conversely, tasks in\noccupations involving physical manipulation of the environment (e.g., anesthesiologists,\nconstruction workers) currently show minimal use.\n2.\nQuantify the depth of AI use within occupations (Figure 4) Only \u223c4% of occupations\nexhibit AI usage for at least 75% of their tasks, suggesting the potential for deep task-level\nuse in some roles.\nMore broadly, \u223c36% of occupations show usage in at least 25% of their\ntasks, indicating that AI has already begun to diffuse into task portfolios across a substantial\nportion of the workforce.\n3.\nMeasure which occupational skills are most represented in human-AI conversations\n(Figure 5).\nCognitive skills like Reading Comprehension, Writing, and Critical Thinking\nshow high presence, while physical skills (e.g., Installation, Equipment Maintenance) and\nmanagerial skills (e.g., Negotiation) show minimal presence\u2014reflecting clear patterns of\nhuman complementarity with current AI capabilities.\n2We provide relevant data at https://huggingface.co/datasets/Anthropic/EconomicIndex/.\n2"
+      },
+      "chunk_hash": "d30b5a35559f62006faf32b7ca0245e26a27b8a59e8991671d4dd2f4af665e21"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p3_c0": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "interactions",
+          "predicate": "demonstrate automation-focused usage",
+          "object": "43%",
+          "description": "43% demonstrate automation-focused usage.",
+          "evidence_text": "while 43% demonstrate automation-focused usage (e.g., performing the task directly)."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p3_c0",
+        "chunk_index": 0,
+        "page_number": 3,
+        "text": "4.\n4.\nAnalyze how wage and barrier to entry correlates with AI usage (Figure 6 and Table 2).\nWe find that AI use peaks in the upper quartile of wages but drops off at both extremes of\nthe wage spectrum.\nMost high-usage occupations clustered in the upper quartile correspond\npredominantly to software industry positions, while both very high-wage occupations (e.g.,\nphysicians) and low-wage positions (e.g., restaurant workers) demonstrate relatively low\nusage.\nThis pattern likely reflects either limitations in current AI capabilities, the inherent\nphysical manipulation requirements of these roles, or both.\nSimilar patterns emerge for\nbarriers to entry, with peak usage in occupations requiring considerable preparation (e.g.,\nbachelor\u2019s degree) rather than minimal or extensive training.\n5.\nAssess whether people use Claude to automate or augment tasks (Figure 7) We find that\n57% of interactions show augmentative patterns (e.g., back-and-forth iteration on a task)\nwhile 43% demonstrate automation-focused usage (e.g., performing the task directly)."
+      },
+      "chunk_hash": "e5fcb8233ce0a7affbd0560a6df0f6fcfea64021d4c092fc0a50d51f9fb641b2"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p3_c1": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p3_c1",
+        "chunk_index": 1,
+        "page_number": 3,
+        "text": "While\nthis ratio varies across occupations, most occupations exhibited a mix of automation and\naugmentation across tasks, suggesting AI serves as both an efficiency tool and collaborative\npartner.\nOur methods provide an automated, granular, and empirically grounded approach for tracking AI\nusage patterns as both capabilities and societal usage evolve.\nThis early visibility into emerging\ntrends gives policymakers and civil society crucial lead time to respond to shifts in how AI transforms\nwork.\nHowever, we acknowledge multiple key limitations (discussed in Section 4.1); for example,\nour usage data cannot reveal how Claude\u2019s outputs are actually used in practice, and our reliance on\nO*NET\u2019s static occupational descriptions means we cannot account for entirely new tasks or jobs\nthat AI might create.3\nNevertheless, this framework offers a foundation for understanding AI\u2019s evolving impact on the\neconomy.\nWhile our methods are imperfect, they provide a systematic way to track usage patterns\nand identify leading indicators of economic effects across different sectors."
+      },
+      "chunk_hash": "a0890e8d5b1873351be35c1d5c11f538608e58f4ac31104270727ef2f420f0cc"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p3_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p3_c2",
+        "chunk_index": 2,
+        "page_number": 3,
+        "text": "As AI capabilities and\nadoption continue to advance, we believe this kind of empirical measurement will be crucial for\nunderstanding and preparing for the technology\u2019s broader economic implications.\n2\nBackground and Related Work\nOur work builds on many lines of research attempting to model, measure, and forecast AI\u2019s impact\non the economy.\nEconomic foundations and the task-based framework\nA wide body of work in economics has\nproposed theoretical models to understand the impact of automation on the labor market.\nMost notably,\nAutor et al.\n[2003], Autor [2013] argue for modeling labor markets through the lens of discrete tasks\nwhich can be performed by either human workers or machines\u2014for example, debugging code or\ncutting hair.\nBuilding on this framework, Autor [2015] shows that while technologies automate some\ntasks, they often augment human capabilities in others due to complementarity between humans\nand machines, leading to higher demand for labor.\nIn addition Acemoglu and Restrepo [2018] use\nthis framework to explore a model where automation technologies can create entirely new tasks in\naddition to displacing old tasks."
+      },
+      "chunk_hash": "51b54dc20e678507e6d2671d3b36cc9577e78548fff7db86f3efdc727c0624ae"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p3_c3": {
+      "entities": [
+        {
+          "name": "O*NET",
+          "type": "Product",
+          "description": "database of occupational information"
+        },
+        {
+          "name": "U.S. Department of Labor",
+          "type": "Company",
+          "description": "provides the O*NET database"
+        },
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "methodology used by Tamkin et al."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p3_c3",
+        "chunk_index": 3,
+        "page_number": 3,
+        "text": "Forecasting the impact of AI on labor markets\nAnother branch of work leverages the task-\nbased framework to predict the future prevalence of automation across the economy, often based on\ndescriptions of tasks and occupations from the O*NET database of occupational information provided\nby the U.S.\nDepartment of Labor [National Center for O*NET Development, 2025b].\nFor example,\nFrey and Osborne [2017] fit a gaussian process classifier to a dataset of 70 labeled occupations to\npredict which occupations are subject to computerization.\nBrynjolfsson et al.\n[2018a] hire human\nannotators to rate 2,069 detailed work areas in the O*NET database, focusing specifically on their\npotential to be performed by machine learning.\nWebb [2019] analyzes the overlap between patent\ndocuments and job task descriptions to predict the \"exposure\" of tasks to AI, finding highest exposure\nin high-education, high-wage occupations\u2014a pattern partially reflected in our empirical usage data,\nthough we find peak usage in mid-to-high wage occupations rather than at the highest wage levels.\n3Though our methodology using Clio [Tamkin et al., 2024] will allow us to detect such emerging patterns of\nwork as they arise.\n3"
+      },
+      "chunk_hash": "c14e90bf54677bcab769f05332a0f7e5cc95a2ab448b4ea1df48a719a263b319"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c0": {
+      "entities": [
+        {
+          "name": "Felten et al.",
+          "type": "Company"
+        },
+        {
+          "name": "Eloundou et al.",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c0",
+        "chunk_index": 0,
+        "page_number": 4,
+        "text": "Felten et al.\nFelten et al.\n[2023] focus specifically on large language models, estimating exposure by using a\ndataset that links human abilities to different occupations.\nEloundou et al.\n[2023] also consider exposure of tasks to language models, using language models\nthemselves to obtain more granular estimates of exposure at the level of individual tasks\u2014an approach\nwe follow in our work.\nWhen considering the impacts of language model-powered software, they\nconclude that around half of all tasks in the economy could one day be automated by language models.\nWhile our empirical usage data shows lower current adoption (\u223c36% of occupations using AI for at\nleast a quarter of their tasks), the patterns of usage across tasks largely align with their predictions,\nparticularly in showing high usage for software development and content creation tasks.\nReal-world studies of AI usage\nTo complement these forecasts based on human or machine\njudgment, another body of work attempts to gather concrete data to understand how AI is currently\nbeing adopted across the labor market."
+      },
+      "chunk_hash": "b31944f59902c6cf3fc200706c35961c7e5b7b229ea25925c5c80116ee25fe9f"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c1": {
+      "entities": [
+        {
+          "name": "ChatGPT",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c1",
+        "chunk_index": 1,
+        "page_number": 4,
+        "text": "For example, studies show rapid AI adoption across differ-\nent sectors and countries: research from late 2023 found that half of workers in exposed Danish\noccupations had used ChatGPT, estimating it could halve working times in about a third of their\ntasks [Humlum and Vestergaard, 2024], while a subsequent study in August 2024 found that 39%\nof working-age US adults had used generative AI, with about a quarter using it weekly [Bick et al.,\n2024].\nMoreover, further research has attempted to measure the breadth and depth of this usage, with\nstudies finding positive effects of generative AI tools on productivity for a wide range of individual\ndomains, including software engineering [Peng et al., 2023, Cui et al., 2024], writing [Noy and Zhang,\n2023], customer service [Brynjolfsson et al., 2023], consulting [Dell\u2019Acqua et al., 2023, for tasks\nthat were suitable for AI], translation [Merali, 2024], legal analysis [Choi and Schwarcz, 2023], and\ndata science [Wiles et al., 2024].\nWe bridge these separate approaches to perform the first large-scale analysis of how advanced AI\nsystems are actually being used across tasks and occupations."
+      },
+      "chunk_hash": "4d36c8ff022fb906ea459e6e96b3db3c12a41864e83c230a6946bf4a95a89102"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c2": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "recent system that enables privacy-perserving analysis of millions of human-AI conversations on a major model provider"
+        },
+        {
+          "name": "Claude",
+          "type": "Product"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Anthropic",
+          "predicate": "DEVELOPS",
+          "object": "Claude"
+        }
+      ],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c2",
+        "chunk_index": 2,
+        "page_number": 4,
+        "text": "We build on the task-based framework,\nbut rather than forecasting potential impacts (\"exposure\" of occupations to AI), we measure real-world\nusage patterns using Clio [Tamkin et al., 2024], a recent system that enables privacy-perserving\nanalysis of millions of human-AI conversations on a major model provider.\nThis allows us to\ncomplement controlled studies of AI productivity effects in specific domains with a comprehensive\nview of where and how AI is being integrated into work across the economy.\nOur methodology enables\ntracking these patterns dynamically as both AI capabilities and societal adoption evolve\u2014revealing\nboth present day usage trends as well as leading indicators of future diffusion.\n3\nMethods and analysis\nTo understand how AI systems are being used for different economic tasks, we leverage Clio [Tamkin\net al., 2024], an analysis tool that uses Claude [Anthropic, 2024] to provide aggregated insights from\nmillions of human-model conversations.\nWe use Clio to classify conversations across occupational\ntasks, skills, and interaction patterns, revealing breakdowns across these different categories."
+      },
+      "chunk_hash": "1d41d9f6d0c2ae3a75b3c5afc670a649218e7a72c925b7a14ab1de589aa72de0"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c3": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product"
+        },
+        {
+          "name": "Claude.ai Free and Pro",
+          "type": "Product"
+        },
+        {
+          "name": "O*NET",
+          "type": "Product"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Anthropic",
+          "predicate": "enforces",
+          "object": "strict internal privacy controls",
+          "description": "Anthropic enforces strict internal privacy controls.",
+          "evidence_text": "Anthropic enforces strict internal privacy controls."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c3",
+        "chunk_index": 3,
+        "page_number": 4,
+        "text": "All\nanalyses draw from conversation data collected during December 2024 and January 2025.\nSee\nAppendices B, E and F for more details and prompts, including validating the composition of our\ndataset and how we perform classification in cases with large numbers of categories (e.g.\nO*NET\ntasks).\n3.1\nTask-level analysis of AI usage\nUsing Clio on a dataset of one million Claude.ai Free and Pro conversations,4 we analyzed each\ninteraction to map it to its most relevant task category in the O*NET database.\nBecause there are\nnearly 20,000 unique task statements in O*NET, we create a hierarchical tree of tasks using Clio, and\nperform the assignment by traversing the tree.\nAlthough there are often multiple valid tasks that a\nsingle conversation could be mapped to, we observed qualitatively very similar results when mapping\n4Anthropic enforces strict internal privacy controls.\nOur privacy policy enables us to analyze aggregated\nand anonymized user conversations to understand patterns or trends.\nWe continue to manage data according\nto our privacy and retention policies, and maintain our approach of not training our generative models on user\nconversations by default."
+      },
+      "chunk_hash": "89b746daf1f0d9936982c96bd8134bb2b140fd4b69d782e93f8e9b20e6f8f863"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p4_c4",
+        "chunk_index": 4,
+        "page_number": 4,
+        "text": "Because we focus on studying patterns in individual usage, the results shared in\nthis paper exclude activity from business customers (i.e., Team, Enterprise, and all API customers).\nFor more\ninformation, see Appendix F in Tamkin et al.\n[2024].\n4"
+      },
+      "chunk_hash": "0f6e6faf630c5ad2e0746e06f1a2ed573d079eb89fd248350453f363e23ec7fc"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p5_c0": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product"
+        },
+        {
+          "name": "O*NET",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p5_c0",
+        "chunk_index": 0,
+        "page_number": 5,
+        "text": "Figure 2: Hierarchical breakdown of top six occupational categories by the amount of AI usage\nin their associated tasks.\nFigure 2: Hierarchical breakdown of top six occupational categories by the amount of AI usage\nin their associated tasks.\nEach occupational category contains the individual O*NET occupations\nand tasks with the highest levels of appearance in Claude.ai interactions.\na single conversation to multiple tasks.\nWe provide additional details and analyses in Appendix B,\nincluding for how we map conversations to tasks (Appendix B.1), the hierarchy creation process\n(Appendix B.1), the fact that we obtain similar results for conversation-level and account-level data\n(Appendix B.2), and validation of our dataset composition (Appendix B.7).\nAdditionally, we discuss\nhuman validation of our task hierarchy classifications in Appendix C and results on cluster-level data\nin Appendix G.\nOur analysis reveals that computer-related tasks see the largest amount of AI usage, followed by\nwriting tasks in educational and communication contexts."
+      },
+      "chunk_hash": "9832e9516b1985bc04413b99b8018ae3ed6c945d5941b152056bb295ce81853a"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p5_c1": {
+      "entities": [
+        {
+          "name": "Computer Network Architects",
+          "type": "Person"
+        },
+        {
+          "name": "Computer and Mathematical Occupations",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p5_c1",
+        "chunk_index": 1,
+        "page_number": 5,
+        "text": "To understand broader patterns, we\ngroup these tasks according to O*NET\u2019s occupational framework\u2014first mapping them to specific\noccupations (such as Computer Network Architects) and then to broader occupational categories (like\nComputer and Mathematical Occupations).\nFigure 2 illustrates this distribution across occupational\ncategories, showing the most common occupations and tasks within each group, while Figure 3\ncompares these usage patterns to the actual distribution of these occupations in the U.S.\nworkforce.\nIt is worth noting that the occupational classification of a conversation does not necessarily mean\nthe user was a professional in that field.\nFor instance, while some nutrition-related queries might\ncome from dietitians, others likely come from individuals seeking personal dietary advice.\nThis\nwidespread access to AI assistance for traditionally professional tasks\u2014even if the assistance is not\nperfect\u2014could have significant implications for these fields, though analyzing such impacts lies\noutside the scope of this study.\nWe discuss these limitations further in Section 4.1.\n5"
+      },
+      "chunk_hash": "ab1ebc3cfa0dae78eaa92c375dc3b021a1dbbb405605acd74c5d7902dd361a04"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p6_c0": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "An AI platform whose usage data is analyzed in the text."
+        },
+        {
+          "name": "U.S. Bureau of Labor Statistics",
+          "type": "Company",
+          "description": "Organization providing worker fraction data for high-level categories."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p6_c0",
+        "chunk_index": 0,
+        "page_number": 6,
+        "text": "Figure 3: Comparison of occupational representation in Claude.ai usage data and the U.S.\nFigure 3: Comparison of occupational representation in Claude.ai usage data and the U.S.\neconomy.\nResults show most usage in tasks associated with software development, technical writing,\nand analytical, with notably lower usage in tasks associated with occupations requiring physical\nmanipulation or extensive specialized training.\nU.S.\nrepresentation is computed by the fraction of\nworkers in each high-level category according to the U.S.\nBureau of Labor Statistics [U.S.\nBureau of\nLabor Statistics, 2024].\nOverall, the data reveal several insights:\n\u2022 In line with our task-level findings, Computer and Mathematical occupations show the\nhighest associated AI usage rate, comprising 37.2% of all queries.\n\u2022 Arts, Design, Entertainment, Sports, and Media occupations were second most common\n(10.3%), likely reflecting the prevalence of marketing, writing, and other kinds of content\ngeneration in Claude.ai traffic."
+      },
+      "chunk_hash": "0ac7b119ba27f020bcbee2ef8b5603081fe68f500fbb8a0dd080c2154a446c42"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p6_c1": {
+      "entities": [
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "A platform with traffic categorized into various occupations."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p6_c1",
+        "chunk_index": 1,
+        "page_number": 6,
+        "text": "\u2022 Education occupations were also highly represented, including under Educational Instruction\nand Library Occupations as well as subject-specific occupations such as Life, Physical, and\nSocial Science Occupations.\n\u2022 A significant portion of Claude.ai traffic fell under business-relevant occupations: Business\nand Financial Occupations, Office and Administrative Support Occupations, and Manage-\nment Occupations.\n\u2022 Unsurpringly, occupations requiring physical labor were least present, for example Trans-\nportation and Material Moving Occupations; Healthcare Support Occupations; and Farming,\nFishing, and Forestry Occupations.\n6"
+      },
+      "chunk_hash": "10c9c11c267a4adbcc74831520efcd2139ae7e810e6e1483c66b2cfa4777ce8f"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p7_c0": {
+      "entities": [
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "A run or tool used to examine task appearances across occupations."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p7_c0",
+        "chunk_index": 0,
+        "page_number": 7,
+        "text": "Figure 4: Depth of AI usage across occupations.\nFigure 4: Depth of AI usage across occupations.\nCumulative distribution showing what fraction of\noccupations (y-axis) have at least a given fraction of their tasks with AI usage (x-axis).\nTask usage is\ndefined as occurrence across five or more unique user accounts and fifteen or more conversations.\nKey points on the curve highlight that while many occupations see some AI usage (\u223c36% have at\nleast 25% of tasks), few occupations exhibit widespread usage of AI across their tasks (only \u223c4%\nhave 75% or more tasks), suggesting AI integration remains selective rather than comprehensive\nwithin most occupations.\nHow many tasks per occupation show AI usage?\nTo assess the depth of AI integration across\noccupations, we examined what fraction of each occupation\u2019s tasks appeared in our Clio run.5 As\nshown in Figure 4, we find that AI task use follows a heavily skewed distribution."
+      },
+      "chunk_hash": "9d4e4652d33b344c8dd8f8ed12d12489167979658b8b7fcbe7c89c2aa8695331"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p7_c1": {
+      "entities": [
+        {
+          "name": "Foreign Language and Literature Teachers",
+          "type": "Product",
+          "description": "Occupation category showing AI usage for 75% of tasks."
+        },
+        {
+          "name": "Marketing Managers",
+          "type": "Product",
+          "description": "Occupation category showing AI usage for 50% of tasks."
+        },
+        {
+          "name": "Physical Therapists",
+          "type": "Product",
+          "description": "Occupation category showing AI usage for 25% of tasks."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p7_c1",
+        "chunk_index": 1,
+        "page_number": 7,
+        "text": "Only \u223c4% of\noccupations show usage for at least 75% of their associated tasks\u2014for example, in Foreign Language\nand Literature Teachers (75% of tasks), we observe AI usage for tasks related to collaborating with\ncolleagues on teaching issues and planning course content, though not for activities like writing\ngrant proposals or maintaining student records.\nJust \u223c11% of occupations show usage for half or\nmore of their tasks, as illustrated by Marketing Managers (50% of tasks) where we see AI usage in\ntasks involving market research analysis and strategy development, but not in activities like product\nspecification consultation or trade show coordination.\nThe picture broadens at lower thresholds,\nwhere \u223c36% of occupations see at least a quarter of their tasks with some usage of AI\u2014exemplified\nby Physical Therapists (25% of tasks), where we observe AI interactions in tasks related to research\nand patient education, but not in hands-on treatment or home care instruction.\nThis distribution\nsuggests that while AI could be touching many occupations today, deep integration across most tasks\nwithin any given occupation remains rare for now."
+      },
+      "chunk_hash": "b76c9eb5942151d56f64e7484af5af272341cb4146739c8d81fce661ecaedd37"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p7_c2": {
+      "entities": [
+        {
+          "name": "O*NET",
+          "type": "Product",
+          "description": "Database containing 35 occupational skills."
+        },
+        {
+          "name": "Clio",
+          "type": "Product",
+          "description": "Tool used to identify occupational skills exhibited by the model."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p7_c2",
+        "chunk_index": 2,
+        "page_number": 7,
+        "text": "Rather than completely automating entire job\nroles, present-day AI appears to be primarily used for specific tasks within occupations.\n3.2\nDemonstration of occupational skills\nThe O*NET database contains 35 occupational skills that identify the essential abilities workers\nneed in order to perform tasks across different jobs.\nThese include skills such as Critical Thinking,\nComplex Problem Solving, Persuasion, and Equipment Maintenance.\nWe use Clio to identify all of\n5Clio operates with a set of privacy measures that protect the activity of individual users from appearing\nin Clio outputs.\nIn this work, we only examine tasks that have accumulated at least 15 separate conversations\nspread across a minimum of five different user accounts\u2014ensuring that a task must appear multiple times across\ndifferent users to appear in our dataset.\nFor more information on our Clio\u2019s privacy controls, please see Tamkin\net al.\n[2024].\n7"
+      },
+      "chunk_hash": "6bd4b363bbec5c6f7f2885079c616d435a93c414c06511b1884df5983b65713d"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p8_c0": {
+      "entities": [
+        {
+          "name": "Claude",
+          "type": "Product",
+          "description": "Model whose occupational skills are exhibited in conversations."
+        },
+        {
+          "name": "Claude.ai",
+          "type": "Product",
+          "description": "Platform whose traffic is analyzed for skills."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p8_c0",
+        "chunk_index": 0,
+        "page_number": 8,
+        "text": "Figure 5: Distribution of occupational skills exhibited by Claude in conversations.\nFigure 5: Distribution of occupational skills exhibited by Claude in conversations.\nSkills like\ncritical thinking, writing, and programming have high presence in AI conversations, while manual\nskills like equipment maintenance and installation are uncommon.\nthe occupational skills exhibited by the moel in relevant to a given Claude.ai conversation, shown in\nFigure 5.\nIntuitively, skills requiring physical interaction, including Installation, Equipment Maintenance, and\nRepairing, showed the lowest prevalence in Claude.ai traffic.\nBy contrast, cognitive skills such as\nCritical Thinking, Reading Comprehension, Programming, and Writing had the highest prevalence.\nHowever, our analysis captures only whether a skill was exhibited in Claude\u2019s responses, not whether\nthat skill was central to the user\u2019s purpose or was performed at an expert level."
+      },
+      "chunk_hash": "f77e43a10e8d79b63b87a77bc9264bebfb01be3b90b0b9bab3e6eeb96c0f4817"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p8_c1": {
+      "entities": [
+        {
+          "name": "O*NET",
+          "type": "Product",
+          "description": "Database containing occupational dimensions such as median wage and barrier to entry."
+        },
+        {
+          "name": "Computer Programmers",
+          "type": "Product",
+          "description": "Computational occupation in the upper quartile of wages."
+        },
+        {
+          "name": "Web Developers",
+          "type": "Product",
+          "description": "Computational occupation in the upper quartile of wages."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p8_c1",
+        "chunk_index": 1,
+        "page_number": 8,
+        "text": "For instance, while\nActive Listening appears as the second most common skill, this likely reflects Claude\u2019s default\nconversational behaviors\u2014such as rephrasing user inputs and asking clarifying questions\u2014rather\nthan users specifically seeking out listening-focused interactions.\n3.3\nAI usage by wage and barrier to entry\nWe also report trends in usage across two additional occupational dimensions present in O*NET: the\nmedian wage of an occupation and its barrier to entry (i.e., the level of preparation needed for an\noccupation).\nWage\nFigure 6 shows how usage of AI varies by the median wage of that occupation.\nWe find\nthat usage peaks in the upper quartile of wages with computational occupations such as Computer\nProgrammers and Web Developers.\nOccupations at both extremes of the wage scale show lower\nusage.\nFor example, waiters and anesthesiologists (low- and high-wage occupations, respectively)\nare among the least represented in the data, which is in line with our findings that skills requiring\nphysical interaction are least common in our data."
+      },
+      "chunk_hash": "4c9c3b12b2296fef2668b85ca5bd8275549da32ef6fa8a3b929bfb0f3ebf807a"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p8_c2": {
+      "entities": [
+        {
+          "name": "O*NET",
+          "type": "Product",
+          "description": "Database containing occupations placed in Job Zones."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885",
+        "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p8_c2",
+        "chunk_index": 2,
+        "page_number": 8,
+        "text": "Barrier to entry\nOccupations in the O*NET database are placed in Job Zones ranging from one\nto five, categories defined by the amount of preparation needed for a human to perform the duties\nof a given occupation.\nOccupations requiring higher levels of education, experience, and training\nare placed in higher Job Zones.\nAs Job Zone increases from one to four, so does the representation\nof that zone in our data, peaking at Zone 4: Considerable Preparation Needed, which comprises\n8"
+      },
+      "chunk_hash": "61ab6e784ea6f8a9b516affab2ae9e255fbbc685cb782eb3902864e0fec7a195"
+    }
+  },
+  "skipped_chunks": [
+    {
+      "chunk_id": "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    }
+  ],
+  "failed_chunks": {
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p12_c4": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p13_c4": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p14_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p15_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p16_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p16_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p17_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p18_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p19_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p19_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p20_c4": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p21_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p22_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p22_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p23_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p24_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p25_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p25_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p26_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p26_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c2": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p27_c3": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p28_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p28_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p29_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p30_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p30_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p31_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p32_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p33_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p33_c1": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p34_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p35_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p36_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p37_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    },
+    "07e6d804c2df1b0125794cb88d207919e837de878322b2844b0b5af9c2480885_p38_c0": {
+      "error": "[Errno -3] Temporary failure in name resolution",
+      "round": "initial"
+    }
+  },
+  "selection": {
+    "total_chunks": 99,
+    "selected_count": 98,
+    "skipped_count": 1
+  }
+}

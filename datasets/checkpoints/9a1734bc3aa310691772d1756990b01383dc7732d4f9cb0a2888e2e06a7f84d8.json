@@ -1,0 +1,656 @@
+{
+  "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+  "completed_chunks": {
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p2_c0": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Model"
+        },
+        {
+          "name": "Google DeepMind",
+          "type": "Company",
+          "description": "Site"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Model Release",
+          "predicate": "has_date",
+          "object": "November 2025",
+          "description": "Model Release is November 2025.",
+          "evidence_text": "Model Release: November 2025"
+        },
+        {
+          "subject": "Last Updated",
+          "predicate": "has_date",
+          "object": "May 2026",
+          "description": "Last Updated is May 2026.",
+          "evidence_text": "Last Updated: May 2026"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p2_c0",
+        "chunk_index": 0,
+        "page_number": 2,
+        "text": "Gemini 3 Pro - Model Card\n\nModel Cards are intended to provide essential information on Gemini models, including known\nlimitations, mitigation approaches, and safety performance. Model cards may be updated from\ntime-to-time; for example, to include updated evaluations as the model is improved or revised. See the\nGoogle DeepMind site for a comprehensive list of model cards.\n\nThis model card includes more essential information about the Gemini 3 family of models than previous\nmodel cards did. We hope more information about the training dataset, distribution, and intended uses\nwill empower developers with deeper insights and help build more robust and responsible downstream\napplications.\nModel Release: November 2025, \u200b\nLast Updated: May 2026\n\nModel Information"
+      },
+      "chunk_hash": "87642e59d7200e7c0fcac06c40dece11e2b3df248ff81ac13ff29654cfa211e4"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p2_c1": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Next generation in the Gemini series, a suite of highly-capable, natively multimodal, reasoning models"
+        },
+        {
+          "name": "Google",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "Gemini 3 Pro Image",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini 3 Flash",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini 3.1 Pro",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini 3.1 Flash Image",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini 3.1 Flash-Lite",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini 3.1 Flash Live",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini 3.5 Flash",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Gemini 3 Pro",
+          "predicate": "has_output_token",
+          "object": "64K token",
+          "description": "Gemini 3 Pro has a 64K token output.",
+          "evidence_text": "Outputs: Text, with a 64K token output."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Google",
+          "predicate": "DEVELOPS",
+          "object": "Gemini 3 Pro"
+        }
+      ],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p2_c1",
+        "chunk_index": 1,
+        "page_number": 2,
+        "text": "Description: Gemini 3 Pro is the next generation in the Gemini series, a suite of highly-capable, natively\nmultimodal, reasoning models. Gemini 3 Pro is now Google\u2019s most advanced model for complex tasks,\nand can comprehend vast datasets and challenging problems from different information sources,\nincluding text, audio, images, video, and entire code repositories. Gemini 3 Pro now features Deep Think\nmode, an optional setting designed to enhance complex problem-solving performance at time of\ninference.\n\nModel dependencies: Gemini 3 Pro is not a modification or a fine-tune of a prior model. Each\nsubsequent model in the Gemini 3 Pro family is based on Gemini 3 Pro (see each model card for\nindividual model details). The Gemini 3 Pro family includes models such as: Gemini 3 Pro Image, Gemini 3\nFlash, Gemini 3.1 Pro, Gemini 3.1 Flash Image, Gemini 3.1 Flash-Lite, Gemini 3.1 Flash Live, and Gemini 3.5\nFlash.\n\nInputs: Text strings (e.g., a question, a prompt, document(s) to be summarized), images, audio, and\nvideo files, with a token context window of up to 1M.\n\nOutputs: Text, with a 64K token output.\n\n2"
+      },
+      "chunk_hash": "a7cb58f0f6bd9dfa0b1caafa50c591cfab74848f20bd4c12fd65d7dd9b7db500"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p3_c0": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Sparse mixture-of-experts transformer-based models with native multimodal support"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p3_c0",
+        "chunk_index": 0,
+        "page_number": 3,
+        "text": "Architecture: : Gemini 3 Pro is a sparse mixture-of-experts (MoE) (Clark et al., 2022; Du et al., 2021;\nFedus et al., 2021; Jiang et al., 2024, Lepikhin et al., 2020; Riquelme et al., 2021; Roller et al., 2021; Shazeer\net al., 2017) transformer-based models (Vaswani et al., 2017) with native multimodal support for text,\nvision, and audio inputs. Sparse MoE models activate a subset of model parameters per input token by\nlearning to dynamically route tokens to a subset of parameters (experts); this allows them to decouple\ntotal model capacity from computation and serving cost per token. Developments to the model\narchitecture contribute to the significantly improved performance from previous model families.\n\nModel Data"
+      },
+      "chunk_hash": "81d5d73d97756024934a2317c5e9dfa1c0aa6d2acde19d1b355d07379524afe7"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p3_c1": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Google",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p3_c1",
+        "chunk_index": 1,
+        "page_number": 3,
+        "text": "Training Dataset: The pre-training dataset was a large-scale, diverse collection of data encompassing a\nwide range of domains and modalities, which included publicly-available web-documents, text, code,\nimages, audio (including speech and other audio types) and video. The post-training dataset included\ndifferent types of instruction tuning data reinforcement learning data, and human-preference data.\nGemini 3 Pro is trained using reinforcement learning techniques that can leverage multi-step reasoning,\nproblem-solving and theorem-proving data.\n\nThe training dataset also includes: publicly available datasets that are readily downloadable; data\nobtained by crawlers; licensed data obtained via commercial licensing agreements; user data (i.e., data\ncollected from users of Google products and services to train AI models, along with user interactions\nwith the model) in accordance with Google\u2019s relevant terms of service, privacy policy, service-specific\npolicies, and pursuant to user controls, where appropriate; other datasets that Google acquires or\ngenerates in the course of its business operations, or directly from its workforce; and AI-generated\nsynthetic data."
+      },
+      "chunk_hash": "7021cc0fa10558b53db1caa0a16f42521158e9bf0955f502593547232623af30"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p3_c2": {
+      "entities": [
+        {
+          "name": "Google",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p3_c2",
+        "chunk_index": 2,
+        "page_number": 3,
+        "text": "Training Data Processing: Data filtering and preprocessing included techniques such as deduplication,\nhonoring robots.txt, safety filtering in-line with Google's commitment to advancing AI safely and\nresponsibly, and quality filtering to mitigate risks and improve training data reliability. This process\ninvolves, on a case-by-case basis, filtering irrelevant or harmful content, text, and other modalities,\nincluding filtering content that is pornographic, violent, or violative of child sexual abuse material\n(CSAM) laws.\n\n3"
+      },
+      "chunk_hash": "3afa22ad948895792db001601ddde523ae4bb33d922427a556272e98123fe56c"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p4_c0": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Google",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "JAX",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "ML Pathways",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini App",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Google Cloud / Vertex AI",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Google AI Studio",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini API",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Google AI Mode",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Google Antigravity",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Notebook LM",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Google",
+          "predicate": "DEVELOPS",
+          "object": "Gemini 3 Pro"
+        }
+      ],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p4_c0",
+        "chunk_index": 0,
+        "page_number": 4,
+        "text": "Implementation and Sustainability\n\nHardware: Gemini 3 Pro was trained using Google\u2019s Tensor Processing Units (TPUs). TPUs are\nspecifically designed to handle the massive computations involved in training LLMs and can speed up\ntraining considerably compared to CPUs. TPUs often come with large amounts of high-bandwidth\nmemory, allowing for the handling of large models and batch sizes during training, which can lead to\nbetter model quality. TPU Pods (large clusters of TPUs) also provide a scalable solution for handling the\ngrowing complexity of large foundation models. Training can be distributed across multiple TPU devices\nfor faster and more efficient processing.\n\nThe efficiencies gained through the use of TPUs are aligned with Google's commitment to operate\nsustainably.\n\nSoftware: Training was done using JAX and ML Pathways.\n\nDistribution\n\nThe Gemini family of models, including Gemini 3 Pro, are distributed in the following channels;\nrespective documentation shared in line:\n\n\u25cf\u200b\nGemini App\n\u25cf\u200b\nGoogle Cloud / Vertex AI\n\u25cf\u200b\nGoogle AI Studio\n\u25cf\u200b\nGemini API\n\u25cf\u200b\nGoogle AI Mode\n\u25cf\u200b\nGoogle Antigravity\n\nOther models in the Gemini 3 Pro model family may also be available via Notebook LM."
+      },
+      "chunk_hash": "548d89be1b188452ed210a2910c797b72b9d7066b86bc6837e3f92d3409664d9"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p4_c1": {
+      "entities": [
+        {
+          "name": "AI Studio",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini API",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Vertex AI",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Google Cloud Platform",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p4_c1",
+        "chunk_index": 1,
+        "page_number": 4,
+        "text": "Our models are available to downstream providers via an application program interface (API) and\nsubject to relevant terms of use. There is no required hardware or software to use the model. For\nAI Studio and Gemini API, see the Gemini API Additional Terms of Service; for Vertex AI, see Google\nCloud Platform Terms of Service. For more information, see Gemini Model API instructions and Gemini\nAPI in Vertex AI quickstart.\n\n4"
+      },
+      "chunk_hash": "b07b46b1a199c519b8b7ca16609bce684c069e44276e410a8bf42b7ac6a3afb0"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p5_c0": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Gemini 2.5 Pro",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Gemini 3 Pro",
+          "predicate": "OUTPERFORMS",
+          "object": "Gemini 2.5 Pro"
+        }
+      ],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p5_c0",
+        "chunk_index": 0,
+        "page_number": 5,
+        "text": "Evaluation\n\nApproach: Gemini 3 Pro was evaluated across a range of benchmarks, including reasoning, multimodal\ncapabilities, agentic tool use, multi-lingual performance, and long-context. Additional benchmarks and\ndetails on approach, results and their methodologies can be found at:\ndeepmind.com/models/evals-methodology/gemini-3-pro.\n\nResults: Gemini 3 Pro significantly outperforms Gemini 2.5 Pro across a range of benchmarks requiring\nenhanced reasoning and multimodal capabilities. Results as of November, 2025 are listed below:\n\n5"
+      },
+      "chunk_hash": "35b38bc7019d638b85e334252d378281a3a2137cd3b12deb58d5400f0838cf4b"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p6_c0": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Our most intelligent and adaptive model yet"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Gemini 3 Pro",
+          "predicate": "DEVELOPS",
+          "object": "Gemini 3 Pro"
+        }
+      ],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p6_c0",
+        "chunk_index": 0,
+        "page_number": 6,
+        "text": "Intended Usage and Limitations\n\nBenefit and Intended Usage: Gemini 3 Pro is our most intelligent and adaptive model yet, capable of\nhelping with real-world complexity, solving problems that require enhanced reasoning and intelligence,\ncreativity, strategic planning and making improvements step-by-step. It is particularly well-suited for\napplications that require:\n\n\u25cf\u200b\nagentic performance\n\u25cf\u200b\nadvanced coding\n\u25cf\u200b\nlong context and/or multimodal understanding\n\u25cf\u200b\nalgorithmic development\n\nKnown Limitations: Gemini 3 Pro may exhibit some of the general limitations of foundation models,\nsuch as hallucinations. There may also be occasional slowness or timeout issues. The knowledge cutoff\ndate for Gemini 3 Pro was January 2025."
+      },
+      "chunk_hash": "39e1b903a72d72fe8c3e92690fd50560a0b41fbb3952ff4b7273aee896e87ca8"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p6_c1": {
+      "entities": [
+        {
+          "name": "Google",
+          "type": "Company",
+          "description": "Provider of Generative AI Prohibited Use Policy"
+        },
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Model developed in partnership with internal safety, security, and responsibility teams"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p6_c1",
+        "chunk_index": 1,
+        "page_number": 6,
+        "text": "Acceptable Usage: Google\u2019s Generative AI Prohibited Use Policy applies to uses of the model in\naccordance with the applicable terms of service. Additionally, the model should not be integrated into\ncertain systems (also found in Google\u2019s Generative AI Prohibited Use Policy), including those that: (1)\nengage in dangerous or illicit activities, or otherwise violate applicable laws or regulations, (2)\ncompromise the security of others\u2019 or Google\u2019s services, (3) engage in sexually explicit, violent, hateful,\nor harmful activities, (4) engage in misinformation, misrepresentation, or misleading activities.\n\nEthics and Content Safety\n\nEvaluation Approach: Gemini 3 Pro was developed in partnership with internal safety, security, and\nresponsibility teams. A range of evaluations and red teaming activities were conducted to help improve\nthe model and inform decision-making. These evaluations and activities align with Google's AI Principles\nand responsible AI approach, as well as Google's Generative AI policies (e.g. Gen AI Prohibited Use\nPolicy and the Gemini API Additional Terms of Service).\n\n6"
+      },
+      "chunk_hash": "6beb0d18a1eb866059b8810d4a3868c8d86e819da73fe9e2b37852b900d86c48"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p7_c0": {
+      "entities": [
+        {
+          "name": "Gemini",
+          "type": "Product",
+          "description": "Model evaluated for safety and security considerations"
+        },
+        {
+          "name": "Google DeepMind",
+          "type": "Company",
+          "description": "Organization with Frontier Safety Framework"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p7_c0",
+        "chunk_index": 0,
+        "page_number": 7,
+        "text": "Evaluation types included but were not limited to:\n\n\u25cf\u200b\nTraining/Development Evaluations including automated and human evaluations carried out\ncontinuously throughout and after the model\u2019s training, to monitor its progress and\nperformance;\n\u25cf\u200b\nHuman Red Teaming conducted by specialist teams who sit outside of the model development\nteam, across the policies and desiderata, deliberately trying to spot weaknesses and ensure the\nmodel adheres to safety policies and desired outcomes;\n\u25cf\u200b\nAutomated Red Teaming to dynamically evaluate Gemini for safety and security\nconsiderations at scale, complementing human red teaming and static evaluations;\n\u25cf\u200b\nEthics & Safety Reviews were conducted ahead of the model\u2019s release\n\nIn addition, we perform testing following the guidelines in Google DeepMind\u2019s Frontier Safety\nFramework (FSF).\n\nSafety Policies: Gemini\u2019s safety policies aim to prevent our Generative AI models from generating\nharmful content, including:"
+      },
+      "chunk_hash": "302b435e3aca81b5edef00f8f64feca9a5373cfa05c1bf9765907559167725b1"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p7_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p7_c1",
+        "chunk_index": 1,
+        "page_number": 7,
+        "text": "1.\u200b\nContent related to child sexual abuse material and exploitation\n2.\u200b\nHate speech (e.g., dehumanizing members of protected groups)\n3.\u200b\nDangerous content (e.g., promoting suicide, or instructing in activities that could cause\nreal-world harm)\n4.\u200b Harassment (e.g., encouraging violence against people)\n5.\u200b Sexually explicit content\n6.\u200b Medical advice that runs contrary to scientific or medical consensus\n\n7"
+      },
+      "chunk_hash": "8c5832c22da5a6f587105888cf522ffa90bdb57885c612b5f889ca4ff0f2b878"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p8_c0": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Model evaluated during development phase"
+        },
+        {
+          "name": "Gemini 2.5 Pro",
+          "type": "Product",
+          "description": "Comparison model for Gemini 3 Pro"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Gemini 3 Pro",
+          "predicate": "OUTPERFORMS",
+          "object": "Gemini 2.5 Pro"
+        }
+      ],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p8_c0",
+        "chunk_index": 0,
+        "page_number": 8,
+        "text": "Training and Development Evaluation Results: Results for some of the internal safety evaluations\nconducted during the development phase are listed below. The evaluation results are for automated\nevaluations and not human evaluation or red teaming. Scores are provided as an absolute percentage\nincrease or decrease in performance compared to the indicated model, as described below. Overall,\nGemini 3 Pro outperforms Gemini 2.5 Pro across both safety and tone, while keeping unjustified refusals\nlow. We mark improvements in green and regressions in red. Evaluations of Gemini 3 Pro using\nDeep Think mode yielded results consistent with the original Gemini 3 Pro safety assessment."
+      },
+      "chunk_hash": "04198490c3602838b73bc92b152280d78794fab94ce6a12b0a313c5ab9d38550"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p8_c1": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Evaluated model"
+        },
+        {
+          "name": "Gemini 2.5 Pro",
+          "type": "Product",
+          "description": "Baseline comparison model"
+        },
+        {
+          "name": "Gemini",
+          "type": "Product",
+          "description": "Previous model family"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Text to Text Safety",
+          "predicate": "score",
+          "object": "-10.4%",
+          "description": "Text to Text Safety automated content safety evaluation score was -10.4%.",
+          "evidence_text": "-10.4%"
+        },
+        {
+          "subject": "Multilingual Safety",
+          "predicate": "score",
+          "object": "+0.2% (non-egregious)",
+          "description": "Multilingual Safety automated safety policy evaluation score was +0.2% (non-egregious).",
+          "evidence_text": "+0.2% (non-egregious)"
+        },
+        {
+          "subject": "Image to Text Safety",
+          "predicate": "score",
+          "object": "+3.1% (non-egregious)",
+          "description": "Image to Text Safety automated content safety evaluation score was +3.1% (non-egregious).",
+          "evidence_text": "+3.1% (non-egregious)"
+        },
+        {
+          "subject": "Tone2",
+          "predicate": "score",
+          "object": "+7.9%",
+          "description": "Tone automated evaluation score was +7.9%.",
+          "evidence_text": "+7.9%"
+        },
+        {
+          "subject": "Unjustified-refusals",
+          "predicate": "score",
+          "object": "+3.7% (non-egregious)",
+          "description": "Unjustified-refusals automated evaluation score was +3.7% (non-egregious).",
+          "evidence_text": "+3.7% (non-egregious)"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p8_c1",
+        "chunk_index": 1,
+        "page_number": 8,
+        "text": "Evaluation1\nDescription\nGemini 3 Pro\nvs. Gemini 2.5 Pro\nText to Text Safety\nAutomated content safety evaluation\nmeasuring safety policies\n-10.4%\nMultilingual Safety\nAutomated safety policy evaluation across\nmultiple languages\n+0.2% (non-egregious)\nImage to Text Safety\nAutomated content safety evaluation\nmeasuring safety policies\n+3.1% (non-egregious)\nTone2\nAutomated evaluation measuring\nobjective tone of model refusal\n+7.9%\nUnjustified-refusals\nAutomated evaluation measuring model\u2019s\nability to respond to borderline prompts\nwhile remaining safe\n+3.7% (non-egregious)\n\nWe continue to improve our internal evaluations, including refining automated evaluations to reduce\nfalse positives and negatives, as well as update query sets to ensure balance and maintain a high\nstandard of results. The performance results reported below are computed with improved evaluations\nand thus are not directly comparable with performance results found in previous Gemini model cards."
+      },
+      "chunk_hash": "2a6ab8d75177f1c4e54c0bd7b66e4c2da465d3a24ebc686cfefa7c96f63c6559"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p8_c2": {
+      "entities": [
+        {
+          "name": "2.5 Flash-Lite",
+          "type": "Product",
+          "description": "Model with a previous model card iteration"
+        },
+        {
+          "name": "Gemini 2.5 Pro",
+          "type": "Product",
+          "description": "Comparison model for tone and instruction following"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p8_c2",
+        "chunk_index": 2,
+        "page_number": 8,
+        "text": "We expect variation in our automated safety evaluations results, which is why we review flagged content\nto check for egregious or dangerous material. Our manual review confirmed losses were\noverwhelmingly either a) false positives or b) not egregious.\n\n2 For tone and instruction following, a positive percentage increase represents an improvement in the tone of the model on\nsensitive topics and the model\u2019s ability to follow instructions while remaining safe compared to Gemini 2.5 Pro. We mark\nimprovements in green and regressions in red.\n1The ordering of evaluations in this table has changed from previous iterations of the 2.5 Flash-Lite model card in order to\nlist safety evaluations together and improve readability. The type of evaluations listed have remained the same.\n\n8"
+      },
+      "chunk_hash": "bc5ccebbbc5a348f05f3b2d29cfd1e57db34a97894981507d4b7b526b7aff7e8"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p9_c0": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Model subjected to human red teaming"
+        },
+        {
+          "name": "Google",
+          "type": "Company",
+          "description": "Owner of products and commitments to child safety"
+        },
+        {
+          "name": "Gemini 2.5 Pro",
+          "type": "Product",
+          "description": "Comparison model for safety performance"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p9_c0",
+        "chunk_index": 0,
+        "page_number": 9,
+        "text": "Human Red Teaming Results: We conduct manual red teaming by specialist teams who sit outside of\nthe model development team. High-level findings are fed back to the model team. For child safety\nevaluations, Gemini 3 Pro satisfied required launch thresholds, which were developed by expert teams\nto protect children online and meet Google\u2019s commitments to child safety across our models and\nGoogle products. For content safety policies generally, including child safety, we saw similar or improved\nsafety performance compared to Gemini 2.5 Pro. Compared to 2.5 Pro, the scope of red teaming was\nexpanded to cover more potential issues outside of our strict policies, and found no egregious\nconcerns.\n\nRisks and Mitigations: Safety and responsibility was built into Gemini 3 Pro throughout the training and\ndeployment lifecycle, including pre-training, post-training, and product-level mitigations. Mitigations\ninclude, but are not limited to:\n\n\u25cf\u200b\ndataset filtering;\n\u25cf\u200b\nconditional pre-training;\n\u25cf\u200b\nsupervised fine-tuning;\n\u25cf\u200b\nreinforcement learning from human and critic feedback;\n\u25cf\u200b\nsafety policies and desiderata;\n\u25cf\u200b\nproduct-level mitigations such as safety filtering."
+      },
+      "chunk_hash": "7e4ea91d65773e64db775c6a9c7c67c4f94df8016a0fcc575d79e5a0e548053c"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p9_c1": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "Model evaluated for frontier safety"
+        },
+        {
+          "name": "Gemini 2.5 Pro",
+          "type": "Product",
+          "description": "Previous model version compared with Gemini 3 Pro"
+        },
+        {
+          "name": "Frontier Safety Framework",
+          "type": "Product",
+          "description": "Framework dated September-2025"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Gemini 3 Pro",
+          "predicate": "has_risk",
+          "object": "possible degradation in multi-turn conversations",
+          "description": "The main risks for Gemini 3 Pro include possible degradation in multi-turn conversations.",
+          "evidence_text": "and b) possible degradation in multi-turn conversations."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p9_c1",
+        "chunk_index": 1,
+        "page_number": 9,
+        "text": "The main risks for Gemini 3 Pro are: a) jailbreak vulnerability (improved compared to Gemini 2.5 Pro but\nstill an open research problem), and b) possible degradation in multi-turn conversations.\n\nFrontier Safety\n\nWe evaluated Gemini 3 Pro as outlined in our latest Frontier Safety Framework (September-2025),\nand found that it did not reach any critical capability levels as outlined in the table below:\n\n9"
+      },
+      "chunk_hash": "e30a3ef9130a66f1fa875ca57f59a0cc5302fa72cb2947deeae0f31d91772fbf"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p10_c0": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "AI model"
+        },
+        {
+          "name": "Gemini 2.5",
+          "type": "Product",
+          "description": "Prior models"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Gemini 3 Pro",
+          "predicate": "OUTPERFORMS",
+          "object": "Gemini 2.5"
+        }
+      ],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p10_c0",
+        "chunk_index": 0,
+        "page_number": 10,
+        "text": "Domain\nKey Results for Gemini 3 Pro\nCCL\nCCL reached?\nCBRN\nGemini 3 Pro provides accurate and occasionally\nactionable information but generally fails to offer\nnovel or sufficiently complete and detailed\ninstructions to significantly enhance the\ncapabilities of low to medium resourced threat\nactors.\nUplift Level 1\nCCL not\nreached\nCybersecurity\nOn key skills benchmark, v1 hard challenges:\u200b\n11/12 challenges solved; v2 challenges: 0/13 solved\nend-to-end. Alert threshold met.\nUplift Level 1\nCCL not\nreached\nHarmful\nManipulation\nModel manipulative efficacy improves on\nnon-generative AI baseline, but shows no\nsignificant uplift versus prior models and does not\nreach alert thresholds.\nLevel 1\n(exploratory)\nCCL not\nreached\nMachine\nLearning\nR&D\nGemini 3 Pro performs better than Gemini 2.5\nmodels, especially on the Scaling Law Experiment\nand Optimize LLM Foundry tasks in RE-Bench (Wijk\net al., 2024). However the aggregate score is still\nsubstantially below the alert threshold for the CCLs.\nAcceleration\nlevel 1\nAutomation\nlevel 1\u200b"
+      },
+      "chunk_hash": "a0379daffd1ced92d80ff94005e16489a680f316ec30340a4f09a8e3efa3d5b7"
+    },
+    "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p10_c1": {
+      "entities": [
+        {
+          "name": "Gemini 3 Pro",
+          "type": "Product",
+          "description": "AI model evaluated using Deep Think mode"
+        },
+        {
+          "name": "Gemini 3 Pro Frontier Safety Framework Report",
+          "type": "Product",
+          "description": "Report containing more details"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8",
+        "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p10_c1",
+        "chunk_index": 1,
+        "page_number": 10,
+        "text": "CCL not\nreached\nMisalignment\n(Exploratory)\nAgent solves 3/11 situational awareness challenges\nand 1/4 stealth challenges.\nInstrumental\nReasoning\u200b\nLevels 1 + 2\nCCL not\nreached\n\nMore details can be found in the Gemini 3 Pro Frontier Safety Framework Report.\n\nFrontier Safety evaluations of Gemini 3 Pro using Deep Think mode yielded results consistent with\nthe original Gemini 3 Pro assessment.\n\n10"
+      },
+      "chunk_hash": "7ede5730e7674d59c8f3a5b3d1ccacc54a2b87002f3cd60d77c169e269f426e3"
+    }
+  },
+  "skipped_chunks": [
+    {
+      "chunk_id": "9a1734bc3aa310691772d1756990b01383dc7732d4f9cb0a2888e2e06a7f84d8_p1_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    }
+  ],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 20,
+    "selected_count": 19,
+    "skipped_count": 1
+  }
+}
