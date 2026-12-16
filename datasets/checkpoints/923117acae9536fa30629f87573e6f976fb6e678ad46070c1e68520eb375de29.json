@@ -14438,6 +14438,1818 @@
         "text": "The sales prices and payment terms to related parties were not significantly different from those of\nsales to third parties. For other related party transactions, price and terms were determined in\naccordance with mutual agreements.\nThe Company leased factory and office from associates. The lease terms and prices were both\ndetermined in accordance with mutual agreements. The rental expenses were paid to associates\nmonthly; the related expenses were both classified under manufacturing expenses.\nh.\nCompensation of key management personnel\nThe compensation to directors and other key management personnel were as follows:\nYears Ended December 31\n2023\n2024\n2025\nNT$\nNT$\nNT$\n(In Millions)\n(In Millions)\n(In Millions)\nShort-term employee benefits\n$\n3,492.3 $\n4,447.5 $\n8,006.8\nPost-employment benefits\n\n3.9\n3.8\n3.3\nShare-based payments"
       },
       "chunk_hash": "b9ca85f25c41035ada90ab3a9e26b050c6270755225985bb5d0f1e36b59dd3bb"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p175_c1": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "Taiwan Semiconductor Manufacturing Company Limited"
+        },
+        {
+          "name": "Compensation and People Development Committee",
+          "type": "Company",
+          "description": "Committee of TSMC"
+        },
+        {
+          "name": "Industrial Technology Research Institute",
+          "type": "Company",
+          "description": "R.O.C."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Compensation and People Development Committee",
+          "predicate": "PART_OF",
+          "object": "TSMC"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p175_c1",
+        "chunk_index": 1,
+        "page_number": 175,
+        "text": "525.8\n1,357.4\n1,214.3\n$\n4,022.0 $\n5,808.7 $\n9,224.4\nThe compensation to directors and other key management personnel were determined by the\nCompensation and People Development Committee of TSMC in accordance with the individual\nperformance and market trends.\n525.8\n1,357.4\n1,214.3\n$\n4,022.0 $\n5,808.7 $\n9,224.4\nThe compensation to directors and other key management personnel were determined by the\nCompensation and People Development Committee of TSMC in accordance with the individual\nperformance and market trends.\n35.\nPLEDGED ASSETS\nThe Company provided certificate of deposits recorded in other financial assets as collateral mainly for\nbuilding lease agreements.\nAs of December 31, 2024 and 2025, the aforementioned other financial assets\namounted to NT$132.1 million and NT$129.40 million, respectively.\n36.\nSIGNIFICANT CONTINGENT LIABILITIES AND UNRECOGNIZED COMMITMENTS\nSignificant contingent liabilities and unrecognized commitments of the Company as of the end of the\nreporting period, excluding those disclosed in other notes, were as follows:\na.\nUnder a technical cooperation agreement with Industrial Technology Research Institute, the R.O.C."
+      },
+      "chunk_hash": "b05cfd2bfcd3cc19cdb909c79be7d83ff2a52ab36c04d018e6fb13b784c139ca"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p175_c2": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "Taiwan Semiconductor Manufacturing Company Limited"
+        },
+        {
+          "name": "Philips",
+          "type": "Company",
+          "description": "Shareholder in SSMC joint venture"
+        },
+        {
+          "name": "EDB Investments Pte Ltd.",
+          "type": "Company",
+          "description": "Shareholder in SSMC joint venture"
+        },
+        {
+          "name": "SSMC",
+          "type": "Company",
+          "description": "Joint venture company and integrated circuit foundry in Singapore"
+        },
+        {
+          "name": "NXP B.V.",
+          "type": "Company",
+          "description": "Renamed semiconductor subsidiary of Philips"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "TSMC",
+          "predicate": "equity interest in",
+          "object": "SSMC",
+          "description": "TSMC's equity interest in SSMC was 32%.",
+          "evidence_text": "TSMC\u2019s equity interest in SSMC was 32%."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "SSMC",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Singapore"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p175_c2",
+        "chunk_index": 2,
+        "page_number": 175,
+        "text": "Government or its designee approved by TSMC can use up to 35% of TSMC\u2019s capacity provided\nTSMC\u2019s outstanding commitments to its customers are not prejudiced.\nThe term of this agreement is\nfor five years beginning from January 1, 1987 and is automatically renewed for successive periods of\nfive years unless otherwise terminated by either party with one year prior notice.\nAs of the end of\nreporting period, the R.O.C.\nGovernment did not invoke such right.\nb.\nUnder a Shareholders Agreement entered into with Philips and EDB Investments Pte Ltd.\non March\n30, 1999, the parties formed a joint venture company, SSMC, which is an integrated circuit foundry\nin Singapore.\nTSMC\u2019s equity interest in SSMC was 32%.\nNevertheless, in September 2006, Philips\nspun-off its semiconductor subsidiary which was renamed as NXP B.V.\nFurther, TSMC and NXP\nB.V.\npurchased all the SSMC shares owned by EDB Investments Pte Ltd.\npro rata according to the\nShareholders Agreement on November 15, 2006.\nAfter the purchase, TSMC and NXP B.V.\ncurrently\nown approximately 39% and 61% of the SSMC shares, respectively.\nTSMC and NXP B.V.\nare\nF - 80"
+      },
+      "chunk_hash": "bc95de476193cb1769d3d93620af2641a8513b7657449c941a6be8338102cc85"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p176_c0": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "Taiwan Semiconductor Manufacturing Company Limited"
+        },
+        {
+          "name": "SSMC",
+          "type": "Company",
+          "description": "Joint venture company"
+        },
+        {
+          "name": "Longitude Licensing Ltd.",
+          "type": "Company",
+          "description": "Plaintiff in ITC and district court complaints"
+        },
+        {
+          "name": "Marlin Semiconductor Limited",
+          "type": "Company",
+          "description": "Plaintiff in ITC and district court complaints"
+        },
+        {
+          "name": "Marlin",
+          "type": "Company",
+          "description": "Collective name for Longitude Licensing Ltd. and Marlin Semiconductor Limited"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p176_c0",
+        "chunk_index": 0,
+        "page_number": 176,
+        "text": "required, in the aggregate, to purchase at least 70% of SSMC\u2019s capacity, but TSMC alone is not\nrequired to purchase more than 28% of the capacity.\nrequired, in the aggregate, to purchase at least 70% of SSMC\u2019s capacity, but TSMC alone is not\nrequired to purchase more than 28% of the capacity.\nIf any party defaults on the commitment and the\ncapacity utilization of SSMC falls below a specific percentage of its capacity, the defaulting party is\nrequired to compensate SSMC for all related unavoidable costs.\nThere was no default from the\naforementioned commitment as of the end of reporting period.\nc.\nIn February 2025, Longitude Licensing Ltd.\nand Marlin Semiconductor Limited (collectively,\n\u201cMarlin\u201d) filed complaints with the U.S.\nInternational Trade Commission (\u201cITC\u201d) and the U.S.\nDistrict Court for the Eastern District of Texas alleging that TSMC and its customers infringe five\nU.S.\npatents.\nThe ITC instituted an investigation on March 21, 2025 and the lawsuit in the Eastern\nDistrict Court for Texas was statutorily stayed on April 23, 2025 pending the ITC investigation.\nThe\noutcome cannot be determined, and we cannot make a reliable estimate of the contingent liability at\nthis time.\nd."
+      },
+      "chunk_hash": "9fa6a87f73b378cb1737a24a7d80a25eb5fb693ac7e858c5489d87cbc231f48c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p176_c1": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "Taiwan Semiconductor Manufacturing Company Limited"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "earthquake",
+          "predicate": "struck",
+          "object": "Taiwan",
+          "description": "On April 3, 2024, an earthquake struck Taiwan.",
+          "evidence_text": "On April 3, 2024, an earthquake struck Taiwan."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p176_c1",
+        "chunk_index": 1,
+        "page_number": 176,
+        "text": "TSMC entered into long-term purchase agreements of materials and supplies, manufacturing services\nand agreements of waste disposal with multiple suppliers.\nThe relative minimum fulfillment quantity\nand price are specified in the agreements.\ne.\nTSMC entered into long-term purchase agreement of equipment and maintenance service.\nThe\nrelative fulfillment period, quantity and price are specified in the agreement.\nf.\nTSMC entered into long-term energy purchase agreements with multiple suppliers.\nThe relative\nfulfillment period, quantity and price are specified in the agreements.\ng.\nAmounts available under unused letters of credit as of December 31, 2024 and 2025 were NT$489.9\nmillion and NT$438.7 million, respectively.\nh.\nThe Company entrusted financial institutions to provide performance guarantees mainly for import\nand export of goods, lease agreement and apply for subsidy.\nAs of December 31, 2024 and 2025, the\naforementioned guarantee amounted to NT$10,315.6 million and NT$23,375.2 million, respectively.\n37.\nSIGNIFICANT LOSS FROM DISASTER\nOn April 3, 2024, an earthquake struck Taiwan.\nThe resulting damage was mostly to inventories, plant\nfacilities and machinery and equipment."
+      },
+      "chunk_hash": "358bdd1100c41f253a9a360b3f7b07ff2335d02e12279b89e211c68140b92dec"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p176_c2": {
+      "entities": [
+        {
+          "name": "Company",
+          "type": "Company",
+          "description": "Refers to TSMC"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p176_c2",
+        "chunk_index": 2,
+        "page_number": 176,
+        "text": "In the second quarter of 2024, the Company recognized related\nearthquake losses to be approximately NT$3 billion, net of insurance claim.\nSuch losses were primarily\nincluded in the cost of revenue and other operating income and expenses in net amounts.\nIn January 2025, several earthquakes struck Taiwan.\nThe resulting damage was mostly to inventories,\nmachinery and equipment.\nIn the first quarter of 2025, the Company recognized related earthquake losses\nto be approximately NT$5.3 billion, net of insurance claim.\nSuch losses were primarily included in the\ncost of revenue and other operating income and expenses in net amounts.\nF - 81"
+      },
+      "chunk_hash": "ddb40e9f0acab64e2587c55db70d00d80451dc4076682dd118ff8cd9a6fa4b54"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p177_c0": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "Taiwan Semiconductor Manufacturing Company Limited"
+        },
+        {
+          "name": "Company",
+          "type": "Company",
+          "description": "Refers to TSMC"
+        },
+        {
+          "name": "Taiwan",
+          "type": "Location"
+        },
+        {
+          "name": "United States",
+          "type": "Location"
+        },
+        {
+          "name": "Japan",
+          "type": "Location"
+        },
+        {
+          "name": "China",
+          "type": "Location"
+        },
+        {
+          "name": "Europe, the Middle East and Africa",
+          "type": "Location"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p177_c0",
+        "chunk_index": 0,
+        "page_number": 177,
+        "text": "38. OPERATING SEGMENTS INFORMATION\na.\nOperating segments, segment revenue and operating results\nTSMC\u2019s chief operating decision makers periodically review operating results, focusing on operating\nincome generated by foundry segment. Operating results are used for resource allocation and/or\nperformance assessment. As a result, the Company has only one operating segment, the foundry\nsegment. The foundry segment engages mainly in the manufacturing, sales, packaging, testing and\ncomputer-aided design of integrated circuits and other semiconductor devices and the manufacturing\nof masks.\nThe basis for the measurement of income from operations is the same as that for the preparation of\nfinancial statements. Please refer to the consolidated statements of comprehensive income for the\nrelated segment revenue and operating results.\nb.\nGeographic and major customers\u2019 information were as follows:\n1)\nGeographic information\nDecember 31,\n2024\nDecember 31,\n2025\nNT$\nNT$\nNoncurrent Assets\n(In Millions)\n(In Millions)\nTaiwan\n$ 2,613,112.2 $ 3,102,343.0\nUnited States\n\n541,836.3\n540,057.4\nJapan\n\n126,600.6\n117,403.2\nChina\n\n82,405.8\n65,019.9\nEurope, the Middle East and Africa\n\n19,150.1\n51,515.1\nOthers"
+      },
+      "chunk_hash": "4c5d577bf3083b2001d715fc97c70ef4b4ddceee31dc44cad60153f755c47382"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p177_c1": {
+      "entities": [
+        {
+          "name": "Customer A",
+          "type": "Company"
+        },
+        {
+          "name": "Customer B",
+          "type": "Company"
+        },
+        {
+          "name": "Customer C",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p177_c1",
+        "chunk_index": 1,
+        "page_number": 177,
+        "text": "1.4\n1.2\n$ 3,383,106.4 $ 3,876,339.8\nNoncurrent assets include property, plant and equipment, right-of-use assets, intangible assets and\nother noncurrent assets.\n2)\nMajor customers representing at least 10% of net revenue\nYears Ended December 31\n2023\n2024\n2025\nAmount\n%\nAmount\n%\nAmount\n%\nNT$\nNT$\nNT$\n(In Millions)\n(In Millions)\n(In Millions)\nCustomer A\nNA (Note)\nNA\n$\n352,271.2\n12\n$726,974.3\n19\nCustomer B\n\n546,550.9\n25\n\n624,345.5\n22\n645,178.7\n17\nCustomer C\n\n241,152.4\n11\nNA (Note)\nNA\nNA (Note)\nNA\nNote: Revenue less than 10% of the Company\u2019s net revenue.\nF - 82"
+      },
+      "chunk_hash": "4944a120fb3cd5ad07144e0f0d5963fa065e8eb61b1b9f4df0491864850fe2ac"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p178_c0": {
+      "entities": [
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p178_c0",
+        "chunk_index": 0,
+        "page_number": 178,
+        "text": "2025/06/03\n\nExhibit 1.1\n\nARTICLES OF INCORPORATION\n\nOF\n\nTAIWAN SEMICONDUCTOR MANUFACTURING\nCOMPANY LIMITED"
+      },
+      "chunk_hash": "9458f3f7a764e00e90a15554e0bc7aa32201a5e0570337ad7a7ad68dc531fe9f"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p163_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p163_c0",
+        "chunk_index": 0,
+        "page_number": 163,
+        "text": "Changes in accrued expenses and other current\nliabilities\n$\n17,832.8 $\n44,612.1 $\n13,585.6\nTransferred to initial carrying amount of hedged\nitems\n\n39.9\n5.0\n(31.0)\nCapitalized interests\n\n(6,329.7)\n(9,310.3)\n(7,615.9)\nPayments for acquisition of property, plant and\nequipment\n$ 949,816.8 $ 956,006.5 $ 1,272,410.5\n(Concluded)\nYears Ended December 31\n2023\n2024\n2025\nNT$\nNT$\nNT$\n(In Millions)\n(In Millions)\n(In Millions)\nb.\n(6,329.7)\n(9,310.3)\n(7,615.9)\nPayments for acquisition of property, plant and\nequipment\n$ 949,816.8 $ 956,006.5 $ 1,272,410.5\n(Concluded)\nYears Ended December 31\n2023\n2024\n2025\nNT$\nNT$\nNT$\n(In Millions)\n(In Millions)\n(In Millions)\nb."
+      },
+      "chunk_hash": "230e109e17d1b1e82e00f9480488b26a3d3d1f180a8336aae4f51a4fe1471660"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p163_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p163_c1",
+        "chunk_index": 1,
+        "page_number": 163,
+        "text": "Reconciliation of liabilities arising from financing activities\nNon-cash Changes\nBalance as of\nJanuary 1,\n2023\nFinancing\nCash\nFlow\nForeign\nExchange\nMovement\nOther\nChanges\n(Note)\nBalance as of\nDecember 31,\n2023\nNT$\nNT$\nNT$\nNT$\nNT$\n(In Millions)\n(In Millions)\n(In Millions)\n(In Millions)\n(In Millions)\nBonds payable\n$\n852,436.4\n$\n67,511.3\n$\n587.7\n$\n362.1\n$\n920,897.5\nNon-cash Changes\nBalance as of\nJanuary 1,\n2024\nFinancing\nCash\nFlow\nForeign\nExchange\nMovement\nOther\nChanges\n(Note)\nBalance as of\nDecember\n31,2024\nNT$\nNT$\nNT$\nNT$\nNT$\n(In Millions)\n(In Millions)\n(In Millions)\n(In Millions)\n(In Millions)\nBonds payable\n$\n920,897.5\n$\n27,264.3\n$\n35,202.9\n$\n387.8\n$\n983,752.5\nNon-cash Changes\nBalance as of\nJanuary 1,\n2025\nFinancing\nCash\nFlow\nForeign\nExchange\nMovement\nOther\nChanges\n(Note)\nBalance as of\nDecember 31,\n2025\nNT$\nNT$\nNT$\nNT$\nNT$\n(In Millions)\n(In Millions)\n(In Millions)\n(In Millions)\n(In Millions)\nBonds payable\n$\n983,752.5 $\n32,499.7\n$\n(24,602.7) $\n384.0\n$\n992,033.5\nNote: Other changes include amortization of bonds payable.\nF - 68"
+      },
+      "chunk_hash": "b939f9f416402581adcb07ec4f35d888e49b88f908c693ada86bbd545c557f31"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p164_c0": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "Semiconductor manufacturing company"
+        },
+        {
+          "name": "S&P Global Ratings",
+          "type": "Company",
+          "description": "Credit rating agency"
+        },
+        {
+          "name": "Moody\u2019s",
+          "type": "Company",
+          "description": "Credit rating agency"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p164_c0",
+        "chunk_index": 0,
+        "page_number": 164,
+        "text": "32. CAPITAL MANAGEMENT\nThe objective of the Company\u2019s capital management is to maintain a capital structure that ensures\nliquidity and supports a solid investment grade credit rating. The capital structure includes both debt and\nequity. The Company adjusts its capital structure mainly through changes in the level of debt and\nadjustments of dividend payout to shareholders.\nThe Company\u2019s capital management policy remained unchanged in 2025. TSMC\u2019s current credit ratings\nare AA- from S&P Global Ratings and Aa3 from Moody\u2019s, same as those as of December 31, 2024.\n33. FINANCIAL INSTRUMENTS\na.\nCategories of financial instruments\nDecember 31,\n2024\nDecember 31,\n2025\nNT$\nNT$\n(In Millions)\n(In Millions)\nFinancial assets\nFVTPL\n$\n15,407.5 $\n15,132.3\nFVTOCI (Note 1)\n\n205,938.1\n192,185.0\nHedging financial assets\n\n11.0\n-\nAmortized cost (Note 2)\n2,721,319.3 3,368,760.8\n$ 2,942,675.9 $ 3,576,078.1\nFinancial liabilities\nFVTPL\n$\n466.5 $\n3,083.9\nHedging financial liabilities"
+      },
+      "chunk_hash": "4e2b5002cfa539b57daea53d3ef08f2ffe83a6f25e30bfa9d57f45c3049c058f"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p164_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p164_c1",
+        "chunk_index": 1,
+        "page_number": 164,
+        "text": "-\n0.8\nAmortized cost (Note 3)\n1,963,297.3 1,974,710.2\n$ 1,963,763.8 $ 1,977,794.9\nNote 1:\nIncluding notes and accounts receivable (net), equity and debt investments.\nNote 2:\nIncluding cash and cash equivalents, financial assets at amortized cost, notes and\naccounts receivable (including related parties), other receivables, refundable deposits and\ntemporary payments (including those classified under other current assets and other\nnoncurrent assets).\nNote 3:\nIncluding accounts payable (including related parties), payables to contractors and\nequipment suppliers, cash dividends payable, accrued expenses and other current\nliabilities, bonds payable, long-term bank loans, guarantee deposits and other noncurrent\nliabilities.\nb.\nFinancial risk management objectives\nThe Company manages its exposure to foreign currency risk, interest rate risk, equity price risk,\ncredit risk and liquidity risk with the objective to reduce the potentially adverse effects the market\nuncertainties may have on its financial performance.\nF - 69"
+      },
+      "chunk_hash": "d73a1ecea1ddc42815eca47c51d5d6060147c987e719f3ea9800e5feed949899"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c0",
+        "chunk_index": 0,
+        "page_number": 165,
+        "text": "The plans for material treasury activities are reviewed by the Audit and Risk Committee and/or\nBoard of Directors in accordance with procedures required by relevant regulations or internal\ncontrols.\nThe plans for material treasury activities are reviewed by the Audit and Risk Committee and/or\nBoard of Directors in accordance with procedures required by relevant regulations or internal\ncontrols.\nDuring the implementation of such plans, the Company must comply with certain treasury\nprocedures that provide guiding principles for overall financial risk management and segregation of\nduties.\nc.\nMarket risk\nThe Company is exposed to the financial market risks, primarily changes in foreign currency\nexchange rates, interest rates and equity prices.\nA portion of these risks is hedged.\nForeign currency risk\nSubstantially all the Company\u2019s sales are denominated in U.S.\ndollars and over half of its capital\nexpenditures are denominated in currencies other than NT dollars, primarily in U.S.\ndollars, Japanese\nyen and Euros.\nAs a result, any significant fluctuations to its disadvantage in the exchanges rate of\nNT dollar against such currencies, in particular a weakening of U.S."
+      },
+      "chunk_hash": "bcfcd6a7f6cafcc9c501da05f05ee1566685fa7d48b0529211acc80d6f49f64e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c1",
+        "chunk_index": 1,
+        "page_number": 165,
+        "text": "dollar against NT dollar, would\nhave an adverse impact on the revenue and operating profit as expressed in NT dollars.\nThe\nCompany uses foreign currency derivative contracts, such as currency forwards or currency swaps,\nand non-derivative financial instruments, such as foreign currency denominated debts and foreign\ncurrency deposits, to protect against currency exchange rate risks associated with non-NT dollar-\ndenominated monetary assets and liabilities, net investments in foreign operations, and certain\nforecasted transactions.\nThese hedges reduce, but do not entirely eliminate, the effect of foreign\ncurrency exchange rate movements on the assets and liabilities.\nBased on a sensitivity analysis performed on the Company\u2019s total monetary assets and liabilities for\nthe years ended December 31, 2023, 2024 and 2025, a hypothetical adverse foreign currency\nexchange rate change of 10% would have decreased its net income by NT$891.0 million,\nNT$1,906.3 million and NT$1,986.5 million, respectively, after taking into account hedges and\noffsetting positions."
+      },
+      "chunk_hash": "8122198c46df1a05fcfe546171bc6ba06cb5cf7f3be234c12f019327b4c0b898"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c2",
+        "chunk_index": 2,
+        "page_number": 165,
+        "text": "Interest rate risk\nThe Company is exposed to interest rate risks primarily in relation to its investment portfolio and\noutstanding debt.\nChanges in interest rates affect the interest earned on the Company\u2019s cash and cash\nequivalents and fixed income securities, the fair value of those securities, as well as the interest paid\non its debt.\nThe majority of the Company\u2019s fixed income investments are fixed-rate securities, which are\nclassified as financial assets at FVTOCI or at amortized cost.\nFor those fixed income investments\nclassified as financial assets at FVTOCI, changes in their fair value are recognized through other\ncomprehensive income; for those classified as financial assets at amortized cost, changes in their fair\nvalue are not reflected in the carrying amount.\nBoth classifications are recognized in profit or loss if\nthe assets are sold."
+      },
+      "chunk_hash": "13a8431b30dfffed5952bf578c4e147a0cdeb0fe0a894426f55c670b5ddb42b4"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c3",
+        "chunk_index": 3,
+        "page_number": 165,
+        "text": "Based on a sensitivity analysis performed on the Company\u2019s fixed income investments at the end of\nthe reporting period, interest rates increase of 100 basis points (1.00)% across all maturities would\nhave decreased the Company\u2019s other comprehensive income by NT$3,842.0 million, NT$4,500.9\nmillion and NT$4,081.0 million for the years ended December 31, 2023, 2024, and 2025,\nrespectively.\nThe majority of the Company\u2019s debt is fixed-rate and measured at amortized cost and as such,\nchanges in interest rates would not affect future cash flows or the carrying amount.\nF - 70"
+      },
+      "chunk_hash": "41da907b2b18859131995594ec49b13feee2b6116b84b88a2b607cb7012d4c44"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p179_c0": {
+      "entities": [
+        {
+          "name": "\u53f0\u7063\u7a4d\u9ad4\u96fb\u8def\u88fd\u9020\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+          "type": "Company",
+          "description": "Chinese name of the Corporation"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "Company",
+          "description": "English name of the Corporation"
+        },
+        {
+          "name": "Republic of China",
+          "type": "Location"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "\u53f0\u7063\u7a4d\u9ad4\u96fb\u8def\u88fd\u9020\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+          "predicate": "incorporated_under",
+          "object": "Company Law of the Republic of China",
+          "description": "The Corporation shall be incorporated, as a company limited by shares, under the Company Law of the Republic of China.",
+          "evidence_text": "The Corporation shall be incorporated, as a company limited by shares, under the\nCompany Law of the Republic of China, and its name shall be \u53f0\u7063\u7a4d\u9ad4\u96fb\u8def\u88fd\u9020\u80a1\n\u4efd\u6709\u9650\u516c\u53f8 in the Chinese language, and Taiwan Semiconductor Manufacturing\nCompany Limited in the English language."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "\u53f0\u7063\u7a4d\u9ad4\u96fb\u8def\u88fd\u9020\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Republic of China"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p179_c0",
+        "chunk_index": 0,
+        "page_number": 179,
+        "text": "2025/06/03\n- 1 -\nSection I - General Provisions\n\nArticle 1\n\nThe Corporation shall be incorporated, as a company limited by shares, under the\nCompany Law of the Republic of China, and its name shall be \u53f0\u7063\u7a4d\u9ad4\u96fb\u8def\u88fd\u9020\u80a1\n\u4efd\u6709\u9650\u516c\u53f8 in the Chinese language, and Taiwan Semiconductor Manufacturing\nCompany Limited in the English language.\n\nArticle 2"
+      },
+      "chunk_hash": "1dfdc852562a686f879d2538fdf8f1cf3d3d859a46ea499fdcaf570d993905ce"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p179_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p179_c1",
+        "chunk_index": 1,
+        "page_number": 179,
+        "text": "The scope of business of the Corporation shall be as follows:\n1.\nThe scope of business of the Corporation shall be as follows:\n1.\nManufacturing and sales of integrated circuits and assembly of other\nsemiconductor devices in wafer form at the order of and pursuant to product\ndesign specifications provided by customers.\nProvision of packaging and testing services related to the above services.\nProviding computer assisted design services and technology for integrated\ncircuits.\nProviding mask making and mask design services.\n(CC01080\nElectronics Components Manufacturing)\n2.\nResearching, developing, designing, manufacturing and selling LED\nlighting devices and related applications products and systems.\n(CC01080\nElectronics Components Manufacturing)\n(CC01040\nLighting Equipment Manufacturing)\n3.\nResearching, developing, designing, manufacturing and selling renewable\nenergy and efficiency related technologies and products, including solar\ncells, solar photovoltaic modules and their related systems and applications.\n(CC01080\nElectronics Components Manufacturing)\n(IG03010\nEnergy Technical Services)\n(CC01090\nManufacture of Batteries and Accumulators)\n4."
+      },
+      "chunk_hash": "c3b7653153a8f2da1900056deadd076a35868270468bbd271c4846926a77c5a0"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p179_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p179_c2",
+        "chunk_index": 2,
+        "page_number": 179,
+        "text": "Selling recycled and processed chemical, metal, plastic and other industrial\nproducts, and fertilizer derived from the Corporation\u2019s operating activities.\n(C801990\nOther Chemical Materials Manufacturing)\n(C802990\nOther Chemical Products Manufacturing)\n(CA02990\nOther Metal Products Manufacturing)\n(C805990\nOther Plastic Products Manufacturing)"
+      },
+      "chunk_hash": "ccd18422fea67a7da1a1b908e4654e06ca829eafa30c1bd5b3246e2dff8ef645"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p180_c0": {
+      "entities": [
+        {
+          "name": "Hsinchu Science Park",
+          "type": "Location"
+        },
+        {
+          "name": "Taiwan, Republic of China",
+          "type": "Location"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "The Corporation",
+          "predicate": "head_office_in",
+          "object": "Hsinchu Science Park, Taiwan, Republic of China",
+          "description": "The Corporation shall have its head office in Hsinchu Science Park, Taiwan, Republic of China.",
+          "evidence_text": "The Corporation shall have its head office in Hsinchu Science Park, Taiwan, Republic\nof China, and shall be free, upon approval of government authorities in charge, to set\nup representative and branch offices at various locations within and without the\nterritory of the Republic of China, wherever and whenever the Corporation deems it\nnecessary or advisable to carry out any or all of its activities."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Hsinchu Science Park",
+          "predicate": "PART_OF",
+          "object": "Taiwan, Republic of China"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p180_c0",
+        "chunk_index": 0,
+        "page_number": 180,
+        "text": "2025/06/03\n- 2 -\n(C801110\nFertilizer Manufacturing)\n(CZ99990\nManufacture of Other Industrial Products Not Elsewhere Classified)\n\nArticle 3\n\nThe Corporation shall have its head office in Hsinchu Science Park, Taiwan, Republic\nof China, and shall be free, upon approval of government authorities in charge, to set\nup representative and branch offices at various locations within and without the\nterritory of the Republic of China, wherever and whenever the Corporation deems it\nnecessary or advisable to carry out any or all of its activities.\n\nArticle 4\n\nPublic announcements of the Corporation shall be made in accordance with the\nCompany Law and other relevant rules and regulations of the Republic of China.\n\nArticle 5\n\nThe Corporation may provide endorsement and guarantee and act as a guarantor.\n\nArticle 6\n\nThe total amount of the Corporation\u2019s reinvestment shall not be subject to the\nrestriction of not more than forty percent of the Corporation\u2019s paid-up capital as\nprovided in Article 13 of the Company Law. Any matters regarding the reinvestment\nshall be resolved in accordance with the resolutions of the Board of Directors.\n\nSection II - Capital Stock\n\nArticle 7"
+      },
+      "chunk_hash": "44290135165a53b12ffab301fb1e7ce367159523bf79a9998d234e22fb66b800"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p180_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "The Corporation",
+          "predicate": "total_capital_stock",
+          "object": "280,500,000,000 New Taiwan Dollars",
+          "description": "The total capital stock of the Corporation shall be in the amount of 280,500,000,000 New Taiwan Dollars, divided into 28,050,000,000 shares, at ten New Taiwan Dollars each.",
+          "evidence_text": "The total capital stock of the Corporation shall be in the amount of 280,500,000,000\nNew Taiwan Dollars, divided into 28,050,000,000 shares, at ten New Taiwan Dollars\neach, and may be paid-up in installments."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p180_c1",
+        "chunk_index": 1,
+        "page_number": 180,
+        "text": "The total capital stock of the Corporation shall be in the amount of 280,500,000,000\nNew Taiwan Dollars, divided into 28,050,000,000 shares, at ten New Taiwan Dollars\neach, and may be paid-up in installments."
+      },
+      "chunk_hash": "77704882d4911b82547cfc2476f5936fcbaf345062e56458c9ad05515faec804"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p181_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "The Corporation",
+          "predicate": "reserved_shares",
+          "object": "500,000,000 shares",
+          "description": "A total of 500,000,000 shares among the total capital stock should be reserved for issuing employee stock options.",
+          "evidence_text": "A total of\n500,000,000 shares among the above total capital stock should be reserved for issuing\nemployee stock options."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p181_c0",
+        "chunk_index": 0,
+        "page_number": 181,
+        "text": "2025/06/03\n- 3 -\nThe Corporation may issue employee stock options from time to time. A total of\n500,000,000 shares among the above total capital stock should be reserved for issuing\nemployee stock options.\n\nWhere the Corporation issues employee restricted shares, qualified employees of its\nsubsidiaries may be eligible for the granting of such shares.\n\nArticle 8\n\nThe Corporation may issue shares without printing share certificate(s). If the\nCorporation decides to print share certificates for shares issued, the Corporation shall\ncomply with relevant provisions of the Company Law and relevant rules and\nregulations of the Republic of China.\n\nArticle 9\n\nThe share certificates of the Corporation shall all be name-bearing share certificates,\nand issued in accordance with the Company Law and relevant rules and regulations of\nthe Republic of China.\n\nArticle 10\n\nAll transfer of stocks, pledge of rights, loss, succession, gift, loss of seal, amendment\nof seal, change of address or similar stock transaction conducted by shareholders of\nthe Corporation shall follow the \u201cGuidelines for Stock Operations for Public\nCompanies\u201d unless specified otherwise by law and securities regulations."
+      },
+      "chunk_hash": "1b14dd4b60fa297f66a1e6fa5aafea7e3af7b2fdff9be7d03479fe99370f05ba"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p181_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Registration for transfer of shares",
+          "predicate": "suspended_before",
+          "object": "sixty (60) days immediately before the date of regular meeting of shareholders",
+          "description": "Registration for transfer of shares shall be suspended sixty (60) days immediately before the date of regular meeting of shareholders.",
+          "evidence_text": "Registration for transfer of shares shall be suspended sixty (60) days immediately\nbefore the date of regular meeting of shareholders, and thirty (30) days immediately\nbefore the date of any special meeting of shareholders, or within five (5) days before\nthe day on which dividend, bonus, or any other benefit is scheduled to be paid by the\nCorporation."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p181_c1",
+        "chunk_index": 1,
+        "page_number": 181,
+        "text": "Article 11\n\nRegistration for transfer of shares shall be suspended sixty (60) days immediately\nbefore the date of regular meeting of shareholders, and thirty (30) days immediately\nbefore the date of any special meeting of shareholders, or within five (5) days before\nthe day on which dividend, bonus, or any other benefit is scheduled to be paid by the\nCorporation."
+      },
+      "chunk_hash": "181d3be9dcde75e45855b09d543840ca24e5fb06b71d9c382a32a631fb0072ae"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p182_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Regular meetings",
+          "predicate": "convened_within",
+          "object": "six (6) months after the close of each fiscal year",
+          "description": "Regular meetings shall be convened, by the Board of Directors, within six (6) months after the close of each fiscal year.",
+          "evidence_text": "Regular meetings shall be convened, by the Board\nof Directors, within six (6) months after the close of each fiscal year."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p182_c0",
+        "chunk_index": 0,
+        "page_number": 182,
+        "text": "2025/06/03\n- 4 -\nArticle 12\n\nShareholders\u2019 meetings of the Corporation are of two types, namely: (1) regular\nmeetings and (2) special meetings. Regular meetings shall be convened, by the Board\nof Directors, within six (6) months after the close of each fiscal year. Special\nmeetings shall be convened in accordance with the relevant laws, rules and\nregulations of the Republic of China.\n\nShareholders\u2019 meetings of the Corporation may be held through remote video\nconferencing, or in other forms as and to the extent permitted by relevant government\nauthorities in charge.\n\nArticle 13\n\nAll shareholders shall receive notice for the convening of shareholders\u2019 meetings, at\nleast thirty (30) days in advance, in case of regular meetings; and at least fifteen (15)\ndays in advance, in case of special meetings. The purpose(s) for convening any such\nmeeting shall be clearly stated in the notices given to the shareholders. Notices shall\nbe in Chinese, and English when necessary.\n\nArticle 14"
+      },
+      "chunk_hash": "da7f60c02fbd5b33f3549cf2b2295d2807d08bc8872326f4a8ea721f7f7f0de9"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p182_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "shareholders\u2019 meetings",
+          "predicate": "voting_rights",
+          "object": "one vote per share",
+          "description": "Each share of stock shall be entitled to one vote.",
+          "evidence_text": "Each share of stock shall be entitled to one vote."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p182_c1",
+        "chunk_index": 1,
+        "page_number": 182,
+        "text": "Except as provided in the Company Law of the Republic of China, shareholders\u2019\nmeetings may be held if attended by shareholders in person or by proxy representing\nmore than one half of the total issued and outstanding capital stock of the Corporation,\nand resolutions shall be adopted at the meeting with the concurrence of a majority of\nthe votes held by shareholders present at the meeting. According to regulatory\nrequirements, shareholders may also vote via an electronic voting system, and those\nwho do shall be deemed as attending the shareholders\u2019 meeting in person; electronic\nvoting shall be conducted in accordance with the relevant laws and regulations.\n\nArticle 15\n\nEach share of stock shall be entitled to one vote."
+      },
+      "chunk_hash": "0df9e49014c7bff0f78f5299828cfbf6a9d98dd1138e3bb51bd938b2334c2412"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p183_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p183_c0",
+        "chunk_index": 0,
+        "page_number": 183,
+        "text": "2025/06/03\n- 5 -\nArticle 16\n\nIf a shareholder is unable to attend a meeting, he/she may appoint a representative to\nattend it, and to exercise, on his/her behalf, all rights at the meeting, in accordance\nwith Article 177 of the Company Law and other relevant laws, rules and regulations.\nUnless otherwise stipulated by applicable laws or regulations, a representative does\nnot need to be a shareholder of the Corporation.\n\nArticle 17\n\nThe shareholders\u2019 meeting shall be presided over by the Chairman of the Board of\nDirectors of the Corporation. In his absence, either the Vice Chairman of the Board of\nDirectors, or one of the Directors shall preside in accordance with Article 208 of the\nCompany Law.\n\nArticle 18\n\nThe resolutions of the shareholders\u2019 meeting shall be recorded in the minutes, and\nsuch minutes shall be signed by or sealed with the chop of the chairman of the\nmeeting. Such minutes, together with the attendance list and proxies, shall be filed\nand kept at the head office of the Corporation. The minutes shall be drafted in both\nthe Chinese language and the English language.\n\nSection III - Directors\n\nArticle 19"
+      },
+      "chunk_hash": "b05124c3608ae4650597d20c424a21d494f9adb15729279c92a9196739fa1c92"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p183_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "The Corporation",
+          "predicate": "has_directors",
+          "object": "seven to ten Directors",
+          "description": "The Corporation shall have seven to ten Directors.",
+          "evidence_text": "The Corporation shall have seven to ten Directors."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p183_c1",
+        "chunk_index": 1,
+        "page_number": 183,
+        "text": "The Corporation shall have seven to ten Directors. The Board of Directors is\nauthorized to determine the number of Directors.\n\nThe aforesaid Board of Directors must have at least three independent directors, and\nindependent directors must make up at least one third of the Board."
+      },
+      "chunk_hash": "6c8d462555d5b73c64b98a4a56290a13e2d9fe90b993b6a01a26fb1d149bde17"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p184_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p184_c0",
+        "chunk_index": 0,
+        "page_number": 184,
+        "text": "2025/06/03\n- 6 -\nArticle 19-1\n\nFor the election of Directors, each share has the same voting rights equal to the\nnumber of Directors to be elected, and a shareholder may cast all his/her voting rights\nto one candidate or among several candidates; those candidates receiving more voting\nrights shall be elected as Directors.\n\nDirectors shall be elected by adopting candidates nomination system as specified in\nArticle 192-1 of the Company Law. The nomination of directors and related\nannouncement shall comply with the relevant regulations of the Company Law and\nthe Securities and Exchange Law. The election of independent directors and non-\nindependent directors shall be held together; provided, however, the number of\nindependent directors and non-independent directors elected shall be calculated\nseparately.\n\nArticle 19-2"
+      },
+      "chunk_hash": "648d7e3c15c73d4f3712708c46d4bef9c32b9840d4f3baa6fb4cda6c3da19010"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p184_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p184_c1",
+        "chunk_index": 1,
+        "page_number": 184,
+        "text": "In compliance with Articles 14-4 of the Securities and Exchange Law, the\nCorporation shall establish an Audit Committee, which shall consist of all\nindependent directors. The Audit Committee or the members of Audit Committee\nshall be responsible for those responsibilities of Supervisors specified under the\nCompany Law, the Securities and Exchange Law and other relevant regulations.\n\nArticle 20\n\nThe term of office for Directors shall be three (3) years, and all Directors shall be\neligible for re-election, subject to the limitations imposed by relevant laws, rules and\nregulations regarding the tenure limits of independent directors.\n\nArticle 21\n\nExcept as otherwise provided in the Company Law of the Republic of China, a\nmeeting of the Board of Directors may be held if attended by a majority of total\nDirectors and resolutions shall be adopted with the concurrence of the majority of the\nDirectors present at the meeting."
+      },
+      "chunk_hash": "6369524e524992fe48504bd8b1c9f65957412d6e5afd4ddacec3edc0f2f60a2f"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p185_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p185_c0",
+        "chunk_index": 0,
+        "page_number": 185,
+        "text": "2025/06/03\n- 7 -\nArticle 22\n\nThe Directors shall elect from among themselves a Chairman of the Board of\nDirectors, and may elect a Vice Chairman of the Board of Directors, by a majority in\na meeting attended by over two-thirds of the Directors. The Chairman shall not have\na second or casting vote at any meeting of the Board of Directors. The Chairman of\nthe Board of Directors shall have the authority to represent the Corporation.\n\nArticle 23"
+      },
+      "chunk_hash": "a4686bf3169e0da4fb3d1945865a1d9b42db8622d89b56e787219e9100947365"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p185_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p185_c1",
+        "chunk_index": 1,
+        "page_number": 185,
+        "text": "Except the first Board meeting of every term of the newly elected Board of Directors,\nwhich shall be convened by the Director who has received the largest number of votes\nafter such new election, meetings of the Board of Directors shall be convened by the\nChairman of the Board of Directors, upon written notice mailed to all the other\nDirectors, at least fourteen days, unless in case of urgent circumstances, prior to the\ndate of the meeting, specifying the date and place of the meeting and its agenda. The\nmeeting of the Board of Directors shall be held at least once every quarter. Such\nprescribed notices may be waived in writing by any Director, either before or after the\nmeeting. The meetings of the Board of Directors may be convened, at any time,\nwithout such prescribed notice in case of urgent circumstances. Notices shall be\nwritten in both the Chinese language and the English language. Personal attendance\nat a meeting will represent a waiver of the notice. Any Director attending the meeting\nvia video conference shall be deemed attending the meeting in person.\n\nArticle 24"
+      },
+      "chunk_hash": "eabd79c971a470e909d8a654f080ddd26067cb3d65a8f307354793891c70cfeb"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p185_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p185_c2",
+        "chunk_index": 2,
+        "page_number": 185,
+        "text": "The Chairman of the Board of Directors shall preside over all meetings of the Board\nof Directors. In addition, the Chairman shall have the right to execute documents in\naccordance with the resolutions of the Board of Directors in the name and on behalf of\nthe Corporation as well as acting on behalf of the Board pursuant to Board resolutions\nand the Corporation\u2019s objectives when the Board is not in session. In his absence, the\nVice Chairman of the Board of Directors, or any one of the Directors shall be acting\nfor him according to Article 208 of the Company Law."
+      },
+      "chunk_hash": "712c005648ee14ef41f76c2817bbd758d03e27d8c2ada07b4ae023c93fbe4677"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p192_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p192_c2",
+        "chunk_index": 2,
+        "page_number": 192,
+        "text": "If you become an\nowner of ADSs, you will become a party to the Deposit Agreement and therefore will be bound to its terms and to\nthe terms of the ADR that represents your ADSs.\nAs a holder of ADSs, you appoint the Depositary to act on your\nbehalf in certain circumstances."
+      },
+      "chunk_hash": "4a79d40a9aaa69f8456b8604eae92fa801ab0a6ebd9f28e50c0831d56a4e178e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p193_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p193_c0",
+        "chunk_index": 0,
+        "page_number": 193,
+        "text": "As an owner of ADSs, you may hold your ADSs either by means of an ADR registered in your name or through a\nbrokerage or safekeeping account.\nAs an owner of ADSs, you may hold your ADSs either by means of an ADR registered in your name or through a\nbrokerage or safekeeping account.\nIf you decide to hold your ADSs through your brokerage or safekeeping account,\nyou must rely on the procedures of your broker or bank to assert your rights as an ADS owner.\nPlease consult with\nyour broker or bank to determine what those procedures are.\nThis summary description assumes you have opted to\nown the ADSs directly by means of an ADR registered in your name and, as such, we will refer to you as the\n\u201cholder\u201d.\nWhen we refer to \u201cyou\u201d, we assume the reader owns ADSs or will own ADSs at the relevant time.\nVoting Rights and Procedures\nSee \u201cItem 10.\nAdditional Information \u2013 Voting of Deposited Securities\u201d.\nDividends and Distributions\nAs a holder, you generally have the right to receive the distributions we make on the securities deposited with the\ncustodian.\nYour receipt of these distributions may be limited, however, by practical considerations, legal limitations\nand the terms of the Deposit Agreement."
+      },
+      "chunk_hash": "30905d518857b9ffc49e054610dde804b576c5be6d663df4940159ec57b19be1"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p193_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p193_c1",
+        "chunk_index": 1,
+        "page_number": 193,
+        "text": "Holders will receive such distributions under the terms of the Deposit\nAgreement in proportion to the number of ADSs held as of a specified record date.\nDistributions of Cash.\nWhenever we make a cash distribution for the securities on deposit with the custodian, the\nDepositary will arrange for the funds to be converted into U.S.\ndollars and for the distribution of the U.S.\ndollars to\nthe holders subject to any restrictions imposed by applicable laws and regulations.\nThe conversion into U.S.\ndollars will take place only if practicable and only if the U.S.\ndollars are transferable to the\nUnited States.\nThe amounts distributed to holders will be net of the fees, expenses, taxes and governmental charges\npayable by holders under the terms of the Deposit Agreement.\nDistributions of Shares.\nSubject to applicable laws, whenever we declare a dividend in or make a free distribution of\ncommon shares for the securities on deposit with the custodian, the Depositary may, and will upon our request,\ndistribute to holders new ADSs representing the common shares deposited.\nOnly whole new ADSs will be\ndistributed."
+      },
+      "chunk_hash": "078fa7b792d965635ca0db54e5062f59a7ca261e269f788245c9e864faf82486"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p193_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p193_c2",
+        "chunk_index": 2,
+        "page_number": 193,
+        "text": "Fractional entitlements will be sold and the proceeds of such sale will be distributed as in the case of a\ncash distribution.\nIf additional ADSs are not distributed, the ADS-to-common share ratio will be modified subject to\napplicable R.O.C.\nlaw, in which case each ADS you hold will represent rights and interests in the additional\ncommon shares so deposited.\nThe distribution of new ADSs or the modification of the ADS-to-common share ratio upon a distribution of common\nshares will be made net of the fees, expenses, taxes and governmental charges payable by holders under the terms of\nthe Deposit Agreement.\nIn order to pay such taxes or governmental charges, the Depositary may sell all or a portion\nof the new common shares so distributed.\nNo such distribution of new ADSs or modification of the ADS-to-common share ratio will be made if it would\nviolate a law (i.e., U.S.\nsecurities laws).\nIf the Depositary does not distribute new ADSs or modify the ADS-to-\ncommon share ratio as described above, it is expected to use its best efforts to sell the common shares received and\nwould distribute the proceeds of the sales as in the case of a distribution in cash.\nDistributions of Rights."
+      },
+      "chunk_hash": "476e912b13bad1df636d2d6716518667c6fa1c8f891fbba7d5d333615df73838"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p193_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p193_c3",
+        "chunk_index": 3,
+        "page_number": 193,
+        "text": "Subject to applicable laws, whenever we distribute rights to purchase additional common\nshares, we will assist the Depositary in determining whether it is lawful and reasonably practicable to distribute\nrights to purchase additional ADSs to holders.\nThe Depositary will establish procedures to distribute rights to purchase additional ADSs to holders if it is lawful\nand reasonably practicable to make the rights available to holders of ADSs, and if we provide all of the\ndocumentation contemplated in the Deposit Agreement (including opinions to address the legality of the\ntransaction).\nYou may have to pay fees, expenses, taxes and other governmental charges to subscribe for the new\nADSs upon the exercise of your rights.\nIn circumstances in which rights would not otherwise be distributed, if you request the distribution of warrants or\nother instruments in order to exercise the rights allocable to your ADSs, the Depositary will make such rights"
+      },
+      "chunk_hash": "72dfa18e8899db07417d8d80676d6ecd985aeb736a660220afc4ecd294b3a50c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p194_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p194_c0",
+        "chunk_index": 0,
+        "page_number": 194,
+        "text": "available to you as allowed by applicable law upon written notice from us.\navailable to you as allowed by applicable law upon written notice from us.\nOur notice to the Depositary must\nindicate that:\n\u2022\nwe have elected in our sole discretion to permit the rights to be exercised; and\n\u2022\nyou have executed such documents as we have determined in our sole discretion are reasonably required\nunder applicable law.\nThe Depositary may sell the rights that are not exercised or not distributed if such sale is lawful and reasonably\npracticable.\nThe proceeds of such sale will be allocated to the account of the holders otherwise entitled to the rights.\nIf the Depositary is unable to sell the rights, it will allow the rights to lapse.\nOther Distributions.\nSubject to applicable laws, whenever we distribute property other than cash, common shares or\nrights in respect of the deposited securities, the Depositary will determine whether such distribution to holders is\nfeasible.\nIf it is feasible to distribute such property to you, the Depositary will distribute the property to the holders\nin a manner it deems practicable."
+      },
+      "chunk_hash": "034b6fb8a7b4633f62bc40332c8b36faad6c4b5cde9d410721403cfeb40fcc18"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p194_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p194_c1",
+        "chunk_index": 1,
+        "page_number": 194,
+        "text": "If the Depositary considers such distribution not to be feasible, it may sell all or a\nportion of the property received.\nThe proceeds of such a sale will be distributed to holders as in the case of a\ndistribution in cash.\nAny distribution will be made net of fees, expenses, taxes and governmental charges payable by holders under the\nterms of the Deposit Agreement.\nTransmittal of Notices, Reports and Communications\nThe Depositary will make available for inspection by holders at its principal office any reports and communications\nreceived from us which are both (a) received by the Depositary as representative of the holder of record of the\ndeposited securities, and (b) made generally available to the holders of such deposited securities by us.\nThe\nDepositary will also promptly provide or make available to the holders copies of such reports and communications\nwhen furnished by us pursuant to the Deposit Agreement.\nIn addition, we are subject to the periodic reporting\nrequirements of the Exchange Act and, accordingly, file certain reports with the SEC.\nSuch reports and documents\ncan be retrieved from the SEC\u2019s website (www.sec.gov)."
+      },
+      "chunk_hash": "0f78e091b2885b3622d704c7b972c127143e5558be1dc8c138556442a5240533"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p194_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p194_c2",
+        "chunk_index": 2,
+        "page_number": 194,
+        "text": "Issuance of ADSs upon Deposit of Common Shares\nUnder current R.O.C.\nlaw, no deposit of common shares may be made into the depositary facility, and no ADSs may\nbe issued against such deposits, without specific approval by the R.O.C.\nFinancial Supervisory Commission, except\nin connection with (i) dividends on or free distributions of common shares, (ii) the exercise by holders of existing\nADSs of their pre-emptive rights in connection with rights offerings or (iii) if permitted under the Deposit\nAgreement and the custodian agreement, the deposit of common shares purchased by any person directly or through\nthe Depositary on the Taiwan Stock Exchange or the Taipei Exchange (formerly the Gre Tai Securities Market) (as\napplicable) or held by such person for deposit in the depositary facility; provided that the total number of ADSs\noutstanding after an issuance described in clause (iii) above does not exceed the number of issued ADSs previously\napproved by the R.O.C.\nFinancial Supervisory Commission (plus any ADSs created pursuant to clauses (i) and (ii)\nabove) and subject to any adjustment in the number of common shares represented by each ADS.\nUnder current\nR.O.C."
+      },
+      "chunk_hash": "5c824ef61db258856cd8c6694817054b8ba873a901ccff7b0e39eb08449f6d08"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p194_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p194_c3",
+        "chunk_index": 3,
+        "page_number": 194,
+        "text": "law, issuances under clause (iii) above will be permitted only to the extent that previously issued ADSs have\nbeen cancelled and the underlying shares have been withdrawn from the ADR facility.\nThe Depositary will refuse to\naccept common shares for deposit pursuant to clause (iii) unless it receives satisfactory legal opinions as described\nin the Deposit Agreement.\nIn addition, the Depositary may, or if so directed by us, will, refuse to accept common\nshares for deposit whenever we have notified the Depositary that (i) there are outstanding common shares with\nrights, including rights to dividends, that are different from the common shares held by the Depositary, (ii) we have\nrestricted the transfer of these common shares to comply with delivery, transfer or ownership restrictions referred to\nin the Deposit Agreement or under applicable law or otherwise or (iii) we have otherwise restricted the deposit of\ncommon shares pursuant to the Deposit Agreement.\nThe Depositary may create ADSs on your behalf if you or your broker deposits common shares with the custodian\nand meets the foregoing requirements.\nThe Depositary will deliver these ADSs to the person you indicate only after"
+      },
+      "chunk_hash": "bcdae27d6be8d878d6d73e02ffb63b281f2fd36cf14bb41cad76cd0937ff200d"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p195_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p195_c0",
+        "chunk_index": 0,
+        "page_number": 195,
+        "text": "you pay any applicable fees, charges and taxes payable for the transfer of the common shares to and the issuance and\ndelivery of the ADSs by the Depositary or custodian.\nyou pay any applicable fees, charges and taxes payable for the transfer of the common shares to and the issuance and\ndelivery of the ADSs by the Depositary or custodian.\nThe issuance of ADSs may be delayed until the Depositary or the custodian receives confirmation that all required\napprovals have been given and that the common shares have been duly transferred to the custodian.\nThe Depositary\nwill only issue ADSs in whole numbers.\nWhen you make a deposit of common shares, you will be responsible for transferring good and valid title to the\nDepositary.\nAs such, you will be deemed to represent and warrant that:\n\u2022\nthe common shares are duly and validly authorized, issued and outstanding, fully paid and non-\nassessable and free of any preemptive rights;\n\u2022\nyou are duly authorized to deposit the common shares; and\n\u2022\nthe common shares are not restricted securities and your deposit of common shares is not restricted by\nUnited States federal securities laws and does not violate the Deposit Agreement."
+      },
+      "chunk_hash": "2794aa132b12fdb994b3a6ceb17a7391b7b1e6af9308a2a4958ad8779e31587b"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p195_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p195_c1",
+        "chunk_index": 1,
+        "page_number": 195,
+        "text": "If any of the representations or warranties are incorrect in any way, we and the Depositary may, at your cost and\nexpense, take any and all actions necessary to correct the consequences of the misrepresentations.\nChanges Affecting Common Shares\nThe common shares held on deposit for your ADSs may change from time to time.\nFor example, there may be a\nchange in nominal or par value, a split-up, consolidation or reclassification of such common shares, or a\nrecapitalization, reorganization, merger, consolidation or sale of assets.\nIf any such change were to occur, your ADSs would, to the extent permitted by law, represent the right to receive\nthe property received or exchanged in respect of the common shares held on deposit.\nThe Depositary may in such\ncircumstances deliver new ADSs to you or call for the exchange of your existing ADSs for new ADSs.\nIf the\nDepositary may not lawfully distribute such property to you, the Depositary may sell such property and distribute\nthe net proceeds to you in cash.\nAmendments and Termination\nWe may agree with the Depositary to modify the Deposit Agreement at any time without your consent."
+      },
+      "chunk_hash": "3bc59b0ef28b4db4d3a9d440b71db89ea4e54ac4161a29dddc3de1a85e0ae7d7"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p195_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p195_c2",
+        "chunk_index": 2,
+        "page_number": 195,
+        "text": "We\nundertake to give holders 30 days\u2019 prior notice of any modifications that would prejudice any of their substantial\nrights under the Deposit Agreement (except in very limited circumstances enumerated in the Deposit Agreement).\nYou will be bound by the modifications to the Deposit Agreement if you continue to hold your ADSs after the\nmodifications to the Deposit Agreement become effective.\nThe Deposit Agreement cannot be amended to prevent\nyou from withdrawing the common shares represented by your ADSs (except to comply with applicable law).\nWe have the right to direct the Depositary to terminate the Deposit Agreement.\nSimilarly, the Depositary may in\ncertain circumstances on its own initiative terminate the Deposit Agreement.\nIn either case, the Depositary must give\nnotice to the holders at least 60 days before termination."
+      },
+      "chunk_hash": "9681c3384c25e34e85b8f4dbfa0c95e3489d6d6b27e208b231210b9131f5075a"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p195_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p195_c3",
+        "chunk_index": 3,
+        "page_number": 195,
+        "text": "Upon termination, the following will occur under the Deposit Agreement:\n\u2022\nfor a period of six months after termination, you will be able to request the cancellation of your ADSs and\nthe withdrawal of the common shares represented by your ADSs and the delivery of all other property held\nby the Depositary in respect of those common shares on the same terms as prior to the termination.\nDuring\nthis six-month period, the Depositary will continue to collect all distributions received on the common\nshares on deposit (i.e., dividends) but will not distribute any property to you until you request the\ncancellation of your ADSs; and\n\u2022\nafter the expiration of the six-month period, the Depositary may sell the securities held on deposit.\nThe\nDepositary will hold the proceeds from such sale and any other funds then held for the holders of ADSs in"
+      },
+      "chunk_hash": "e19a42cf710ec30cccbdef8c2b9135d58c49323e5057b9f2c3f60ffeccbad776"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c0": {
+      "entities": [
+        {
+          "name": "The City of New York",
+          "type": "Location",
+          "description": "City where the Depositary will maintain facilities"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Depositary",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "The City of New York"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c0",
+        "chunk_index": 0,
+        "page_number": 196,
+        "text": "a non-interest bearing account.\na non-interest bearing account.\nAt that point, the Depositary will have no further obligations to holders\nother than to account for the funds then held for the holders of ADSs still outstanding.\nRights to Inspect the Books of the Depositary and the List of Holders\nThe Depositary will maintain ADS holder records at its depositary office.\nYou may inspect such records at that\noffice during regular business hours, but solely for the purpose of communicating with other holders in the interest\nof our business or matters relating to the ADSs and the Deposit Agreement.\nThe Depositary will maintain in The City of New York facilities to record and process the execution and delivery,\nregistration, registration of transfers and surrender of ADRs.\nThese facilities may be closed from time to time, to the\nextent not prohibited by law.\nWithdrawal of Common Shares Upon Cancellation of ADSs\nYou may withdraw and hold the common shares represented by your ADSs unless you are a citizen of the PRC, or\nan entity organized under the laws of the PRC or request the Depositary to sell the common shares represented by\nyour ADSs.\nIf you are a non-R.O.C."
+      },
+      "chunk_hash": "c8d96f1dd06d25d58300bacb42b98bc95d690582aad1631724813949a5906415"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c1",
+        "chunk_index": 1,
+        "page_number": 196,
+        "text": "person and elect to withdraw common shares and hold the withdrawn common\nshares, you will be required to appoint a tax guarantor as well as an agent and a custodian in the R.O.C.\nIn order to withdraw the common shares represented by your ADSs, you will be required to pay to the depositary the\nfees for cancellation of ADSs and any charges and taxes payable upon the transfer of the common shares being\nwithdrawn.\nYou assume the risk for delivery of all funds and securities upon withdrawal.\nOnce cancelled, the ADSs\nwill not have any rights under the Deposit Agreement.\nIf you hold any ADSs registered in your name, the Depositary may ask you to provide proof of citizenship,\nresidence, tax payer status, exchange control approval, payment of taxes and other governmental charges,\ncompliance with applicable laws and regulations and certain other documents as the Depositary may deem\nappropriate before it will effect any withdrawal of the common shares represented by such ADS.\nThe withdrawal of\nthe common shares represented by your ADSs may be delayed until the Depositary receives satisfactory evidence of\ncompliance with all applicable laws and regulations."
+      },
+      "chunk_hash": "02a70a35076118e147ac6ae55c077c6074530c451201f7e9ab70c0a92d289c23"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c2",
+        "chunk_index": 2,
+        "page_number": 196,
+        "text": "If the common shares are withdrawn to or for the account of\nany person other than the person receiving the proceeds from the sale of ADSs, such evidence may include the\ndisclosure of:\n\u2022\nyour name;\n\u2022\nthe name and nationality (and the identity number, if such person is an R.O.C.\ncitizen) of any person in\nwhose name the common shares you are withdrawing will be registered;\n\u2022\nthe number of common shares such person will receive upon such withdrawal;\n\u2022\nthe aggregate number of common shares such person has received upon all withdrawals since the\nestablishment of the depositary facility; and\n\u2022\nany other information that we or the Depositary may deem necessary or desirable to comply with any\nR.O.C.\ndisclosure or reporting requirements.\nThe Depositary will only accept ADSs for cancellation that represent a whole number of common shares on deposit."
+      },
+      "chunk_hash": "d4c2c2dc6f21d7c325ac4b1a8269ec873e614c45531e5590886f5eaf0133b19c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p189_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p189_c1",
+        "chunk_index": 1,
+        "page_number": 189,
+        "text": "In case there are no earnings for distribution, or the earnings are far less than the\nearnings actually distributed by the Corporation previously, or considering the\nfinancial, business or operational factors of the Corporation, the Corporation may\nallocate a portion or all of its reserves for distribution in accordance with relevant\nlaws or regulations or the orders of the authorities in charge. When the reserves are to\nbe distributed in cash, the distribution may be approved by the Board of Directors in\naccordance with Article 241 of the Company Law and reported to the shareholders\u2019\nmeeting, instead of being submitted to the shareholders\u2019 meeting for acceptance.\n\nSection VI - Supplementary Provisions\n\nArticle 34\n\nThe internal organization of the Corporation and the detailed procedures of business\noperation shall be determined by the Board of Directors.\n\nArticle 35\n\nIn regard to all matters not provided for in these Articles of Incorporation, the\nCompany Law of the Republic of China shall govern."
+      },
+      "chunk_hash": "29ba327fc13f3cceb23ce9bef99dc4334140244103368e41eb8ba7617769e2a9"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p190_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p190_c1",
+        "chunk_index": 1,
+        "page_number": 190,
+        "text": "These Articles of Incorporation are agreed to and signed on December 10, 1986 by all\nthe promoters of the Corporation, and the first Amendment was approved by the\nshareholders\u2019 meeting on April 28, 1987, the second Amendment on November 27,\n1989, the third Amendment on May 28, 1991, the fourth Amendment on May 18,\n1993, the fifth Amendment on January 28, 1994, the sixth Amendment on May 12,\n1995, the seventh Amendment on April 8, 1996, the eighth Amendment on May 13,\n1997, the ninth Amendment on May 12, 1998, the tenth Amendment on May 11, 1999,\nthe eleventh Amendment on April 14, 2000, the twelfth Amendment on September 5,\n2000, the thirteenth Amendment on May 15, 2001, the fourteenth Amendment on\nMay 7, 2002, the fifteenth Amendment on June 3, 2003, the sixteenth Amendment on\nDecember 21, 2004, the seventeenth Amendment on May 10, 2005, the eighteenth\nAmendment on May 16, 2006, the nineteenth Amendment on May 7, 2007, the\ntwentieth Amendment on June 15, 2010, the twenty-first Amendment on June 12,\n2012, the twenty-second Amendment on June 7, 2016, the twenty-third Amendment\non June 8, 2017, the twenty-fourth Amendment on June 5, 2018, the twenty-fifth\nAmendment on June 5, 2019, the twenty-sixth Amendment on June 8, 2022, the\ntwenty-seventh Amendment on June 4, 2024, and the twenty-eighth Amendment on\nJune 3, 2025."
+      },
+      "chunk_hash": "ac4a0bc55c1301ed5edd8cf7e772cc57b9f2659a7e37bee3e8e27a95db4db908"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p191_c0": {
+      "entities": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "Company",
+          "description": "Also referred to as TSMC, Company, we, us and our"
+        },
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "Abbreviation for Taiwan Semiconductor Manufacturing Company Limited"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p191_c0",
+        "chunk_index": 0,
+        "page_number": 191,
+        "text": "Exhibit 2.1\nDESCRIPTION OF SECURITIES\nREGISTERED UNDER SECTION 12 OF THE EXCHANGE ACT\nAs of December 31, 2025, Taiwan Semiconductor Manufacturing Company Limited (\u201cTSMC\u201d, the \u201cCompany\u201d,\n\u201cwe\u201d, \u201cus\u201d and \u201cour\u201d) had the following series of securities registered pursuant to Section 12 of the U.S. Securities\nExchange Act of 1934, as amended (the \u201cExchange Act\u201d):\n\nTitle of Each Class\n\nTrading Symbol(s)\nName of Each Exchange\non Which Registered"
+      },
+      "chunk_hash": "bcd09b89ae2fff98d363b4270da0507c8587111d51aac2524021afe3374c06b4"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p191_c1": {
+      "entities": [
+        {
+          "name": "The New York Stock Exchange, Inc.",
+          "type": "Location"
+        },
+        {
+          "name": "Singapore Exchange Securities Trading Limited",
+          "type": "Location"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p191_c1",
+        "chunk_index": 1,
+        "page_number": 191,
+        "text": "Common Shares, par value NT$10.00 each*\nTSM\nThe New York Stock Exchange, Inc.\nAmerican Depositary Shares, each representing\nfive (5) Common Shares\nTSM\nThe New York Stock Exchange, Inc.\nGuaranteed Notes due 2026\nN/A\nSingapore Exchange Securities Trading\nLimited\nGuaranteed Notes due 2031\nN/A\nSingapore Exchange Securities Trading\nLimited\nGuaranteed Notes due 2041\nN/A\nSingapore Exchange Securities Trading\nLimited\nGuaranteed Notes due 2051\nN/A\nSingapore Exchange Securities Trading\nLimited\nGuaranteed Notes due 2027\nN/A\nSingapore Exchange Securities Trading\nLimited\nGuaranteed Notes due 2029\nN/A\nSingapore Exchange Securities Trading\nLimited\nGuaranteed Notes due 2032\nN/A\nSingapore Exchange Securities Trading\nLimited\nGuaranteed Notes due 2052\nN/A\nSingapore Exchange Securities Trading\nLimited"
+      },
+      "chunk_hash": "2be6bc08c6c6dc3033a000a01fcced4edf6c7455ca10faa7a48216e90161692b"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p191_c2": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company"
+        },
+        {
+          "name": "Securities and Exchange Commission",
+          "type": "Company",
+          "description": "Referred to as the SEC"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p191_c2",
+        "chunk_index": 2,
+        "page_number": 191,
+        "text": "* Not for trading and registered only in connection with the registration of the American Depositary Shares (\u201cADS\u201d)\nrepresenting such common shares, pursuant to the requirement of the U.S.\n* Not for trading and registered only in connection with the registration of the American Depositary Shares (\u201cADS\u201d)\nrepresenting such common shares, pursuant to the requirement of the U.S.\nSecurities and Exchange Commission\n(the \u201cSEC\u201d).\nCapitalized terms used but not defined herein have the meanings given to them in TSMC\u2019s annual report on Form\n20-F for the fiscal year ended December 31, 2025 (the \u201c2025 Form 20-F\u201d).\nSection headings referenced herein are to\nthose set forth in the 2025 Form 20-F.\nA.\nDescription of Common Shares\nThe following description of our common shares is a summary and does not purport to be complete.\nThis summary\nis subject to and qualified in its entirety by reference to our Articles of Incorporation, the R.O.C.\nCompany Act, the\nR.O.C.\nSecurities and Exchange Law and the regulations promulgated thereunder, each as amended from time to\ntime.\nSee also \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares\u201d."
+      },
+      "chunk_hash": "bc56485f4aa831050f547c0d1cf4fb4992a70a0f12fdf5f70de873a21c2472c3"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p191_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p191_c3",
+        "chunk_index": 3,
+        "page_number": 191,
+        "text": "Title and Class\nOur authorized share capital is NT$280,500,000,000, divided into 28,050,000,000 common shares (par value\nNT$10.00 each).\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 General\u201d.\nDividend Rights\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 Dividends and Distributions\u201d."
+      },
+      "chunk_hash": "33ea6c50acbe72ca112fbf24b99f9b9ceb85d96b1274f51e31c2692a5c614278"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p192_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p192_c0",
+        "chunk_index": 0,
+        "page_number": 192,
+        "text": "Redemption of Shares\nSee \u201cItem 10.\nRedemption of Shares\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 Acquisition of Common Shares by Us\u201d.\nVoting Rights\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 Voting Rights\u201d.\nLiquidation Rights\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 Liquidation Rights\u201d.\nPreemption Rights\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 Preemptive Rights and Issues of\nAdditional Common Shares\u201d.\nLimitations on the Rights to Own Shares\nSee \u201cItem 10.\nAdditional Information \u2013 Foreign Investment in the R.O.C.\u201d.\nProvisions Affecting Any Change of Control\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 Other Rights of Shareholders\u201d relating to\nappraisal rights under the R.O.C.\nCompany Act and other shareholder rights.\nTransfer Restrictions\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 Transaction Restrictions\u201d.\nAmendments to Shareholder Rights\nSee \u201cItem 10.\nAdditional Information \u2013 Description of Common Shares \u2013 Voting Rights\u201d.\nB."
+      },
+      "chunk_hash": "935ccbeb6cd507ffbb78e4361934c19f83cf4dd4173e080726d9f2a3473eae6e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p192_c1": {
+      "entities": [
+        {
+          "name": "Citibank, N.A.",
+          "type": "Company",
+          "description": "Depositary bank for our ADSs"
+        },
+        {
+          "name": "Citibank, N.A. Taipei Branch",
+          "type": "Company",
+          "description": "Custodian appointed to safekeep the securities on deposit"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Each ADS",
+          "predicate": "represents",
+          "object": "ownership of five common shares on deposit with the custodian",
+          "description": "Each ADS represents ownership of five common shares on deposit with the custodian.",
+          "evidence_text": "Each ADS represents ownership of five common shares on deposit with the custodian."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p192_c1",
+        "chunk_index": 1,
+        "page_number": 192,
+        "text": "Description of the ADSs\nThe following description of our ADSs is a summary and does not purport to be complete.\nThis summary is subject\nto and qualified in its entirety by reference to our registration statement on Form F-6, filed with the SEC on\nNovember 16, 2007, including any exhibits thereto.\nIn the following description, references to \u201cyou\u201d are to the\nperson registered with the Depositary (as defined below).\nGeneral\nWe have appointed Citibank, N.A.\n(the \u201cDepositary\u201d) as the depositary bank for our ADSs pursuant to the Deposit\nAgreement, entered into among us, the Depositary and the holders and owners of beneficial interests in our ADSs\n(the \u201cDeposit Agreement\u2019).\nThe Depositary\u2019s offices are located at 388 Greenwich Street, 26th Floor, New York,\nNY 10013.\nThe Depositary typically appoints a custodian to safekeep the securities on deposit.\nIn this case, the\ncustodian is Citibank, N.A.\nTaipei Branch, located at 7F, No.\n16, Nanking E.\nRoad, Section 4, Taipei, Taiwan,\nR.O.C.\nEach ADS represents ownership of five common shares on deposit with the custodian.\nThe ADSs are normally\nevidenced by certificates that are commonly known as American Depositary Receipts (\u201cADRs\u201d)."
+      },
+      "chunk_hash": "d92c2af7337687d6b379366b582f83bdc80ccd5adc18d52a5f47033af74e525d"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c2": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Issuer",
+          "predicate": "redeem_notes",
+          "object": "Notes",
+          "description": "The Issuer may redeem notes at any time upon giving 10 to 60 days' notice.",
+          "evidence_text": "The Issuer may, at any time upon giving not less than 10 nor more than 60 days\u2019 notice to holders of a series of\nNotes (with a copy to the Trustee), redeem such series of Notes, in whole or in part;"
+        },
+        {
+          "subject": "Note",
+          "predicate": "minimum_outstanding_principal",
+          "object": "US$200,000",
+          "description": "The principal amount of any Note remaining outstanding after partial redemption shall be US$200,000 or an integral multiple of US$1,000 in excess thereof.",
+          "evidence_text": "provided that the principal\namount of any Note remaining outstanding after redemption in part shall be US$200,000 or an integral multiple of\nUS$1,000 in excess thereof."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c2",
+        "chunk_index": 2,
+        "page_number": 201,
+        "text": "Optional Redemption\nThe Issuer may, at any time upon giving not less than 10 nor more than 60 days\u2019 notice to holders of a series of\nNotes (with a copy to the Trustee), redeem such series of Notes, in whole or in part; provided that the principal\namount of any Note remaining outstanding after redemption in part shall be US$200,000 or an integral multiple of\nUS$1,000 in excess thereof."
+      },
+      "chunk_hash": "9f17a56eed5163cead09c37b8ca039e91a0c167e963c8c96ffdc482df038dafb"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c3": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Guaranteed Notes due 2026",
+          "predicate": "treasury_rate_spread",
+          "object": "10 basis points",
+          "description": "The Guaranteed Notes due 2026 use a discount rate equal to the Treasury Rate plus 10 basis points.",
+          "evidence_text": "Treasury Rate plus 10 basis points, in the case of the Guaranteed Notes due 2026"
+        },
+        {
+          "subject": "Guaranteed Notes due 2041",
+          "predicate": "treasury_rate_spread",
+          "object": "20 basis points",
+          "description": "The Guaranteed Notes due 2041 use a discount rate equal to the Treasury Rate plus 20 basis points.",
+          "evidence_text": "20 basis points, in the case of the Guaranteed Notes due 2041"
+        },
+        {
+          "subject": "Guaranteed Notes due 2027",
+          "predicate": "treasury_rate_spread",
+          "object": "15 basis points",
+          "description": "The Guaranteed Notes due 2027 use a discount rate equal to the Treasury Rate plus 15 basis points.",
+          "evidence_text": "15 basis points, in the case of the Guaranteed Notes due 2027"
+        },
+        {
+          "subject": "Guaranteed Notes due 2032",
+          "predicate": "treasury_rate_spread",
+          "object": "25 basis points",
+          "description": "The Guaranteed Notes due 2032 use a discount rate equal to the Treasury Rate plus 25 basis points.",
+          "evidence_text": "25 basis points, in the case of the Guaranteed Notes due 2032"
+        },
+        {
+          "subject": "Guaranteed Notes due 2052",
+          "predicate": "treasury_rate_spread",
+          "object": "25 basis points",
+          "description": "The Guaranteed Notes due 2052 use a discount rate equal to the Treasury Rate plus 25 basis points.",
+          "evidence_text": "25 basis points, in the case of the Guaranteed Notes due 2052"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c3",
+        "chunk_index": 3,
+        "page_number": 201,
+        "text": "The redemption price for any Notes to be redeemed prior to the Applicable Par Call\nDate will be equal to the greater of (i) 100% of the aggregate principal amount of the Notes to be redeemed and\n(ii) the sum, as determined by the Independent Investment Banker based on the Reference Treasury Dealer\nQuotations, of the present values of the Remaining Scheduled Payments, discounted to the redemption date on a\nsemi-annual basis (assuming a 360-day year consisting of twelve 30-day months) using a discount rate equal to the\nTreasury Rate plus 10 basis points, in the case of the Guaranteed Notes due 2026, 15 basis points, in the case of the\nGuaranteed Notes due 2031, 20 basis points, in the case of the Guaranteed Notes due 2041, 20 basis points, in the\ncase of the Guaranteed Notes due 2051, 15 basis points, in the case of the Guaranteed Notes due 2027, 20 basis\npoints, in the case of the Guaranteed Notes due 2029, 25 basis points, in the case of the Guaranteed Notes due 2032,\nand 25 basis points, in the case of the Guaranteed Notes due 2052, plus, in the case of each of clause (i) or (ii),\naccrued and unpaid interest thereon to, but not including, the redemption date for such Notes."
+      },
+      "chunk_hash": "edf5f8e1b348dec28b87b1779d9f414e3c2e1411d79ebe5135173050d8746c9f"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c4": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Redemption price",
+          "predicate": "equals",
+          "object": "100% of aggregate principal amount plus accrued and unpaid interest",
+          "description": "On or after the Applicable Par Call Date, the redemption price will be equal to 100% of the aggregate principal amount plus accrued and unpaid interest.",
+          "evidence_text": "On or after the\nApplicable Par Call Date, the redemption price will be equal to 100% of the aggregate principal amount of the\nGuaranteed Notes due 2026, the Guaranteed Notes due 2031, the Guaranteed Notes due 2041, the Guaranteed Notes\ndue 2051, the Guaranteed Notes due 2027, the Guaranteed Notes due 2029, the Guaranteed Notes due 2032 or the\nGuaranteed Notes due 2052, as the case may be, to be redeemed, plus accrued and unpaid interest thereon to, but not\nincluding, the redemption date for such Notes."
+        },
+        {
+          "subject": "Trustee and paying agent",
+          "predicate": "not_responsible_for",
+          "object": "verifying or calculating the redemption price",
+          "description": "Neither the Trustee nor the paying agent shall be responsible for verifying or calculating the redemption price payable to holders.",
+          "evidence_text": "Neither the Trustee nor the paying agent shall be responsible for\nverifying or calculating the redemption price payable to holders."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c4",
+        "chunk_index": 4,
+        "page_number": 201,
+        "text": "On or after the\nApplicable Par Call Date, the redemption price will be equal to 100% of the aggregate principal amount of the\nGuaranteed Notes due 2026, the Guaranteed Notes due 2031, the Guaranteed Notes due 2041, the Guaranteed Notes\ndue 2051, the Guaranteed Notes due 2027, the Guaranteed Notes due 2029, the Guaranteed Notes due 2032 or the\nGuaranteed Notes due 2052, as the case may be, to be redeemed, plus accrued and unpaid interest thereon to, but not\nincluding, the redemption date for such Notes.\nNeither the Trustee nor the paying agent shall be responsible for\nverifying or calculating the redemption price payable to holders.\nIf only some of the Notes of any series are to be redeemed, the Notes of such series to be redeemed will be selected,\nwhile such Notes are in global form, by the applicable clearing system and/or stock exchange requirements, or while\nsuch Notes are in certificated form, by the Trustee on a pro rata basis, by lot or by such method as the Trustee in its\nsole discretion deems fair and appropriate, unless otherwise required by law."
+      },
+      "chunk_hash": "91e1402ccaac4ba68dc66aeec5ac51e663d7e58d36e08d62f1222a23900dd6c1"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c5": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Actual redemption price",
+          "predicate": "delivered_via",
+          "object": "Officers\u2019 Certificate",
+          "description": "If the redemption price cannot be determined at the time notice is given, the actual redemption price shall be set forth in an Officers\u2019 Certificate delivered to the Trustee no later than two New York Business Days prior to the redemption date.",
+          "evidence_text": "If the redemption price cannot be determined at the time such\nnotice is to be given, the actual redemption price, calculated as described in clause (ii) of the first paragraph under\n\u201c\u2014Optional Redemption\u201d above, shall be set forth in an Officers\u2019 Certificate delivered to the Trustee no later than\ntwo New York Business Days prior to the redemption date."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c5",
+        "chunk_index": 5,
+        "page_number": 201,
+        "text": "Any notice of redemption of Notes as described in this \u201c\u2014Optional Redemption\u201d section shall state the redemption\nprice (if known) or the formula pursuant to which the redemption price is to be determined if the redemption price\ncannot be determined at the time the notice is given.\nIf the redemption price cannot be determined at the time such\nnotice is to be given, the actual redemption price, calculated as described in clause (ii) of the first paragraph under\n\u201c\u2014Optional Redemption\u201d above, shall be set forth in an Officers\u2019 Certificate delivered to the Trustee no later than\ntwo New York Business Days prior to the redemption date.\nAny notice of redemption of Notes as described in this \u201c\u2014Optional Redemption\u201d section may, at the Issuer\u2019s\ndiscretion, be given subject to one or more conditions precedent, including, but not limited to, the completion of a\ncorporate transaction that is pending (such as an equity or equity-linked offering, an incurrence of indebtedness or\nan acquisition or other strategic transaction involving a change of control in the Issuer or another entity)."
+      },
+      "chunk_hash": "aa1c8e0113357abb758b066e57630031964380b057d8c19ad99df69351baacdc"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c6": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Issuer",
+          "predicate": "notify_holders_and_trustee",
+          "object": "rescission",
+          "description": "The Issuer shall notify holders and the Trustee of any rescission as soon as reasonably practicable after determining that conditions precedent will not be satisfied.",
+          "evidence_text": "The Issuer shall notify holders and the Trustee of any such rescission as soon as reasonably practicable after it\ndetermines that such conditions precedent will not be able to be satisfied or the Issuer shall not be able or willing to\nwaive such conditions precedent."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c6",
+        "chunk_index": 6,
+        "page_number": 201,
+        "text": "If such\nredemption is so subject to the satisfaction of one or more conditions precedent, such notice shall describe each such\ncondition, and such notice may be rescinded in the event that any or all such conditions shall not have been satisfied\nor otherwise waived on or prior to the New York Business Day immediately preceding the relevant redemption date.\nThe Issuer shall notify holders and the Trustee of any such rescission as soon as reasonably practicable after it\ndetermines that such conditions precedent will not be able to be satisfied or the Issuer shall not be able or willing to\nwaive such conditions precedent.\nOnce the notice of redemption is mailed or sent, subject to the satisfaction of any\nconditions precedent provided in the notice of redemption, the Notes called for redemption will become due and"
+      },
+      "chunk_hash": "d98e16fe306eae641b9d610960b97b97a49095122834d515993c6ed179bab806"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p202_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Issuer",
+          "predicate": "make_payments",
+          "object": "Notes",
+          "description": "All payments of principal, premium and interest made by the Issuer in respect of the Notes will be made without withholding or deduction for taxes.",
+          "evidence_text": "All payments of principal, premium and interest made by the Issuer in respect of the Notes of any series or the\nGuarantor in respect of the Guarantees will be made without withholding or deduction for, or on account of, any\npresent or future taxes, duties, assessments or other governmental charges of whatever nature"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p202_c0",
+        "chunk_index": 0,
+        "page_number": 202,
+        "text": "payable on the redemption date and at the applicable redemption price as described in this \u201c\u2014Optional Redemption\u201d\nsection.\npayable on the redemption date and at the applicable redemption price as described in this \u201c\u2014Optional Redemption\u201d\nsection.\nPayment of Additional Amounts\nAll payments of principal, premium and interest made by the Issuer in respect of the Notes of any series or the\nGuarantor in respect of the Guarantees will be made without withholding or deduction for, or on account of, any\npresent or future taxes, duties, assessments or other governmental charges of whatever nature (including penalties,\ninterest and any other additions thereto) (\u201cTaxes\u201d) imposed or levied by or on behalf of the R.O.C., the U.S., or any\npolitical subdivision thereof or any authority therein having power to tax (a \u201cRelevant Jurisdiction\u201d), unless such\nwithholding or deduction of such Taxes is required by law or by regulation."
+      },
+      "chunk_hash": "f367df35c250fe55f106d3bff0bc84ccc8c5800968edec9773d8a5c992740c29"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p202_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Issuer or Guarantor",
+          "predicate": "withhold_and_pay",
+          "object": "Taxes",
+          "description": "If required to make withholding or deduction, the Issuer or Guarantor will withhold such Taxes and pay them to the relevant government authority and pay additional amounts.",
+          "evidence_text": "If the Issuer or the Guarantor (or their\npaying agents) is required to make such withholding or deduction, the Issuer or the Guarantor, as applicable, will\nwithhold such Taxes and pay them to the relevant government authority, and the Issuer or the Guarantor, as\napplicable, will pay such additional amounts in respect of Taxes"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p202_c1",
+        "chunk_index": 1,
+        "page_number": 202,
+        "text": "If the Issuer or the Guarantor (or their\npaying agents) is required to make such withholding or deduction, the Issuer or the Guarantor, as applicable, will\nwithhold such Taxes and pay them to the relevant government authority, and the Issuer or the Guarantor, as\napplicable, will pay such additional amounts in respect of Taxes as will result (i) with respect to the Issuer, in the\nreceipt by the holders or beneficial owners of the Notes of such series of such amounts as would have been received\nby such holders or beneficial owners had no such withholding or deduction of such Taxes been required or (ii) with\nrespect to the Guarantor, in the receipt by the holders or beneficial owners of the Notes of such series of such\namounts as would have been received by such holders or beneficial owners in respect of payments under the related\nGuarantee had no such withholding or deduction of such Taxes been required (such additional amounts payable by\nthe Issuer or the Guarantor, the \u201cAdditional Amounts\u201d), except that no such Additional Amounts shall be payable:\n(i)\nin respect of any such Taxes that would not have been imposed, deducted or withheld but for the\nexistence of any connection (whether present or former) between the holder or beneficial owner of a Note and any\nRelevant Jurisdiction other than merely holding such Notes or receiving principal or interest in respect thereof\n(including such holder or beneficial owner being or having been a national, domiciliary or resident of such Relevant\nJurisdiction or treated as a resident thereof or being or having been physically present or engaged in a trade or\nbusiness therein or having currently or having had a permanent establishment therein);\n(ii)\nto the extent that any Taxes with respect to a Note would not have been so imposed or levied but\nfor the fact that, where presentation is required in order to receive payment, the applicable Notes or Guarantees were\npresented more than 30 days after the date on which such payment became due and payable or the date on which\npayment thereof provided for and notice thereof given to the holders of the applicable Notes, whichever is later,\nexcept to the extent that the holder or beneficiary thereof would have been entitled to such Additional Amounts on\npresenting the same for payment on the last day of such 30-day period;\n(iii)\nin respect of any failure of the holder or beneficial owner of a Note or a Guarantee to comply with\na timely request of the Issuer or the Guarantor, as applicable, addressed to the holder or beneficial owner to provide\ninformation concerning such holder\u2019s or beneficial owner\u2019s nationality, residence, identity or connection with any\nRelevant Jurisdiction, if and to the extent that due and timely compliance with such request is required under the tax\nlaws, statutes, treaties, regulations or administrative practices of any Relevant Jurisdiction in order to reduce or\neliminate any withholding or deduction as to which Additional Amounts would have otherwise been payable to such\nholder or beneficial owner;\n(iv)\nin respect of any Taxes imposed as a result of any Notes or Guarantees being presented for\npayment (where presentation is required) in the Relevant Jurisdiction, unless any such Notes or such Guarantees, as\napplicable, could not have been presented for payment elsewhere;\n(v)\nin respect of any estate, inheritance, gift, sales, transfer, personal property or similar Taxes;\n(vi)\nto any holder of a Note or beneficiary of a Guarantee that is a fiduciary, partnership or person\nother than the sole beneficial owner of any payment to the extent that such payment would be required to be\nincluded in the income under the laws of a Relevant Jurisdiction, for tax purposes, of a beneficiary or settlor with\nrespect to the fiduciary, or a member of that partnership or a beneficial owner who would not have been entitled to\nsuch Additional Amounts had that beneficiary, settlor, partner or beneficial owner been the holder thereof;\n(vii)\nin respect of any Taxes imposed as a result of the holder or beneficial owner of a Note or\nGuarantee being or having been a personal holding company, a passive foreign investment company or a controlled\nforeign corporation for U.S."
+      },
+      "chunk_hash": "180d5e4192b1bc68f3939c34c0d9feb47b2cfa4f655f2ed213699ba41c769210"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p202_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p202_c2",
+        "chunk_index": 2,
+        "page_number": 202,
+        "text": "federal income tax purposes, a foreign tax exempt organization, or a corporation that\nhas accumulated earnings to avoid U.S.\nfederal income tax;"
+      },
+      "chunk_hash": "fdc45b086678bd0480747ab924f2dd6bb4753af1fa3d350dae91a79fd9bd6120"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c0",
+        "chunk_index": 0,
+        "page_number": 203,
+        "text": "(viii)\nin respect of any Taxes imposed as a result of the holder or beneficial owner of a Note or\nGuarantee being or having been a \u201c10-percent shareholder,\u201d as defined in section 871(h)(3) of the Internal Revenue\nCode of 1986 (the \u201cCode\u201d), or any successor provision, of the Issuer;\n(ix)\nin respect of any Taxes imposed as a result of the holder or beneficial owner of a Note being a\nbank receiving payments on an extension of credit made pursuant to a loan agreement entered into in the ordinary\ncourse of its trade or business, within the meaning of section 881(c)(3) of the Code or any successor provision;\n(x)\nin respect of any Taxes imposed by reason of the failure of the holder or beneficial owner of a\nNote, including any intermediary that holds a Note, to fulfill the statement requirements of section 871(h) or section\n881(c) of the Code or any successor provision;\n(xi)\nin respect of any Taxes imposed pursuant to section 871(h)(6) or section 881(c)(6) of the Code (or\nany successor provisions);\n(xii)\nin respect of any Taxes that are payable otherwise than by deduction or withholding from\npayments on or in respect of any Notes or Guarantees; or\n(xiii)\nin the case of any combination of the above listed items."
+      },
+      "chunk_hash": "7f292fa9534a324f027332a71994eae6dc2a20c2a7dcfd1f9ad25c5a38c7cc65"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c2",
+        "chunk_index": 2,
+        "page_number": 203,
+        "text": "In addition, any amounts to be paid on the applicable Notes will be paid net of any deduction or withholding\nimposed or required pursuant to Sections 1471 through 1474 of the Code, any current or future regulations or\nofficial interpretations thereof, any agreement entered into pursuant to Section 1471(b) of the Code, or any fiscal or\nregulatory legislation, rules or practices adopted pursuant to any intergovernmental agreement entered into in\nconnection with the implementation of such Sections of the Code, and no Additional Amounts will be required to be\npaid on account of any such deduction or withholding."
+      },
+      "chunk_hash": "ebb93ab38e94f15eff53e17be85ec8179db03482293756fda82dfe77868c9efd"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c3",
+        "chunk_index": 3,
+        "page_number": 203,
+        "text": "In the event that any withholding or deduction for or on account of any Taxes is required in respect of any payment\nof principal of or interest on the Notes of any series or any payment under the related Guarantee, at least five New\nYork Business Days prior to the date of such payment, the Issuer or the Guarantor, as applicable, will furnish to the\nTrustee and the paying agent, if other than the Trustee, an Officers\u2019 Certificate specifying the amount required to be\nwithheld or deducted on such payment, certifying that the Issuer or the Guarantor, as applicable, shall pay such\namounts required to be withheld to the appropriate governmental authority and certifying the fact that the Additional\nAmounts will be payable and the amounts so payable to each holder (unless such Additional Amounts are not\nrequired to be paid pursuant to the exceptions described above), and that the Issuer or the Guarantor, as applicable,\nwill pay to the Trustee or such paying agent the Additional Amounts required to be paid; provided that no such\nOfficers\u2019 Certificate will be required prior to any date of payment of principal of or interest on any such Notes or\nany such Guarantees, as applicable, if there has been no change with respect to the matters set forth in a prior\nOfficers\u2019 Certificate."
+      },
+      "chunk_hash": "d4e4291b1061c1752b61aac2750e412cb6f4e6824d39424116842125b8523bda"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c4",
+        "chunk_index": 4,
+        "page_number": 203,
+        "text": "The Trustee and each paying agent may rely on the fact that any Officers\u2019 Certificate\ncontemplated by this paragraph has not been furnished as evidence of the fact that no withholding or deduction for\nor on account of any Taxes is required.\nThe Issuer and the Guarantor covenant to indemnify the Trustee and any\npaying agent for and to hold them harmless against any loss, liability or expense reasonably incurred without\nfraudulent activity, gross negligence or willful misconduct on their part arising out of or in connection with actions\ntaken or omitted by any of them in reliance on any such Officers\u2019 Certificate furnished pursuant to this paragraph or\non the fact that any Officers\u2019 Certificate contemplated by this paragraph has not been furnished.\nWhenever there is mentioned, in any context, the payment of amounts based upon the principal amount of any\napplicable Notes or of principal, premium or interest in respect of any applicable Notes, such mention shall be\ndeemed to include the payment of Additional Amounts provided for in the Indenture, to the extent that, in such\ncontext, Additional Amounts are, were or would be payable in respect thereof pursuant to the Indenture."
+      },
+      "chunk_hash": "9c00372003b05cc00a4de9ca5b4b25c347a0b5cc7c7ce5687cbff399bc2b04a8"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c5": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p203_c5",
+        "chunk_index": 5,
+        "page_number": 203,
+        "text": "The foregoing provisions apply in the same manner with respect to the jurisdiction in which any successor Person to\nthe Issuer or the Guarantor is organized or resident for tax purposes or any authority therein or thereof having the\npower to tax (a \u201cSuccessor Jurisdiction\u201d), substituting such Successor Jurisdiction for the applicable Relevant\nJurisdiction.\nThe Issuer\u2019s and the Guarantor\u2019s respective obligations to make payments of Additional Amounts under the terms\nand conditions described above will survive any termination, defeasance or discharge of the Indenture."
+      },
+      "chunk_hash": "b610d35b1b49be4e9ce0ec439183d37b9e0b4236c34f08371d2614313fa432e4"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c0",
+        "chunk_index": 0,
+        "page_number": 204,
+        "text": "Certain Covenants\nThe Indenture sets forth limited covenants that apply to each series of Notes.\nCertain Covenants\nThe Indenture sets forth limited covenants that apply to each series of Notes.\nHowever, these covenants do not,\namong other things:\n\u2022\nlimit the amount of indebtedness or lease obligations that may be incurred by the Issuer, the\nGuarantor or any Subsidiary of the Guarantor;\n\u2022\nlimit the ability of the Issuer, the Guarantor or any Subsidiary of the Guarantor to issue, assume or\nguarantee indebtedness secured by liens; or\n\u2022\nlimit the Issuer, the Guarantor or any Subsidiary of the Guarantor from paying dividends or making\ndistributions on such Person\u2019s Capital Stock or purchasing or redeeming such Person\u2019s Capital Stock."
+      },
+      "chunk_hash": "23e8a250485b794003d3382bccf11d82d69375c82278f9a9b046dbc27fb607c1"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c1",
+        "chunk_index": 1,
+        "page_number": 204,
+        "text": "Consolidation, Merger and Sale of Assets\nPrior to the satisfaction and discharge of the Indenture, the Guarantor and the Issuer may not consolidate with or\nmerge into any other Person in a transaction or, directly or indirectly, convey, transfer or lease all or substantially all\nof its properties and assets to any Person, unless either:\n(i) in the case of a consolidation or merger, the Guarantor or the Issuer is the continuing and surviving Person\nand no Default or Event of Default shall have occurred and be continuing; or\n(ii)(a) the Person formed by such consolidation or into which the Issuer or the Guarantor is merged or to\nwhom the Issuer or the Guarantor has conveyed, transferred or leased all or substantially all of its properties and\nassets expressly assumes by an indenture supplemental to the Indenture all the obligations of the Issuer or the\nGuarantor, as applicable, under the Indenture and the applicable Notes and Guarantee, including the obligation to\npay Additional Amounts, with any jurisdiction in which the Person is organized or resident for tax purposes also\nbeing considered a \u201cRelevant Jurisdiction\u201d for purposes of the Additional Amounts provision;"
+      },
+      "chunk_hash": "1d300c6816514e67f4e5cb49344433d9281d611c5c3ceb2a48b6a01195811a3c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c2",
+        "chunk_index": 2,
+        "page_number": 204,
+        "text": "(b) immediately before and after giving effect to the transaction, no Default or Event of Default under the\napplicable series of Notes shall have occurred and be continuing; and"
+      },
+      "chunk_hash": "8805fab066e8bb2550643f67dffef56011f5bfcd70d8e07207230575b28c767e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c3",
+        "chunk_index": 3,
+        "page_number": 204,
+        "text": "(c) the Issuer or the Guarantor, as applicable, has delivered to the Trustee an Officers\u2019 Certificate and an\nopinion of Independent Legal Counsel, each stating that such consolidation, merger, conveyance, transfer or lease\nand such supplemental indenture comply with the Indenture and that all conditions precedent therein provided for\nrelating to such transaction have been complied with.\n(c) the Issuer or the Guarantor, as applicable, has delivered to the Trustee an Officers\u2019 Certificate and an\nopinion of Independent Legal Counsel, each stating that such consolidation, merger, conveyance, transfer or lease\nand such supplemental indenture comply with the Indenture and that all conditions precedent therein provided for\nrelating to such transaction have been complied with.\nAn assumption of the Issuer\u2019s obligations under a series of Notes by any Person might be deemed for U.S.\nfederal\nincome tax purposes to be an exchange of such Notes for new Notes by the beneficial owners thereof, resulting in\nthe recognition of gain or loss for such purposes and possibly certain other adverse tax consequences."
+      },
+      "chunk_hash": "b94ef011946b15118d26a2b4c49a334e0af3f3f7a1c17f596bdb3ce81aba0e7a"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c4",
+        "chunk_index": 4,
+        "page_number": 204,
+        "text": "Investors\nshould consult their tax advisors regarding the tax consequences of such an assumption.\nOpen Market Purchases\nThe Issuer or the Guarantor or any of the Guarantor\u2019s Subsidiaries may, in accordance with all applicable laws and\nregulations, at any time purchase the Notes in the open market or otherwise at any price, so long as such purchase\ndoes not otherwise violate the terms of the Indenture.\nThe Notes so purchased, while held by or on behalf of the\nIssuer or the Guarantor or any of the Guarantor\u2019s Subsidiaries, shall not be deemed to be outstanding for the\npurposes of determining whether the holders of the requisite principal amount of outstanding Notes have given any\nrequest, demand, authorization, direction, notice, consent or waiver hereunder."
+      },
+      "chunk_hash": "d0b6c54f1bc9169f05f6906a5be75fc78c555538633e7bffcbbe3e89d8ad1459"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c5": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p204_c5",
+        "chunk_index": 5,
+        "page_number": 204,
+        "text": "Modification and Waiver\nThe Indenture contains provisions permitting the Issuer, the Guarantor and the Trustee, without the consent of the\nholders of a series of Notes, to execute supplemental indentures for certain enumerated purposes in the Indenture\nand, with the consent of the holders of not less than a majority in aggregate principal amount of the relevant series of\nNotes then outstanding under the Indenture, to add, change, eliminate or modify in any way the provisions of the\nIndenture or any supplemental indentures or to change or modify in any manner the rights of the holders of Notes of"
+      },
+      "chunk_hash": "f7c1fbac78d795f5a7385b554fea29112cd0164fb710bb73503d2151668c7fd4"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p205_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p205_c1",
+        "chunk_index": 1,
+        "page_number": 205,
+        "text": "The Issuer, the Guarantor and the Trustee may not, however, without the consent of each holder of the\nNotes of the series affected thereby:\n(i)\nchange the Stated Maturity of such series of Notes;\n(ii)\nreduce the principal amount of, payments of interest on or stated time for payment of interest on\nany Notes of such series;\n(iii)\nchange any obligation of the Issuer or the Guarantor to pay Additional Amounts with respect to\nsuch series of Notes or the related Guarantee, respectively;\n(iv)\nchange any obligation of the Guarantor to make payments under the Guarantee with respect to\nsuch series of Notes;\n(v)\nchange the currency of payment of the principal of or interest on such series of Notes;\n(vi)\nimpair the right to receive payment of the principal of or interest on (including Additional\nAmounts) such series of Notes on the stated maturity date for such payment expressed in such series of Notes or to\ninstitute suit for the enforcement of such payment;\n(vii)\nreduce the above stated percentage of outstanding Notes of such series necessary to modify or\namend the Indenture;\n(viii)\nreduce the percentage of the aggregate principal amount of outstanding Notes of such series\nnecessary for waiver of compliance with certain provisions of the Indenture or for waiver of certain Defaults;\n(ix)\nmodify the provisions of the Indenture with respect to modification and waiver; or\n(x)\nreduce the amount of the premium payable upon the redemption or repurchase of any Notes of\nsuch series or change the time at which any Notes of such series may be redeemed or repurchased as described\nabove under \u201c\u2014Optional Redemption\u201d whether through an amendment or waiver of provisions in the covenants,\ndefinitions or otherwise."
+      },
+      "chunk_hash": "69abf91955b0f24c02a3a7432b6ed4020e0164448087ad611364480088ef2d71"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p205_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p205_c2",
+        "chunk_index": 2,
+        "page_number": 205,
+        "text": "The holders of not less than a majority in principal amount of a series of Notes may on behalf of all holders of that\nseries of Notes waive any existing or past Default or Event of Default and its consequences under the Indenture,\nexcept a continuing Default or Event of Default (i) in the payment of principal of, or interest on (or Additional\nAmounts payable in respect of), the relevant Notes then outstanding or the payment of any amounts due under the\nrelevant Guarantee, in which event the consent of all holders of that series of Notes is required; or (ii) in respect of a\ncovenant or provision that under the Indenture cannot be modified or amended without the consent of each holder of\nthat series of Notes then outstanding affected thereby.\nAny such waivers will be conclusive and binding on all\nholders of the relevant series of Notes, whether or not they have given consent to such waivers, and on all future\nholders of such series of Notes, whether or not notation of such waivers is made upon the relevant Notes."
+      },
+      "chunk_hash": "3978ab2ca55a4d47076391879f13cc6db1d50c99bbe96907e8d0e6c98dc3bc63"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p205_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p205_c3",
+        "chunk_index": 3,
+        "page_number": 205,
+        "text": "Any\ninstrument given by or on behalf of any holder of any Notes in connection with any consent to any such waiver will\nbe irrevocable once given and will be conclusive and binding on all subsequent holders of any such Notes.\nNotwithstanding the foregoing, without the consent of any holder, the Issuer, the Guarantor and the Trustee may\namend the Indenture, the Notes of each series and the Guarantees to, among other things:\n(i)\ncure any ambiguity, omission, defect or inconsistency; provided, however, that such amendment\ndoes not materially and adversely affect the rights of holders of the relevant series of Notes;\n(ii)\nprovide for the assumption by a successor Person of the obligations of the Issuer or the Guarantee\nunder the Indenture and a series of Notes in accordance with \u201c\u2014Consolidation, Merger and Sale of Assets\u201d;\n(iii)\nprovide for or facilitate the issuance of uncertificated Notes in addition to or in place of\ncertificated Notes; provided that the uncertificated Notes are issued in registered form for purposes of Section 163(f)\nof the Code;\n(iv)\ncomply with the rules of any applicable depositary;"
+      },
+      "chunk_hash": "96255389a34ab5c15c8d42cb232b821b99565d02451b2243455f85b949a1312b"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p206_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p206_c0",
+        "chunk_index": 0,
+        "page_number": 206,
+        "text": "(v)\nmake any change that does not adversely affect the legal rights under the Indenture of any holder\nin any material respect;\n(vi)\nevidence and provide for the acceptance of an appointment under the Indenture of a successor\ntrustee; provided that the successor trustee is otherwise qualified and eligible to act as such under the terms of the\nIndenture;\n(vii)\nconform the text of the Indenture, the Notes or the Guarantees to any provision under \u201cDescription\nof the Notes and the Guarantees\u201d in the prospectus supplement relating to the Notes;\n(viii)\nmake any amendment to the provisions of the Indenture relating to the transfer and legending of\nNotes or the Guarantees as permitted by the Indenture, including, but not limited to, amendments made to facilitate\nthe issuance and administration of the Notes or the Guarantees or, if incurred in compliance with the Indenture,\nAdditional Notes; provided, however, that (a) compliance with the Indenture as so amended would not result in the\nNotes or the Guarantees being transferred in violation of the Securities Act or any applicable securities law and (b)\nsuch amendment does not materially and adversely affect the rights of holders to transfer the Notes and the\nGuarantees as described in the prospectus supplement relating to the notes;\n(ix)\nto provide for the issuance of Additional Notes of each series in accordance with the limitations\nset forth in the Indenture;\n(x)\nto evidence the succession of another Person to the Issuer or the Guarantor, and the assumption by\nany such successor of the covenants of the Issuer or the Guarantor, respectively;\n(xi)\nto establish the form or terms of a new series of notes;\n(xii)\nto reduce or otherwise limit the aggregate principal amount of notes that may be authenticated and\ndelivered under the Indenture;\n(xiii)\nto supplement any of the provisions of the Indenture to such extent as shall be necessary to permit\nor facilitate the defeasance and discharge of any series of Notes, provided that any such action shall not adversely\naffect the interests of the holders of any Notes then outstanding;\n(xiv)\nto amend or supplement any provision contained herein or in any supplemental indenture,\nprovided that no such amendment or supplement shall adversely affect the interests of the holders of any Notes then\noutstanding; and\n(xv)\nto comply with the requirements of the SEC in order to maintain the qualification of the Indenture\nunder the Trust Indenture Act."
+      },
+      "chunk_hash": "875e90b2a76086264fc4d8d1ad5a8b6f8fefdc585c797a5d78dfe7fd8e13760c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p206_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p206_c2",
+        "chunk_index": 2,
+        "page_number": 206,
+        "text": "The consent of the holders is not necessary under the Indenture to approve the particular form of any proposed\namendment, supplement or waiver.\nIt is sufficient if such consent approves the substance of the proposed\namendment or supplement.\nA consent to any amendment, supplement or waiver under the Indenture by any holder\ngiven in connection with a tender of such holder\u2019s Notes will not be rendered invalid by such tender.\nAfter an\namendment, supplement or waiver under the Indenture becomes effective, the Issuer is required to give to the\nholders of the affected Notes a notice briefly describing such amendment, supplement or waiver.\nHowever, the\nfailure to give such notice to all such holders, or any defect in the notice will not impair or affect the validity of the\namendment, supplement or waiver.\nEvents of Default\nFor each series of Notes, each of the following shall constitute an Event of Default under the Indenture for such\nseries of Notes:\n(i) failure to pay principal or premium in respect of any Notes of such series by the due date for such payment,\nbut in the case of technical or administrative difficulties, only if the default continues for a period of two days;"
+      },
+      "chunk_hash": "f798870db45ecc8760686366748760dd03c3af207e4d072475d2b2d8f92fef9a"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p207_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p207_c0",
+        "chunk_index": 0,
+        "page_number": 207,
+        "text": "(ii)\nfailure to pay interest on any Notes of such series within 30 days after the due date for such\npayment;\n(iii)\nthe Issuer or the Guarantor defaults in the performance of or breaches its obligations under the \u201c\u2014\nConsolidation, Merger and Sale of Assets\u201d covenant;\n(iv)\nthe Issuer or the Guarantor defaults in the performance of or breaches any covenant or agreement\nin the Indenture or under such series of Notes (other than a default specified in clause (i), (ii) or (iii) above) and such\ndefault or breach continues for a period of 90 consecutive days after written notice to the Issuer and the Guarantor,\nas applicable, by the Trustee or the holders of 25% or more in aggregate principal amount of such series of Notes\nthen outstanding;\n(v)\nthe entry by a court having jurisdiction in the premises of (a) a decree or order for relief in respect\nof the Issuer or the Guarantor in an involuntary case or proceeding under any applicable bankruptcy, insolvency or\nother similar law or (b) a decree or order adjudging the Issuer or the Guarantor bankrupt or insolvent, or approving\nas final and nonappealable a petition seeking reorganization, arrangement, adjustment, or composition of or in\nrespect of the Issuer or the Guarantor under any applicable bankruptcy, insolvency or other similar law, or\nappointing a custodian, receiver, liquidator, assignee, trustee, sequestrator, or other similar official of the Issuer or\nthe Guarantor or of any substantial part of their respective property, or ordering the winding up or liquidation of\ntheir respective affairs (or any similar relief granted under any foreign laws), and the continuance of any such decree\nor order for relief or any such other decree or order unstayed and in effect for a period of 90 consecutive calendar\ndays;\n(vi)\nthe commencement by the Issuer or the Guarantor of a voluntary case or proceeding under any\napplicable state or foreign bankruptcy, insolvency or other similar law or of any other case or proceeding to be\nadjudicated bankrupt or insolvent, or the consent by it to the entry of a decree or order for relief in respect of the\nIssuer or the Guarantor in an involuntary case or proceeding under any applicable bankruptcy, insolvency or other\nsimilar law or to the commencement of any bankruptcy or insolvency case or proceeding against it, or the filing by it\nof a petition or answer or consent seeking reorganization or relief with respect to the Issuer or the Guarantor under\nany applicable bankruptcy, insolvency or other similar law, or the consent by it to the filing of such petition or to the\nappointment of or taking possession by a custodian, receiver, liquidator, assignee, trustee, sequestrator, or other\nsimilar official of the Issuer or the Guarantor or of any substantial part of their respective property pursuant to any\nsuch law, or the making by the Issuer or the Guarantor of a general assignment for the benefit of creditors in respect\nof any indebtedness as a result of an inability to pay such indebtedness as it becomes due, or the admission by the\nIssuer or the Guarantor in writing of its inability to pay its debts generally as they become due, or the taking of\ncorporate action by the Issuer or the Guarantor that resolves to commence any such action; and\n(vii)\nthe relevant series of Notes, the relevant Guarantee or the Indenture is or becomes or is claimed to\nbe unenforceable, invalid, ceases to be in full force and effect by the Issuer or the Guarantor, as applicable, or is\ndeemed to contravene, breach or violate the laws of any relevant jurisdiction."
+      },
+      "chunk_hash": "6a21264b67bedcfa918886a0759c2657f639a8bbec43d27c5f40cbd9769a3c73"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p207_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p207_c2",
+        "chunk_index": 2,
+        "page_number": 207,
+        "text": "However, a default under subparagraph (iv) above will not constitute an Event of Default until the Trustee or the\nholders of 25% in aggregate principal amount of the then outstanding Notes of the relevant series notify the Issuer\nand the Guarantor of the default and the Issuer or the Guarantor, as applicable, does not cure such default within the\ntime specified in subparagraph (iv) above after receipt of such notice."
+      },
+      "chunk_hash": "36d4ac3931e2821396c53c569e08da05ddf5bdc11d87cbb1c21524420da26230"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p207_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p207_c3",
+        "chunk_index": 3,
+        "page_number": 207,
+        "text": "If an Event of Default (other than an Event of Default described in subparagraphs (v) and (vi) above) shall occur and\nbe continuing, either the Trustee or the holders of at least 25% in aggregate principal amount of the relevant series of\nNotes then outstanding by written notice to the Issuer and the Guarantor (and to the Trustee if such notice is given\nby the holders) as provided in the Indenture may, or the Trustee acting on the directions of the holders of at least\n25% in aggregate principal amount of the relevant series of Notes then outstanding (subject to receipt of indemnity\nand/or security satisfactory to the Trustee) shall, declare the unpaid principal amount of the Notes of such series and\nany accrued and unpaid interest thereon (and any Additional Amount payable in respect thereof) to be due and\npayable immediately upon receipt of such notice."
+      },
+      "chunk_hash": "a2063794b9586a103a6b4ac4ac7f47859282b72644ca80e5fc1315cd1ed05f7d"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p207_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p207_c4",
+        "chunk_index": 4,
+        "page_number": 207,
+        "text": "If an Event of Default in subparagraphs (v) or (vi) above shall\noccur, the unpaid principal amount of all the Notes of such series then outstanding and any accrued and unpaid\ninterest thereon will automatically, and without any declaration or other action by the Trustee or any holder of such\nNotes, become immediately due and payable.\nAfter a declaration of acceleration but before a judgment or decree for\npayment of the money due has been obtained by the Trustee, the holders of at least a majority in aggregate principal"
+      },
+      "chunk_hash": "0ef1ec75fa661c5c8e2bea773c9a7f89eb5af2791455e01b8e0607585d9a6357"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c0",
+        "chunk_index": 0,
+        "page_number": 208,
+        "text": "amount of the affected Notes then outstanding may, under certain circumstances, waive all past Defaults and rescind\nand annul such acceleration if (1) rescission would not conflict with any judgment or decree of a court of competent\njurisdiction and (2) all Events of Default in respect of such series of Notes, other than the non-payment of principal,\npremium, if any, or interest on such Notes that became due solely because of the acceleration of such Notes, have\nbeen cured or waived.\namount of the affected Notes then outstanding may, under certain circumstances, waive all past Defaults and rescind\nand annul such acceleration if (1) rescission would not conflict with any judgment or decree of a court of competent\njurisdiction and (2) all Events of Default in respect of such series of Notes, other than the non-payment of principal,\npremium, if any, or interest on such Notes that became due solely because of the acceleration of such Notes, have\nbeen cured or waived."
+      },
+      "chunk_hash": "3e9a381e2c236ac6ea55e7e21a20ea65ae69bf22fef74964c6e48fe49b3af517"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c1",
+        "chunk_index": 1,
+        "page_number": 208,
+        "text": "Subject to the provisions of the Indenture relating to the duties of the Trustee, in case an Event of Default of a series\nof Notes shall occur and be continuing, the Trustee will be under no obligation to exercise any of the trusts or\npowers vested in it by the Indenture at the written request, order or direction of any of the holders of such Notes,\nunless such number of holders shall have instructed in writing and offered to the Trustee security and/or indemnity\nsatisfactory to it against the costs, expenses and liabilities which may be incurred therein or thereby.\nSubject to\ncertain provisions, including those requiring security and/or indemnification of the Trustee, the holders of a majority\nin aggregate principal amount of such Notes then outstanding will have the right to direct in writing the time,\nmethod and place of conducting any proceeding for any remedy available to the Trustee or exercising any trust or\npower conferred on the Trustee."
+      },
+      "chunk_hash": "6eaebbdf6d363541eb51245100fb516c8dad97ba835335726ea34f52d57e3997"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c2",
+        "chunk_index": 2,
+        "page_number": 208,
+        "text": "No holder of any Notes will have any right to institute any proceeding, judicial or\notherwise, with respect to the Indenture, the Notes or the Guarantee, or for the appointment of a receiver or a trustee,\nor for any other remedy thereunder, unless (i) such holder has previously given to the Trustee written notice of a\ncontinuing Event of Default, (ii) the holders of at least 25% in aggregate principal amount of such series of Notes\nthen outstanding have made written request to the Trustee to institute such proceeding, (iii) such holder or holders\nhave instructed in writing and offered indemnity and/or security satisfactory to the Trustee and (iv) the Trustee has\nfailed to institute such proceeding, and has not received from the holders of a majority in aggregate principal amount\nof such series of Notes then outstanding a written direction inconsistent with such request, within 60 days after such\nnotice, request and offer.\nHowever, such limitations do not apply to a suit instituted by a holder of a Note for the\nenforcement of the right to receive payment of the principal of or interest on any such Notes on or after the\napplicable due date specified in any such Notes."
+      },
+      "chunk_hash": "2ca1a68fb1372ecfa7c9f37806ce6da9656dd88499aaf4d9fd21f9275539a300"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c3",
+        "chunk_index": 3,
+        "page_number": 208,
+        "text": "The Trustee shall not be required to expend its funds in following\nsuch direction if it does not reasonably believe that reimbursement or indemnity and/or security is assured to it."
+      },
+      "chunk_hash": "f7337c5317b03c4eefee2531265cf43fb5f8a55519ec72abb97cab36397b67e7"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c0",
+        "chunk_index": 0,
+        "page_number": 210,
+        "text": "to comply with those covenants will not constitute a Default or Event of Default.\nto comply with those covenants will not constitute a Default or Event of Default.\nIn the event Covenant Defeasance\noccurs, certain events (not including non-payment, bankruptcy, receivership, rehabilitation and insolvency events)\ndescribed under the caption \u201c\u2014Events of Default\u201d will no longer constitute an Event of Default in respect of such\nseries of Notes.\nThe Indenture will also provide that, in order to exercise either Legal Defeasance or Covenant Defeasance:\n(i)\nthe Issuer must irrevocably deposit with the Trustee, in trust, for the benefit of the holders of all\nthe Notes subject to Legal Defeasance or Covenant Defeasance, cash in U.S.\ndollars, U.S.\nGovernment Obligations,\nor a combination of cash in U.S.\ndollars and U.S."
+      },
+      "chunk_hash": "f1e9b2d150490c508d33efd85516e5059e4ebcb1d1e9485fb23cc01f3c1ae300"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c1",
+        "chunk_index": 1,
+        "page_number": 210,
+        "text": "Government Obligations, in amounts as will be sufficient, in the\nopinion of an internationally recognized investment bank, appraisal firm or firm of independent public accountants,\nto pay the principal of, or interest and premium on such Notes as are then outstanding on the Stated Maturity or on\nthe applicable redemption date, as the case may be, and the Issuer must specify whether such Notes are being\ndefeased to maturity or to a particular redemption date;\n(ii)\nin the case of Legal Defeasance, the Issuer must deliver to the Trustee an opinion of Independent\nLegal Counsel reasonably acceptable to the Trustee confirming that (a) the Issuer has received from, or there has\nbeen published by, the U.S.\nInternal Revenue Service a ruling or (b) since the date of the Indenture, there has been a\nchange in the applicable U.S.\nfederal income tax law, in either case to the effect that, and based thereon such opinion\nof Independent Legal Counsel will confirm that, the holders of the then outstanding Notes of the affected series will\nnot recognize income, gain or loss for U.S.\nfederal income tax purposes as a result of such Legal Defeasance and\nwill be subject to U.S."
+      },
+      "chunk_hash": "97c29ac657094d051f79d0189957b4f3b907140bf972cb2d3b694c76cae8fdc0"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c2",
+        "chunk_index": 2,
+        "page_number": 210,
+        "text": "federal income tax on the same amounts, in the same manner and at the same times as would\nhave been the case if such Legal Defeasance had not occurred;\n(iii)\nin the case of Covenant Defeasance, the Issuer must deliver to the Trustee an opinion of\nIndependent Legal Counsel reasonably acceptable to the Trustee confirming that the holders of the then outstanding\nNotes of the affected series will not recognize income, gain or loss for U.S.\nfederal income tax purposes as a result\nof such Covenant Defeasance and will be subject to U.S."
+      },
+      "chunk_hash": "f942baea15eea344e708f34528717395c13fec14ccc8a51a3749625440b62a52"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c3",
+        "chunk_index": 3,
+        "page_number": 210,
+        "text": "federal income tax on the same amounts, in the same\nmanner and at the same times as would have been the case if such Covenant Defeasance had not occurred;\n(iv)\nno Default or Event of Default with respect to the Notes of the affected series must have occurred\nand be continuing on the date of the deposit referred to in clause (i) above (other than a Default or Event of Default\nresulting from the borrowing of funds to be applied to such deposit);\n(v)\nthe Issuer must deliver to the Trustee an Officers\u2019 Certificate stating that the deposit referred to in\nclause (i) above was not made by it with the intent of preferring the holders of Notes of the affected series over the\nIssuer\u2019s other creditors with the intent of defeating, hindering, delaying or defrauding its creditors or others; and\n(vi)\nthe Issuer must deliver to the Trustee an Officers\u2019 Certificate and an opinion of Independent Legal\nCounsel, each stating that all conditions precedent relating to the Legal Defeasance or the Covenant Defeasance\nhave been complied with."
+      },
+      "chunk_hash": "69b48bd319375d0e26fcd6597617aa3baae736397ad7ff8f86b35956eefcf398"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p210_c4",
+        "chunk_index": 4,
+        "page_number": 210,
+        "text": "No Personal Liability of Directors, Officers, Employees and Shareholders\nNo director, officer, employee, incorporator or shareholder of the Issuer or the Guarantor, as such, will have any\nliability for any obligations of the Issuer or the Guarantor under the Notes, the Indenture or the Guarantees,\nor for any claim based on, in respect of, or by reason of, such obligations or their creation.\nEach holder of Notes by\naccepting a Note waives and releases all such liability.\nThe waiver and release are part of the consideration for\nissuance of the Notes.\nThe waiver may not be effective to waive liabilities under the U.S.\nfederal securities laws.\nCurrency Indemnity\nTo the fullest extent permitted by law, the obligations of the Issuer or the Guarantor to any holder of the Notes under\nthe Indenture or the Notes or the Guarantees, as the case may be, shall, notwithstanding any judgment in a currency\n(the \u201cJudgment Currency\u201d) other than U.S.\ndollars (the \u201cAgreement Currency\u201d), be discharged only to the extent\nthat on the Business Day following receipt by such holder or the Trustee, as the case may be, of any amount in the"
+      },
+      "chunk_hash": "583416e9f9359469961c221b652453f09b7e7d204c6beed2a6e5201ca9fa14dd"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c0",
+        "chunk_index": 0,
+        "page_number": 211,
+        "text": "Judgment Currency, the Agreement Currency may in accordance with normal banking procedures be purchased with\nthe Judgment Currency.\nJudgment Currency, the Agreement Currency may in accordance with normal banking procedures be purchased with\nthe Judgment Currency.\nIf the amount of the Agreement Currency so purchased is less than the amount originally to\nbe paid to such holder or the Trustee, as the case may be, in the Agreement Currency, the Issuer and the Guarantor\nagree, as a separate obligation and notwithstanding such judgment, to pay the difference and if the amount of the\nAgreement Currency so purchased exceeds the amount originally to be paid to such holder, such holder or the\nTrustee, as the case may be, agrees to pay to or for the account of the Issuer or the Guarantor such\nexcess, provided that such holder shall not have any obligation to pay any such excess as long as a default by the\nIssuer or the Guarantor in its obligations under the Indenture or the relevant series of Notes or the related Guarantee\nhas occurred and is continuing, in which case such excess may be applied by such holder to such obligations."
+      },
+      "chunk_hash": "d0fce3c53492e31fd37422d808bd956cd44363bc98ca9d42695562f00a689658"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c1",
+        "chunk_index": 1,
+        "page_number": 211,
+        "text": "Notices\nAll notices or demands required or permitted by the terms of the Notes or the Indenture to be given by the holders of\nthe Notes are required to be in writing and may be given or served by being sent by prepaid courier or first-class\nmail, if intended for the Issuer or the Guarantor, addressed to the Issuer or the Guarantor, as applicable, if intended\nfor the Trustee, at the corporate trust office of the Trustee.\nAny notices required to be given to the holders of the Notes will be given to DTC, as the registered holder of the\nGlobal Notes.\nIn the event that the Global Notes are exchanged for individual Notes in certificated form, notices to\nholders of the Notes will be sent by prepaid courier or first-class mail addressed to such holder at such holder\u2019s last\naddress as it appears in the Register.\nGoverning Law and Consent to Jurisdiction\nThe Notes, the Guarantees and the Indenture are governed by and will be construed in accordance with the laws of\nthe State of New York.\nThe Issuer and the Guarantor have agreed that any action arising out of or based upon the\nIndenture, the Notes or the Guarantees may be instituted in any U.S."
+      },
+      "chunk_hash": "e942d526330f9fc5d65e7ecac4e573f33bd57233d959ef94587c579600f12240"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c2": {
+      "entities": [
+        {
+          "name": "TSMC North America",
+          "type": "Company",
+          "description": "Agent upon which process may be served in any action"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c2",
+        "chunk_index": 2,
+        "page_number": 211,
+        "text": "federal or New York State court located in the\nBorough of Manhattan, the City of New York, and have irrevocably submitted to the non-exclusive jurisdiction of\nany such court in any such action.\nPrior to the delivery of the Notes, the Issuer and the Guarantor have irrevocably\nappointed TSMC North America as their agent upon which process may be served in any such action.\nEach of the Issuer and the Guarantor has agreed that, to the extent that it is or becomes entitled to any sovereign or\nother immunity, it will waive such immunity in respect of its obligations under the Indenture.\nCertain Definitions\nSet forth below are definitions of certain of the terms used herein.\nAdditional terms are defined elsewhere\nabove or in the Indenture.\n\u201cApplicable Par Call Date\u201d means with respect to the (i) Guaranteed Notes due 2026, September 25, 2026, (ii)\nGuaranteed Notes due 2031, July 25, 2031, (iii) Guaranteed Notes due 2041, April 25, 2041, (iv) Guaranteed Notes\ndue 2051, April 25, 2051, (v) Guaranteed Notes due 2027, March 22, 2027, (vi) Guaranteed Notes due 2029,\nFebruary 22, 2029, (vii) Guaranteed Notes due 2032, January 22, 2032, and (viii) Guaranteed Notes due 2052,\nOctober 22, 2051."
+      },
+      "chunk_hash": "fa03da883c86404bf699058875272b02ec8f63b4dd26b1bb2bacfde38e7b68ce"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c4": {
+      "entities": [
+        {
+          "name": "Citibank, N.A.",
+          "type": "Company",
+          "description": "Initial Trustee and initial paying and transfer agent and registrar for the Notes"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Citibank, N.A.",
+          "predicate": "designated_as",
+          "object": "initial Trustee and initial paying and transfer agent and registrar for the Notes",
+          "description": "Citibank, N.A. is designated as the initial Trustee and initial paying and transfer agent and registrar for the Notes.",
+          "evidence_text": "Citibank, N.A.\nis designated as the initial Trustee and initial paying and transfer agent and\nregistrar for the Notes."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c4",
+        "chunk_index": 4,
+        "page_number": 208,
+        "text": "If the Trustee collects any money pursuant to the Indenture, it shall pay out the money in the following order:\nFirst, to the Trustee and the Agents to the extent necessary to reimburse the Trustee and the Agents for any expenses\nincurred in connection with the collection or distribution of such amounts held or realized and any fees and expenses\n(including indemnity payments) incurred in connection with carrying out its functions under the Indenture\n(including reasonable legal fees);\nSecond, to the payment of the amounts then due and unpaid for principal of and premium, if any, and interest on the\nNotes of the relevant series in respect of which or for the benefit of which such money has been collected, ratably,\nwithout preference or priority of any kind, according to the amounts due and payable on the Notes of such series for\nprincipal and premium, if any, and interest, respectively; and\nThird, any surplus remaining after such payments will be paid to the Issuer or to whomever may be lawfully entitled\nthereto.\nThe Trustee\nPursuant to the Indenture, Citibank, N.A.\nis designated as the initial Trustee and initial paying and transfer agent and\nregistrar for the Notes."
+      },
+      "chunk_hash": "6a5a273ee1b738068d685921fe47bc80360080f26b0c227031d480d1a21b0c2e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c5": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Trustee",
+          "predicate": "located_at",
+          "object": "388 Greenwich Street, New York, NY 10013",
+          "description": "The corporate trust office of the Trustee is located at 388 Greenwich Street, New York, NY 10013.",
+          "evidence_text": "The corporate trust office of the Trustee is currently located at 388 Greenwich Street, New\nYork, NY 10013."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p208_c5",
+        "chunk_index": 5,
+        "page_number": 208,
+        "text": "The corporate trust office of the Trustee is currently located at 388 Greenwich Street, New\nYork, NY 10013.\nThe Indenture provides that the Trustee, except during the continuance of an Event of Default, undertakes to\nperform such duties and only such duties as are specifically set forth in such Indenture, and no implied covenant or\nobligation shall be read into the Indenture against the Trustee.\nIf an Event of Default has occurred and is continuing,\nthe Trustee will exercise such of the rights and powers vested in it by the Indenture, and use the same degree of care\nand skill in their exercise, as a prudent person would exercise or use under the circumstances in the conduct of such\nperson\u2019s own affairs."
+      },
+      "chunk_hash": "d04a5bc0a193fbcdebd8be1fe566499acc79c8979ef298f7877ede007948db88"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c0",
+        "chunk_index": 0,
+        "page_number": 209,
+        "text": "Furthermore, each Holder, by accepting the Notes will agree, for the benefit of the Trustee, that it is solely\nresponsible for its own independent appraisal of, and investigation into, all risks arising under or in connection with\nthe Notes and has not relied on and will not at any time rely on the Trustee in respect of such risks.\nSatisfaction and Discharge\nThe Indenture will be discharged and will cease to be of further effect when:\n(i)\neither:\n\n(a)\nall of the Notes that have been authenticated, except lost, stolen or destroyed Notes that have been\nreplaced or paid and Notes for whose payment money has been deposited in trust and thereafter repaid to the Issuer,\nhave been delivered to the Trustee for cancellation; or"
+      },
+      "chunk_hash": "3924cdda4bb3351ffd6dbaa0748aa56f62a1fa642bbfe4fe8712444744ce3c79"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c1",
+        "chunk_index": 1,
+        "page_number": 209,
+        "text": "(b)\nall of the Notes that have not been delivered to the Trustee for cancellation have become due and\npayable by reason of the mailing of a notice of redemption or otherwise or will become due and payable within one\nyear and the Issuer or the Guarantor has irrevocably deposited or caused to be deposited with the Trustee, as trust\nfunds in trust solely for the benefit of the holders of the Notes, cash in U.S.\n(b)\nall of the Notes that have not been delivered to the Trustee for cancellation have become due and\npayable by reason of the mailing of a notice of redemption or otherwise or will become due and payable within one\nyear and the Issuer or the Guarantor has irrevocably deposited or caused to be deposited with the Trustee, as trust\nfunds in trust solely for the benefit of the holders of the Notes, cash in U.S.\ndollars, U.S.\nGovernment Obligations, or\na combination of cash in U.S.\ndollars and U.S."
+      },
+      "chunk_hash": "db66c927bb0a80fc7b0d1c564d1c1815219830e83aa60bb7657873eae5ebf969"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c2",
+        "chunk_index": 2,
+        "page_number": 209,
+        "text": "Government Obligations, in amounts as will be sufficient, without\nconsideration of any reinvestment of interest, to pay and discharge all amounts outstanding on the Notes not\ndelivered to the Trustee for cancellation for principal, premium and accrued interest to the date of maturity or\nredemption;\n(ii)\nno Default or Event of Default under the Indenture has occurred and is continuing with respect to\nthe Notes on the date of the deposit referred to in clause (i)(a) or (i)(b) above (other than a Default or Event of\nDefault resulting from or related to the borrowing of funds to be applied to such deposit) and such deposit will not\nresult in a breach or violation of, or constitute a default under, any other instrument to which the Issuer is a party or\nby which it is bound;\n(iii)\nthe Issuer has paid or caused to be paid all sums payable by it under the Indenture with respect to\nthe Notes; and\n(iv)\nthe Issuer has delivered irrevocable instructions to the Trustee under the Indenture to apply the\ndeposited money toward the payment of the Notes at maturity or the redemption date, as the case may be."
+      },
+      "chunk_hash": "e282bbfff765fa9c0578a267b136284c9ed838b0d08e7144f2b915e130e69ba8"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c3",
+        "chunk_index": 3,
+        "page_number": 209,
+        "text": "In addition, the Issuer must deliver an Officers\u2019 Certificate and an opinion of Independent Legal Counsel to\nthe Trustee stating that all conditions precedent to satisfaction and discharge have been satisfied."
+      },
+      "chunk_hash": "c102dd7aea5a92216472928cb00a5f0315c0e74aae9b966f833153b03243f4d1"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c4",
+        "chunk_index": 4,
+        "page_number": 209,
+        "text": "Legal Defeasance and Covenant Defeasance\nThe Indenture provides that the Issuer may, at its option and at any time, elect to have all of its (and the Guarantor\u2019s)\nobligations discharged with respect to the outstanding Notes of a series and the related Guarantees (\u201cLegal\nDefeasance\u201d) except for:\n(i)\nthe rights of holders of the Notes of the relevant series that are then outstanding to receive\npayments in respect of the principal of, or interest or premium on the Notes of the relevant series when such\npayments are due from the trust referred to below;\n(ii)\nthe Issuer\u2019s obligations with respect to the Notes of the relevant series concerning issuing\ntemporary notes, mutilated, destroyed, lost or stolen notes and the maintenance of an office or agency for payment\nand money for security payments held in trust;\n(iii)\nthe rights, powers, trusts, duties, indemnities and immunities of the Trustee for the relevant series\nof Notes, and the Issuer\u2019s obligations in connection therewith; and\n(iv)\nthe Legal Defeasance and Covenant Defeasance (as defined below) provisions of the Indenture for\nthe relevant series of Notes."
+      },
+      "chunk_hash": "d8cd0c656dea9792bf2c79f75f04fe19cd582e424c3f4b50e61d1eda706f3b29"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c5": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p209_c5",
+        "chunk_index": 5,
+        "page_number": 209,
+        "text": "The Indenture provides that the Issuer may, at its option and at any time, elect to have its (and the Guarantor\u2019s)\nobligations with respect to the outstanding Notes of the relevant series and the related Guarantee released with\nrespect to certain covenants that are described in the Indenture (\u201cCovenant Defeasance\u201d) and thereafter any omission"
+      },
+      "chunk_hash": "645ffc0818d4d4f186ba3c7aa57787232b390a4635c5c3a82cd265b47def67cb"
     }
   },
   "skipped_chunks": [
@@ -14638,35 +16450,163 @@
     }
   ],
   "failed_chunks": {
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p163_c0": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p186_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p163_c1": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p186_c1": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p164_c0": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p164_c1": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c1": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c0": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c2": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c1": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p188_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c2": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p188_c1": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p165_c3": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p189_c0": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c3": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c0": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c1": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c2": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c3": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c4": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c0": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c1": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c2": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c4": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c5": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c0": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c1": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c2": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c3": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c4": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c5": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c0": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c1": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c2": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c3": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c4": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c0": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c1": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c3": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c0": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c1": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c2": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c3": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c0": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c1": {
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "round": "initial"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c2": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     }
