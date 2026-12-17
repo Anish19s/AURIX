@@ -3,6 +3,7 @@ import os
 import time
 import logging
 import threading
+import requests
 from google import genai
 from google.genai import errors, types
 import random
@@ -61,6 +62,56 @@ def create_gemini_client():
         raise ValueError("GEMINI_API_KEY is not set")
 
     return genai.Client(api_key=api_key)
+# Optional Groq fallback (free tier) used only when Gemini daily quota is
+# exhausted. Fully transparent: the Gemini path is unchanged. Set GROQ_API_KEY
+# and optionally GROQ_MODEL (default llama-3.3-70b-versatile) in .env.
+_groq_api_key = os.getenv("GROQ_API_KEY")
+_groq_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+_groq_base_url = "https://api.groq.com/openai/v1"
+_groq_max_retry_attempts = int(os.getenv("GROQ_MAX_RETRIES", "6"))
+
+# Once Gemini's daily quota is exhausted for this process, skip straight to
+# Groq so we don't burn retries on Gemini before falling back.
+_gemini_exhausted = False
+
+
+def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
+    """Minimal OpenAI-compatible chat completion via requests (no new deps)."""
+    model = model or _groq_model
+    if not _groq_api_key:
+        raise GeminiDailyQuotaExceeded("GROQ_API_KEY is not set")
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0,
+        "response_format": {"type": "json_object"},
+    }
+    for attempt in range(_groq_max_retry_attempts):
+        try:
+            _wait_for_circuit()
+            resp = requests.post(
+                f"{_groq_base_url}/chat/completions",
+                headers={"Authorization": f"Bearer {_groq_api_key}"},
+                json=payload,
+                timeout=120,
+            )
+            if resp.status_code == 429:
+                if attempt == _groq_max_retry_attempts - 1:
+                    raise GeminiDailyQuotaExceeded("Groq rate/quota exceeded")
+                time.sleep(min(5 * (2 ** attempt), 30))
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            return data["choices"][0]["message"]["content"]
+        except GeminiDailyQuotaExceeded:
+            raise
+        except Exception:
+            if attempt == _groq_max_retry_attempts - 1:
+                raise
+            time.sleep(min(10 * (2 ** attempt), 60))
+    raise RuntimeError("Groq generation failed")
+
+
 def generate_content_with_retry(client, prompt: str, config=None, model=None):
     model = model or DEFAULT_MODEL
     max_attempts = MAX_RETRY_ATTEMPTS
@@ -116,12 +167,25 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
             )
             time.sleep(delay)
 def generate_text(client, prompt: str, config=None, model=None) -> str:
-    response = generate_content_with_retry(client, prompt, config, model)
+    global _gemini_exhausted
+    if _gemini_exhausted and _groq_api_key:
+        response_text = _groq_generate(prompt, config, model)
+    else:
+        try:
+            response = generate_content_with_retry(client, prompt, config, model)
+            response_text = response.text
+        except GeminiDailyQuotaExceeded:
+            logger.warning(
+                "Gemini daily quota exhausted; falling back to Groq (%s).",
+                _groq_model,
+            )
+            _gemini_exhausted = True
+            response_text = _groq_generate(prompt, config, model)
 
-    if not response.text:
+    if not response_text:
         raise ValueError("Gemini returned an empty response.")
 
-    return response.text
+    return response_text
 
 
 _circuit_lock = threading.Lock()

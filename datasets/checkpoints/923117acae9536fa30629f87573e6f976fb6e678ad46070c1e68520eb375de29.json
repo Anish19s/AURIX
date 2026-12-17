@@ -16250,6 +16250,1998 @@
         "text": "The Indenture provides that the Issuer may, at its option and at any time, elect to have its (and the Guarantor\u2019s)\nobligations with respect to the outstanding Notes of the relevant series and the related Guarantee released with\nrespect to certain covenants that are described in the Indenture (\u201cCovenant Defeasance\u201d) and thereafter any omission"
       },
       "chunk_hash": "645ffc0818d4d4f186ba3c7aa57787232b390a4635c5c3a82cd265b47def67cb"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c3",
+        "chunk_index": 3,
+        "page_number": 196,
+        "text": "If you surrender a number of ADSs for withdrawal representing other than a whole number of common shares the\nDepositary will either return the number of ADSs representing any remaining fractional common shares or sell the\ncommon shares represented by the ADSs you surrendered and remit the net proceeds of that sale to you as in the\ncase of a distribution in cash.\nYou will have the right to withdraw the securities represented by your ADSs at any time subject to the requirements\nlisted above and:\n\u2022\ntemporary delays that may arise because (i) the transfer books for the shares or ADSs are closed, or\n(ii) common shares are immobilized on account of a shareholders\u2019 meeting, a payment of dividends or\nrights offering;"
+      },
+      "chunk_hash": "b4e14c600d76fd45e9c8083e4f41b578edc102d18a59b961194a2157247bd877"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c0": {
+      "entities": [
+        {
+          "name": "New York",
+          "type": "Location",
+          "description": "Governing law for the Deposit Agreement"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "The Deposit Agreement",
+          "predicate": "governed_by",
+          "object": "New York law",
+          "description": "The Deposit Agreement is governed by New York law.",
+          "evidence_text": "The Deposit Agreement is governed by New York law."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c0",
+        "chunk_index": 0,
+        "page_number": 197,
+        "text": "\u2022\nobligations to pay fees, taxes and similar charges; and\n\u2022\nrestrictions imposed because of laws or regulations applicable to ADSs or the withdrawal of securities on\ndeposit.\n\u2022\nobligations to pay fees, taxes and similar charges; and\n\u2022\nrestrictions imposed because of laws or regulations applicable to ADSs or the withdrawal of securities on\ndeposit.\nThe Deposit Agreement may not be modified to impair your right to withdraw the securities represented by your\nADSs except to comply with mandatory provisions of law.\nPre-Release Transactions\nThe Depositary may, to the extent permitted by applicable laws and regulations, issue ADSs before receiving a\ndeposit of common shares.\nThese transactions are commonly referred to as \u201cpre-release transactions\u201d.\nThe Deposit\nAgreement limits the aggregate size of pre-release transactions and imposes a number of conditions on such\ntransactions (i.e., the need to receive collateral, the type of collateral required, the representations required from\nbrokers, etc.).\nThe Depositary may retain the compensation received from the pre-release transactions.\nLimitations on Obligations and Liabilities\nThe Deposit Agreement is governed by New York law."
+      },
+      "chunk_hash": "146c26929a9b7d925b3a25e25456b50bbe9ee16d8adafce7b7313904f4bb8431"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c1",
+        "chunk_index": 1,
+        "page_number": 197,
+        "text": "However, our obligations to the holders of common shares\nwill continue to be governed by the laws of the R.O.C., which may be different from the laws in the United States.\nThe Deposit Agreement limits our obligations and the Depositary\u2019s obligations to you.\nPlease note the following:"
+      },
+      "chunk_hash": "74bbed12cfc080f8fc7e14dfae04f690e9e7757b1de671b24d40803feb99fcd4"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c2",
+        "chunk_index": 2,
+        "page_number": 197,
+        "text": "\u2022\nWe and the Depositary are obligated only to take the actions specifically stated in the depositary agreement\nwithout negligence and in good faith.\n\u2022\nWe and the Depositary are obligated only to take the actions specifically stated in the depositary agreement\nwithout negligence and in good faith.\n\u2022\nThe Depositary disclaims any liability for any failure to carry out voting instructions, for any manner in\nwhich a vote is cast or for the effect of any vote, provided it acts in good faith and in accordance with the\nterms of the Deposit Agreement.\n\u2022\nThe Depositary disclaims any liability to monitor or enforce our obligations under the Deposit Agreement,\nincluding our obligation to replace the certificate of payment in respect of common shares.\n\u2022\nWe and the Depositary will not be obligated to perform any act that is not set forth in the Deposit\nAgreement.\n\u2022\nWe and the Depositary disclaim any liability if we are prevented or forbidden from acting on account of\nany law or regulation, any provision of our Articles of Incorporation, any provision of any securities on\ndeposit or by reason of any act of God or war or other circumstances beyond our control."
+      },
+      "chunk_hash": "f0cb5f64ae076ca7336145f0a208689ac2f5d32637ab3e2fe09412d88c334898"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c3",
+        "chunk_index": 3,
+        "page_number": 197,
+        "text": "\u2022\nWe and the Depositary disclaim any liability by reason of any exercise of, or failure to exercise, any\ndiscretion provided for in the Deposit Agreement.\n\u2022\nWe and the Depositary further disclaim any liability for any action or inaction in reliance on the advice or\ninformation received from legal counsel, accountants, any person presenting common shares for deposit,\nany holder of ADSs or authorized representative thereof, or any other person believed by either of us in\ngood faith to be competent to give such advice or information.\n\u2022\nWe and the Depositary also disclaim liability for the inability by a holder to benefit from any distribution,\noffering, right or other benefit which is made available to holders of common shares but is not, under the\nterms of the Deposit Agreement, made available to that holder.\n\u2022\nWe and the Depositary may rely without any liability upon any written notice, request or other document\nbelieved to be genuine and to have been signed or presented by the proper parties.\nC."
+      },
+      "chunk_hash": "1ed39b03fc4d8598e15246de3f7bab4b717c1f54b8844931b1a81910dcb8047d"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c4": {
+      "entities": [
+        {
+          "name": "Guaranteed Notes due 2026",
+          "type": "Product",
+          "description": "1.750% notes due 2026"
+        },
+        {
+          "name": "Guaranteed Notes due 2031",
+          "type": "Product",
+          "description": "2.500% notes due 2031"
+        },
+        {
+          "name": "Guaranteed Notes due 2041",
+          "type": "Product",
+          "description": "3.125% notes due 2041"
+        },
+        {
+          "name": "Guaranteed Notes due 2051",
+          "type": "Product",
+          "description": "3.250% notes due 2051"
+        },
+        {
+          "name": "Guaranteed Notes due 2027",
+          "type": "Product",
+          "description": "3.875% notes due 2027"
+        },
+        {
+          "name": "Guaranteed Notes due 2029",
+          "type": "Product",
+          "description": "4.125% notes due 2029"
+        },
+        {
+          "name": "Guaranteed Notes due 2032",
+          "type": "Product",
+          "description": "4.250% notes due 2032"
+        },
+        {
+          "name": "Guaranteed Notes due 2052",
+          "type": "Product",
+          "description": "4.500% notes due 2052"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c4",
+        "chunk_index": 4,
+        "page_number": 197,
+        "text": "Description of the Guaranteed Notes due 2026, the Guaranteed Notes due 2031, the Guaranteed Notes due\n2041, the Guaranteed Notes due 2051, the Guaranteed Notes due 2027, the Guaranteed Notes due 2029, the\nGuaranteed Notes due 2032 and the Guaranteed Notes due 2052\nThe 1.750% notes due 2026 (the \u201cGuaranteed Notes due 2026\u201d), the 2.500% notes due 2031 (the \u201cGuaranteed Notes\ndue 2031\u201d), the 3.125% notes due 2041 (the \u201cGuaranteed Notes due 2041\u201d), the 3.250% notes due 2051 (the\n\u201cGuaranteed Notes due 2051\u201d), the 3.875% notes due 2027 (the \u201cGuaranteed Notes due 2027\u201d), the 4.125% notes\ndue 2029 (the \u201cGuaranteed Notes due 2029\u201d), the 4.250% notes due 2032 (the \u201cGuaranteed Notes due 2032\u201d), and\nthe 4.500% notes due 2052 (the \u201cGuaranteed Notes due 2052\u201d, and, together with the Guaranteed Notes due 2026,\nthe Guaranteed Notes due 2031, the Guaranteed Notes due 2041, the Guaranteed Notes due 2051, the Guaranteed"
+      },
+      "chunk_hash": "88105d846ab86b3043955f393ff7c32cac56bf89fce23a8be695183eddf83efa"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c0": {
+      "entities": [
+        {
+          "name": "TSMC Arizona Corporation",
+          "type": "Company",
+          "description": "Issuer of the Notes"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "Company",
+          "description": "Guarantor of the Notes"
+        },
+        {
+          "name": "Citibank, N.A.",
+          "type": "Company",
+          "description": "Trustee for the Notes"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Indenture",
+          "predicate": "dated_as_of",
+          "object": "October 18, 2021",
+          "description": "The indenture is dated as of October 18, 2021.",
+          "evidence_text": "dated as of October 18, 2021"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "TSMC Arizona Corporation",
+          "predicate": "INVESTS_IN",
+          "object": "Notes"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c0",
+        "chunk_index": 0,
+        "page_number": 198,
+        "text": "Notes due 2027, the Guaranteed Notes due 2029 and the Guaranteed Notes due 2032, the \u201cNotes\u201d) are issued by\nTSMC Arizona Corporation (the \u201cIssuer\u201d) under an indenture (the \u201cIndenture\u201d), dated as of October 18, 2021,\namong itself, Taiwan Semiconductor Manufacturing Company Limited, as guarantor (the \u201cGuarantor\u201d) and\nCitibank, N.A., as trustee (the \u201cTrustee\u201d). The Notes are unconditionally and irrevocably guaranteed (the\n\u201cGuarantees\u201d) as to payment of principal, interest and premium, if any, by the Guarantor. The following description\nis a summary of the material provisions of the Indenture, the Notes and the Guarantees, does not purport to be\ncomplete and is qualified in its entirety by reference to the provisions thereof. Capitalized terms used and not\ndefined herein have the meanings assigned to them in the Indenture, the Notes and the Guarantees, as applicable.\nThe Notes have the respective maturity dates, interest rates and interest payment dates as specified in the table\nbelow.\nNotes\n\nInterest\nRate\n\nMaturity\nDate\n\nInterest\nAccrues\nFrom\n\nInterest\nPayment\nDate(s)"
+      },
+      "chunk_hash": "a0fbd006aaeb64bb35d725a8ca18e6b91bb1ed6d38c2ab8b054a660a06e52da8"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c1": {
+      "entities": [
+        {
+          "name": "1.750% Guaranteed Notes due 2026",
+          "type": "Product",
+          "description": "1.750% notes due October 25, 2026"
+        },
+        {
+          "name": "2.500% Guaranteed Notes due 2031",
+          "type": "Product",
+          "description": "2.500% notes due October 25, 2031"
+        },
+        {
+          "name": "3.125% Guaranteed Notes due 2041",
+          "type": "Product",
+          "description": "3.125% notes due October 25, 2041"
+        },
+        {
+          "name": "3.250% Guaranteed Notes due 2051",
+          "type": "Product",
+          "description": "3.250% notes due October 25, 2051"
+        },
+        {
+          "name": "3.875% Guaranteed Notes due 2027",
+          "type": "Product",
+          "description": "3.875% notes due April 22, 2027"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "1.750% Guaranteed Notes due 2026",
+          "predicate": "has_maturity_date",
+          "object": "October 25, 2026",
+          "description": "The 1.750% Guaranteed Notes due 2026 mature on October 25, 2026.",
+          "evidence_text": "October 25, 2026"
+        },
+        {
+          "subject": "2.500% Guaranteed Notes due 2031",
+          "predicate": "has_maturity_date",
+          "object": "October 25, 2031",
+          "description": "The 2.500% Guaranteed Notes due 2031 mature on October 25, 2031.",
+          "evidence_text": "October 25, 2031"
+        },
+        {
+          "subject": "3.125% Guaranteed Notes due 2041",
+          "predicate": "has_maturity_date",
+          "object": "October 25, 2041",
+          "description": "The 3.125% Guaranteed Notes due 2041 mature on October 25, 2041.",
+          "evidence_text": "October 25, 2041"
+        },
+        {
+          "subject": "3.250% Guaranteed Notes due 2051",
+          "predicate": "has_maturity_date",
+          "object": "October 25, 2051",
+          "description": "The 3.250% Guaranteed Notes due 2051 mature on October 25, 2051.",
+          "evidence_text": "October 25, 2051"
+        },
+        {
+          "subject": "3.875% Guaranteed Notes due 2027",
+          "predicate": "has_maturity_date",
+          "object": "April 22, 2027",
+          "description": "The 3.875% Guaranteed Notes due 2027 mature on April 22, 2027.",
+          "evidence_text": "April 22, 2027"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c1",
+        "chunk_index": 1,
+        "page_number": 198,
+        "text": "1.750% Guaranteed Notes\ndue 2026\n1.750 % October 25, 2026 October 25, 2021\nApril 25 and October 25\n2.500% Guaranteed Notes\ndue 2031\n2.500 % October 25, 2031 October 25, 2021 April 25 and October 25\n3.125% Guaranteed Notes\ndue 2041\n3.125 % October 25, 2041 October 25, 2021 April 25 and October 25\n3.250% Guaranteed Notes\ndue 2051\n3.250 % October 25, 2051 October 25, 2021 April 25 and October 25\n3.875% Guaranteed Notes\ndue 2027\n3.875 % April 22, 2027\nApril 22, 2022"
+      },
+      "chunk_hash": "fdbbbe38c9591f444929b1e3b1bad9274b6b1bd896d3baac0dd161df1895384e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c5": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c5",
+        "chunk_index": 5,
+        "page_number": 199,
+        "text": "The Guarantees\nThe Guarantor will fully, unconditionally and irrevocably guarantee to each holder of a Guaranteed Note due 2026,\neach holder of a Guaranteed Note due 2031, each holder of a Guaranteed Note due 2041, each holder of a\nGuaranteed Note due 2051, each holder of a Guaranteed Note due 2027, each holder of a Guaranteed Note due"
+      },
+      "chunk_hash": "b1398dfaea1ce11f2831b9d59ad0a9c01367c5d1bc55c081fce0ae7b969594e1"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c0",
+        "chunk_index": 0,
+        "page_number": 200,
+        "text": "2029, each holder of a Guaranteed Note due 2032, and each holder of a Guaranteed Note due 2052, the full and\nprompt payment of the principal of, and premium (if any) and interest on, such Notes (including any Additional\nAmounts payable in respect thereof) when and as the same shall become due and payable as provided in such Notes.\n2029, each holder of a Guaranteed Note due 2032, and each holder of a Guaranteed Note due 2052, the full and\nprompt payment of the principal of, and premium (if any) and interest on, such Notes (including any Additional\nAmounts payable in respect thereof) when and as the same shall become due and payable as provided in such Notes.\nThe Guarantor will (i) agree that its obligations under the Guarantees will be enforceable irrespective of any\ninvalidity, irregularity or unenforceability of the Notes or the Indenture and (ii) waive its right to require the Trustee\nto pursue or exhaust its legal or equitable remedies against the Issuer prior to exercising its rights under the\nGuarantees."
+      },
+      "chunk_hash": "ee7443585410557cfaad324a9dae2dcc0916100b4fb5cf78e5b5fe0437f38028"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c1",
+        "chunk_index": 1,
+        "page_number": 200,
+        "text": "Moreover, if at any time any amount paid under a Note or the Indenture is rescinded or must otherwise\nbe restored, the rights of the holders of the Notes under the Guarantees will be reinstated with respect to such\npayments as though such payment had not been made.\nEach Guarantee constitutes a separate obligation of the\nGuarantor and will relate solely to the payment of the principal of, and premium (if any) and interest on, the relevant\nseries of Notes (including any Additional Amounts payable in respect thereof).\nThe Guarantees:\n\u2022\nconstitute senior unsecured obligations of the Guarantor;\n\u2022\nat all times rank at least equally with all other present and future senior unsecured obligations of the\nGuarantor, except as may be required by mandatory provisions of law;\n\u2022\nare senior in right of payment to all future subordinated obligations of the Guarantor; and\n\u2022\nare effectively subordinated to secured obligations of the Guarantor, to the extent of the assets\nserving as security therefor."
+      },
+      "chunk_hash": "0c403e5983ee960cc3b6ca7edc03699d360372d2a5e99df6b2013ce2b8f02f9a"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c2",
+        "chunk_index": 2,
+        "page_number": 200,
+        "text": "The Guarantor will be released from and relieved of its obligations under a Guarantee in the event (i) of repayment\nin full of the relevant series of Notes; or (ii) that there is a Legal Defeasance of the relevant series of Notes, provided\nthat the transaction is otherwise carried out pursuant to and in accordance with all other applicable provisions of the\nIndenture.\nNo release of the Guarantor from its obligations under a Guarantee will be effective against the Trustee or the\nholders of the relevant series of Notes until the Issuer has delivered to the Trustee an Officers\u2019 Certificate and the\nopinion of Independent Legal Counsel, each stating that all covenants and conditions precedent relating to such\nrelease have been complied with and that such release is authorized and permitted by the Indenture."
+      },
+      "chunk_hash": "3337c26c75cffaf98eacf401fef4adbdee207ae32ae50194477ac60964303dc1"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c3",
+        "chunk_index": 3,
+        "page_number": 200,
+        "text": "Tax Redemption\nEach series of Notes may be redeemed at any time, at the option of the Issuer, in whole but not in part, upon notice\nas described below, at a redemption price equal to 100% of the principal amount thereof, together with accrued and\nunpaid interest, if any, to, but not including, the date fixed for redemption (for the avoidance of doubt, along with\nAdditional Amounts, if any, then due and which will become due on the date fixed for redemption), if (i) as a result\nof any change in, or amendment to, the laws or regulations of a Relevant Jurisdiction (or, in the case of Additional\nAmounts payable by a successor Person to the Issuer or the Guarantor, the applicable Successor Jurisdiction), or any\nchange in the application or official interpretation of such laws or regulations, which change or amendment becomes\neffective on or after the Issue Date (or, in the case of Additional Amounts payable by a successor Person to the\nIssuer or the Guarantor, the date on which such successor Person became such pursuant to the applicable provisions\nof the Indenture), the Issuer or the Guarantor or any such successor Person is, or would be, obligated to pay\nAdditional Amounts upon the next payment of principal or interest in respect of such Notes or the next payment\nunder the relevant Guarantee, as applicable, and (ii) such obligation cannot be avoided by the Issuer or the\nGuarantor or such successor Person, as applicable, taking reasonable measures available to it."
+      },
+      "chunk_hash": "5d870aa4686975304ccf984beeba56f85408383177451c52b4eba3f99a937450"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c4",
+        "chunk_index": 4,
+        "page_number": 200,
+        "text": "Prior to the giving of any notice of redemption of a series of Notes pursuant to the foregoing, the Issuer or the\nGuarantor or any such successor Person to the Issuer or the Guarantor, as applicable, shall deliver to the\nTrustee (i) a notice of such redemption election, (ii) an opinion of an Independent Legal Counsel or an opinion of an\nIndependent Tax Consultant to the effect that the Issuer or the Guarantor or any such successor Person is, or would\nbecome, obligated to pay such Additional Amounts as the result of a Tax Change and (iii) an Officers\u2019 Certificate of\nthe Issuer or the Guarantor or such successor Person, stating that such amendment or change has occurred,\ndescribing the facts leading thereto and stating that such requirement cannot be avoided by the Issuer or the\nGuarantor or the relevant successor Person, as applicable, taking reasonable measures available to it."
+      },
+      "chunk_hash": "1c428fc48ca7cbd1da7c3ae637ab7c5e1ff808269c4477d3e9b98d4eb17844cf"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c0",
+        "chunk_index": 0,
+        "page_number": 201,
+        "text": "Notice of redemption of a series of Notes as provided above shall be given to the holders (with a copy to the\nTrustee) not less than 10 nor more than 60 days prior to the date fixed for redemption. Notice having been given, the\nrelevant Notes shall become due and payable on the date fixed for redemption and will be paid at the redemption\nprice, together with accrued and unpaid interest, if any, to, but not including, the date fixed for redemption, at the\nplace or places of payment and in the manner specified in the relevant Notes."
+      },
+      "chunk_hash": "41911883caeefa41bad3cca3d3fdecea8ef6510179aa572751622d02b57a6f6d"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c1",
+        "chunk_index": 1,
+        "page_number": 201,
+        "text": "From and after the redemption date, if moneys for the redemption of such Notes shall have been made available as\nprovided in the Indenture for redemption on the redemption date, such Notes shall cease to bear interest, and the\nonly right of the holders of such Notes shall be to receive payment of the redemption price and accrued and unpaid\ninterest, if any, to, but not including, the date fixed for redemption.\nFrom and after the redemption date, if moneys for the redemption of such Notes shall have been made available as\nprovided in the Indenture for redemption on the redemption date, such Notes shall cease to bear interest, and the\nonly right of the holders of such Notes shall be to receive payment of the redemption price and accrued and unpaid\ninterest, if any, to, but not including, the date fixed for redemption."
+      },
+      "chunk_hash": "6efa5d688aa50ad5b0721780f68286a512efc87fedce8bd312808cfb68c3b1c8"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p216_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p216_c1",
+        "chunk_index": 1,
+        "page_number": 216,
+        "text": "Lessor may terminate the lease at any time if any of the following shall happen:\na. Lessee is disqualified from operating or providing service in the park and ordered\nby the Lessor to withdraw from the Hsinchu Science Park;\nb. Lessee violates any term or provision of this Lease pertaining to the use of the\nland and the execution of this Lease while fails to provide remedy after receiving\nLessor\u2019s written notice within limited time;\nc. Lessee has defaulted in the payment of rent for period or amount exceeding\nrelevant rules and regulations;\nd. Lessee fails to apply for construction license within three months from execution\nof this Lease; after the Lessor has set a time for such application and the Lessee\ncontinues failing to do so; or the application is inadequate and the Lessee has been\nordered to supplement the application and fails to do so within such time limit;\ne. Lessee fails to complete the construction according to the schedule and fails to\nprovide remedy during the extended period granted by the Lessor.\nf. Lessee violates the term and provision pertaining to the restrictions on sub-\nleasing.\n\nMiscellaneous:"
+      },
+      "chunk_hash": "7f9eb6b54ef3c0a013dccbf8a0a9ac4086bcaee9ae4fa105cb19f485dde44735"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p216_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p216_c2",
+        "chunk_index": 2,
+        "page_number": 216,
+        "text": "The Lease term shall automatically expire unless Lessor and Lessee renew this Lease.\n\nThis Lease shall be effective from the execution date of the Lease, however, if the Lessee\nuses the land before the execution date of this Lease, the Lease shall be effective from the\ndate when the Lessor consent to Lessee\u2019s use of the land.\n\nShould any suits arise from this Lease, Lessor and Lessee agree that the governing law\nshall be the laws of Republic of China and the Taiwan Hsinchu District Court shall be the\ncompetent court of jurisdiction in the first instance."
+      },
+      "chunk_hash": "75ca90cf79ae2e2a5d14f5afa2b1bd43b83c44e3906633383c75847a461e9b4e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p217_c0": {
+      "entities": [
+        {
+          "name": "SOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee"
+        },
+        {
+          "name": "Tainan Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "commencing date",
+          "object": "December 16, 2025",
+          "description": "The lease term commences on December 16, 2025.",
+          "evidence_text": "Commencing December 16, 2025 and expiring on November 30, 2038."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "expiring date",
+          "object": "November 30, 2038",
+          "description": "The lease term expires on November 30, 2038.",
+          "evidence_text": "Commencing December 16, 2025 and expiring on November 30, 2038."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Tainan Science Park"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p217_c0",
+        "chunk_index": 0,
+        "page_number": 217,
+        "text": "EXHIBIT 4.35\n\n(English Summary)\nLEASE 202512090054\n\nParties:\n\nSOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL\nSCIENCE AND TECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 22,171.94 square meters, located in Tainan\nScience Park.\n\nLease Term:\n\nCommencing December 16, 2025 and expiring on November 30, 2038.\n\nRental:\n\nThe rental should be Thirty-five New Taiwan Dollars and Nineteen cents (NT$35.19) per\nsquare meter per month.\n\nThe total amount of monthly rental shall be Seven Hundred Eighty Thousand, Two\nHundred Thirty-one New Taiwan Dollars (NT$780,231).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$780,231 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "65378a6a2e3ab6023b855efede765175b0740636b2e2925dee21b19d9d053646"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p218_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p218_c1",
+        "chunk_index": 1,
+        "page_number": 218,
+        "text": "Lessor may terminate the lease at any time if any of the following shall happen:\na. Lessee is disqualified from operating or providing service in the park and ordered\nby the Lessor to withdraw from the Tainan Science Park;\nb. Lessee violates any term or provision of this Lease pertaining to the use of the\nland and the execution of this Lease while fails to provide remedy after receiving\nLessor\u2019s written notice within limited time;\nc. Lessee has defaulted in the payment of rent for period or amount exceeding\nrelevant rules and regulations;\nd. Lessee fails to apply for construction license within three months from execution\nof this Lease; after the Lessor has set a time for such application and the Lessee\ncontinues failing to do so; or the application is inadequate and the Lessee has been\nordered to supplement the application and fails to do so within such time limit;\ne. Lessee fails to complete the construction according to the schedule and fails to\nprovide remedy during the extended period granted by the Lessor.\nf. Lessee violates the term and provision pertaining to the restrictions on sub-\nleasing.\n\nMiscellaneous:"
+      },
+      "chunk_hash": "6b1babb6e24a90c361ec7c32bceba189066c3dc5de5ec192c7814e07bd60cddb"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p218_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p218_c2",
+        "chunk_index": 2,
+        "page_number": 218,
+        "text": "The Lease term shall automatically expire unless Lessor and Lessee renew this Lease.\n\nThis Lease shall be effective from the execution date of the Lease, however, if the Lessee\nuses the land before the execution date of this Lease, the Lease shall be effective from the\ndate when the Lessor consent to Lessee\u2019s use of the land.\n\nShould any suits arise from this Lease, Lessor and Lessee agree that the governing law\nshall be the laws of Republic of China and the Taiwan Tainan District Court shall be the\ncompetent court of jurisdiction in the first instance."
+      },
+      "chunk_hash": "5475c6fa56086d6f6314ef8d0ea8dadbc94c0798af1f56450cc668d3efa6f5ab"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p219_c0": {
+      "entities": [
+        {
+          "name": "HSINCHU SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee"
+        },
+        {
+          "name": "Longtan Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "commencing date",
+          "object": "August 1, 2025",
+          "description": "The lease term commences on August 1, 2025.",
+          "evidence_text": "Commencing August 1, 2025 and expiring on December 31, 2034."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "expiring date",
+          "object": "December 31, 2034",
+          "description": "The lease term expires on December 31, 2034.",
+          "evidence_text": "Commencing August 1, 2025 and expiring on December 31, 2034."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Longtan Science Park"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p219_c0",
+        "chunk_index": 0,
+        "page_number": 219,
+        "text": "EXHIBIT 4.57\n\n(English Summary)\nLEASE 202507240009\n\nParties:\n\nHSINCHU SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND\nTECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 56,030.37 square meters, located in Longtan\nScience Park.\n\nLease Term:\n\nCommencing August 1, 2025 and expiring on December 31, 2034.\n\nRental:\n\nThe rental should be Twenty New Taiwan Dollars and Eighty-seven cents (NT$20.87)\nper square meter per month.\n\nThe total amount of monthly rental shall be One Million One Hundred Sixty-nine\nThousand, Three Hundred Fifty-four New Taiwan Dollars (NT$1,169,354).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$1,169,354 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "c9f8602f63bce681cbe646f429f11aa0f555be8d87426a81cfaad9afc7e46e66"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p221_c0": {
+      "entities": [
+        {
+          "name": "SOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee"
+        },
+        {
+          "name": "Chiayi Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "commencing date",
+          "object": "September 5, 2025",
+          "description": "The lease term commences on September 5, 2025.",
+          "evidence_text": "Commencing September 5, 2025 and expiring on June 30, 2043."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "expiring date",
+          "object": "June 30, 2043",
+          "description": "The lease term expires on June 30, 2043.",
+          "evidence_text": "Commencing September 5, 2025 and expiring on June 30, 2043."
+        },
+        {
+          "subject": "Rental",
+          "predicate": "rate per square meter",
+          "object": "NT$16",
+          "description": "The rental should be Sixteen New Taiwan Dollars (NT$16) per square meter per month.",
+          "evidence_text": "The rental should be Sixteen New Taiwan Dollars (NT$16) per square meter per month."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Chiayi Science Park"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p221_c0",
+        "chunk_index": 0,
+        "page_number": 221,
+        "text": "EXHIBIT 4.62\n\n(English Summary)\nLEASE 202508260017\n\nParties:\n\nSOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL\nSCIENCE AND TECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 219,980 square meters, located in Chiayi Science\nPark.\n\nLease Term:\n\nCommencing September 5, 2025 and expiring on June 30, 2043.\n\nRental:\n\nThe rental should be Sixteen New Taiwan Dollars (NT$16) per square meter per month.\n\nThe total amount of monthly rental shall be Three Million, Five Hundred Nineteen\nThousand, Six Hundred Eighty New Taiwan Dollars (NT$3,519,680).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$3,519,680 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "435a24acbe0517ed6018f9d8214992ce8a8c66bb03d892321dfcc258384553e3"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p221_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p221_c1",
+        "chunk_index": 1,
+        "page_number": 221,
+        "text": "Lessee must adhere to the terms and conditions set forth under this Lease concerning the\nuse of the Lease Premises, including Waste Disposal Act, Air Pollution Control Act, Soil\nand Groundwater Pollution Remediation Act, Act for Establishment and Administration\nof Science Parks and other relevant rules and regulations.\n\nDuring the term of the Lease, should the government adjust the rental in accordance with\nrelevant regulations or for any reasons, Lessee agrees to an adjustment of the rent to\nbecome effective immediately upon the confirmation of the adjustment. Any\ndeficit/overpayment of rent shall be pursued/reimbursed."
+      },
+      "chunk_hash": "b20deb2088cc3e762cd8c28cd7ddbd93cc8d742189e0e1ea2ad593584e418a0a"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p186_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p186_c0",
+        "chunk_index": 0,
+        "page_number": 186,
+        "text": "2025/06/03\n- 8 -\nArticle 25\n\nA Director may, by written authorization, appoint another Director to attend on his\nbehalf any meeting of the Board of Directors, and to vote for him on all matters\npresented at such meeting, but no Director may act as proxy for more than one other\nDirector.\n\nArticle 26\n\nThe Directors shall exercise their functions by resolutions adopted at meetings of\nShareholders and the Board of Directors.\n\nArticle 27\n\nIn the case that vacancies on the Board of Directors exceed, for any reason, one third\nof the total number of the Directors, then the Board of Directors shall convene a\nshareholders\u2019 meeting to elect new Directors to fill such vacancies in accordance with\nrelevant laws, rules and regulations. Except for the election of new Directors across\nthe board, the new Directors shall serve the remaining term of the predecessors.\n\nArticle 28\n\nThe Board of Directors is authorized to determine the salary for the Chairman,\nVice Chairman and Directors, taking into account the extent and value of the services\nprovided for the management of the Corporation and the standards of the industry\nwithin the R.O.C. and overseas.\n\nSection IV - Management of the Corporation"
+      },
+      "chunk_hash": "9dc51fa6934661c0392c23d2676960137dc477b7e76f394371aac63d2eef3cd5"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p186_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p186_c1",
+        "chunk_index": 1,
+        "page_number": 186,
+        "text": "Article 29\n\nThe Corporation may, by resolution of the Board of Directors, appoint one or more\nChief Executive Officer, President(s), Vice President(s) or such other officers to meet\nthe Corporation\u2019s operational or managerial needs."
+      },
+      "chunk_hash": "f82c4190a3e83bb41acb0203541da6bd40182719620c0e4264b60d7cc20c5ad0"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c0",
+        "chunk_index": 0,
+        "page_number": 187,
+        "text": "2025/06/03\n- 9 -\nThe Chief Executive Officer shall cause to be prepared and furnished to the Board of\nDirectors of the Corporation a balance sheet of the Corporation and related statements\nof income and loss, as of the end of each calendar month, quarter and year.\n2025/06/03\n- 9 -\nThe Chief Executive Officer shall cause to be prepared and furnished to the Board of\nDirectors of the Corporation a balance sheet of the Corporation and related statements\nof income and loss, as of the end of each calendar month, quarter and year.\nQuarterly\nstatements and year-end statements shall be furnished within the deadline set forth in\nrelevant laws, rules and regulations.\nSuch financial statements shall be prepared in\naccordance with generally accepted accounting principles applied in the Republic of\nChina on a consistent basis.\nSuch statements shall be accompanied by a certification\nof the Corporation that such statements have been so prepared."
+      },
+      "chunk_hash": "c22165a9b56173b2c9cac0961c02850103ec8319763a10ab16d0f6da9ad787f7"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c1",
+        "chunk_index": 1,
+        "page_number": 187,
+        "text": "Subject to the policies\nof the Corporation, the officers as stated in the previous paragraph shall be\nresponsible for the overall control of allocated business and operation of the\nCorporation and shall make reports to the Board of Directors, and shall also supervise\nand control day-to-day business and operation of the Corporation in accordance with\nthe policies of the Board of Directors headed by the Chairman.\nThe Vice President-\nFinance shall have special responsibility for the financial affairs and accounting of the\nCorporation.\n\nArticle 30\n\nThe Chief Executive Officer reports to the Board of Directors. The President(s), Vice\nPresident(s) and other officers shall perform such duties as designated by the Chief\nExecutive Officer or the Board of Directors.\n\nArticle 31\n\nSubject to the provisions of the Company Law of the Republic of China and these\nArticles of Incorporation, all actions of the Corporation\u2019s employees shall be in\nconformance with, and in furtherance of, the directions of the Board of Directors.\n\nSection V - Financial Reports\n\nArticle 32"
+      },
+      "chunk_hash": "359f4d1cce563be9fd7f62842eaab0142cfde0da2e97ba1f1b31fe6546259a91"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c2",
+        "chunk_index": 2,
+        "page_number": 187,
+        "text": "The fiscal year for the Corporation shall be from January 1 of each year to December\n31 of the same year. After the close of each fiscal year, the following reports shall be\nprepared by the Board of Directors, and submitted to the regular shareholders\u2019\nmeeting for acceptance:"
+      },
+      "chunk_hash": "864f98a9fcc43cfaa16aafc7cab33427947608ff6dc3bf90fde7c2c86760cdef"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p188_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p188_c0",
+        "chunk_index": 0,
+        "page_number": 188,
+        "text": "2025/06/03\n- 10 -\n1.\nBusiness Report;\n2.\nFinancial Statements;\n3.\nProposal Concerning the Distribution of Earnings or Covering of Losses.\n\nArticle 33\n\nThe distribution of earnings or the covering of losses may be made on a quarterly\nbasis after the close of each quarter. When the earnings are to be distributed in cash,\nthe distribution shall be approved by the Board of Directors in accordance with\nArticle 228-1 and Paragraph V of Article 240 of the Company Law and reported to\nthe shareholders\u2019 meeting, instead of being submitted to the shareholders\u2019 meeting for\nacceptance.\n\nThe Corporation shall not pay dividends or bonuses to shareholders when there are no\nearnings. When allocating the earnings, the Corporation shall first estimate and\nreserve the taxes to be paid, offset its losses, set aside a legal capital reserve at 10% of\nthe remaining earnings provided that the amount of accumulated legal capital reserve\nhas not reached the amount of the paid-in capital of the Corporation, then set aside a\nspecial capital reserve in accordance with relevant laws or regulations or as requested\nby the authorities in charge."
+      },
+      "chunk_hash": "4a040c10665d7b005dfde24b3161dec0814b09f8d03e6e66b0b3f179ddf1e245"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p188_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p188_c1",
+        "chunk_index": 1,
+        "page_number": 188,
+        "text": "Before paying dividends or bonuses to shareholders, the Corporation shall set aside\nnot more than 0.3% of its profits of the period for which the Corporation distributes\nthe earnings as compensation to its directors and not less than 1% as profit sharing\nbonuses to its employees (among which not less than 30% as profit sharing bonuses to\nentry-level employees); provided, however, that the Corporation shall have reserved a\nsufficient amount to offset its accumulated losses. Directors\u2019 compensation is\ngoverned by the rules set by the Board of Directors; directors who also serve as\nexecutive officers of the Corporation are not entitled to receive compensation to\ndirectors. Employees\u2019 profit sharing bonuses are resolved by a majority vote at a\nBoard of Directors meeting attended by at least two-thirds of the total number of\ndirectors and shall be reported to the shareholders\u2019 meeting. The Corporation may\nissue profit sharing bonuses to employees of an affiliated company meeting the\nconditions set by the Board of Directors or, by the person duly authorized by the\nBoard of Directors."
+      },
+      "chunk_hash": "b87f8e0840306140ff1623331d701766c2dbe53583aa4c05386e7b01654c2f0f"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p189_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p189_c0",
+        "chunk_index": 0,
+        "page_number": 189,
+        "text": "2025/06/03\n- 11 -\nAfter the Corporation has set aside the capital reserves pursuant to the second\nParagraph of this Article, the balance left over shall be allocated according to the\napplicable laws and regulations, the relevant rules set forth herein, and the following\nprinciples: Earnings may be distributed in total after taking into consideration\nfinancial, business and operational factors. Earnings of the Corporation may be\ndistributed by way of cash dividend and/or stock dividend. Since the Corporation is in\na capital-intensive industry at the steady growth stage of its business, distribution of\nearnings shall be made preferably by way of cash dividend. Distribution of earnings\nmay also be made by way of stock dividend, provided however, the ratio for stock\ndividend shall not exceed 50% of total distribution."
+      },
+      "chunk_hash": "32222bf828fea66a19ba22dbf96831ab8a0b606cb3a91752914526443fc71530"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c3",
+        "chunk_index": 3,
+        "page_number": 211,
+        "text": "\u201cAuthorized Officer\u201d means a director, the chairman of the board, the chief executive officer, the chief\nfinancial officer or treasurer of the Issuer or any other person duly authorized by the board of directors of the Issuer\nto act in respect of matters relating to the Indenture.\n\u201cBusiness Day\u201d means a day other than a Saturday, Sunday or a day on which banking institutions or trust\ncompanies in the State of New York and Hong Kong are authorized or obligated by law, regulation or executive\norder to remain closed.\n\u201cCapital Stock\u201d of any Person means any and all shares, interests, rights to purchase, warrants, options,\nparticipations or other equivalents of or interests in (however designated) equity of such Person, including any"
+      },
+      "chunk_hash": "a45317ae5d5754c7cd45ed925f2473860ca1a5df074b5fd32dbfd75c54422a82"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c0": {
+      "entities": [
+        {
+          "name": "U.S. Internal Revenue Code of 1986",
+          "type": "Product",
+          "description": "as amended"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Code",
+          "predicate": "means",
+          "object": "U.S. Internal Revenue Code of 1986, as amended",
+          "description": "\u201cCode\u201d means the U.S. Internal Revenue Code of 1986, as amended.",
+          "evidence_text": "\u201cCode\u201d means the U.S.\nInternal Revenue Code of 1986, as amended."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c0",
+        "chunk_index": 0,
+        "page_number": 212,
+        "text": "Preferred Shares and limited liability or partnership interests (whether general or limited), but excluding any debt\nsecurities convertible or exchangeable into such equity, prior to conversion or exchange.\nPreferred Shares and limited liability or partnership interests (whether general or limited), but excluding any debt\nsecurities convertible or exchangeable into such equity, prior to conversion or exchange.\n\u201cCode\u201d means the U.S.\nInternal Revenue Code of 1986, as amended.\n\u201cComparable Treasury Issue\u201d means the United States Treasury security selected by an Independent\nInvestment Banker as having an actual or interpolated maturity comparable to the Remaining Term of the applicable\nNotes to be redeemed as described under \u201c\u2014Optional Redemption\u201d section that would be utilized, at the time of\nselection and in accordance with customary financial practice, in pricing new issues of corporate debt securities of\ncomparable maturity to the Remaining Term of such Notes."
+      },
+      "chunk_hash": "a976e7b4cbf6293aacccc581e3cb8881c6c074c21842554f57d40f2b8b02bb2a"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c1": {
+      "entities": [
+        {
+          "name": "Depository Trust Company",
+          "type": "Company",
+          "description": "a subsidiary of the Depository Trust & Clearing Corporation"
+        },
+        {
+          "name": "Depository Trust & Clearing Corporation",
+          "type": "Company"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "DTC",
+          "predicate": "means",
+          "object": "the Depository Trust Company, a subsidiary of the Depository Trust & Clearing Corporation",
+          "description": "\u201cDTC\u201d means the Depository Trust Company, a subsidiary of the Depository Trust & Clearing Corporation.",
+          "evidence_text": "\u201cDTC\u201d means the Depository Trust Company, a subsidiary of the Depository Trust & Clearing Corporation."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Depository Trust Company",
+          "predicate": "PART_OF",
+          "object": "Depository Trust & Clearing Corporation"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c1",
+        "chunk_index": 1,
+        "page_number": 212,
+        "text": "\u201cComparable Treasury Price\u201d means, with respect to any redemption date as described under \u201c\u2014Optional\nRedemption\u201d section, (1) the arithmetic average of the applicable Reference Treasury Dealer Quotations for such\nredemption date after excluding the highest and lowest such Reference Treasury Dealer Quotations, or (2) if the\nIssuer obtains fewer than four applicable Reference Treasury Dealer Quotations, the arithmetic average of all\napplicable Reference Treasury Dealer Quotations for such redemption date.\n\u201cCUSIP\u201d means the identification number provided by Committee on Uniform Securities Identification\nProcedures.\n\u201cDefault\u201d means any event that is, or with the passage of time or the giving of notice or both would be, an\nEvent of Default.\n\u201cDTC\u201d means the Depository Trust Company, a subsidiary of the Depository Trust & Clearing Corporation.\n\u201cExchange Act\u201d means the United States Securities Exchange Act of 1934, as amended.\n\u201cGlobal Notes\u201d means, collectively, each series of Notes issued in definitive, fully registered global form.\n\u201cholder\u201d and \u201cNoteholder\u201d in relation to a Note, means the Person in whose name a Note is registered in the\nRegister."
+      },
+      "chunk_hash": "af97c2042451a0966c3a61f322fd0a47c099193ef9c04c913c16f8351c3916d9"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c2": {
+      "entities": [
+        {
+          "name": "Guaranteed Notes due 2026",
+          "type": "Product"
+        },
+        {
+          "name": "Guaranteed Notes due 2031",
+          "type": "Product"
+        },
+        {
+          "name": "Guaranteed Notes due 2041",
+          "type": "Product"
+        },
+        {
+          "name": "Guaranteed Notes due 2051",
+          "type": "Product"
+        },
+        {
+          "name": "Guaranteed Notes due 2027",
+          "type": "Product"
+        },
+        {
+          "name": "Guaranteed Notes due 2029",
+          "type": "Product"
+        },
+        {
+          "name": "Guaranteed Notes due 2032",
+          "type": "Product"
+        },
+        {
+          "name": "Guaranteed Notes due 2052",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Guaranteed Notes due 2026, Guaranteed Notes due 2031, Guaranteed Notes due 2041 and Guaranteed Notes due 2051",
+          "predicate": "has Issue Date",
+          "object": "October 25, 2021",
+          "description": "The Issue Date for the Guaranteed Notes due 2026, Guaranteed Notes due 2031, Guaranteed Notes due 2041 and Guaranteed Notes due 2051 is October 25, 2021.",
+          "evidence_text": "\u201cIssue Date\u201d means with respect to the (i) Guaranteed Notes due 2026, Guaranteed Notes due 2031,\nGuaranteed Notes due 2041 and Guaranteed Notes due 2051, October 25, 2021"
+        },
+        {
+          "subject": "Guaranteed Notes due 2027, Guaranteed Notes due 2029, Guaranteed Notes due 2032 and Guaranteed Notes due 2052",
+          "predicate": "has Issue Date",
+          "object": "April 22, 2022",
+          "description": "The Issue Date for the Guaranteed Notes due 2027, Guaranteed Notes due 2029, Guaranteed Notes due 2032 and Guaranteed Notes due 2052 is April 22, 2022.",
+          "evidence_text": "(ii) Guaranteed Notes due 2027,\nGuaranteed Notes due 2029, Guaranteed Notes due 2032 and Guaranteed Notes due 2052, April 22, 2022."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c2",
+        "chunk_index": 2,
+        "page_number": 212,
+        "text": "\u201cIndependent Investment Banker\u201d means one of the Reference Treasury Dealers appointed by the Issuer from\ntime to time to act in such capacity.\n\u201cIndependent Legal Counsel\u201d means an independent legal firm of internationally recognized standing that is\nreasonably acceptable to the Trustee.\n\u201cIndependent Tax Consultant\u201d means an independent accounting firm or consultant of internationally\nrecognized standing that is reasonably acceptable to the Trustee, provided that the Trustee shall have no liability for\nthe selection or approval of such agent.\n\u201cIssue Date\u201d means with respect to the (i) Guaranteed Notes due 2026, Guaranteed Notes due 2031,\nGuaranteed Notes due 2041 and Guaranteed Notes due 2051, October 25, 2021, and (ii) Guaranteed Notes due 2027,\nGuaranteed Notes due 2029, Guaranteed Notes due 2032 and Guaranteed Notes due 2052, April 22, 2022.\n\u201cNew York Business Day\u201d means a day other than a Saturday, Sunday or a day on which banking institutions\nor trust companies in the State of New York are authorized or obligated by law, regulation or executive order to\nremain closed."
+      },
+      "chunk_hash": "ed8d9787b79494e77d8c3f64bbb9320c60e4bed4f81db4860371df1b50a9bc6b"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c3",
+        "chunk_index": 3,
+        "page_number": 212,
+        "text": "\u201cOfficer\u201d means a director or the chairman of the board, the chief executive officer, the vice chairman, the\nchief financial officer, any vice president (whether or not designated by a number or numbers or word or words\nadded before or after the title \u201cvice president\u201d), the treasurer or the secretary of the Guarantor or any other officer\nduly authorized by the board of directors of the Guarantor to act in respect of matters relating to the Indenture or, in"
+      },
+      "chunk_hash": "b3f842d4097c5e4df225c9a7b7ca5c491568d3e2e7bf76db9d22dd8805f63c1e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c0",
+        "chunk_index": 0,
+        "page_number": 213,
+        "text": "the case of the Issuer, any Authorized Officer, or in the case of any successor Person to the Issuer or the Guarantor, a\ndirector of such successor Person.\nthe case of the Issuer, any Authorized Officer, or in the case of any successor Person to the Issuer or the Guarantor, a\ndirector of such successor Person.\n\u201cOfficers\u2019 Certificate\u201d means a certificate signed by two Officers of each of the Issuer or the Guarantor or any\nsuccessor Person to the Issuer or the Guarantor, as applicable, one of whom is the principal executive officer, the\nprincipal financial officer, the treasurer or the principal accounting officer of such Issuer or Guarantor.\n\u201cPerson\u201d means any individual, corporation, firm, limited liability company, partnership, joint venture,\nundertaking, association, joint stock company, trust, unincorporated organization, trust, state, government or any\nagency or political subdivision thereof or any other entity (in each case whether or not being a separate legal entity)."
+      },
+      "chunk_hash": "d785c950091ec9a1fec952ec0f054c6b9a51e8df15f387ac7b17845fb1cdfce2"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c1": {
+      "entities": [
+        {
+          "name": "Goldman Sachs & Co. LLC",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c1",
+        "chunk_index": 1,
+        "page_number": 213,
+        "text": "\u201cPreferred Shares,\u201d as applied to the Capital Stock of any corporation, means Capital Stock of any class or\nclasses (however designated) that is preferred as to the payment of dividends upon liquidation, dissolution or\nwinding up.\n\u201cPrimary Treasury Dealer\u201d means a primary U.S.\nGovernment securities dealer in the United States of\nAmerica.\n\u201cReference Treasury Dealer\u201d means (1) Goldman Sachs & Co.\nLLC and its successors; provided, however,\nthat if Goldman Sachs & Co.\nLLC and its successors cease to be a Primary Treasury Dealer, the Issuer will\nsubstitute another Primary Treasury Dealer and (2) any other Primary Treasury Dealers selected by the Issuer.\n\u201cReference Treasury Dealer Quotations\u201d means, with respect to the Reference Treasury Dealer and any\nredemption date, the arithmetic average, as determined by the Issuer, of the bid and asked prices for the applicable\nComparable Treasury Issue (expressed in each case as a percentage of its principal amount) quoted in writing to the\nIssuer by such Reference Treasury Dealer as of 5:00 p.m., New York City time, on the third New York Business\nDay preceding such redemption date."
+      },
+      "chunk_hash": "4848dd8c88123e6fa8ea830b32bae7dea2c07a2a1311439173ce2e440ed8ac05"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c2",
+        "chunk_index": 2,
+        "page_number": 213,
+        "text": "\u201cRegister\u201d means the register of Noteholders maintained by the registrar for the Notes.\n\u201cRemaining Scheduled Payments\u201d means, with respect to any Note to be redeemed, the remaining scheduled\npayments of the principal thereof and interest thereon that would be due after the related redemption date but for\nsuch redemption (assuming such Note matured on the Applicable Par Call Date); provided, however, that, if such\nredemption date is not an Interest Payment Date with respect to such Note, the amount of the next scheduled interest\npayment thereon will be reduced by the amount of interest accrued thereon to such redemption date.\n\u201cRemaining Term\u201d means, with respect to any Note to be redeemed as described under the \u201c\u2014Optional\nRedemption\u201d section, the period from the relevant redemption date to the Applicable Par Call Date.\n\u201cR.O.C.\u201d means the Republic of China.\n\u201cSEC\u201d means the U.S.\nSecurities and Exchange Commission."
+      },
+      "chunk_hash": "003b99137854a7b276a399d765e85bedb483153dcd9666cdf6e95b05d39d4e2b"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c2": {
+      "entities": [
+        {
+          "name": "Guaranteed Notes due 2026",
+          "type": "Product",
+          "description": "Notes maturing on October 25, 2026"
+        },
+        {
+          "name": "Guaranteed Notes due 2031",
+          "type": "Product",
+          "description": "Notes maturing on October 25, 2031"
+        },
+        {
+          "name": "Guaranteed Notes due 2041",
+          "type": "Product",
+          "description": "Notes maturing on October 25, 2041"
+        },
+        {
+          "name": "Guaranteed Notes due 2051",
+          "type": "Product",
+          "description": "Notes maturing on October 25, 2051"
+        },
+        {
+          "name": "Guaranteed Notes due 2027",
+          "type": "Product",
+          "description": "Notes maturing on April 22, 2027"
+        },
+        {
+          "name": "Guaranteed Notes due 2029",
+          "type": "Product",
+          "description": "4.125% Guaranteed Notes maturing on April 22, 2029"
+        },
+        {
+          "name": "Guaranteed Notes due 2032",
+          "type": "Product",
+          "description": "4.250% Guaranteed Notes maturing on April 22, 2032"
+        },
+        {
+          "name": "Guaranteed Notes due 2052",
+          "type": "Product",
+          "description": "4.500% Guaranteed Notes maturing on April 22, 2052"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Guaranteed Notes due 2029",
+          "predicate": "HAS_INTEREST_RATE",
+          "object": "4.125%",
+          "description": "The Guaranteed Notes due 2029 have an interest rate of 4.125%.",
+          "evidence_text": "4.125% Guaranteed Notes\ndue 2029"
+        },
+        {
+          "subject": "Guaranteed Notes due 2032",
+          "predicate": "HAS_INTEREST_RATE",
+          "object": "4.250%",
+          "description": "The Guaranteed Notes due 2032 have an interest rate of 4.250%.",
+          "evidence_text": "4.250% Guaranteed Notes\ndue 2032"
+        },
+        {
+          "subject": "Guaranteed Notes due 2052",
+          "predicate": "HAS_INTEREST_RATE",
+          "object": "4.500%",
+          "description": "The Guaranteed Notes due 2052 have an interest rate of 4.500%.",
+          "evidence_text": "4.500% Guaranteed Notes\ndue 2052"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c2",
+        "chunk_index": 2,
+        "page_number": 198,
+        "text": "April 22 and October 22\n4.125% Guaranteed Notes\ndue 2029\n4.125 % April 22, 2029\nApril 22, 2022\nApril 22 and October 22\n4.250% Guaranteed Notes\ndue 2032\n4.250 % April 22, 2032\nApril 22, 2022\nApril 22 and October 22\n4.500% Guaranteed Notes\ndue 2052\n4.500 % April 22, 2052\nApril 22, 2022\nApril 22 and October 22\nThe Guaranteed Notes due 2026 will mature on October 25, 2026, unless redeemed prior to their maturity pursuant\nto the terms thereof and of the Indenture, the Guaranteed Notes due 2031 will mature on October 25, 2031, unless\nredeemed prior to their maturity pursuant to the terms thereof and of the Indenture, the Guaranteed Notes due 2041\nwill mature on October 25, 2041, unless redeemed prior to their maturity pursuant to the terms thereof and of the\nIndenture, the Guaranteed Notes due 2051 will mature on October 25, 2051, unless redeemed prior to their maturity\npursuant to the terms thereof and of the Indenture, the Guaranteed Notes due 2027 will mature on April 22, 2027,\nunless redeemed prior to their maturity pursuant to the terms thereof and of the Indenture, the Guaranteed Notes due\n2029 will mature on April 22, 2029, unless redeemed prior to their maturity pursuant to the terms thereof and of the\nIndenture, the Guaranteed Notes due 2032 will mature on April 22, 2032, unless redeemed prior to their maturity\npursuant to the terms thereof and of the Indenture, and the Guaranteed Notes due 2052 will mature on April 22,\n2052, unless redeemed prior to their maturity pursuant to the terms thereof and of the Indenture."
+      },
+      "chunk_hash": "3230235982ad5fbb1b2778e02998bfb2bb3799b00265ccbd5ec5ea9ca8870b0c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c4": {
+      "entities": [
+        {
+          "name": "Guaranteed Notes due 2026",
+          "type": "Product",
+          "description": "Notes bearing interest at 1.750% per annum"
+        },
+        {
+          "name": "Guaranteed Notes due 2031",
+          "type": "Product",
+          "description": "Notes bearing interest at 2.500% per annum"
+        },
+        {
+          "name": "Guaranteed Notes due 2041",
+          "type": "Product",
+          "description": "Notes bearing interest at 3.125% per annum"
+        },
+        {
+          "name": "Guaranteed Notes due 2051",
+          "type": "Product",
+          "description": "Notes bearing interest at 3.250% per annum"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Guaranteed Notes due 2041",
+          "predicate": "BEAR_INTEREST_AT",
+          "object": "3.125% per annum",
+          "description": "The Guaranteed Notes due 2041 bear interest at the rate of 3.125% per annum.",
+          "evidence_text": "the Guaranteed Notes due 2041 bear interest at the rate of 3.125% per annum"
+        },
+        {
+          "subject": "Guaranteed Notes due 2026, the Guaranteed Notes due 2031, the Guaranteed Notes due 2041 and the Guaranteed Notes due 2051",
+          "predicate": "PAYMENT_BEGINNING_DATE",
+          "object": "April 25, 2022",
+          "description": "Interest payments for the Guaranteed Notes due 2026, 2031, 2041, and 2051 begin on April 25, 2022.",
+          "evidence_text": "beginning on April 25, 2022"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c4",
+        "chunk_index": 4,
+        "page_number": 198,
+        "text": "The Guaranteed\nNotes due 2026 bear interest at the rate of 1.750% per annum, the Guaranteed Notes due 2031 bear interest at the\nrate of 2.500% per annum, the Guaranteed Notes due 2041 bear interest at the rate of 3.125% per annum, and the\nGuaranteed Notes due 2051 bear interest at the rate of 3.250% per annum, in each case, payable semi-annually in\narrears on April 25 and October 25 of each year, beginning on April 25, 2022, to the persons in whose names the\nGuaranteed Notes due 2026, the Guaranteed Notes due 2031, the Guaranteed Notes due 2041 and the Guaranteed\nNotes due 2051 are registered at the close of business on the preceding April 10 and October 10, respectively."
+      },
+      "chunk_hash": "5889e5f803d59694892911516708dfc6d763bfaa3205d357c9f4dd91230e2e30"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c5": {
+      "entities": [
+        {
+          "name": "Guaranteed Notes due 2027",
+          "type": "Product",
+          "description": "Notes bearing interest at 3.875% per annum"
+        },
+        {
+          "name": "Guaranteed Notes due 2029",
+          "type": "Product",
+          "description": "Notes bearing interest at 4.125% per annum"
+        },
+        {
+          "name": "Guaranteed Notes due 2032",
+          "type": "Product",
+          "description": "Notes bearing interest at 4.250% per annum"
+        },
+        {
+          "name": "Guaranteed Notes due 2052",
+          "type": "Product",
+          "description": "Notes bearing interest at 4.500% per annum"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Guaranteed Notes due 2052",
+          "predicate": "BEAR_INTEREST_AT",
+          "object": "4.500% per annum",
+          "description": "The Guaranteed Notes due 2052 bear interest at the rate of 4.500% per annum.",
+          "evidence_text": "the Guaranteed Notes due 2052 bear interest at the rate of 4.500% per annum"
+        },
+        {
+          "subject": "Guaranteed Notes due 2027, the Guaranteed Notes due 2029, the Guaranteed Notes due 2032 and the Guaranteed Notes due 2052",
+          "predicate": "INTEREST_PAYMENT_BEGINNING_ON",
+          "object": "October 22, 2022",
+          "description": "Interest payments for the Guaranteed Notes due 2027, 2029, 2032, and 2052 begin on October 22, 2022.",
+          "evidence_text": "beginning on October 22, 2022"
+        },
+        {
+          "subject": "Notes",
+          "predicate": "PAYABLE_AT_MATURITY_AT",
+          "object": "principal amount plus accrued and unpaid interest thereon",
+          "description": "At maturity, the Notes are payable at their principal amount plus accrued and unpaid interest thereon.",
+          "evidence_text": "At maturity, the Notes are payable at their principal amount plus accrued and unpaid interest thereon."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c5",
+        "chunk_index": 5,
+        "page_number": 198,
+        "text": "The\nGuaranteed Notes due 2027 bear interest at the rate of 3.875% per annum, the Guaranteed Notes due 2029 bear\ninterest at the rate of 4.125% per annum, the Guaranteed Notes due 2032 bear interest at the rate of 4.250% per\nannum, and the Guaranteed Notes due 2052 bear interest at the rate of 4.500% per annum, in each case, payable\nsemi-annually in arrears on April 22 and October 22 of each year, beginning on October 22, 2022, to the persons in\nwhose names the Guaranteed Notes due 2027, the Guaranteed Notes due 2029, the Guaranteed Notes due 2032 and\nthe Guaranteed Notes due 2052 are registered at the close of business on the preceding April 7 and October 7,\nrespectively.\nAt maturity, the Notes are payable at their principal amount plus accrued and unpaid interest thereon."
+      },
+      "chunk_hash": "ad370ec811ee3272fee7b8aca471564f15cfe3524749b5b5bc7fc66cf9501222"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c0",
+        "chunk_index": 0,
+        "page_number": 199,
+        "text": "In any case where the payment of principal of, or interest on, the Notes is due on a date that is not a New York\nBusiness Day, then payment of principal of or interest on the Notes, as the case may be, will be made on the next\nsucceeding New York Business Day and no interest will accrue with respect to such payment for the period from\nand after such date that is not a New York Business Day to such next succeeding New York Business Day. Interest\nwill be calculated on the basis of a 360-day year consisting of twelve 30-day months. The Notes will not be subject\nto, nor entitled to the benefit of, any sinking fund."
+      },
+      "chunk_hash": "f77c80ddb5eae1b180e6ef66c0740380b0b068737f57f47e30a0b36fe84699ee"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c1": {
+      "entities": [
+        {
+          "name": "Issuer",
+          "type": "Company",
+          "description": "Entity that may require payment of transfer tax or similar governmental charges."
+        },
+        {
+          "name": "Guarantor",
+          "type": "Company",
+          "description": "Entity that guarantees the payment of principal, premium, and interest on the Notes."
+        },
+        {
+          "name": "Guaranteed Note due 2026",
+          "type": "Product",
+          "description": "A note guaranteed by the Guarantor."
+        },
+        {
+          "name": "Guaranteed Note due 2031",
+          "type": "Product",
+          "description": "A note guaranteed by the Guarantor."
+        },
+        {
+          "name": "Guaranteed Note due 2041",
+          "type": "Product",
+          "description": "A note guaranteed by the Guarantor."
+        },
+        {
+          "name": "Guaranteed Note due 2051",
+          "type": "Product",
+          "description": "A note guaranteed by the Guarantor."
+        },
+        {
+          "name": "Guaranteed Note due 2027",
+          "type": "Product",
+          "description": "A note guaranteed by the Guarantor."
+        },
+        {
+          "name": "Guaranteed Note due 2029",
+          "type": "Product",
+          "description": "A note guaranteed by the Guarantor."
+        },
+        {
+          "name": "Guaranteed Note due 2032",
+          "type": "Product",
+          "description": "A note guaranteed by the Guarantor."
+        },
+        {
+          "name": "Guaranteed Note due 2052",
+          "type": "Product",
+          "description": "A note guaranteed by the Guarantor."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Issuer",
+          "predicate": "may require payment of",
+          "object": "transfer tax or other similar governmental charge",
+          "description": "The Issuer may require payment of a sum sufficient to cover any transfer tax or other similar governmental charge payable in connection with the registration of transfer or exchange of the Notes.",
+          "evidence_text": "the Issuer, the\nGuarantor, the transfer agent or the registrar may require payment of a sum sufficient to cover any transfer tax or\nother similar governmental charge payable in connection therewith."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c1",
+        "chunk_index": 1,
+        "page_number": 199,
+        "text": "No service charge will be made for any registration of transfer or exchange of the Notes, but the Issuer, the\nGuarantor, the transfer agent or the registrar may require payment of a sum sufficient to cover any transfer tax or\nother similar governmental charge payable in connection therewith. The Guarantor fully, unconditionally and\nirrevocably guarantee to each holder of a Guaranteed Note due 2026, each holder of a Guaranteed Note due 2031,\neach holder of a Guaranteed Note due 2041, each holder of a Guaranteed Note due 2051, each holder of a\nGuaranteed Note due 2027, each holder of a Guaranteed Note due 2029, each holder of a Guaranteed Note due\n2032, and each holder of a Guaranteed Note due 2052, the full and prompt payment of the principal of, and premium\n(if any) and interest on, such Notes (including any Additional Amounts payable in respect thereof) when and to the\nextent that such amounts shall become due and payable as provided in such Notes."
+      },
+      "chunk_hash": "e484ec80545a9d33630a205ee5ca99cffe62b48e1afbe5fc375c5023f4a15e61"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c2": {
+      "entities": [
+        {
+          "name": "Trustee",
+          "type": "Company",
+          "description": "Acts as paying agent, transfer agent, and registrar (collectively the Agents) and has its corporate office at 388 Greenwich Street, New York, NY 10013."
+        },
+        {
+          "name": "Issuer",
+          "type": "Company",
+          "description": "The entity whose office or agency is used for payment and exchange of Notes."
+        },
+        {
+          "name": "Notes",
+          "type": "Product",
+          "description": "Financial instruments for which principal, interest, and other amounts are payable."
+        },
+        {
+          "name": "388 Greenwich Street, New York, NY 10013",
+          "type": "Location",
+          "description": "The location of the corporate office of the Trustee."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Trustee",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "388 Greenwich Street, New York, NY 10013"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c2",
+        "chunk_index": 2,
+        "page_number": 199,
+        "text": "The principal of, interest on, and all other amounts payable under the Notes will be payable, and the Notes may be\nexchanged or transferred, at the office or agency of the Issuer which initially will be the corporate office of the\nTrustee, as paying agent, transfer agent and registrar (collectively in such capacities, the \u201cAgents\u201d), located at 388\nGreenwich Street, New York, NY 10013.\nThe principal of, interest on, and all other amounts payable under the Notes will be payable, and the Notes may be\nexchanged or transferred, at the office or agency of the Issuer which initially will be the corporate office of the\nTrustee, as paying agent, transfer agent and registrar (collectively in such capacities, the \u201cAgents\u201d), located at 388\nGreenwich Street, New York, NY 10013.\nThe principal of, premium (if any) and interest on the Notes will be\npayable in U.S.\ndollars (or in such other coin or currency of the United States of America as at the time of payment\nis legal tender for the payment of public and private debts) in immediately available funds."
+      },
+      "chunk_hash": "a602f36d2fecb52e290dbbc3300e66ee32dcb050f97c57af8057d3b66c0d8e55"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c3": {
+      "entities": [
+        {
+          "name": "Global Notes",
+          "type": "Product",
+          "description": "Interests in which payments of interest, premium, and principal are credited to holders."
+        },
+        {
+          "name": "DTC",
+          "type": "Company",
+          "description": "An entity where accounts of holders of interests in the Global Notes may be credited."
+        },
+        {
+          "name": "Euroclear",
+          "type": "Company",
+          "description": "An entity where accounts of holders of interests in the Global Notes may be credited."
+        },
+        {
+          "name": "Clearstream",
+          "type": "Company",
+          "description": "An entity where accounts of holders of interests in the Global Notes may be credited."
+        },
+        {
+          "name": "The Notes",
+          "type": "Product",
+          "description": "Senior unsecured obligations of the Issuer."
+        },
+        {
+          "name": "Issuer",
+          "type": "Company",
+          "description": "The entity issuing the Notes and having senior unsecured and subordinated obligations."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Payments of interest, premium (if any) and principal",
+          "predicate": "are credited to",
+          "object": "accounts of the holders of such interests with DTC, Euroclear or Clearstream",
+          "description": "Payments of interest, premium (if any) and principal with respect to interests in the Global Notes will be credited to the accounts of the holders of such interests with DTC, Euroclear or Clearstream, as the case may be.",
+          "evidence_text": "Payments of interest,\npremium (if any) and principal with respect to interests in the Global Notes will be credited to the accounts of the\nholders of such interests with DTC, Euroclear or Clearstream, as the case may be."
+        },
+        {
+          "subject": "The Notes",
+          "predicate": "constitute",
+          "object": "senior unsecured obligations of the Issuer",
+          "description": "The Notes constitute senior unsecured obligations of the Issuer.",
+          "evidence_text": "constitute senior unsecured obligations of the Issuer;"
+        },
+        {
+          "subject": "The Notes",
+          "predicate": "rank",
+          "object": "pari passu and without any preference or priority among themselves and at least equally with all other present and future senior unsecured obligations of the Issuer",
+          "description": "The Notes at all times rank pari passu and without any preference or priority among themselves and at least equally with all other present and future senior unsecured obligations of the Issuer, except as may be required by mandatory provisions of law.",
+          "evidence_text": "at all times rank pari passu and without any preference or priority among themselves and at least equally\nwith all other present and future senior unsecured obligations of the Issuer, except as may be required by\nmandatory provisions of law;"
+        },
+        {
+          "subject": "The Notes",
+          "predicate": "are senior in right of payment to",
+          "object": "all future subordinated obligations of the Issuer",
+          "description": "The Notes are senior in right of payment to all future subordinated obligations of the Issuer.",
+          "evidence_text": "are senior in right of payment to all future subordinated obligations of the Issuer; and"
+        },
+        {
+          "subject": "The Notes",
+          "predicate": "are effectively subordinated to",
+          "object": "secured obligations of the Issuer, to the extent of the assets serving as security therefor",
+          "description": "The Notes are effectively subordinated to secured obligations of the Issuer, to the extent of the assets serving as security therefor.",
+          "evidence_text": "are effectively subordinated to secured obligations of the Issuer, to the extent of the assets serving as\nsecurity therefor."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "The Notes",
+          "predicate": "PART_OF",
+          "object": "Issuer"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c3",
+        "chunk_index": 3,
+        "page_number": 199,
+        "text": "Payments of interest,\npremium (if any) and principal with respect to interests in the Global Notes will be credited to the accounts of the\nholders of such interests with DTC, Euroclear or Clearstream, as the case may be.\nRanking\nThe Notes:\n\u2022\nconstitute senior unsecured obligations of the Issuer;\n\u2022\nat all times rank pari passu and without any preference or priority among themselves and at least equally\nwith all other present and future senior unsecured obligations of the Issuer, except as may be required by\nmandatory provisions of law;\n\u2022\nare senior in right of payment to all future subordinated obligations of the Issuer; and\n\u2022\nare effectively subordinated to secured obligations of the Issuer, to the extent of the assets serving as\nsecurity therefor."
+      },
+      "chunk_hash": "24c82e2f9b1dab6d665d7cf8dd350caa7950eeec21d6d059f92bf7f89fe28f17"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c4": {
+      "entities": [
+        {
+          "name": "Issuer",
+          "type": "Company",
+          "description": "The entity that may create and issue further securities."
+        },
+        {
+          "name": "Notes",
+          "type": "Product",
+          "description": "Securities issued by the Issuer."
+        },
+        {
+          "name": "Additional Notes",
+          "type": "Product",
+          "description": "Further securities created and issued by the Issuer with the same terms as the Notes."
+        },
+        {
+          "name": "United States Treasury",
+          "type": "Company",
+          "description": "The entity whose regulations define the treatment of further issuances."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Issuer",
+          "predicate": "may create and issue",
+          "object": "further securities",
+          "description": "The Issuer may, from time to time, without the consent of the holders of the Notes, create and issue further securities having the same terms and conditions as each series of the Notes in all respects.",
+          "evidence_text": "the Issuer may, from time to time, without the consent of the holders\nof the Notes, create and issue further securities having the same terms and conditions as each series of the Notes in\nall respects"
+        },
+        {
+          "subject": "Additional Notes",
+          "predicate": "will be consolidated and form a single series with",
+          "object": "previously outstanding Notes",
+          "description": "Additional Notes issued in this manner will be consolidated and form a single series with the previously outstanding Notes of the relevant series to constitute a single series of Notes.",
+          "evidence_text": "Additional Notes issued in this manner\nwill be consolidated and form a single series with the previously outstanding Notes of the relevant series to\nconstitute a single series of Notes."
+        },
+        {
+          "subject": "Issuer",
+          "predicate": "may issue Additional Notes with the same CUSIP number if",
+          "object": "further issuance is treated as part of the same issue or is fungible",
+          "description": "The Issuer may only issue any Additional Notes of each series with the same CUSIP number as the relevant series of Notes issued hereunder if such further issuance would be treated as part of the same \u201cissue\u201d as the relevant series of Notes issued hereunder within the meaning of United States Treasury regulation section 1.1275-1(f) or 1.1275-2(k) or would otherwise be fungible with the relevant series of Notes issued hereunder for United States federal income tax purposes.",
+          "evidence_text": "The Issuer may only issue any Additional Notes of each series with the same\nCUSIP number as the relevant series of Notes issued hereunder if such further issuance would be treated as part of\nthe same \u201cissue\u201d as the relevant series of Notes issued hereunder within the meaning of United States Treasury\nregulation section 1.1275-1(f) or 1.1275-2(k) or would otherwise be fungible with the relevant series of Notes issued\nhereunder for United States federal income tax purposes."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Issuer",
+          "predicate": "MADE",
+          "object": "Additional Notes"
+        },
+        {
+          "subject": "Additional Notes",
+          "predicate": "PART_OF",
+          "object": "Notes"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c4",
+        "chunk_index": 4,
+        "page_number": 199,
+        "text": "Further Issues\nIn accordance with the terms of the Indenture, the Issuer may, from time to time, without the consent of the holders\nof the Notes, create and issue further securities having the same terms and conditions as each series of the Notes in\nall respects (or in all respects except for the issue date, the issue price, the first payment of interest on them and, to\nthe extent necessary, certain temporary securities law transfer restrictions).\nAdditional Notes issued in this manner\nwill be consolidated and form a single series with the previously outstanding Notes of the relevant series to\nconstitute a single series of Notes.\nThe Issuer may only issue any Additional Notes of each series with the same\nCUSIP number as the relevant series of Notes issued hereunder if such further issuance would be treated as part of\nthe same \u201cissue\u201d as the relevant series of Notes issued hereunder within the meaning of United States Treasury\nregulation section 1.1275-1(f) or 1.1275-2(k) or would otherwise be fungible with the relevant series of Notes issued\nhereunder for United States federal income tax purposes."
+      },
+      "chunk_hash": "73a34025915d424afa2e05176d2f85aff9b94136a3b9a7a6ce963101de72212c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c3": {
+      "entities": [
+        {
+          "name": "Guaranteed Notes due 2026",
+          "type": "Product",
+          "description": "A financial instrument with a stated maturity of October 25, 2026."
+        },
+        {
+          "name": "Guaranteed Notes due 2031",
+          "type": "Product",
+          "description": "A financial instrument with a stated maturity of October 25, 2031."
+        },
+        {
+          "name": "Guaranteed Notes due 2041",
+          "type": "Product",
+          "description": "A financial instrument with a stated maturity of October 25, 2041."
+        },
+        {
+          "name": "Guaranteed Notes due 2051",
+          "type": "Product",
+          "description": "A financial instrument with a stated maturity of October 25, 2051."
+        },
+        {
+          "name": "Guaranteed Notes due 2027",
+          "type": "Product",
+          "description": "A financial instrument with a stated maturity of April 22, 2027."
+        },
+        {
+          "name": "Guaranteed Notes due 2029",
+          "type": "Product",
+          "description": "A financial instrument with a stated maturity of April 22, 2029."
+        },
+        {
+          "name": "Guaranteed Notes due 2032",
+          "type": "Product",
+          "description": "A financial instrument with a stated maturity of April 22, 2032."
+        },
+        {
+          "name": "Guaranteed Notes due 2052",
+          "type": "Product",
+          "description": "A financial instrument with a stated maturity of April 22, 2052."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Guaranteed Notes due 2026",
+          "predicate": "HAS_STATED_MATURITY",
+          "object": "October 25, 2026",
+          "description": "The stated maturity for the Guaranteed Notes due 2026 is October 25, 2026.",
+          "evidence_text": "\u201cStated Maturity\u201d means October 25, 2026, in the case of the Guaranteed Notes due 2026"
+        },
+        {
+          "subject": "Guaranteed Notes due 2041",
+          "predicate": "HAS_STATED_MATURITY",
+          "object": "October 25, 2041",
+          "description": "The stated maturity for the Guaranteed Notes due 2041 is October 25, 2041.",
+          "evidence_text": "October 25, 2041, in the case of the Guaranteed Notes due 2041"
+        },
+        {
+          "subject": "Guaranteed Notes due 2051",
+          "predicate": "HAS_STATED_MATURITY",
+          "object": "October 25, 2051",
+          "description": "The stated maturity for the Guaranteed Notes due 2051 is October 25, 2051.",
+          "evidence_text": "October 25, 2051, in the case of the Guaranteed Notes due 2051"
+        },
+        {
+          "subject": "Guaranteed Notes due 2029",
+          "predicate": "HAS_STATED_MATURITY",
+          "object": "April 22, 2029",
+          "description": "The stated maturity for the Guaranteed Notes due 2029 is April 22, 2029.",
+          "evidence_text": "April 22, 2029, in the case of the Guaranteed Notes due 2029"
+        },
+        {
+          "subject": "Guaranteed Notes due 2052",
+          "predicate": "HAS_STATED_MATURITY",
+          "object": "April 22, 2052",
+          "description": "The stated maturity for the Guaranteed Notes due 2052 is April 22, 2052.",
+          "evidence_text": "and April 22, 2052, in the case of the Guaranteed Notes due 2052."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c3",
+        "chunk_index": 3,
+        "page_number": 213,
+        "text": "\u201cStated Maturity\u201d means October 25, 2026, in the case of the Guaranteed Notes due 2026, October 25, 2031,\nin the case of the Guaranteed Notes due 2031, October 25, 2041, in the case of the Guaranteed Notes due 2041,\nOctober 25, 2051, in the case of the Guaranteed Notes due 2051, April 22, 2027, in the case of the Guaranteed Notes\ndue 2027, April 22, 2029, in the case of the Guaranteed Notes due 2029, April 22, 2032, in the case of the\nGuaranteed Notes due 2032, and April 22, 2052, in the case of the Guaranteed Notes due 2052."
+      },
+      "chunk_hash": "967fc11fd910baa8fbaa524e1a640b0627ed51bc02eded0713e9792a8f7c0d43"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c4",
+        "chunk_index": 4,
+        "page_number": 213,
+        "text": "\u201cSubsidiary\u201d of any Person means (i) any corporation, association or other business entity (other than a\npartnership, joint venture, limited liability company or similar entity) of which more than 50% of the total ordinary\nvoting power of shares of Voting Stock entitled (without regard to the occurrence of any contingency) to vote in the\nelection of directors, managers or trustees thereof (or Persons performing similar functions) or (ii) any partnership,\njoint venture, limited liability company or similar entity of which more than 50% of the capital accounts, distribution\nrights, total equity and voting interests or general or limited partnership interests, as applicable, is, in the case of"
+      },
+      "chunk_hash": "c392a32ec2396f68874a2a8af1f1dc87a07078e4e117aa72985fb017d97fa66c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p214_c0": {
+      "entities": [
+        {
+          "name": "Guarantor",
+          "type": "Company",
+          "description": "Entity whose Subsidiaries are referenced in the text."
+        },
+        {
+          "name": "Issuer",
+          "type": "Company",
+          "description": "Entity that determines the Treasury Rate and assumes a price for the Comparable Treasury Issue."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p214_c0",
+        "chunk_index": 0,
+        "page_number": 214,
+        "text": "clauses (i) and (ii), at the time owned or controlled, directly or indirectly, by (1) such Person, (2) such Person and\none or more Subsidiaries of such Person or (3) one or more Subsidiaries of such Person.\nclauses (i) and (ii), at the time owned or controlled, directly or indirectly, by (1) such Person, (2) such Person and\none or more Subsidiaries of such Person or (3) one or more Subsidiaries of such Person.\nUnless otherwise specified\nherein, each reference to a Subsidiary will refer to a Subsidiary of the Guarantor.\n\u201cTreasury Rate\u201d means, with respect to any redemption date as described under the \u201c\u2014Optional Redemption\u201d\nsection, the rate per annum equal to the semi-annual equivalent yield to maturity (computed as of the third New\nYork Business Day immediately preceding that redemption date) of the applicable Comparable Treasury Issue.\nIn\ndetermining this rate, the Issuer will assume a price for the applicable Comparable Treasury Issue (expressed as a\npercentage of its principal amount) equal to the applicable Comparable Treasury Price for such redemption date."
+      },
+      "chunk_hash": "d28ce9726a90c19b268c524c7c5666cccbd3f2348c7ade977521bc6357cf3a5e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p214_c1": {
+      "entities": [
+        {
+          "name": "Citibank, N.A.",
+          "type": "Company",
+          "description": "Acts as trustee under the Indenture for the Notes."
+        },
+        {
+          "name": "United States of America",
+          "type": "Location",
+          "description": "The entity whose full faith and credit is pledged for U.S. Government Obligations."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "U.S. Government Obligations",
+          "predicate": "ARE_DEFINED_AS",
+          "object": "securities that are (i) direct obligations of the United States of America for the payment of which its full faith and credit is pledged or (ii) obligations of an agency or instrumentality of the United States of America the payment of which is unconditionally guaranteed as a full faith and credit obligation by the United States of America",
+          "description": "U.S. Government Obligations are defined as securities that are direct obligations of the United States of America or obligations of an agency or instrumentality unconditionally guaranteed by the United States of America.",
+          "evidence_text": "\u201cU.S.\nGovernment Obligations\u201d means securities that are (i) direct obligations of the United States of America\nfor the payment of which its full faith and credit is pledged or (ii) obligations of an agency or instrumentality of the\nUnited States of America the payment of which is unconditionally guaranteed as a full faith and credit obligation by\nthe United States of America"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p214_c1",
+        "chunk_index": 1,
+        "page_number": 214,
+        "text": "\u201cTrustee\u201d means Citibank, N.A., in its capacity as trustee under the Indenture, who will act as the trustee\nunder the Indenture for the Notes.\n\u201cU.S.\nGovernment Obligations\u201d means securities that are (i) direct obligations of the United States of America\nfor the payment of which its full faith and credit is pledged or (ii) obligations of an agency or instrumentality of the\nUnited States of America the payment of which is unconditionally guaranteed as a full faith and credit obligation by\nthe United States of America, and shall also include a depositary receipt issued by a bank or trust company as\ncustodian with respect to any such U.S.\nGovernment Obligation or a specific payment of interest on or principal of\nany such U.S.\nGovernment Obligation held by such custodian for the account of the holder of a depositary receipt;\nprovided that (except as required by law) such custodian is not authorized to make any deduction from the amount\npayable to the holder of such depositary receipt from any amount received by the custodian in respect of the U.S.\nGovernment Obligation or the specific payment of interest on or principal of the U.S."
+      },
+      "chunk_hash": "502e57efe11f5dc27a4c77bb8e152476cb2679c87a1c2ac7421d975b1c9a695e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p214_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p214_c2",
+        "chunk_index": 2,
+        "page_number": 214,
+        "text": "Government Obligation\nevidenced by such depositary receipt.\n\u201cVoting Stock\u201d of a Person means all classes of Capital Stock of such Person then outstanding and normally\nentitled to vote in the election of directors, managers or trustees, as applicable, of such Person."
+      },
+      "chunk_hash": "fbb98880267b1bbe7ab4c578e08451355cd741542516981890a93e15c84138ed"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p215_c0": {
+      "entities": [
+        {
+          "name": "HSINCHU SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor in the lease agreement"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee in the lease agreement"
+        },
+        {
+          "name": "Longtan Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land containing 19774.46 square meters"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "COMMENCES_ON",
+          "object": "August 1, 2025",
+          "description": "The lease term commences on August 1, 2025.",
+          "evidence_text": "Commencing August 1, 2025 and expiring on December 31, 2042."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "EXPIRES_ON",
+          "object": "December 31, 2042",
+          "description": "The lease term expires on December 31, 2042.",
+          "evidence_text": "Commencing August 1, 2025 and expiring on December 31, 2042."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p215_c0",
+        "chunk_index": 0,
+        "page_number": 215,
+        "text": "EXHIBIT 4.29\n\n(English Summary)\nLEASE 202507240010\n\nParties:\n\nHSINCHU SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND\nTECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 19774.46 square meters, located in Longtan\nScience Park.\n\nLease Term:\n\nCommencing August 1, 2025 and expiring on December 31, 2042.\n\nRental:\n\nThe rental should be Twenty New Taiwan Dollars and Eighty-seven cents (NT$20.87)\nper square meter per month.\n\nThe total amount of monthly rental shall be Four Hundred Twelve Thousand, Six\nHundred Ninety-three New Taiwan Dollars (NT$412,693).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$412,693 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "fc6b038b218b7fced6b636624af1c076c1916d73e4c3f8841df8610ae469776c"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p215_c1": {
+      "entities": [
+        {
+          "name": "Waste Disposal Act",
+          "type": "Product",
+          "description": "A regulation mentioned in the Lease terms"
+        },
+        {
+          "name": "Air Pollution Control Act",
+          "type": "Product",
+          "description": "A regulation mentioned in the Lease terms"
+        },
+        {
+          "name": "Soil and Groundwater Pollution Remediation Act",
+          "type": "Product",
+          "description": "A regulation mentioned in the Lease terms"
+        },
+        {
+          "name": "Act for Establishment and Administration of Science Parks",
+          "type": "Product",
+          "description": "A regulation mentioned in the Lease terms"
+        },
+        {
+          "name": "Lease Premises",
+          "type": "Location",
+          "description": "The property subject to the Lease"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p215_c1",
+        "chunk_index": 1,
+        "page_number": 215,
+        "text": "Lessee must adhere to the terms and conditions set forth under this Lease concerning the\nuse of the Lease Premises, including Waste Disposal Act, Air Pollution Control Act, Soil\nand Groundwater Pollution Remediation Act, Act for Establishment and Administration\nof Science Parks and other relevant rules and regulations.\n\nDuring the term of the Lease, should the government adjust the rental in accordance with\nrelevant regulations or for any reasons, Lessee agrees to an adjustment of the rent to"
+      },
+      "chunk_hash": "c89235472439cec2c9bcdae77ecfbbee850675f0e756f4074306b798338af28e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p216_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p216_c0",
+        "chunk_index": 0,
+        "page_number": 216,
+        "text": "become effective immediately upon the confirmation of the adjustment. Any\ndeficit/overpayment of rent shall be pursued/reimbursed.\n\nTermination by Lessor:"
+      },
+      "chunk_hash": "1fea1d05bc92ba3e0a8ffec6d08dc37cf3450ad1f538170a987cf4428c210587"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p222_c0": {
+      "entities": [
+        {
+          "name": "Tainan Science Park",
+          "type": "Location",
+          "description": "The park where the Lessee operates or provides service."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p222_c0",
+        "chunk_index": 0,
+        "page_number": 222,
+        "text": "Termination by Lessor:\n\nLessor may terminate the lease at any time if any of the following shall happen:\na. Lessee is disqualified from operating or providing service in the park and ordered\nby the Lessor to withdraw from the Tainan Science Park;\nb. Lessee violates any term or provision of this Lease pertaining to the use of the\nland and the execution of this Lease while fails to provide remedy after receiving\nLessor\u2019s written notice within limited time;\nc. Lessee has defaulted in the payment of rent for period or amount exceeding\nrelevant rules and regulations;\nd. Lessee fails to apply for construction license within three months from execution\nof this Lease; after the Lessor has set a time for such application and the Lessee\ncontinues failing to do so; or the application is inadequate and the Lessee has been\nordered to supplement the application and fails to do so within such time limit;\ne. Lessee fails to complete the construction according to the schedule and fails to\nprovide remedy during the extended period granted by the Lessor.\nf. Lessee violates the term and provision pertaining to the restrictions on sub-\nleasing.\n\nMiscellaneous:"
+      },
+      "chunk_hash": "683fbed59b44d84c7197b799567ebab38594e8364c72fc242573342b418ea545"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p223_c0": {
+      "entities": [
+        {
+          "name": "SOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor in the lease agreement"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee in the lease agreement"
+        },
+        {
+          "name": "Tainan Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land containing 41,426.73 square meters"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "COMMENCES_ON",
+          "object": "January 16, 2026",
+          "description": "The lease term commences on January 16, 2026.",
+          "evidence_text": "Commencing January 16, 2026 and expiring on December 31, 2044."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "EXPIRES_ON",
+          "object": "December 31, 2044",
+          "description": "The lease term expires on December 31, 2044.",
+          "evidence_text": "Commencing January 16, 2026 and expiring on December 31, 2044."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p223_c0",
+        "chunk_index": 0,
+        "page_number": 223,
+        "text": "EXHIBIT 4.64\n(English Summary)\nLEASE 202601090009\n\nParties:\n\nSOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL\nSCIENCE AND TECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 41,426.73 square meters, located in Tainan\nScience Park.\n\nLease Term:\n\nCommencing January 16, 2026 and expiring on December 31, 2044.\n\nRental:\n\nThe rental should be Thirty-five New Taiwan Dollars and Nineteen cents (NT$35.19) per\nsquare meter per month.\n\nThe total amount of monthly rental shall be One Million, Four Hundred Fifty-seven\nThousand, Eight Hundred Seven New Taiwan Dollars (NT$1,457,807).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$1,457,807 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "5b700d1638bd58f064b62a6afe84da5e81ef5a79fe813cfc40de034f8535450e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p225_c0": {
+      "entities": [
+        {
+          "name": "CENTRAL TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor in the lease agreement"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee in the lease agreement"
+        },
+        {
+          "name": "Taichung Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land containing 499,500 square meters"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "COMMENCES_ON",
+          "object": "June 2, 2025",
+          "description": "The lease term commences on June 2, 2025.",
+          "evidence_text": "Commencing June 2, 2025 and expiring on December 31, 2044."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "EXPIRES_ON",
+          "object": "December 31, 2044",
+          "description": "The lease term expires on December 31, 2044.",
+          "evidence_text": "Commencing June 2, 2025 and expiring on December 31, 2044."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p225_c0",
+        "chunk_index": 0,
+        "page_number": 225,
+        "text": "EXHIBIT 4.72\n\n(English Summary)\nLEASE 202505270004\n\nParties:\n\nCENTRAL TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL\nSCIENCE AND TECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 499,500 square meters, located in Taichung\nScience Park.\n\nLease Term:\n\nCommencing June 2, 2025 and expiring on December 31, 2044.\n\nRental:\n\nThe rental should be Sixteen New Taiwan Dollars and Five cents (NT$16.05) per square\nmeter per month.\n\nThe total amount of monthly rental shall be Eight Million, Sixteen Thousand, Nine\nHundred Seventy-five New Taiwan Dollars (NT$8,016,975).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$8,016,975 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "e84e2b2c60c02f9e78d06b2a335d88ac0ba9e964aee5fdb8844d430dbb227dfb"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p226_c2": {
+      "entities": [
+        {
+          "name": "Republic of China",
+          "type": "Location",
+          "description": "The jurisdiction whose laws govern the Lease."
+        },
+        {
+          "name": "Taiwan Taichung District Court",
+          "type": "Location",
+          "description": "The competent court of jurisdiction in the first instance for suits arising from the Lease."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease term",
+          "predicate": "expires automatically unless",
+          "object": "Lessor and Lessee renew this Lease",
+          "description": "The Lease term shall automatically expire unless Lessor and Lessee renew this Lease.",
+          "evidence_text": "The Lease term shall automatically expire unless Lessor and Lessee renew this Lease."
+        },
+        {
+          "subject": "Lease",
+          "predicate": "is effective from",
+          "object": "the execution date of the Lease",
+          "description": "This Lease shall be effective from the execution date of the Lease.",
+          "evidence_text": "This Lease shall be effective from the execution date of the Lease"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p226_c2",
+        "chunk_index": 2,
+        "page_number": 226,
+        "text": "The Lease term shall automatically expire unless Lessor and Lessee renew this Lease.\n\nThis Lease shall be effective from the execution date of the Lease, however, if the Lessee\nuses the land before the execution date of this Lease, the Lease shall be effective from the\ndate when the Lessor consent to Lessee\u2019s use of the land.\n\nShould any suits arise from this Lease, Lessor and Lessee agree that the governing law\nshall be the laws of Republic of China and the Taiwan Taichung District Court shall be\nthe competent court of jurisdiction in the first instance."
+      },
+      "chunk_hash": "06f4c8419deccedeec0c6b2077d7e21de1745d92f361cbc2be0fedb160132cdd"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p227_c0": {
+      "entities": [
+        {
+          "name": "SOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor in the lease agreement"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee in the lease agreement"
+        },
+        {
+          "name": "Tainan Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land containing 174,468 square meters"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "COMMENCES_ON",
+          "object": "December 1, 2025",
+          "description": "The lease term commences on December 1, 2025.",
+          "evidence_text": "Commencing December 1, 2025 and expiring on June 30, 2043."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "EXPIRES_ON",
+          "object": "June 30, 2043",
+          "description": "The lease term expires on June 30, 2043.",
+          "evidence_text": "Commencing December 1, 2025 and expiring on June 30, 2043."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p227_c0",
+        "chunk_index": 0,
+        "page_number": 227,
+        "text": "EXHIBIT 4.73\n\n(English Summary)\nLEASE 202511270010\n\nParties:\n\nSOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL\nSCIENCE AND TECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 174,468 square meters, located in Tainan\nScience Park.\n\nLease Term:\n\nCommencing December 1, 2025 and expiring on June 30, 2043.\n\nRental:\n\nThe rental should be Thirty-five New Taiwan Dollars and Nineteen cents (NT$35.19) per\nsquare meter per month.\n\nThe total amount of monthly rental shall be Six Million, One Hundred Thirty-nine\nThousand, Five Hundred Twenty-nine New Taiwan Dollars (NT$6,139,529).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$6,139,529 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "b9133bde6d38e4001042f5e9465763821c8058d244f7ec435bef197255a0dcae"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p229_c0": {
+      "entities": [
+        {
+          "name": "SOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor in the lease agreement"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee in the lease agreement"
+        },
+        {
+          "name": "Chiayi Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land containing 987 square meters"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "COMMENCES_ON",
+          "object": "August 22, 2025",
+          "description": "The lease term commences on August 22, 2025.",
+          "evidence_text": "Commencing August 22, 2025 and expiring on June 30, 2043."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "EXPIRES_ON",
+          "object": "June 30, 2043",
+          "description": "The lease term expires on June 30, 2043.",
+          "evidence_text": "Commencing August 22, 2025 and expiring on June 30, 2043."
+        },
+        {
+          "subject": "Rental",
+          "predicate": "RATE_IS",
+          "object": "NT$16 per square meter per month",
+          "description": "The rental is Sixteen New Taiwan Dollars (NT$16) per square meter per month.",
+          "evidence_text": "The rental should be Sixteen New Taiwan Dollars (NT$16) per square meter per month."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p229_c0",
+        "chunk_index": 0,
+        "page_number": 229,
+        "text": "EXHIBIT 4.74\n\n(English Summary)\nLEASE 202508260011\n\nParties:\n\nSOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL\nSCIENCE AND TECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 987 square meters, located in Chiayi Science\nPark.\n\nLease Term:\n\nCommencing August 22, 2025 and expiring on June 30, 2043.\n\nRental:\n\nThe rental should be Sixteen New Taiwan Dollars (NT$16) per square meter per month.\n\nThe total amount of monthly rental shall be Fifteen Thousand, Seven Hundred Ninety-\ntwo New Taiwan Dollars (NT$15,792).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$15,792 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "978985738905ab4a7ee9bb972133cc9c523cc6745c26c2d5abd82ed061455790"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p231_c0": {
+      "entities": [
+        {
+          "name": "SOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor in the lease agreement"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee in the lease agreement"
+        },
+        {
+          "name": "Chiayi Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land containing 320.99 square meters"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "COMMENCES_ON",
+          "object": "December 25, 2025",
+          "description": "The lease term commences on December 25, 2025.",
+          "evidence_text": "Commencing December 25, 2025 and expiring on June 30, 2043."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "EXPIRES_ON",
+          "object": "June 30, 2043",
+          "description": "The lease term expires on June 30, 2043.",
+          "evidence_text": "Commencing December 25, 2025 and expiring on June 30, 2043."
+        },
+        {
+          "subject": "Rental",
+          "predicate": "RATE_IS",
+          "object": "NT$16 per square meter per month",
+          "description": "The rental is Sixteen New Taiwan Dollars (NT$16) per square meter per month.",
+          "evidence_text": "The rental should be Sixteen New Taiwan Dollars (NT$16) per square meter per month."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p231_c0",
+        "chunk_index": 0,
+        "page_number": 231,
+        "text": "EXHIBIT 4.75\n\n(English Summary)\nLEASE 202512180029\n\nParties:\n\nSOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL\nSCIENCE AND TECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 320.99 square meters, located in Chiayi Science\nPark.\n\nLease Term:\n\nCommencing December 25, 2025 and expiring on June 30, 2043.\n\nRental:\n\nThe rental should be Sixteen New Taiwan Dollars (NT$16) per square meter per month.\n\nThe total amount of monthly rental shall be Five Thousand, One Hundred Thirty-six New\nTaiwan Dollars (NT$5,136).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$5,136 including applicable taxes, each month in the manner prescribed by the Lessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "611fd16aeb506ab7900d588001a4e544a50aa48c8ab757438182d5936dc3a319"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p233_c0": {
+      "entities": [
+        {
+          "name": "KAOHSIUNG CITY GOVERNMENT",
+          "type": "Company",
+          "description": "The Lessor in the lease agreement"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee in the lease agreement"
+        },
+        {
+          "name": "Nanzih District, Kaohsiung",
+          "type": "Location",
+          "description": "Location of the leased land"
+        },
+        {
+          "name": "Southern Taiwan Science Park Bureau",
+          "type": "Company",
+          "description": "Entity with whom the Lessee may enter into a new lease"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Premises",
+          "predicate": "HAS_AREA",
+          "object": "270,798.73 square meters",
+          "description": "The land contains 270,798.73 square meters.",
+          "evidence_text": "The land contains 270,798.73 square meters, located in Nanzih District, Kaohsiung."
+        },
+        {
+          "subject": "Lease Premises",
+          "predicate": "LOCATED_IN",
+          "object": "Nanzih District, Kaohsiung",
+          "description": "The land is located in Nanzih District, Kaohsiung.",
+          "evidence_text": "The land contains 270,798.73 square meters, located in Nanzih District, Kaohsiung."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "predicate": "PARTNERS_WITH",
+          "object": "KAOHSIUNG CITY GOVERNMENT"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p233_c0",
+        "chunk_index": 0,
+        "page_number": 233,
+        "text": "EXHIBIT 4.76\n\n(English Summary)\nLEASE 202505120004\n\nParties:\n\nKAOHSIUNG CITY GOVERNMENT (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe land contains 270,798.73 square meters, located in Nanzih District, Kaohsiung.\n\nLease Term:\n\nCommencing June 20, 2025 and expiring until Lessee enters into a new lease with\nSouthern Taiwan Science Park Bureau to replace this Lease.\n\nRental:\n\nThe rental for the period from June 20, 2025 to December 31, 2025 shall be One Hundred\nFourteen Million, Eight Hundred Forty-one Thousand, Six Hundred Sixty-one New\nTaiwan Dollars (NT$114, 841, 661).\n\nThe rental for each year after 2025 will be calculated by the following formula and due\nby January 20 of each year:\n[(Leased Area \u00d7 Current Year Announced Land Value \u00d7 10% + Leased Area \u00d7 Current\nYear Announced Land Present Value \u00d7 1%) \u00d7 (1 + 5%)] \u00d7 (1 + 5% Kaohsiung City\nGovernment Administrative Fee)\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$114, 841, 661 including applicable taxes in the manner prescribed by the Lessor."
+      },
+      "chunk_hash": "4ae75f750434d5b15d3f74e45233db02343f0b2f56ff297ed9f41df449642000"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p233_c1": {
+      "entities": [
+        {
+          "name": "Lease Premises",
+          "type": "Location",
+          "description": "The land used for semiconductor manufacturing."
+        },
+        {
+          "name": "Waste Disposal Act",
+          "type": "Product",
+          "description": "An applicable environmental law."
+        },
+        {
+          "name": "Air Pollution Control Act",
+          "type": "Product",
+          "description": "An applicable environmental law."
+        },
+        {
+          "name": "Soil and Groundwater Pollution Remediation Act",
+          "type": "Product",
+          "description": "An applicable environmental law."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lessee",
+          "predicate": "pays deposit to",
+          "object": "Lessor",
+          "description": "Lessee shall pay a deposit to Lessor in the amount of NT$32,495,848.",
+          "evidence_text": "Lessee shall pay a deposit to Lessor in the amount of NT$$32,495,848"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p233_c1",
+        "chunk_index": 1,
+        "page_number": 233,
+        "text": "Lessee shall pay a deposit to Lessor in the amount of NT$$32,495,848, which will be\napplied to offset any liability owed by Lessee to Lessor.\n\nLessee must adhere to the terms and conditions set forth under this Lease concerning the\nuse of the Lease Premises, including using the land for semiconductor manufacturing\nonly, and compliance with Waste Disposal Act, Air Pollution Control Act, Soil and\nGroundwater Pollution Remediation Act and other applicable environmental laws, rules\nand regulations.\n\nDuring the term of the Lease, should the government adjust the rental in accordance with\nrelevant regulations or for any reasons, Lessee agrees to an adjustment of the rent to\nbecome effective immediately upon the confirmation of the adjustment."
+      },
+      "chunk_hash": "82503a25801e08cb33c6351baee5199056b1dfc1e8daf66db31bf2f4f5b17f76"
     }
   },
   "skipped_chunks": [
@@ -16450,163 +18442,59 @@
     }
   ],
   "failed_chunks": {
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p186_c0": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p234_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p186_c1": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p234_c1": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c0": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p235_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c1": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p237_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p187_c2": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p188_c0": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c1": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p188_c1": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c2": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p189_c0": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p239_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p196_c3": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p240_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c0": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p240_c1": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c1": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p241_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c2": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p242_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c3": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p243_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p197_c4": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c2": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c4": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p198_c5": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c2": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c3": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c4": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p199_c5": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c2": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c3": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p200_c4": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p201_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p211_c3": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c2": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p212_c3": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p213_c2": {
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p244_c0": {
       "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
       "round": "initial"
     }

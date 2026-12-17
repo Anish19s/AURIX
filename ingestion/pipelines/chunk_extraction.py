@@ -131,6 +131,22 @@ def extract_batch_data(client, batch: list) -> list:
     for chunk in batch:
         validate_chunk(chunk)
 
+    if len(batch) == 1:
+        # Single chunk: direct path (avoids fragile batch JSON / provider OTPM limits)
+        extraction = extract_all(client, batch[0]["text"])
+        return [{
+            "entities": extraction["entities"],
+            "claims": extraction["claims"],
+            "relationships": extraction["relationships"],
+            "metadata": {
+                "document_id": batch[0]["document_id"],
+                "chunk_id": batch[0]["chunk_id"],
+                "chunk_index": batch[0]["chunk_index"],
+                "page_number": batch[0]["page_number"],
+                "text": batch[0]["text"],
+            },
+        }]
+
     try:
         extractions = extract_batch(client, batch)
         if len(extractions) != len(batch):
@@ -151,6 +167,16 @@ def extract_batch_data(client, batch: list) -> list:
             )
 
         extractions = [extract_all(client, batch[0]["text"])]
+
+    except GeminiDailyQuotaExceeded:
+        # Provider quota hit mid-batch: process each chunk individually so we
+        # don't depend on fragile batch JSON (and the per-chunk fallback applies).
+        import logging
+
+        logging.getLogger(__name__).warning(
+            "Quota during batch; falling back to per-chunk extraction."
+        )
+        extractions = [extract_all(client, chunk["text"]) for chunk in batch]
 
     results = []
     for chunk, extraction in zip(batch, extractions):
