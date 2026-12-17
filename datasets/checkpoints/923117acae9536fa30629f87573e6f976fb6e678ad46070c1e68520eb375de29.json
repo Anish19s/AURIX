@@ -18242,6 +18242,416 @@
         "text": "Lessee shall pay a deposit to Lessor in the amount of NT$$32,495,848, which will be\napplied to offset any liability owed by Lessee to Lessor.\n\nLessee must adhere to the terms and conditions set forth under this Lease concerning the\nuse of the Lease Premises, including using the land for semiconductor manufacturing\nonly, and compliance with Waste Disposal Act, Air Pollution Control Act, Soil and\nGroundwater Pollution Remediation Act and other applicable environmental laws, rules\nand regulations.\n\nDuring the term of the Lease, should the government adjust the rental in accordance with\nrelevant regulations or for any reasons, Lessee agrees to an adjustment of the rent to\nbecome effective immediately upon the confirmation of the adjustment."
       },
       "chunk_hash": "82503a25801e08cb33c6351baee5199056b1dfc1e8daf66db31bf2f4f5b17f76"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p234_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p234_c0",
+        "chunk_index": 0,
+        "page_number": 234,
+        "text": "Termination by Lessor:\n\nLessor may terminate the lease at any time if any of the following shall happen:\na. Lessee fails to register its business as required by law.\nb. Lessee's use of the land violates the restrictions set forth in applicable local rules\nor regulations.\nc. Lessee, by sublease or by other means, allows others to use the whole or part of\nthe land or the building it constructed on the land.\nd. Lessee uses the land for illegal purposes or storage of hazardous substances\ntriggering public safety concern.\ne. Lessee has defaulted in the payment of rent for an amount exceeding the total\namount of two-year's rent.\nf. Lessee violates the terms and provisions of this Lease pertaining to the use of the\nland and compliance with environmental laws, rules and regulations.\ng. Lessee fails to take good care of the land which results in the destruction of the\nland.\n\nIf one of the above events occurs, Lessee shall indemnify Lessor against any\ndamage incurred and additionally pay a punitive penalty equal to one-month rent.\n\nGoverning Law and Jurisdiction:"
+      },
+      "chunk_hash": "3aed7b76b0a069c9a6948631967bfdedc17cd5ff00cd69daddadafc501330389"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p234_c1": {
+      "entities": [
+        {
+          "name": "Republic of China",
+          "type": "Location",
+          "description": "Jurisdiction whose laws govern the Lease"
+        },
+        {
+          "name": "Kaohsiung District Court",
+          "type": "Location",
+          "description": "Competent court of jurisdiction in the first instance"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p234_c1",
+        "chunk_index": 1,
+        "page_number": 234,
+        "text": "Should any suits arise from this Lease, Lessor and Lessee agree that the governing law\nshall be the laws of Republic of China and the Kaohsiung District Court shall be the\ncompetent court of jurisdiction in the first instance."
+      },
+      "chunk_hash": "e77b1f2506913f60d08a4b1e72720b65fda7495e1d514e41247d0061d249eb20"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p235_c0": {
+      "entities": [
+        {
+          "name": "SOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL SCIENCE AND TECHNOLOGY COUNCIL",
+          "type": "Company",
+          "description": "The Lessor in the lease agreement"
+        },
+        {
+          "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED",
+          "type": "Company",
+          "description": "The Lessee in the lease agreement"
+        },
+        {
+          "name": "Tainan Science Park",
+          "type": "Location",
+          "description": "Location of the government-owned land containing 17,016.98 square meters"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Lease Term",
+          "predicate": "COMMENCES_ON",
+          "object": "February 1, 2026",
+          "description": "The lease term commences on February 1, 2026.",
+          "evidence_text": "Commencing February 1, 2026 and expiring on January 31, 2031."
+        },
+        {
+          "subject": "Lease Term",
+          "predicate": "EXPIRES_ON",
+          "object": "January 31, 2031",
+          "description": "The lease term expires on January 31, 2031.",
+          "evidence_text": "Commencing February 1, 2026 and expiring on January 31, 2031."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p235_c0",
+        "chunk_index": 0,
+        "page_number": 235,
+        "text": "EXHIBIT 4.77\n(English Summary)\nLEASE 202601290016\n\nParties:\n\nSOUTHERN TAIWAN SCIENCE PARK ADMINISTRATION OF NATIONAL\nSCIENCE AND TECHNOLOGY COUNCIL (the \u201cLessor\u201d)\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED (the\n\u201cLessee\u201d)\n\nLease Premises:\n\nThe government-owned land containing 17,016.98 square meters, located in Tainan\nScience Park.\n\nLease Term:\n\nCommencing February 1, 2026 and expiring on January 31, 2031.\n\nRental:\n\nThe rental should be Thirty-seven New Taiwan Dollars and Fifty-nine cents (NT$37.59)\nper square meter per month.\n\nThe total amount of monthly rental shall be Six Hundred Thirty-nine Thousand, Six\nHundred Sixty-eight New Taiwan Dollars (NT$639,668).\n\nAfter the commencement of this Lease, the Lessee shall pay the rental amount of\nNT$639,668 including applicable taxes, each month in the manner prescribed by the\nLessor.\n\nIf Lessee, with Lessor\u2019s consent, uses the land before the execution date of this Lease, the\nabove-mentioned rental should be calculated from the starting date of use.\n\nIf Lessee fails to make monthly rental according to the agreed schedule and Lessor\u2019s\nprocedures for payment, certain punitive fine may apply according to the Lease."
+      },
+      "chunk_hash": "af085783eb134f5b7582b4fa646d203c5ce46a5630861a194e36bae3d96f8653"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p237_c0": {
+      "entities": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Ltd.",
+          "type": "Company",
+          "description": "Parent company of the listed subsidiaries"
+        },
+        {
+          "name": "TSMC Global Ltd.",
+          "type": "Company",
+          "description": "Subsidiary of Taiwan Semiconductor Manufacturing Company Ltd. incorporated in The British Virgin Islands"
+        },
+        {
+          "name": "The British Virgin Islands",
+          "type": "Location",
+          "description": "Jurisdiction of incorporation for TSMC Global Ltd."
+        },
+        {
+          "name": "TSMC Arizona Corporation",
+          "type": "Company",
+          "description": "Subsidiary of Taiwan Semiconductor Manufacturing Company Ltd. incorporated in The State of Arizona"
+        },
+        {
+          "name": "The State of Arizona",
+          "type": "Location",
+          "description": "Jurisdiction of incorporation for TSMC Arizona Corporation"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "TSMC Global Ltd.",
+          "predicate": "IS_INCORPORATED_IN",
+          "object": "The British Virgin Islands",
+          "description": "TSMC Global Ltd. is incorporated in The British Virgin Islands.",
+          "evidence_text": "TSMC Global Ltd.\n\nThe British Virgin Islands"
+        },
+        {
+          "subject": "TSMC Arizona Corporation",
+          "predicate": "IS_INCORPORATED_IN",
+          "object": "The State of Arizona",
+          "description": "TSMC Arizona Corporation is incorporated in The State of Arizona.",
+          "evidence_text": "TSMC Arizona Corporation\n\nThe State of Arizona"
+        },
+        {
+          "subject": "Taiwan Semiconductor Manufacturing Company Ltd.",
+          "predicate": "OMITS_NAMES_OF_OTHER_SUBSIDIARIES",
+          "object": "as of December 31, 2025",
+          "description": "The names of other subsidiaries of Taiwan Semiconductor Manufacturing Company Ltd. are omitted because they would not constitute a significant subsidiary as of December 31, 2025.",
+          "evidence_text": "the names of other subsidiaries of Taiwan Semiconductor\nManufacturing Company Ltd. are omitted because, considered in the aggregate, they would not constitute a\nsignificant subsidiary as of December 31, 2025."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "TSMC Global Ltd.",
+          "predicate": "PART_OF",
+          "object": "Taiwan Semiconductor Manufacturing Company Ltd."
+        },
+        {
+          "subject": "TSMC Arizona Corporation",
+          "predicate": "PART_OF",
+          "object": "Taiwan Semiconductor Manufacturing Company Ltd."
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p237_c0",
+        "chunk_index": 0,
+        "page_number": 237,
+        "text": "Exhibit 8.1\nSubsidiaries of Taiwan Semiconductor Manufacturing Company Ltd.*\n\nJurisdiction of Incorporation\nTSMC Global Ltd.\n\nThe British Virgin Islands\nTSMC Arizona Corporation\n\nThe State of Arizona\n* Pursuant to Item 601(b)(21)(ii) of Regulation S-K, the names of other subsidiaries of Taiwan Semiconductor\nManufacturing Company Ltd. are omitted because, considered in the aggregate, they would not constitute a\nsignificant subsidiary as of December 31, 2025."
+      },
+      "chunk_hash": "5c9d15c4fd08a23ab377baa9afb9d3493d99cd5f55530e343dfe518031bce057"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c0": {
+      "entities": [
+        {
+          "name": "C.C. Wei",
+          "type": "Person",
+          "description": "Certifier of the annual report"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "Company",
+          "description": "Company filing the annual report on Form 20-F"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c0",
+        "chunk_index": 0,
+        "page_number": 238,
+        "text": "Exhibit 12.1\nCERTIFICATIONS\nI, C.C.\nExhibit 12.1\nCERTIFICATIONS\nI, C.C.\nWei, certify that:\n1.\nI have reviewed this annual report on Form 20-F of Taiwan Semiconductor Manufacturing Company\nLimited;\n2.\nBased on my knowledge, this report does not contain any untrue statement of a material fact or omit to\nstate a material fact necessary to make the statements made, in light of the circumstances under which\nsuch statements were made, not misleading with respect to the period covered by this report;\n3.\nBased on my knowledge, the financial statements, and other financial information included in this report,\nfairly present in all material respects the financial condition, results of operations and cash flows of the\ncompany as of, and for, the periods presented in this report;\n4."
+      },
+      "chunk_hash": "03aa492eb35f245519ab5d9948004c34a10d35353d6164824a32ad1e0bdcf27e"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c1",
+        "chunk_index": 1,
+        "page_number": 238,
+        "text": "The company\u2019s other certifying officer(s) and I are responsible for establishing and maintaining disclosure\ncontrols and procedures (as defined in Exchange Act Rules 13a-15(e) and 15d-15(e)) and internal control\nover financial reporting (as defined in Exchange Act Rules 13a-15(f) and 15d-15(f)) for the company and\nhave:\n(a)\nDesigned such disclosure controls and procedures, or caused such disclosure controls and\nprocedures to be designed under our supervision, to ensure that material information relating to\nthe company, including its consolidated subsidiaries, is made known to us by others within those\nentities, particularly during the period in which this report is being prepared;\n(b)\nDesigned such internal control over financial reporting, or caused such internal control over\nfinancial reporting to be designed under our supervision, to provide reasonable assurance\nregarding the reliability of financial reporting and the preparation of financial statements for\nexternal purposes in accordance with generally accepted accounting principles;\n(c)\nEvaluated the effectiveness of the company\u2019s disclosure controls and procedures and presented in\nthis report our conclusions about the effectiveness of the disclosure controls and procedures, as\nof the end of the period covered by this report based on such evaluation; and\n(d)\nDisclosed in this report any change in the company\u2019s internal control over financial reporting that\noccurred during the period covered by the annual report that has materially affected, or is\nreasonably likely to materially affect, the company\u2019s internal control over financial reporting;\nand\n5."
+      },
+      "chunk_hash": "d214b14cb7dcbdfbdfcba5f69994cdc56d25854f33342ac0f6e1db4e9de0ae70"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c2",
+        "chunk_index": 2,
+        "page_number": 238,
+        "text": "The company\u2019s other certifying officer(s) and I have disclosed, based on our most recent evaluation of\ninternal control over financial reporting, to the company\u2019s auditors and the audit committee of the\ncompany\u2019s board of directors (or persons performing the equivalent functions):\n(a)\nAll significant deficiencies and material weaknesses in the design or operation of internal control\nover financial reporting which are reasonably likely to adversely affect the company\u2019s ability to\nrecord, process, summarize and report financial information; and\n(b)\nAny fraud, whether or not material, that involves management or other employees who have a\nsignificant role in the company\u2019s internal control over financial reporting."
+      },
+      "chunk_hash": "c925c30521ed6d1bce21d0d1847433f0ac1a4feffcbc94feeaebd496a09ccafb"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p239_c0": {
+      "entities": [
+        {
+          "name": "C.C. Wei",
+          "type": "Person",
+          "description": "Chief Executive Officer"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "C.C. Wei",
+          "predicate": "HOLDS_TITLE",
+          "object": "Chief Executive Officer",
+          "description": "C.C. Wei holds the title of Chief Executive Officer.",
+          "evidence_text": "Name: C.C. Wei\nTitle:\nChief Executive Officer"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p239_c0",
+        "chunk_index": 0,
+        "page_number": 239,
+        "text": "Date: April 16, 2026\nBy: /s/ C.C. Wei\nName: C.C. Wei\nTitle:\nChief Executive Officer"
+      },
+      "chunk_hash": "dd49bf37d59ef5a624bfea0453528dcefc89a9c6aa79711598e8707da57f2ec0"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p240_c0": {
+      "entities": [
+        {
+          "name": "Wendell Huang",
+          "type": "Person",
+          "description": "Certifier of the annual report"
+        },
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "Company",
+          "description": "Company filing the annual report on Form 20-F"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p240_c0",
+        "chunk_index": 0,
+        "page_number": 240,
+        "text": "Exhibit 12.2\nCERTIFICATIONS\nI, Wendell Huang, certify that:\n1.\nExhibit 12.2\nCERTIFICATIONS\nI, Wendell Huang, certify that:\n1.\nI have reviewed this annual report on Form 20-F of Taiwan Semiconductor Manufacturing\nCompany Limited;\n2.\nBased on my knowledge, this report does not contain any untrue statement of a material fact or\nomit to state a material fact necessary to make the statements made, in light of the circumstances\nunder which such statements were made, not misleading with respect to the period covered by this\nreport;\n3.\nBased on my knowledge, the financial statements, and other financial information included in this\nreport, fairly present in all material respects the financial condition, results of operations and cash\nflows of the company as of, and for, the periods presented in this report;\n4."
+      },
+      "chunk_hash": "bb6307eb658f31a0ae8107616d47a2dd6d07f1f013d12769b45856cfe40d6368"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p240_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p240_c1",
+        "chunk_index": 1,
+        "page_number": 240,
+        "text": "The company\u2019s other certifying officer(s) and I are responsible for establishing and maintaining\ndisclosure controls and procedures (as defined in Exchange Act Rules 13a-15(e) and 15d-15(e))\nand internal control over financial reporting (as defined in Exchange Act Rules 13a-15(f) and 15d-\n15(f)) for the company and have:\n(a)\nDesigned such disclosure controls and procedures, or caused such disclosure controls and\nprocedures to be designed under our supervision, to ensure that material information\nrelating to the company, including its consolidated subsidiaries, is made known to us by\nothers within those entities, particularly during the period in which this report is being\nprepared;\n(b)\nDesigned such internal control over financial reporting, or caused such internal control\nover financial reporting to be designed under our supervision, to provide reasonable\nassurance regarding the reliability of financial reporting and the preparation of financial\nstatements for external purposes in accordance with generally accepted accounting\nprinciples;\n(a)\nEvaluated the effectiveness of the company\u2019s disclosure controls and procedures and\npresented in this report our conclusions about the effectiveness of the disclosure controls\nand procedures, as of the end of the period covered by this report based on such\nevaluation; and\n(b)\nDisclosed in this report any change in the company\u2019s internal control over financial\nreporting that occurred during the period covered by the annual report that has materially\naffected, or is reasonably likely to materially affect, the company\u2019s internal control over\nfinancial reporting; and\n5."
+      },
+      "chunk_hash": "eece0c6af824ff5d11807ecd971eb63224396a1a478e92d7b1d3c664621873e8"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p241_c0": {
+      "entities": [
+        {
+          "name": "Wendell Huang",
+          "type": "Person"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Exhibit 12.2",
+          "predicate": "Date",
+          "object": "April 16, 2026",
+          "description": "The date of Exhibit 12.2 is April 16, 2026.",
+          "evidence_text": "Date: April 16, 2026"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p241_c0",
+        "chunk_index": 0,
+        "page_number": 241,
+        "text": "Exhibit 12.2\n\nDate: April 16, 2026\nBy: /s/ Wendell Huang\nName: Wendell Huang\nTitle:\nSenior Vice President, Finance\nand Chief Financial Officer /\nSpokesperson"
+      },
+      "chunk_hash": "c76e359be781d5a0a0cf2fc3b68e237b0296bc47fe6970333ed7da7b98df4421"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p243_c0": {
+      "entities": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "Company"
+        },
+        {
+          "name": "Wendell Huang",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Wendell Huang",
+          "predicate": "WORKS_FOR",
+          "object": "Taiwan Semiconductor Manufacturing Company Limited"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p243_c0",
+        "chunk_index": 0,
+        "page_number": 243,
+        "text": "Exhibit 13.2\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED\nCertification\nPursuant to 18 U.S.C. \u00a7 1350, the undersigned, Wendell Huang, Senior Vice President, Finance and Chief\nFinancial Officer / Spokesperson of Taiwan Semiconductor Manufacturing Company Limited (the \u201cCompany\u201d),\nhereby certifies, to his knowledge, that the Company\u2019s annual report on Form 20-F for the year ended December 31,\n2025 (the \u201cReport\u201d) fully complies with the requirements of Section 13(a) or 15(d), as applicable, of the Securities\nExchange Act of 1934, and that the information contained in the Report fairly presents, in all material respects, the\nfinancial condition and results of operations of the Company.\nDate: April 16, 2026\n\nBy: /s/ Wendell Huang\n\nName: Wendell Huang\nTitle:\nSenior Vice President, Finance\nand Chief Financial Officer /\nSpokesperson\n\nThe foregoing certification is being furnished solely pursuant to 18 U.S.C. \u00a7 1350 and is not being filed as\npart of the Report or as a separate disclosure document."
+      },
+      "chunk_hash": "a075d5ec07a0a216dc1bfafd4406336c0a6e099d0e6a0c97abf174ff0d917901"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p242_c0": {
+      "entities": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "Company"
+        },
+        {
+          "name": "C.C. Wei",
+          "type": "Person"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Certification",
+          "predicate": "furnished_pursuant_to",
+          "object": "18 U.S.C. \u00a7 1350",
+          "description": "The certification is being furnished solely pursuant to 18 U.S.C. \u00a7 1350.",
+          "evidence_text": "The foregoing certification is being furnished solely pursuant to 18 U.S.C. \u00a7 1350"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "C.C. Wei",
+          "predicate": "WORKS_FOR",
+          "object": "Taiwan Semiconductor Manufacturing Company Limited"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p242_c0",
+        "chunk_index": 0,
+        "page_number": 242,
+        "text": "Exhibit 13.1\nTAIWAN SEMICONDUCTOR MANUFACTURING COMPANY LIMITED\nCertification\nPursuant to 18 U.S.C. \u00a7 1350, the undersigned, C.C. Wei, Chief Executive Officer of Taiwan Semiconductor\nManufacturing Company Limited (the \u201cCompany\u201d), hereby certifies, to his knowledge, that the Company\u2019s annual\nreport on Form 20-F for the year ended December 31, 2025 (the \u201cReport\u201d) fully complies with the requirements of\nSection 13(a) or 15(d), as applicable, of the Securities Exchange Act of 1934, and that the information contained in\nthe Report fairly presents, in all material respects, the financial condition and results of operations of the Company.\nDate: April 16, 2026\nBy: /s/ C.C. Wei\nName: C.C. Wei\nTitle:\nChief Executive Officer\n\nThe foregoing certification is being furnished solely pursuant to 18 U.S.C. \u00a7 1350 and is not being filed as\npart of the Report or as a separate disclosure document."
+      },
+      "chunk_hash": "2cae692dbe5d4aeaa8954b64729a9597f894fead5c045daef1d15fe62d053d5b"
+    },
+    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p244_c0": {
+      "entities": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company Limited",
+          "type": "Company",
+          "description": "The Company whose consolidated financial statements and internal control over financial reporting are the subject of the audit reports."
+        },
+        {
+          "name": "Deloitte & Touche",
+          "type": "Company",
+          "description": "The independent registered public accounting firm providing the consent."
+        },
+        {
+          "name": "Taipei, Taiwan",
+          "type": "Location",
+          "description": "Location associated with Deloitte & Touche."
+        },
+        {
+          "name": "Republic of China",
+          "type": "Location",
+          "description": "Location associated with Deloitte & Touche."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Deloitte & Touche",
+          "predicate": "issued reports dated",
+          "object": "April 16, 2026",
+          "description": "The reports from Deloitte & Touche are dated April 16, 2026.",
+          "evidence_text": "our reports dated April 16, 2026"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Deloitte & Touche",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Taipei, Taiwan"
+        },
+        {
+          "subject": "Deloitte & Touche",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Republic of China"
+        }
+      ],
+      "metadata": {
+        "document_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+        "chunk_id": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p244_c0",
+        "chunk_index": 0,
+        "page_number": 244,
+        "text": "Exhibit 15.1\n\nCONSENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM\n\nWe consent to the incorporation by reference in the Registration Statement on Form S-8 (No. 333-\n265664) of our reports dated April 16, 2026, relating to the consolidated financial statements of\nTaiwan Semiconductor Manufacturing Company Limited and subsidiaries (the \u201cCompany\u201d) and the\neffectiveness of the Company\u2019s internal control over financial reporting, appearing in the Annual\nReport on Form 20-F of the Company for the year ended December 31, 2025.\n\nDeloitte & Touche\nTaipei, Taiwan\nRepublic of China\n\nApril 16, 2026"
+      },
+      "chunk_hash": "dfd40baaf0ae240cfe0919b1ded8d51e2a3603d44145987d76492d0b0349877c"
     }
   },
   "skipped_chunks": [
@@ -18441,64 +18851,7 @@
       "reason": "duplicate_chunk"
     }
   ],
-  "failed_chunks": {
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p234_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p234_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p235_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p237_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p238_c2": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p239_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p240_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p240_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p241_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p242_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p243_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29_p244_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    }
-  },
+  "failed_chunks": {},
   "selection": {
     "total_chunks": 822,
     "selected_count": 783,

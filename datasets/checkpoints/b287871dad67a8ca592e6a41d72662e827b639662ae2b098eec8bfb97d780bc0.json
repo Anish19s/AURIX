@@ -1,0 +1,1177 @@
+{
+  "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+  "completed_chunks": {
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p7_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p7_c0",
+        "chunk_index": 0,
+        "page_number": 7,
+        "text": "Explore the energy system by fuel, technology or sector\n[image]\nFossil Fuels\n[image]\nRenewables and Low-Emissions Fuels\n[image]"
+      },
+      "chunk_hash": "08abd0da8dbf83b97f9babf7b4fa8c2b6e23d65868e325c29ecc11cf46e11839"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p9_c0": {
+      "entities": [
+        {
+          "name": "The Middle East",
+          "type": "Location",
+          "description": "Region mentioned in the context of global energy markets"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p9_c0",
+        "chunk_index": 0,
+        "page_number": 9,
+        "text": "\u2022 Topics\nUnderstand the biggest energy challenges\n[image]\nThe Middle East and Global Energy Markets\n[image]\nEnergy Security\n[image]"
+      },
+      "chunk_hash": "ecced31d6733d2c8cef3b96d3b59ced8e13f5ecd271039398e5a8f984b1530b6"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p10_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p10_c0",
+        "chunk_index": 0,
+        "page_number": 10,
+        "text": "Tracking COP Energy Goals\n[image]\nArtificial Intelligence\n[image]\nInvestment\n[image]\nCritical Minerals\n[image]\nAccess and Affordability\n[image]\nEnergy Innovation\n[image]\nClimate Change\n[image]\nEnergy and Gender\n\u25cb Access and Affordability"
+      },
+      "chunk_hash": "3ba4a3320e225b9a447ad05532b2cc3c2797ee09d0d78eb35c64631425c4205d"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p21_c0": {
+      "entities": [
+        {
+          "name": "Australia",
+          "type": "Location",
+          "description": "Member country"
+        },
+        {
+          "name": "Austria",
+          "type": "Location",
+          "description": "Member country"
+        },
+        {
+          "name": "Belgium",
+          "type": "Location",
+          "description": "Member country"
+        },
+        {
+          "name": "Canada",
+          "type": "Location",
+          "description": "Member country"
+        },
+        {
+          "name": "Czechia",
+          "type": "Location",
+          "description": "Member country"
+        },
+        {
+          "name": "Denmark",
+          "type": "Location",
+          "description": "Member country"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Australia",
+          "predicate": "IS_MEMBER_COUNTRY",
+          "object": "Member countries",
+          "description": "Australia is listed as a member country.",
+          "evidence_text": "\u25cb Australia"
+        },
+        {
+          "subject": "Austria",
+          "predicate": "IS_MEMBER_COUNTRY",
+          "object": "Member countries",
+          "description": "Austria is listed as a member country.",
+          "evidence_text": "\u25cb Austria"
+        },
+        {
+          "subject": "Belgium",
+          "predicate": "IS_MEMBER_COUNTRY",
+          "object": "Member countries",
+          "description": "Belgium is listed as a member country.",
+          "evidence_text": "\u25cb Belgium"
+        },
+        {
+          "subject": "Canada",
+          "predicate": "IS_MEMBER_COUNTRY",
+          "object": "Member countries",
+          "description": "Canada is listed as a member country.",
+          "evidence_text": "\u25cb Canada"
+        },
+        {
+          "subject": "Czechia",
+          "predicate": "IS_MEMBER_COUNTRY",
+          "object": "Member countries",
+          "description": "Czechia is listed as a member country.",
+          "evidence_text": "\u25cb Czechia"
+        },
+        {
+          "subject": "Denmark",
+          "predicate": "IS_MEMBER_COUNTRY",
+          "object": "Member countries",
+          "description": "Denmark is listed as a member country.",
+          "evidence_text": "\u25cb Denmark"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p21_c0",
+        "chunk_index": 0,
+        "page_number": 21,
+        "text": "Explore the energy system by country or region\nMember countries\n\u25cb Australia\n\u25cb Austria\n\u25cb Belgium\n\u25cb Canada\n\u25cb Czechia\n\u25cb Denmark"
+      },
+      "chunk_hash": "bcb7088479ee24b30feaaed7ea8f98268858176e3b637e652a14d4d747af1edb"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p22_c0": {
+      "entities": [
+        {
+          "name": "Estonia",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Finland",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "France",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Germany",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Greece",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Hungary",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Ireland",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Italy",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Japan",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Korea",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Latvia",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Lithuania",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Luxembourg",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Mexico",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "New Zealand",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Norway",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Poland",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Portugal",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Slovak Republic",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Spain",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Sweden",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Switzerland",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "The Netherlands",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "T\u00fcrkiye",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "United Kingdom",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "United States",
+          "type": "Location",
+          "description": "Listed country"
+        },
+        {
+          "name": "Brazil",
+          "type": "Location",
+          "description": "Accession country"
+        },
+        {
+          "name": "Chile",
+          "type": "Location",
+          "description": "Accession country"
+        },
+        {
+          "name": "Colombia",
+          "type": "Location",
+          "description": "Accession country"
+        },
+        {
+          "name": "Costa Rica",
+          "type": "Location",
+          "description": "Accession country"
+        },
+        {
+          "name": "Israel",
+          "type": "Location",
+          "description": "Accession country"
+        },
+        {
+          "name": "Romania",
+          "type": "Location",
+          "description": "Accession country"
+        },
+        {
+          "name": "Argentina",
+          "type": "Location",
+          "description": "Association country"
+        },
+        {
+          "name": "China",
+          "type": "Location",
+          "description": "Association country"
+        },
+        {
+          "name": "Egypt",
+          "type": "Location",
+          "description": "Association country"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Brazil",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Accession country",
+          "description": "Brazil is listed as an accession country.",
+          "evidence_text": "Accession countries\n\u25cb Brazil"
+        },
+        {
+          "subject": "Chile",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Accession country",
+          "description": "Chile is listed as an accession country.",
+          "evidence_text": "Accession countries\n\u25cb Brazil\n\u25cb Chile"
+        },
+        {
+          "subject": "Colombia",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Accession country",
+          "description": "Colombia is listed as an accession country.",
+          "evidence_text": "Accession countries\n\u25cb Brazil\n\u25cb Chile\n\u25cb Colombia"
+        },
+        {
+          "subject": "Costa Rica",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Accession country",
+          "description": "Costa Rica is listed as an accession country.",
+          "evidence_text": "Accession countries\n\u25cb Brazil\n\u25cb Chile\n\u25cb Colombia\n\u25cb Costa Rica"
+        },
+        {
+          "subject": "Israel",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Accession country",
+          "description": "Israel is listed as an accession country.",
+          "evidence_text": "Accession countries\n\u25cb Brazil\n\u25cb Chile\n\u25cb Colombia\n\u25cb Costa Rica\n\u25cb Israel"
+        },
+        {
+          "subject": "Romania",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Accession country",
+          "description": "Romania is listed as an accession country.",
+          "evidence_text": "Accession countries\n\u25cb Brazil\n\u25cb Chile\n\u25cb Colombia\n\u25cb Costa Rica\n\u25cb Israel\n\u25cb Romania"
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Association country",
+          "description": "Argentina is listed as an association country.",
+          "evidence_text": "Association countries\n\u25cb Argentina"
+        },
+        {
+          "subject": "China",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Association country",
+          "description": "China is listed as an association country.",
+          "evidence_text": "Association countries\n\u25cb Argentina\n\u25cb China"
+        },
+        {
+          "subject": "Egypt",
+          "predicate": "IS_CLASSIFIED_AS",
+          "object": "Association country",
+          "description": "Egypt is listed as an association country.",
+          "evidence_text": "Association countries\n\u25cb Argentina\n\u25cb China\n\u25cb Egypt"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p22_c0",
+        "chunk_index": 0,
+        "page_number": 22,
+        "text": "\u25cb Estonia\n\u25cb Finland\n\u25cb France\n\u25cb Germany\n\u25cb Greece\n\u25cb Hungary\n\u25cb Ireland\n\u25cb Italy\n\u25cb Japan\n\u25cb Korea\n\u25cb Latvia\n\u25cb Lithuania\n\u25cb Luxembourg\n\u25cb Mexico\n\u25cb New Zealand\n\u25cb Norway\n\u25cb Poland\n\u25cb Portugal\n\u25cb Slovak Republic\n\u25cb Spain\n\u25cb Sweden\n\u25cb Switzerland\n\u25cb The Netherlands\n\u25cb T\u00fcrkiye\n\u25cb United Kingdom\n\u25cb United States\nAccession countries\n\u25cb Brazil\n\u25cb Chile\n\u25cb Colombia\n\u25cb Costa Rica\n\u25cb Israel\n\u25cb Romania\nAssociation countries\n\u25cb Argentina\n\u25cb China\n\u25cb Egypt"
+      },
+      "chunk_hash": "3ec8d90aed39bd5b600f75b894b6c8df2c64b9e9ccb8b2a932141eb019d09494"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p23_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p23_c0",
+        "chunk_index": 0,
+        "page_number": 23,
+        "text": "\u25cb India\n\u25cb Indonesia\n\u25cb Kenya\n\u25cb Morocco\n\u25cb Nigeria\n\u25cb Senegal\n\u25cb Singapore\n\u25cb South Africa\n\u25cb Thailand\n\u25cb Ukraine\n\u25cb Viet Nam\nAll Countries and Regions"
+      },
+      "chunk_hash": "ec5e34336b9dd1fa20e0ad918f5970eb08920f33fb245c554de1cf0315526f51"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p25_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p25_c0",
+        "chunk_index": 0,
+        "page_number": 25,
+        "text": "Use, download and buy global energy data\nData explorers\nUnderstand and manipulate data with easy to use explorers\nand trackers"
+      },
+      "chunk_hash": "d7cc2b843b797e4181aaa01be05943dc59b3a93d1442ea56fd607ed8a86852c3"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p26_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p26_c0",
+        "chunk_index": 0,
+        "page_number": 26,
+        "text": "Data sets\nFree and paid data sets from across the energy system\navailable for download"
+      },
+      "chunk_hash": "b03c02feb282394e1dc4a84418ab739c87a121532008bdef8febde8891a85989"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p31_c0": {
+      "entities": [
+        {
+          "name": "IEA",
+          "type": "Company",
+          "description": "Organization providing the latest analysis"
+        },
+        {
+          "name": "Oil Market Report - December 2026",
+          "type": "Product",
+          "description": "A report from the IEA"
+        },
+        {
+          "name": "Fuel report \u2014 11 December 2026",
+          "type": "Product",
+          "description": "A fuel report dated 11, 2026"
+        },
+        {
+          "name": "Sheltering from Oil Shocks",
+          "type": "Product",
+          "description": "A report or analysis title"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "IEA",
+          "predicate": "PUBLISHED",
+          "object": "Oil Market Report - December 2026",
+          "description": "The IEA published the Oil Market Report - December 2026.",
+          "evidence_text": "Read the latest analysis from the IEA\n\u25cb\nOil Market Report - December 2026"
+        },
+        {
+          "subject": "IEA",
+          "predicate": "PUBLISHED",
+          "object": "Fuel report \u2014 11 December 2026",
+          "description": "The IEA published the Fuel report \u2014 11 December 2026.",
+          "evidence_text": "Read the latest analysis from the IEA\n\u25cb\nOil Market Report - December 2026\nFuel report \u2014 11 December 2026"
+        },
+        {
+          "subject": "IEA",
+          "predicate": "PUBLISHED",
+          "object": "Sheltering from Oil Shocks",
+          "description": "The IEA published the analysis titled Sheltering from Oil Shocks.",
+          "evidence_text": "Read the latest analysis from the IEA\n\u25cb\nOil Market Report - December 2026\nFuel report \u2014 11 December 2026\n[image]\n\u25cb\nSheltering From Oil Shocks"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "IEA",
+          "predicate": "MADE",
+          "object": "Oil Market Report - December 2026"
+        },
+        {
+          "subject": "IEA",
+          "predicate": "MADE",
+          "object": "Fuel report \u2014 11 December 2026"
+        },
+        {
+          "subject": "IEA",
+          "predicate": "MADE",
+          "object": "Sheltering from Oil Shocks"
+        }
+      ],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p31_c0",
+        "chunk_index": 0,
+        "page_number": 31,
+        "text": "Read the latest analysis from the IEA\n\u25cb\nOil Market Report - December 2026\nFuel report \u2014 11 December 2026\n[image]\n\u25cb\nSheltering From Oil Shocks"
+      },
+      "chunk_hash": "86f8ec395e1966b0fb59aebc22f9e36b0ff072aa3a32ed14139e6e905555393b"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p32_c0": {
+      "entities": [
+        {
+          "name": "World Energy Outlook 2026",
+          "type": "Product",
+          "description": "Flagship report"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "World Energy Outlook 2026",
+          "predicate": "IS_FLAGSHIP_REPORT",
+          "object": "19 November 2026",
+          "description": "World Energy Outlook 2026 is a flagship report dated 19 November 2026.",
+          "evidence_text": "World Energy Outlook 2026\nRead more\nFlagship report \u2014 19 November 2026"
+        },
+        {
+          "subject": "Fuel report",
+          "predicate": "HAS_DATE",
+          "object": "20 March 2026",
+          "description": "The Fuel report is dated 20 March 2026.",
+          "evidence_text": "Fuel report \u2014 20 March 2026"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p32_c0",
+        "chunk_index": 0,
+        "page_number": 32,
+        "text": "Measures to reduce impacts on households and\nbusinesses\nFuel report \u2014 20 March 2026\n[image]\n\u25cb [image]\nWorld Energy Outlook 2026\nRead more\nFlagship report \u2014 19 November 2026"
+      },
+      "chunk_hash": "2cad7d252da03086032712a79c057988902251d8197e540afb8ff2aba1772bb9"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p33_c0": {
+      "entities": [
+        {
+          "name": "Energy Technology Perspectives 2026",
+          "type": "Product",
+          "description": "Flagship report"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Energy Technology Perspectives 2026",
+          "predicate": "IS_FLAGSHIP_REPORT",
+          "object": "26 March 2026",
+          "description": "Energy Technology Perspectives 2026 is a flagship report dated 26 March 2026.",
+          "evidence_text": "Flagship report \u2014 26 March 2026"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p33_c0",
+        "chunk_index": 0,
+        "page_number": 33,
+        "text": "\u25cb [image]\nEnergy Technology Perspectives 2026\nRead more\nFlagship report \u2014 26 March 2026\nAll reports"
+      },
+      "chunk_hash": "3aa4b501f1c858aae1cc4f0ec0c7a5e3a12ceb68df14dbedc4c9e90b81a1a360"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p39_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p39_c0",
+        "chunk_index": 0,
+        "page_number": 39,
+        "text": "You are connecting via IP recognition from\n.\nIf you wish to proceed, click on Connect.\nIf you prefer to log into your personal account, please sign in below.\nConnect"
+      },
+      "chunk_hash": "c460227c17d5866416de35bdeb7eb597ad2806ac94baf99a055468044b208025"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p44_c0": {
+      "entities": [
+        {
+          "name": "IEA",
+          "type": "Company",
+          "description": "Organization offering reports and paid services"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p44_c0",
+        "chunk_index": 0,
+        "page_number": 44,
+        "text": "Create an account\nCreate a free IEA account to download our reports or subcribe to a\npaid service.\nJoin for free"
+      },
+      "chunk_hash": "7ed2b3e0f60d3371879e9dbcb73f191216d1261f3a0a3152a917485983d55f76"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p46_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p46_c0",
+        "chunk_index": 0,
+        "page_number": 46,
+        "text": "Download PDF\n[image]\nOverview\nAbout this report\nThe development and uptake of artificial intelligence (AI) has"
+      },
+      "chunk_hash": "87f5455c803136479ecadd9c1e9e5f1437bf52890ddd792f7f3a04db56b42c21"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p47_c0": {
+      "entities": [
+        {
+          "name": "International Energy Agency (IEA)",
+          "type": "Company",
+          "description": "Organization that published the report"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Report",
+          "predicate": "published on",
+          "object": "10 April 2025",
+          "description": "The report was published on 10 April 2025.",
+          "evidence_text": "Published 10 April 2025"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "International Energy Agency (IEA)",
+          "predicate": "MADE",
+          "object": "This report"
+        }
+      ],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p47_c0",
+        "chunk_index": 0,
+        "page_number": 47,
+        "text": "accelerated in recent years \u2013 elevating the question of what\nwidespread deployment of the technology will mean for the energy\nsector. There is no AI without energy \u2013 specifically electricity for\ndata centres. At the same time, AI could transform how the energy\nindustry operates if it is adopted at scale. However, until now,\npolicy makers and other stakeholders have often lacked the tools to\nanalyse both sides of this issue due to a lack of comprehensive\ndata.\nThis report from the International Energy Agency (IEA) aims to fill\nthis gap based on new global and regional modelling and datasets,\nas well as extensive consultation with governments and regulators,\nthe tech sector, the energy industry and international experts. It\nincludes projections for how much electricity AI could consume\nover the next decade, as well as which energy sources are set to\nhelp meet it. It also analyses what the uptake of AI could mean for\nenergy security, emissions, innovation and affordability.\nPublished 10 April 2025\nLicence CC BY 4.0\nPress release\nLaunch event\nPodcast\nShare Cite\nOnline table of contents\n\u2022\n1.0\nExecutive summary"
+      },
+      "chunk_hash": "7c6b149ca1a8de67fc56b4b39e019c2e85a4d7edd8b0c924cf23f8944788bc05"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p67_c0": {
+      "entities": [
+        {
+          "name": "IEA",
+          "type": "Company",
+          "description": "Organization that produced the Electricity 2025 report"
+        },
+        {
+          "name": "Electricity 2025 report",
+          "type": "Product",
+          "description": "Report used to train the AI Agent"
+        },
+        {
+          "name": "AI Agent",
+          "type": "Product",
+          "description": "Agent trained on the content of the IEA's Electricity 2025 report"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "IEA",
+          "predicate": "MADE",
+          "object": "Electricity 2025 report"
+        }
+      ],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p67_c0",
+        "chunk_index": 0,
+        "page_number": 67,
+        "text": "Tips for using the AI Agent\nUnderstand the limitations: This agent has been trained on the\ncontent of the IEA's Electricity 2025 report to make it easier to\nexplore and understand the analysis it contains. The agent has\naccess to a general knowledge base for training purposes, but it"
+      },
+      "chunk_hash": "d8c0f7ed616b4f72724aa56b4360639702a407338ff85f27ed3450112e615628"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p68_c0": {
+      "entities": [
+        {
+          "name": "International Energy Agency",
+          "type": "Company",
+          "description": "Organization to contact for detailed or official interpretations."
+        },
+        {
+          "name": "Electricity 2025 report",
+          "type": "Product",
+          "description": "A report containing findings on electricity demand and regional trends."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "International Energy Agency",
+          "predicate": "PROVIDES_INTERPRETATIONS_FOR",
+          "object": "full report",
+          "description": "For detailed or official interpretations, users should refer to the full report or contact the International Energy Agency.",
+          "evidence_text": "For\ndetailed or official interpretations, please refer to the full report or\ncontact the International Energy Agency."
+        },
+        {
+          "subject": "Electricity 2025 report",
+          "predicate": "CONTAINS_FINDINGS_ON",
+          "object": "electricity demand",
+          "description": "The Electricity 2025 report contains key findings on electricity demand.",
+          "evidence_text": "Summarize the key\nfindings on electricity demand from the Electricity 2025 report."
+        },
+        {
+          "subject": "Electricity 2025 report",
+          "predicate": "CONTAINS_SECTION_ON",
+          "object": "Africa",
+          "description": "The Electricity 2025 report has a Regional section that includes trends for Africa.",
+          "evidence_text": "Explain the latest trends for Africa in\nthe Regional section of the Electricity 2025 report."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p68_c0",
+        "chunk_index": 0,
+        "page_number": 68,
+        "text": "cannot access additional sources materials or online resources.\ncannot access additional sources materials or online resources.\nFor\ndetailed or official interpretations, please refer to the full report or\ncontact the International Energy Agency.\nBe clear and specific: Provide detailed and specific instructions to\nget the most accurate and relevant responses.\nFor example, instead\nof asking \"Tell me about electricity trends,\" try, \"Summarize the key\nfindings on electricity demand from the Electricity 2025 report.\"\nAsk one question at a time: To ensure clarity and focus, ask one\nquestion at a time.\nThis helps the agent provide a more precise and\nhelpful response.\nIf the response isn\u2019t what you expected, rephrase\nor refine your query to better guide the agent.\nProvide context when needed: If your question relates to a\nspecific section or chapter of the Electricity 2025 report, mention it\nin your prompt.\nFor example, \"Explain the latest trends for Africa in\nthe Regional section of the Electricity 2025 report.\"\nSpecify desired format: If you need the response in a particular\nformat such as a list or summary, mention it in your prompt."
+      },
+      "chunk_hash": "332210b8b202070cdd88794d74e0cc11e973c12d8c6f7e8d099627457540efc6"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p68_c1": {
+      "entities": [
+        {
+          "name": "Electricity 2025 report",
+          "type": "Product",
+          "description": "A report mentioned in the context of an executive summary."
+        },
+        {
+          "name": "Europe",
+          "type": "Location",
+          "description": "A region specified for data on electricity generation."
+        },
+        {
+          "name": "Asia Pacific",
+          "type": "Location",
+          "description": "A region used for comparative analysis of gas-fired power generation."
+        },
+        {
+          "name": "the Americas",
+          "type": "Location",
+          "description": "A region used for comparative analysis of gas-fired power generation."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p68_c1",
+        "chunk_index": 1,
+        "page_number": 68,
+        "text": "For\nexample, \"List the key points from the executive summary of the\nElectricity 2025 report.\"\nClarify region and timeframe: When asking for data, be specific\nabout the region you are interested in.\nFor example, \"Provide data\non electricity generation from renewables by year for Europe.\"\nUse comparative analysis: Take advantage of the agent\u2019s\ncapability to compare data across regions or timeframes.\nFor\nexample: \"Compare trends in gas-fired power generation in Asia\nPacific versus the Americas in the last three years.\"\nUse natural language: Feel free to ask questions or make requests\nin a conversational manner.\nThe agent is designed to understand\nand respond to natural language inputs.\nUse follow-up questions to\ndive deeper into the topics.\nFor example, after asking, \u201cWhat are\nthe key trends in electricity demand,\u201d you may ask, \u201cHow do these\ntrends differ across regions?\u201d If you\u2019d like to start a conversation\nanew simply say, \u201cStart over\u201d."
+      },
+      "chunk_hash": "c5cc35a276f66f68047064214290d5591a062a242f29061eac392c8f9279960d"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p69_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p69_c0",
+        "chunk_index": 0,
+        "page_number": 69,
+        "text": "Be patient: Complex queries may take a moment to process. Please\nbe patient while the agent generates a response.\nRelated content\n\u2022 All\n\u2022 Data\n\u2022 Reports\nAll results"
+      },
+      "chunk_hash": "31586bca55dea8fefb01f783c31efddd1917b9402c59ee1feca81e45b2928dc5"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p76_c0": {
+      "entities": [
+        {
+          "name": "IEA",
+          "type": "Company",
+          "description": "Organization that sends newsletters and provides energy analysis, podcasts, and data."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "IEA",
+          "predicate": "OFFERS",
+          "object": "Newsletters",
+          "description": "The IEA offers newsletters that are sent to subscribers' inboxes.",
+          "evidence_text": "The best of the IEA sent straight to your inbox"
+        },
+        {
+          "subject": "IEA",
+          "predicate": "OFFERS",
+          "object": "Podcasts",
+          "description": "The IEA offers podcasts where top energy experts put IEA analysis in context.",
+          "evidence_text": "Top energy experts put IEA analysis in context"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p76_c0",
+        "chunk_index": 0,
+        "page_number": 76,
+        "text": "Newsletters\nThe best of the IEA sent straight to your inbox\nSubscribe to newsletters\nPodcasts\nTop energy experts put IEA analysis in context\nListen to our podcast\n\u2022 Understand energy\n\u2022 Reports\n\u2022 News and commentaries\n\u2022 Events\n\u2022 Energy system\n\u2022 Topics\n\u2022 Countries and regions\n\u2022 Glossary\n\u2022 Explore data\n\u2022 Data explorers\n\u2022 Data sets\n\u2022 Policies database\n\u2022 Chart library\n\u2022 Energy Statistics Browser\n\u2022 IEA essentials\n\u2022 About\n\u2022 Mission\n\u2022 Membership\n\u2022 Structure\n\u2022 Programmes\n\u2022 International collaborations\n\u2022 Training\n\u2022 Connect\n\u2022 Contact\n\u2022 Press\n\u2022 Careers"
+      },
+      "chunk_hash": "cb24841070f3d8f0aebf36f99396e6b47539baeb128dd99c92e52a5ce13a7ff3"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p85_c0": {
+      "entities": [
+        {
+          "name": "IEA",
+          "type": "Company",
+          "description": "Organization that published the report 'Energy and AI' in 2025."
+        },
+        {
+          "name": "Energy and AI",
+          "type": "Product",
+          "description": "A report published by IEA in 2025."
+        },
+        {
+          "name": "Paris",
+          "type": "Location",
+          "description": "Location associated with the IEA report."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "IEA",
+          "predicate": "PUBLISHED",
+          "object": "Energy and AI",
+          "description": "IEA published the report 'Energy and AI' in 2025.",
+          "evidence_text": "IEA (2025), Energy and AI, IEA, Paris"
+        },
+        {
+          "subject": "Energy and AI",
+          "predicate": "HAS_LICENSE",
+          "object": "CC BY 4.0",
+          "description": "The report 'Energy and AI' is licensed under CC BY 4.0.",
+          "evidence_text": "Licence: CC BY 4.0"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "IEA",
+          "predicate": "MADE",
+          "object": "Energy and AI"
+        }
+      ],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p85_c0",
+        "chunk_index": 0,
+        "page_number": 85,
+        "text": "IEA (2025), Energy and AI, IEA, Paris https://www.iea.org/reports/\nenergy-and-ai, Licence: CC BY 4.0\nCopy to clipboard\nShare this report"
+      },
+      "chunk_hash": "207b33cd7ac1ded7f019db4784bd7eda850f7aa780387ad8625ca9ddefbeeecd"
+    },
+    "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p93_c0": {
+      "entities": [
+        {
+          "name": "IEA",
+          "type": "Company",
+          "description": "Organization that sends newsletters"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "IEA",
+          "predicate": "SENDS",
+          "object": "newsletter",
+          "description": "IEA sends newsletters.",
+          "evidence_text": "IEA newsletter"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0",
+        "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p93_c0",
+        "chunk_index": 0,
+        "page_number": 93,
+        "text": "Thank you for subscribing. You can unsubscribe at any time by\nclicking the link at the bottom of any IEA newsletter."
+      },
+      "chunk_hash": "5c4c45739d175cc1b7e4217beb873cc8f5840da5fb46ddca61ba4184a5c5f952"
+    }
+  },
+  "skipped_chunks": [
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p4_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p5_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p6_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p8_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p11_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p12_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p13_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p14_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p15_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p16_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p17_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p18_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p19_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p20_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p24_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p27_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p28_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p29_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p30_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p35_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p36_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p37_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p38_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p40_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p41_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p43_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p45_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p48_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p49_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p50_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p51_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p52_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p53_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p54_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p55_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p56_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p57_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p58_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p66_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p70_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p71_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p72_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p73_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p75_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p77_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p78_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p79_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p80_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p81_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p82_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p83_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p84_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p87_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p88_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p89_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p90_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p91_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "b287871dad67a8ca592e6a41d72662e827b639662ae2b098eec8bfb97d780bc0_p92_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    }
+  ],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 80,
+    "selected_count": 22,
+    "skipped_count": 58
+  }
+}
