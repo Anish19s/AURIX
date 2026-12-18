@@ -9690,6 +9690,1826 @@
         "text": "34\nintel\nMD&A\nCommodity Price Risk\nAlthough we operate facilities that consume commodities, we are not directly affected by commodity price risk to a material degree.\nWe\nhave established forecasted transaction risk management programs to protect against fluctuations in commodity prices.\nWe may use\ncommodity derivatives contracts, such as commodity swaps, in these hedging programs.\nIn addition, we have sourcing plans in place that\nare designed to mitigate the risk of a potential supplier concentration for our key commodities.\nCritical Accounting Estimates\nOur Consolidated Financial Statements are prepared in accordance with U.S.\nGAAP, which requires us to make certain estimates,\njudgments and assumptions that can affect the reported amounts of assets, liabilities, revenues, expenses and related disclosures.\nCritical accounting estimates are those estimates that involve a significant level of estimation uncertainty and have had, or are reasonably\nlikely to have, a material impact on our financial condition or results of operations."
       },
       "chunk_hash": "034101d44c407123ec667a2288ab40d98457789cde0854c95ef411aa4b6979e2"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c7": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "other factors",
+          "predicate": "include",
+          "object": "tariff and export controls",
+          "description": "Other factors include tariff and export controls.",
+          "evidence_text": "other factors, including tariff and export controls."
+        },
+        {
+          "subject": "obsolete or excess inventory",
+          "predicate": "is reflected in",
+          "object": "cost of sales",
+          "description": "Obsolete or excess inventory is reflected in cost of sales.",
+          "evidence_text": "which would be reflected in cost of sales"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c7",
+        "chunk_index": 7,
+        "page_number": 40,
+        "text": "Significant assumptions and estimates, which evolve each forecast cycle, that are utilized in our demand forecast and obsolete and\nexcess inventory reserves process include:\n\u25aa\ncustomer and product-related factors, including a review of our customer base, the stage of the product life cycle, including\nlimitations to demand forecasting for new products with minimal historical data, variations in market pricing and an assessment of\nselling price in relation to product cost;\n\u25aa\nmarket and economic factors, including cyclical changes in market conditions, the introduction of new or alternative products in\nthe marketplace and the associated pricing environment; and\n\u25aa\nother factors, including tariff and export controls.\nEach reporting period, we compare our demand forecast estimate to work-in-process and finished goods inventory levels to determine the\namount, if any, of obsolete or excess inventory, which would be reflected in cost of sales and result in a negative impact to our gross profit\nin that period."
+      },
+      "chunk_hash": "911852069b9f6a3d25fc14ed032c0f7dffda261e3633bd4f98b9c9b32f483c50"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c9": {
+      "entities": [
+        {
+          "name": "2025 Restructuring Plan",
+          "type": "Product",
+          "description": "A restructuring plan associated with business exits in 2025."
+        },
+        {
+          "name": "2024 Restructuring Plan",
+          "type": "Product",
+          "description": "A restructuring plan associated with business exits in 2024."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c9",
+        "chunk_index": 9,
+        "page_number": 40,
+        "text": "As we make manufacturing process conversions and\nother factory planning decisions, we use assumptions involving the use of management judgments regarding the remaining useful lives of\nassets, primarily process-specific semiconductor manufacturing tools and building improvements.\nWhen we determine that the useful lives\nof assets are shorter or longer than we had originally estimated, we adjust the rate of depreciation to reflect the assets' revised useful\nlives.\nIn 2025 and 2024, we evaluated our current process technology node capacities relative to projected market demand for our\nproducts and services, and concluded that our manufacturing asset portfolio exceeded manufacturing capacity requirements, which\nresulted in us shortening the useful lives of certain placed-in-service equipment and recording accelerated depreciation charges of $456\nmillion and $992 million, respectively.\nThese amounts exclude charges associated with certain business exits that we incurred in\nconnection with our 2025 Restructuring Plan and 2024 Restructuring Plan.\n34\n\nMD&A"
+      },
+      "chunk_hash": "edadffd80be5ce08e572cc6a7d6abd6d31d389d669bba7ce8dea48cb4cbcb744"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "property, plant and equipment",
+          "predicate": "are subject to",
+          "object": "periodic impairment reviews",
+          "description": "Property, plant and equipment are subject to periodic impairment reviews.",
+          "evidence_text": "Our property, plant and equipment are subject to periodic impairment reviews."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c0",
+        "chunk_index": 0,
+        "page_number": 41,
+        "text": "Our property, plant and equipment are subject to periodic impairment reviews.\nOur property, plant and equipment are subject to periodic impairment reviews.\nFactors that we consider in deciding when to perform an\nimpairment review include significant changes or planned changes in our use and fungibility of certain property, plant and equipment,\nsignificant under-performance of a business or product line in relation to expectations for which property, plant and equipment relate, and\nsignificant negative industry or economic trends.\nTo perform an impairment review, our property, plant and equipment are grouped and\nevaluated for impairment at the lowest level of identifiable cash flows, which requires management judgment to form asset groupings and\nto estimate expected cash flows that are attributable to asset groupings, among other factors.\nIf an indicator of impairment is identified at\nthe asset grouping level, we measure the recoverability of the assets by comparing the carrying value of the asset grouping to our\nestimate of the related total future undiscounted net cash flows arising from the use of that asset grouping."
+      },
+      "chunk_hash": "eef072f215ceafb3aee74e3317ca844042222e4dd9603743f6cd835392d8364d"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c1": {
+      "entities": [
+        {
+          "name": "2025 Restructuring Plan",
+          "type": "Product",
+          "description": "A restructuring plan associated with business exits in 2025."
+        },
+        {
+          "name": "2024 Restructuring Plan",
+          "type": "Product",
+          "description": "A restructuring plan associated with business exits in 2024."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c1",
+        "chunk_index": 1,
+        "page_number": 41,
+        "text": "If an asset grouping carrying\nvalue is not determined to be recoverable through this undiscounted cash flows analysis, the fair value of the asset grouping must be\ndetermined.\nAn impairment is recognized if the carrying value of the asset grouping exceeds the determined fair value.\nThe resulting\ncharge is classified to expense, which is typically to cost of sales in a similar manner as the corresponding depreciation expense and\nresults in a negative impact to our gross profit in that period.\nIn 2025 and 2024, we determined certain property, plant and equipment,\nwhich had not yet been placed in service, exceeded our projected capacity requirements and incurred non-cash impairment charges of\n$494 million and $2.3 billion, respectively.\nThese amounts exclude charges associated with business exits that we incurred in connection\nwith our 2025 Restructuring Plan and 2024 Restructuring Plan.\nGoodwill\nWe perform an annual impairment assessment of goodwill at the reporting unit level in the fourth quarter of each year, or more frequently\nif indicators of potential impairment exist.\nWe have five reporting units with allocated goodwill, which generally align to our operating\nsegments."
+      },
+      "chunk_hash": "4b33dd6ea0eeb0e026e0dff3066d319f711b137f8d13b50f4a39790a0c20d5b1"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c2": {
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "The company performing the impairment assessments and managing reporting units."
+        },
+        {
+          "name": "Intel Foundry",
+          "type": "Product",
+          "description": "A reporting unit of Intel that has no remaining allocated goodwill."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Intel Foundry",
+          "predicate": "PART_OF",
+          "object": "Intel"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c2",
+        "chunk_index": 2,
+        "page_number": 41,
+        "text": "We reevaluate our identified reporting units annually or when triggered, such as upon reorganization of our operating segments\nor due to business reasons that result in material changes as to how our reporting units are organized and managed.\nImpairment\nassessments may be qualitative or quantitative in nature.\nA quantitative assessment is required if we determine, based on a qualitative\nassessment, that it is more likely than not that a reporting unit's fair value is less than its carrying value, or if there are material changes to\nthe structure of our reporting units.\nThe reporting unit's carrying value used in an impairment assessment represents the allocation of\nvarious assets and liabilities, excluding certain corporate assets and liabilities, such as cash, investments and debt.\nWhile a substantial\nmajority of our allocable assets, primarily property, plant and equipment, are attributable to our Intel Foundry reporting unit, that reporting\nunit has no remaining allocated goodwill.\nOur qualitative assessment considers industry and market considerations, overall financial performance and other relevant events and\nfactors affecting our reporting units or Intel as a whole."
+      },
+      "chunk_hash": "9b2646a72c959944d4499ade857ca5e338f6cf266af458d9fb7610fc2aa17aa6"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c3": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "qualitative factors",
+          "predicate": "may include",
+          "object": "significant company specific actions, including changes to the structure of reporting units",
+          "description": "Qualitative factors may include significant company specific actions, including changes to the structure of reporting units.",
+          "evidence_text": "significant company specific actions, including changes to the structure of our reporting units"
+        },
+        {
+          "subject": "income approach",
+          "predicate": "estimates fair value using",
+          "object": "discounted future cash flows",
+          "description": "The income approach estimates fair value using discounted future cash flows for a reporting unit.",
+          "evidence_text": "The income approach estimates fair value using discounted future cash flows for a reporting unit"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c3",
+        "chunk_index": 3,
+        "page_number": 41,
+        "text": "More specifically, qualitative factors may include a sustained decrease in our\nconsolidated market capitalization or one of our reporting units' market capitalization relative to each's respective net book value;\nsignificant company specific actions, including changes to the structure of our reporting units; and current, historical or projected\ndeterioration of our financial performance.\nWe may also perform a quantitative analysis to support the qualitative factors by applying\nsensitivities to assumptions and inputs used in measuring a reporting unit's fair value.\nOur quantitative impairment assessment considers both the income approach and the market approach to estimate a reporting unit's fair\nvalue.\nThe income approach estimates fair value using discounted future cash flows for a reporting unit primarily using the following major\nassumptions and inputs: revenue, based on assumed market segment growth rates and our assumed market segment share; estimated\ncosts; and appropriate discount rates based on a reporting unit's weighted average cost of capital."
+      },
+      "chunk_hash": "c763152ef7d22bee7e913070bf497e15faf19fb27fc3c324caff4f6956bbe4e0"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c4": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "discount rate",
+          "predicate": "is the most sensitive input",
+          "object": "quantitative impairment assessment",
+          "description": "The discount rate is the most sensitive input in the quantitative impairment assessment.",
+          "evidence_text": "the most sensitive of which is the discount rate."
+        },
+        {
+          "subject": "market approach",
+          "predicate": "estimates fair value using",
+          "object": "financial multiples and transaction prices of comparable companies",
+          "description": "The market approach estimates fair value using financial multiples and transaction prices of comparable companies.",
+          "evidence_text": "The market approach estimates fair value using financial multiples and transaction prices of comparable companies."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c4",
+        "chunk_index": 4,
+        "page_number": 41,
+        "text": "Our quantitative impairment\nassessment is sensitive to changes in underlying estimates and assumptions, the most sensitive of which is the discount rate.\nThe major\ninputs and assumptions used in estimating discounted cash flows are derived from historical data, various internal estimates and a variety\nof external sources, which are similar to those used in our business planning and forecasting processes.\nWe test the reasonableness of\nthe inputs and outcomes of our discounted cash flow analysis against available market data.\nOur estimates and assumptions are\ninherently uncertain and change over time based on operating results, market conditions and other factors and could materially affect the\ndetermination of the fair value and potential goodwill impairment for each reporting unit.\nThe market approach estimates fair value using financial multiples and transaction prices of comparable companies."
+      },
+      "chunk_hash": "d9a844526e5106bf3aefe23a37d64c20ee090eef418d2116b219a7087e18d18f"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c5": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "Company mentioned in the MD&A section"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "intel",
+          "predicate": "SUBJECTS TO",
+          "object": "periodic impairment reviews",
+          "description": "Intel's property, plant and equipment are subject to periodic impairment reviews.",
+          "evidence_text": "Our property, plant and equipment are subject to periodic impairment reviews."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c5",
+        "chunk_index": 5,
+        "page_number": 41,
+        "text": "To corroborate our fair value conclusions, we combine the estimated fair values for all reporting units and perform a market capitalization\nreconciliation as of the goodwill assessment date to validate the reasonableness of the implied control premium relative to relevant market\ntransactions in similar industries.\nFor this reconciliation, we calculate market capitalization using both the spot stock price as of the\nassessment date as well as the average stock price over a reasonable period of time preceding the assessment date.\nIf the reconciliation\nwere to result in an unreasonable control premium, we would reassess the key inputs and assumptions underlying our valuation, which\ncould result in the recognition of an impairment charge.\nMD&A\nintel\n35\nOur property, plant and equipment are subject to periodic impairment reviews."
+      },
+      "chunk_hash": "d005d9b78a783899a3f00991cf18724268cb5ce8aa6030f247cebd787d032940"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c6": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Impairment review decision",
+          "predicate": "includes consideration of",
+          "object": "significant under-performance of a business or product line",
+          "description": "Factors considered in deciding when to perform an impairment review include significant under-performance of a business or product line in relation to expectations for which property, plant and equipment relate.",
+          "evidence_text": "significant under-performance of a business or product line in relation to expectations for which property, plant and equipment relate"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c6",
+        "chunk_index": 6,
+        "page_number": 41,
+        "text": "Factors that we consider in deciding when to perform an\nimpairment review include significant changes or planned changes in our use and fungibility of certain property, plant and equipment,\nsignificant under-performance of a business or product line in relation to expectations for which property, plant and equipment relate, and\nsignificant negative industry or economic trends.\nTo perform an impairment review, our property, plant and equipment are grouped and\nevaluated for impairment at the lowest level of identifiable cash flows, which requires management judgment to form asset groupings and\nto estimate expected cash flows that are attributable to asset groupings, among other factors.\nIf an indicator of impairment is identified at\nthe asset grouping level, we measure the recoverability of the assets by comparing the carrying value of the asset grouping to our\nestimate of the related total future undiscounted net cash flows arising from the use of that asset grouping.\nIf an asset grouping carrying\nvalue is not determined to be recoverable through this undiscounted cash flows analysis, the fair value of the asset grouping must be\ndetermined."
+      },
+      "chunk_hash": "fa8e37650fbe2e803c0ff0fe63d57422598b7bb5671b23452b5c540438b7e9a6"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c7": {
+      "entities": [
+        {
+          "name": "2025 Restructuring Plan",
+          "type": "Product",
+          "description": "A restructuring plan associated with business exits in 2025."
+        },
+        {
+          "name": "2024 Restructuring Plan",
+          "type": "Product",
+          "description": "A restructuring plan associated with business exits in 2024."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c7",
+        "chunk_index": 7,
+        "page_number": 41,
+        "text": "An impairment is recognized if the carrying value of the asset grouping exceeds the determined fair value.\nThe resulting\ncharge is classified to expense, which is typically to cost of sales in a similar manner as the corresponding depreciation expense and\nresults in a negative impact to our gross profit in that period.\nIn 2025 and 2024, we determined certain property, plant and equipment,\nwhich had not yet been placed in service, exceeded our projected capacity requirements and incurred non-cash impairment charges of\n$494 million and $2.3 billion, respectively.\nThese amounts exclude charges associated with business exits that we incurred in connection\nwith our 2025 Restructuring Plan and 2024 Restructuring Plan.\nGoodwill\nWe perform an annual impairment assessment of goodwill at the reporting unit level in the fourth quarter of each year, or more frequently\nif indicators of potential impairment exist.\nWe have five reporting units with allocated goodwill, which generally align to our operating\nsegments."
+      },
+      "chunk_hash": "7b03c92a814760c3ae8d637afcf4a9df09fddab54e87a05ea0c512165a1e0fb7"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c8": {
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "The company performing the impairment assessments and managing reporting units."
+        },
+        {
+          "name": "Intel Foundry",
+          "type": "Product",
+          "description": "A reporting unit of Intel that has no remaining allocated goodwill."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Intel Foundry",
+          "predicate": "PART_OF",
+          "object": "Intel"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c8",
+        "chunk_index": 8,
+        "page_number": 41,
+        "text": "We reevaluate our identified reporting units annually or when triggered, such as upon reorganization of our operating segments\nor due to business reasons that result in material changes as to how our reporting units are organized and managed.\nImpairment\nassessments may be qualitative or quantitative in nature.\nA quantitative assessment is required if we determine, based on a qualitative\nassessment, that it is more likely than not that a reporting unit\u2019s fair value is less than its carrying value, or if there are material changes to\nthe structure of our reporting units.\nThe reporting unit's carrying value used in an impairment assessment represents the allocation of\nvarious assets and liabilities, excluding certain corporate assets and liabilities, such as cash, investments and debt.\nWhile a substantial\nmajority of our allocable assets, primarily property, plant and equipment, are attributable to our Intel Foundry reporting unit, that reporting\nunit has no remaining allocated goodwill.\nOur qualitative assessment considers industry and market considerations, overall financial performance and other relevant events and\nfactors affecting our reporting units or Intel as a whole."
+      },
+      "chunk_hash": "f16de4b5bfc6eb4b9d9b8cd4c3f29a87a3a546846d4a3ac6265be716c7f2b4f3"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c9": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "qualitative factors",
+          "predicate": "may include",
+          "object": "significant company specific actions, including changes to the structure of reporting units",
+          "description": "Qualitative factors may include significant company specific actions, including changes to the structure of reporting units.",
+          "evidence_text": "significant company specific actions, including changes to the structure of our reporting units"
+        },
+        {
+          "subject": "income approach",
+          "predicate": "estimates fair value using",
+          "object": "discounted future cash flows",
+          "description": "The income approach estimates fair value using discounted future cash flows for a reporting unit.",
+          "evidence_text": "The income approach estimates fair value using discounted future cash flows for a reporting unit"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c9",
+        "chunk_index": 9,
+        "page_number": 41,
+        "text": "More specifically, qualitative factors may include a sustained decrease in our\nconsolidated market capitalization or one of our reporting units\u2019 market capitalization relative to each\u2019s respective net book value;\nsignificant company specific actions, including changes to the structure of our reporting units; and current, historical or projected\ndeterioration of our financial performance.\nWe may also perform a quantitative analysis to support the qualitative factors by applying\nsensitivities to assumptions and inputs used in measuring a reporting unit's fair value.\nOur quantitative impairment assessment considers both the income approach and the market approach to estimate a reporting unit's fair\nvalue.\nThe income approach estimates fair value using discounted future cash flows for a reporting unit primarily using the following major\nassumptions and inputs: revenue, based on assumed market segment growth rates and our assumed market segment share; estimated\ncosts; and appropriate discount rates based on a reporting unit's weighted average cost of capital."
+      },
+      "chunk_hash": "25d9ad3f1f4eb4c338165990f72f91581741d2865ceb0bb2c5ab5020b5a1c75c"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c11": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c11",
+        "chunk_index": 11,
+        "page_number": 41,
+        "text": "To corroborate our fair value conclusions, we combine the estimated fair values for all reporting units and perform a market capitalization\nreconciliation as of the goodwill assessment date to validate the reasonableness of the implied control premium relative to relevant market\ntransactions in similar industries.\nFor this reconciliation, we calculate market capitalization using both the spot stock price as of the\nassessment date as well as the average stock price over a reasonable period of time preceding the assessment date.\nIf the reconciliation\nwere to result in an unreasonable control premium, we would reassess the key inputs and assumptions underlying our valuation, which\ncould result in the recognition of an impairment charge.\nMD&A\n\n35"
+      },
+      "chunk_hash": "86d07d2ba61966cc8378c2049260a5205bb544edf79568b99a091fd3171709e7"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c0": {
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A reporting unit whose market capitalization declined below the carrying value of its net assets."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c0",
+        "chunk_index": 0,
+        "page_number": 42,
+        "text": "During the fourth quarter of 2025, we completed our annual goodwill impairment assessment which indicated that a more detailed\nquantitative analysis was necessary for our Mobileye reporting unit, primarily due to the decline in Mobileye's market capitalization below\nthe carrying value of Mobileye's net assets.\nDuring the fourth quarter of 2025, we completed our annual goodwill impairment assessment which indicated that a more detailed\nquantitative analysis was necessary for our Mobileye reporting unit, primarily due to the decline in Mobileye's market capitalization below\nthe carrying value of Mobileye's net assets.\nOur quantitative assessment was performed by measuring Mobileye's fair value using the\nincome approach.\nWhen using the income approach, we tested the reasonableness of the inputs and outcomes of our discounted cash\nflow analysis against available market data.\nAs a result of this impairment test, no impairment charge was recognized as the estimated fair\nvalue was higher than the assigned carrying value of the Mobileye reporting unit."
+      },
+      "chunk_hash": "f8ea73f9335161238ce59e366d8ce962c61aa5e60e53b689f3924c0e32756c93"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c1": {
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A reporting unit with recorded goodwill and an estimated fair value."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Mobileye reporting unit",
+          "predicate": "had recorded goodwill of",
+          "object": "$8.2 billion",
+          "description": "As of December 27, 2025, the Mobileye reporting unit had $8.2 billion in recorded goodwill.",
+          "evidence_text": "As of December 27, 2025, our Mobileye reporting unit\nhad $8.2 billion in recorded goodwill"
+        },
+        {
+          "subject": "Mobileye reporting unit",
+          "predicate": "estimated fair value exceeded assigned carrying value by",
+          "object": "less than 10%",
+          "description": "As of December 27, 2025, the estimated fair value of the Mobileye reporting unit exceeded the assigned carrying value by less than 10%.",
+          "evidence_text": "our estimated fair value exceeded the assigned carrying value by less than 10%."
+        },
+        {
+          "subject": "Mobileye reporting unit",
+          "predicate": "would have resulted in an impairment of goodwill of",
+          "object": "approximately $871 million",
+          "description": "A 1% increase in the discount rate would have resulted in an impairment of the Mobileye reporting unit's goodwill of approximately $871 million in the fourth quarter of 2025.",
+          "evidence_text": "a 1% increase in the discount rate would have resulted in an impairment of our Mobileye reporting unit's goodwill of\napproximately $871 million in the fourth quarter of 2025."
+        },
+        {
+          "subject": "Mobileye reporting unit",
+          "predicate": "implied control premium was",
+          "object": "reasonable",
+          "description": "The reconciliation to Mobileye's market capitalization as of December 27, 2025, concluded that the implied control premium was reasonable as compared to relevant market transactions in similar industries.",
+          "evidence_text": "concluding that the implied control premium was\nreasonable as compared to relevant market transactions in similar industries."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c1",
+        "chunk_index": 1,
+        "page_number": 42,
+        "text": "As of December 27, 2025, our Mobileye reporting unit\nhad $8.2 billion in recorded goodwill and our estimated fair value exceeded the assigned carrying value by less than 10%.\nShould our\nestimates change based on Mobileye's operating results, market conditions, long-term growth projections, or other assumptions\nunderlying our forecast, including changes to the discount rate, the Mobileye reporting unit may become subject to impairment in future\nperiods.\nFor example, a 1% increase in the discount rate would have resulted in an impairment of our Mobileye reporting unit's goodwill of\napproximately $871 million in the fourth quarter of 2025.\nFinally, to corroborate our estimated fair value of the Mobileye reporting unit, we\nperformed a reconciliation to Mobileye's market capitalization as of December 27, 2025, concluding that the implied control premium was\nreasonable as compared to relevant market transactions in similar industries."
+      },
+      "chunk_hash": "ac541a530317c2af6fabba7d1027f0f9ae384f4b112b23694c81b5cc41032cea"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c2": {
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A company whose market capitalization and reporting unit financial performance are being monitored."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Further sustained decline in Mobileye's market capitalization",
+          "predicate": "may require",
+          "object": "adjustments to certain key assumptions underlying our valuation",
+          "description": "A further sustained decline in Mobileye's market capitalization may require adjustments to certain key assumptions underlying the valuation.",
+          "evidence_text": "may require adjustments to certain key assumptions underlying our valuation"
+        },
+        {
+          "subject": "Assessment team",
+          "predicate": "noted",
+          "object": "no material changes",
+          "description": "The team noted no material changes in the Mobileye reporting unit's financial performance, business forecasts, and market capitalization.",
+          "evidence_text": "noting no material changes"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c2",
+        "chunk_index": 2,
+        "page_number": 42,
+        "text": "Our impairment conclusion is sensitive to Mobileye's market\ncapitalization in that a further sustained decline in Mobileye's market capitalization would require additional analysis to support the\nreasonability of our implied control premium, and may require adjustments to certain key assumptions underlying our valuation and may\nresult in an impairment charge in a future period.\nSubsequent to our assessment date, we continued to closely monitor the Mobileye\nreporting unit's financial performance, business forecasts, and market capitalization noting no material changes.\nNotwithstanding\nMobileye, our annual qualitative assessment did not indicate that a more detailed quantitative analysis was necessary for our other\nreporting units as the most recently calculated fair value substantially exceeded the assigned carrying value for each reporting unit as of\nour assessment date."
+      },
+      "chunk_hash": "af3b4ea1173627f2a511bbcdcfbcd93ab0315bd30e5bbab3312efbceb1f601ee"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c3": {
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A reporting unit of the company"
+        },
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "The parent company performing the impairment assessment"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Intel",
+          "predicate": "recognized a non-cash goodwill impairment charge of",
+          "object": "$2.8 billion",
+          "description": "Intel recognized a non-cash goodwill impairment charge of $2.8 billion in the third quarter of 2024.",
+          "evidence_text": "we recognized a non-cash goodwill impairment charge of $2.8 billion in the third quarter of 2024"
+        },
+        {
+          "subject": "Mobileye",
+          "predicate": "accounted for substantially all of the impairment charge",
+          "object": "$2.8 billion",
+          "description": "Substantially all of the $2.8 billion impairment charge related to the Mobileye reporting unit.",
+          "evidence_text": "substantially all of which related to our Mobileye reporting unit"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "concluded that implied control premiums were",
+          "object": "reasonable",
+          "description": "Intel concluded that the implied control premiums were reasonable.",
+          "evidence_text": "concluding that the implied control premiums were reasonable"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Mobileye",
+          "predicate": "PART_OF",
+          "object": "Intel"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c3",
+        "chunk_index": 3,
+        "page_number": 42,
+        "text": "Our quarterly qualitative impairment assessment for the third quarter of 2024 indicated that a more detailed quantitative analysis was\nnecessary for certain of our reporting units, primarily due to the decline in our market capitalization below the carrying value of our net\nassets, as well as the decline in our Mobileye reporting unit's market capitalization below the carrying value of Mobileye's net assets.\nAs a\nresult of our impairment tests, we recognized a non-cash goodwill impairment charge of $2.8 billion in the third quarter of 2024,\nsubstantially all of which related to our Mobileye reporting unit, as the estimated fair value of the reporting unit was lower than the\nassigned carrying value.\nFor each of our non-impaired reporting units, the estimated fair value substantially exceeded the assigned\ncarrying value as of the assessment date.\nAdditionally, we performed a market capitalization reconciliation as of September 28, 2024, for\nboth Intel and Mobileye, concluding that the implied control premiums were reasonable."
+      },
+      "chunk_hash": "ce44e2b641805d9686bd4c001fe567ff6ba8f7cd4aa21b5229f14d954f061613"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c4": {
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A reporting unit with a significant amount of assigned goodwill."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Mobileye",
+          "predicate": "has significant assigned goodwill",
+          "object": "yes",
+          "description": "Mobileye is a reporting unit with a significant amount of assigned goodwill.",
+          "evidence_text": "with the exception of one reporting unit with a significant amount of assigned goodwill: Mobileye."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Mobileye",
+          "predicate": "PART_OF",
+          "object": "the company"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c4",
+        "chunk_index": 4,
+        "page_number": 42,
+        "text": "In the fourth quarter of 2024, as a part of our\nannual goodwill impairment assessment, we determined that the estimated fair value of each reporting unit substantially exceeded the\nassigned carrying value, with the exception of one reporting unit with a significant amount of assigned goodwill: Mobileye.\nWhile no\nadditional impairment was recognized during the fourth quarter of 2024 for the Mobileye reporting unit as the most recently calculated fair\nvalue exceeded the assigned carrying value, our impairment conclusion remained sensitive to changes in Mobileye's operating results,\nmarket conditions, long-term growth projections, and other assumptions underlying our forecast, including changes to the discount rate.\nLoss Contingencies\nWe are subject to loss contingencies, including various legal and regulatory proceedings, asserted and potential claims, liabilities related\nto repair or replacement of parts in connection with product defects, as well as product warranties that arise in the ordinary course of\nbusiness and are subject to change, including due to sudden or rapid developments in proceedings or claims."
+      },
+      "chunk_hash": "ce20c5f83250f19ac5a8152d71afefb718d9a27c5df955c11147271f11cec1c0"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c5": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "The company reporting on its financial condition and goodwill impairment assessment."
+        },
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A reporting unit of intel whose market capitalization declined below the carrying value of its net assets."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "intel",
+          "predicate": "completed annual goodwill impairment assessment",
+          "object": "fourth quarter of 2025",
+          "description": "intel completed its annual goodwill impairment assessment during the fourth quarter of 2025.",
+          "evidence_text": "During the fourth quarter of 2025, we completed our annual goodwill impairment assessment"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Mobileye",
+          "predicate": "PART_OF",
+          "object": "intel"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c5",
+        "chunk_index": 5,
+        "page_number": 42,
+        "text": "An estimated loss from\nsuch contingencies is recognized as a charge to income if it is probable that a loss has been incurred and the amount of the loss can be\nreasonably estimated.\nWe evaluate developments that could affect prior disclosures or previously accrued liabilities, and make\nadjustments as appropriate.\nSignificant judgment is required to determine both the likelihood of there being, and the estimated amount of,\na loss related to such matters.\nCertain factors have resulted in significant changes to our judgments and estimates that we made\nregarding these matters in previous quarters based on updated information that became available.\nIf one or more of these matters were\nresolved against us for amounts in excess of management's estimates of losses, our results of operations and financial condition could be\nmaterially adversely affected.\n36\nintel\nMD&A\nDuring the fourth quarter of 2025, we completed our annual goodwill impairment assessment which indicated that a more detailed\nquantitative analysis was necessary for our Mobileye reporting unit, primarily due to the decline in Mobileye's market capitalization below\nthe carrying value of Mobileye's net assets."
+      },
+      "chunk_hash": "01d98bd81fbb960ffa28444af5f423a633950f928b07fdda7d510f7b618221bd"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c6": {
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A company with a reporting unit that underwent an impairment test."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Mobileye",
+          "predicate": "had recorded goodwill of",
+          "object": "$8.2 billion",
+          "description": "As of December 27, 2025, the Mobileye reporting unit had $8.2 billion in recorded goodwill.",
+          "evidence_text": "As of December 27, 2025, our Mobileye reporting unit\nhad $8.2 billion in recorded goodwill"
+        },
+        {
+          "subject": "Mobileye",
+          "predicate": "estimated fair value exceeded assigned carrying value by",
+          "object": "less than 10%",
+          "description": "As of December 27, 2025, the estimated fair value of the Mobileye reporting unit exceeded the assigned carrying value by less than 10%.",
+          "evidence_text": "our estimated fair value exceeded the assigned carrying value by less than 10%."
+        },
+        {
+          "subject": "Mobileye",
+          "predicate": "would have resulted in an impairment of goodwill of approximately",
+          "object": "$871 million",
+          "description": "A 1% increase in the discount rate would have resulted in an impairment of the Mobileye reporting unit\u2019s goodwill of approximately $871 million in the fourth quarter of 2025.",
+          "evidence_text": "a 1% increase in the discount rate would have resulted in an impairment of our Mobileye reporting unit\u2019s goodwill of\napproximately $871 million in the fourth quarter of 2025."
+        },
+        {
+          "subject": "Mobileye",
+          "predicate": "no impairment charge was recognized because estimated fair value was higher than",
+          "object": "assigned carrying value",
+          "description": "No impairment charge was recognized for the Mobileye reporting unit because the estimated fair value was higher than the assigned carrying value.",
+          "evidence_text": "no impairment charge was recognized as the estimated fair\nvalue was higher than the assigned carrying value of the Mobileye reporting unit."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c6",
+        "chunk_index": 6,
+        "page_number": 42,
+        "text": "Our quantitative assessment was performed by measuring Mobileye's fair value using the\nincome approach.\nWhen using the income approach, we tested the reasonableness of the inputs and outcomes of our discounted cash\nflow analysis against available market data.\nAs a result of this impairment test, no impairment charge was recognized as the estimated fair\nvalue was higher than the assigned carrying value of the Mobileye reporting unit.\nAs of December 27, 2025, our Mobileye reporting unit\nhad $8.2 billion in recorded goodwill and our estimated fair value exceeded the assigned carrying value by less than 10%.\nShould our\nestimates change based on Mobileye's operating results, market conditions, long-term growth projections, or other assumptions\nunderlying our forecast, including changes to the discount rate, the Mobileye reporting unit may become subject to impairment in future\nperiods.\nFor example, a 1% increase in the discount rate would have resulted in an impairment of our Mobileye reporting unit\u2019s goodwill of\napproximately $871 million in the fourth quarter of 2025."
+      },
+      "chunk_hash": "7d5c17b57ebf4930a2d6a7ad78c3acda38c0185970bc47ea7f81712fd45103b8"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c7": {
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A company with a reporting unit whose fair value and market capitalization were assessed."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Mobileye",
+          "predicate": "noted",
+          "object": "no material changes",
+          "description": "No material changes were noted in the Mobileye reporting unit's financial performance, business forecasts, and market capitalization.",
+          "evidence_text": "noting no material changes"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c7",
+        "chunk_index": 7,
+        "page_number": 42,
+        "text": "Finally, to corroborate our estimated fair value of the Mobileye reporting unit, we\nperformed a reconciliation to Mobileye's market capitalization as of December 27, 2025, concluding that the implied control premium was\nreasonable as compared to relevant market transactions in similar industries.\nOur impairment conclusion is sensitive to Mobileye's market\ncapitalization in that a further sustained decline in Mobileye's market capitalization would require additional analysis to support the\nreasonability of our implied control premium, and may require adjustments to certain key assumptions underlying our valuation and may\nresult in an impairment charge in a future period.\nSubsequent to our assessment date, we continued to closely monitor the Mobileye\nreporting unit's financial performance, business forecasts, and market capitalization noting no material changes.\nNotwithstanding\nMobileye, our annual qualitative assessment did not indicate that a more detailed quantitative analysis was necessary for our other\nreporting units as the most recently calculated fair value substantially exceeded the assigned carrying value for each reporting unit as of\nour assessment date."
+      },
+      "chunk_hash": "d97b4c8488b5ccbe703dfd9fd311a2c1fd40469f06c78187683e06d26d2b9c05"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c10": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "estimated loss",
+          "predicate": "is recognized as",
+          "object": "charge to income",
+          "description": "An estimated loss from contingencies is recognized as a charge to income if it is probable that a loss has been incurred and the amount of the loss can be reasonably estimated.",
+          "evidence_text": "An estimated loss from\nsuch contingencies is recognized as a charge to income if it is probable that a loss has been incurred and the amount of the loss can be\nreasonably estimated."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c10",
+        "chunk_index": 10,
+        "page_number": 42,
+        "text": "An estimated loss from\nsuch contingencies is recognized as a charge to income if it is probable that a loss has been incurred and the amount of the loss can be\nreasonably estimated.\nWe evaluate developments that could affect prior disclosures or previously accrued liabilities, and make\nadjustments as appropriate.\nSignificant judgment is required to determine both the likelihood of there being, and the estimated amount of,\na loss related to such matters.\nCertain factors have resulted in significant changes to our judgments and estimates that we made\nregarding these matters in previous quarters based on updated information that became available.\nIf one or more of these matters were\nresolved against us for amounts in excess of management's estimates of losses, our results of operations and financial condition could be\nmaterially adversely affected.\n36\n\nMD&A"
+      },
+      "chunk_hash": "9682076cc1a0aa90a54965e6cb4be3d2019f635988f4e509ca3a1376ca753f91"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "our securities",
+          "predicate": "ARE_SPECULATIVE_OR_RISKY",
+          "object": "investment",
+          "description": "The material factors make an investment in the company's securities speculative or risky.",
+          "evidence_text": "The following summarizes what we believe to be the material factors that make an investment in our securities speculative or risky."
+        },
+        {
+          "subject": "trading price of our common stock",
+          "predicate": "COULD_DECLINE",
+          "object": "price",
+          "description": "The trading price of the company's common stock could decline when risks materialize.",
+          "evidence_text": "and the trading price of our common stock could decline."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c0",
+        "chunk_index": 0,
+        "page_number": 43,
+        "text": "Risk Factors\nThe following summarizes what we believe to be the material factors that make an investment in our securities speculative or risky.\nRisk Factors\nThe following summarizes what we believe to be the material factors that make an investment in our securities speculative or risky.\nWhen\nany one or more of the following risks materialize from time to time, our business, reputation, financial condition, cash flows and results of\noperations may be materially and adversely affected, and the trading price of our common stock could decline.\nThese risk factors do not\nidentify all risks that we face; we may also be affected by factors that are not presently known to us or that we currently consider to be\nimmaterial, or by various risks that are generally applicable to most companies.\nDue to risks and uncertainties, known and unknown, our\npast financial results may not be a reliable indicator of future performance, and historical trends should not be used to anticipate results or\ntrends in future periods."
+      },
+      "chunk_hash": "2a98c5878d1b5064766c306d35ac987e77b1d01ceced165ee45edffd7ef93559"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "The industry",
+          "predicate": "IS_HIGHLY_COMPETITIVE",
+          "object": "Yes",
+          "description": "The industry in which the company operates is highly competitive.",
+          "evidence_text": "The industry in which we operate is highly competitive"
+        },
+        {
+          "subject": "The industry",
+          "predicate": "IS_SUBJECT_TO_RAPID_DEVELOPMENTS",
+          "object": "technological, geopolitical and market developments",
+          "description": "The industry is subject to rapid technological, geopolitical and market developments.",
+          "evidence_text": "subject to rapid technological, geopolitical and market developments"
+        },
+        {
+          "subject": "The industry",
+          "predicate": "EXPERIENCES_CHANGES_IN",
+          "object": "customer and end-user needs, expectations and preferences",
+          "description": "The industry experiences changes in customer and end-user needs, expectations and preferences.",
+          "evidence_text": "changes in customer and end-user needs, expectations and preferences"
+        },
+        {
+          "subject": "Competitive position",
+          "predicate": "CAN_WEAKEN_IF",
+          "object": "developments are not anticipated or responded to",
+          "description": "When developments are not anticipated or responded to, the competitive position can weaken.",
+          "evidence_text": "When we do not anticipate or respond to these developments, our competitive position can weaken"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c1",
+        "chunk_index": 1,
+        "page_number": 43,
+        "text": "Some of the factors, events and contingencies discussed below may have occurred in the past, and while we\nhighlight certain noteworthy examples from recent years where occurrences of such factors, events or contingencies had a material\nadverse effect on our business, such examples do not represent all of the instances where the factors, events or contingencies have\noccurred.\nRefer also to the other information set forth in this Form 10-K, including in the MD&A and Financial Statements and\nSupplemental Details sections.\nWe are in a highly competitive and rapidly changing industry.\nThe industry in which we operate is highly competitive and subject to rapid technological, geopolitical and market developments; changes\nin industry standards; changes in customer and end-user needs, expectations and preferences; and frequent product introductions and\nimprovements.\nWhen we do not anticipate or respond to these developments, our competitive position can weaken and our products or\ntechnologies can become uncompetitive or obsolete."
+      },
+      "chunk_hash": "47e30dc403fda8cf23953e61aaa557fa510d4a37c543e4af8f410d3da33dfba9"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c2": {
+      "entities": [
+        {
+          "name": "AMD",
+          "type": "Company",
+          "description": "A competitor offering platform products and accelerator products such as GPUs."
+        },
+        {
+          "name": "Qualcomm",
+          "type": "Company",
+          "description": "A competitor offering platform products."
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "A competitor offering accelerator products such as GPUs."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Competitive environment",
+          "predicate": "has intensified",
+          "object": "in recent years",
+          "description": "The competitive environment has intensified in recent years.",
+          "evidence_text": "Our competitive environment has intensified in recent years"
+        },
+        {
+          "subject": "Competitors",
+          "predicate": "have greater financial resources",
+          "object": "than us",
+          "description": "Many competitors have substantially greater financial resources than the company.",
+          "evidence_text": "many of our competitors have substantially greater financial resources than us"
+        },
+        {
+          "subject": "Company",
+          "predicate": "may be required to accelerate write-down",
+          "object": "value of certain assets",
+          "description": "The company may be required to accelerate the write-down of the value of certain assets if it fails to compete effectively or its foundry strategy is unsuccessful.",
+          "evidence_text": "we may be required to accelerate the write-down of the value of certain assets"
+        },
+        {
+          "subject": "Company",
+          "predicate": "faces intense competition",
+          "object": "across product portfolio",
+          "description": "The company faces intense competition across its product portfolio.",
+          "evidence_text": "We face intense competition across our product portfolio."
+        },
+        {
+          "subject": "AMD",
+          "predicate": "offers",
+          "object": "platform products",
+          "description": "AMD is a competitor offering platform products.",
+          "evidence_text": "Our competitors include companies offering platform products, such as AMD"
+        },
+        {
+          "subject": "NVIDIA",
+          "predicate": "offers",
+          "object": "GPUs",
+          "description": "NVIDIA is a competitor offering accelerator products such as GPUs.",
+          "evidence_text": "accelerator products such as GPUs, including those offered by NVIDIA"
+        },
+        {
+          "subject": "AMD",
+          "predicate": "offers",
+          "object": "GPUs",
+          "description": "AMD is a competitor offering accelerator products such as GPUs.",
+          "evidence_text": "accelerator products such as GPUs, including those offered by NVIDIA and AMD"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "AMD",
+          "predicate": "COMPETES_WITH",
+          "object": "us"
+        },
+        {
+          "subject": "Qualcomm",
+          "predicate": "COMPETES_WITH",
+          "object": "us"
+        },
+        {
+          "subject": "NVIDIA",
+          "predicate": "COMPETES_WITH",
+          "object": "us"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c2",
+        "chunk_index": 2,
+        "page_number": 43,
+        "text": "Our competitive environment has intensified in recent years, and we expect it to\ncontinue to do so in the future, including as a result of the proliferation of Al and high demand for AI-related products and services.\nIn\naddition, many of our competitors have substantially greater financial resources than us.\nIf we are not able to compete effectively, or if our\nexternal foundry strategy is unsuccessful, our financial results will be adversely affected, including through reduced revenue and gross\nmargin, and we may be required to accelerate the write-down of the value of certain assets.\nWe face intense competition across our product portfolio.\nOur competitors include companies offering platform products, such as AMD\nand Qualcomm; accelerator products such as GPUs, including those offered by NVIDIA and AMD; other accelerator products such as\nASICs, application-specific standard products and FPGAs; memory and storage products; connectivity and networking products; and\nother semiconductor products."
+      },
+      "chunk_hash": "b1894213e797e0121e8239137508d3ea4f4e3190cce4df7358ab9ab5e01abc05"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c3": {
+      "entities": [
+        {
+          "name": "ARM architecture",
+          "type": "Product",
+          "description": "A competing computing architecture"
+        },
+        {
+          "name": "Apple",
+          "type": "Company",
+          "description": "A competitor that introduced PC products utilizing its own internally developed ARM-based semiconductor designs"
+        },
+        {
+          "name": "PC products",
+          "type": "Product",
+          "description": "Products introduced by Apple in 2020 utilizing its own internally developed ARM-based semiconductor designs"
+        },
+        {
+          "name": "client CPUs",
+          "type": "Product",
+          "description": "Products of the narrator company that were replaced by Apple's ARM-based designs in Apple's PC products"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Apple",
+          "predicate": "DEVELOPS",
+          "object": "PC products"
+        },
+        {
+          "subject": "Apple",
+          "predicate": "COMPETES_WITH",
+          "object": "client CPUs"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c3",
+        "chunk_index": 3,
+        "page_number": 43,
+        "text": "Some of these competitors have developed or utilize competing computing architectures and platforms,\nsuch as the ARM architecture, and these architectures and platforms can produce beneficial network effects for competitors when an\necosystem of customers and application developers for such architectures and platforms grows at scale.\nARM-based products and the\nARM ecosystem have seen increased development and adoption in recent years.\nWe also compete with internally developed\nsemiconductors from OEMs, cloud service providers, and others, some of whom are customers.\nSome of these customers vertically\nintegrate their own semiconductor designs with their software assets and/or customize their designs for specific computing workloads.\nFor\nexample, in 2020, Apple introduced PC products utilizing its own internally developed ARM-based semiconductor designs in place of our\nclient CPUs, and we face increasing competition from Apple's products and ecosystem.\nMore recently, a number of hyperscaler customers\nhave increasingly developed their in-house semiconductor design capabilities and moved to using custom or semi-custom products."
+      },
+      "chunk_hash": "61fe5664c88b49b3b469ac7d7bf8fdef897f1a5e95b5598275b3fd2398363f48"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c4": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "A third-party foundry"
+        },
+        {
+          "name": "Samsung",
+          "type": "Company",
+          "description": "A third-party foundry"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c4",
+        "chunk_index": 4,
+        "page_number": 43,
+        "text": "Most of our competitors rely on third-party foundries, such as TSMC or Samsung, for the manufacture and assembly and test of their\nsemiconductor components and products.\nManufacturing process and assembly and test improvements introduced by such foundries\nhave contributed, and may continue to contribute, to increasingly competitive offerings by our competitors.\nOur process technology\nroadmap to regain transistor performance and power performance competitiveness is subject to a number of risks, and we could fail to\nrealize our goals, including due to changes in competitor technology roadmaps, changes affecting our projections regarding our\ntechnology or competing technology, and the risks inherent in the development and implementation of new semiconductor products and\nmanufacturing process technologies.\nAs an integrated device manufacturer, we have higher capital expenditures and R&D spending than\nmany of our fabless competitors due to the high ongoing investments required to maintain leading-edge process technology and\nmanufacturing capacity."
+      },
+      "chunk_hash": "ed5da8879933a95eb53a5a83926db1ebd81e22554b54053fcd29f7eb0ee4e380"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c5": {
+      "entities": [
+        {
+          "name": "China",
+          "type": "Location",
+          "description": "Location where new entrants and domestic semiconductor programs are mentioned."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c5",
+        "chunk_index": 5,
+        "page_number": 43,
+        "text": "We also face new sources of competition as a result of changes in industry participants through, for example,\nacquisitions or business collaborations, as well as new entrants, including in China, which could have a significant impact on our\ncompetitive position.\nFor example, we could face increased competition as a result of China's programs to promote a domestic\nsemiconductor industry and supply chains.\nOur products compete based on a number of factors, including performance, energy efficiency, ease-of-integration, ease-of-use,\ninnovative design, features, workload optimization, price, quality, reliability, security, software ecosystem and developer support, time-to-\nmarket, reliable product roadmap execution, brand recognition, customer support and customization and availability.\nThe importance of\nthese factors varies by product and market segment.\nTo the extent our products do not meet our customers' requirements across these\nfactors in an increasingly competitive landscape, our business and results of operations can be harmed."
+      },
+      "chunk_hash": "91b0eb1c102a18aab66116112be4829f19dcfac81d03f63ff423816c25063035"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c6": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "A company that has lost market share in x86-based semiconductor products and data center markets."
+        },
+        {
+          "name": "GPUs",
+          "type": "Product",
+          "description": "Products optimized for AI workloads."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "intel",
+          "predicate": "COMPETES_WITH",
+          "object": "competitors"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c6",
+        "chunk_index": 6,
+        "page_number": 43,
+        "text": "For example, we have lost\nmarket share in recent years, including in both client and data center markets, in the market for x86-based semiconductor products, and\nmore generally in the markets for semiconductor compute products, as competitors have introduced highly competitive data center and\nclient platform products.\nOur data center business has been further negatively impacted in the past few years by the significant shift of\ncustomer spend toward GPUs optimized for Al workloads, a rapidly developing and very significant compute market where we have been\nunsuccessful to date in becoming a meaningful participant.\nAdditionally, to the extent we rely upon third party foundries for our products,\nour margins may be negatively impacted.\nRisk Factors\nintel\n37\nRisk Factors\nThe following summarizes what we believe to be the material factors that make an investment in our securities speculative or risky.\nWhen\nany one or more of the following risks materialize from time to time, our business, reputation, financial condition, cash flows and results of\noperations may be materially and adversely affected, and the trading price of our common stock could decline."
+      },
+      "chunk_hash": "e562a4b549e59f510b711c3b38fcd1720525f950605377c6a93895c74adf0a75"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c7": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "the company",
+          "predicate": "is in",
+          "object": "a highly competitive and rapidly changing industry",
+          "description": "The company is in a highly competitive and rapidly changing industry.",
+          "evidence_text": "We are in a highly competitive and rapidly changing industry."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c7",
+        "chunk_index": 7,
+        "page_number": 43,
+        "text": "These risk factors do not\nidentify all risks that we face; we may also be affected by factors that are not presently known to us or that we currently consider to be\nimmaterial, or by various risks that are generally applicable to most companies.\nDue to risks and uncertainties, known and unknown, our\npast financial results may not be a reliable indicator of future performance, and historical trends should not be used to anticipate results or\ntrends in future periods.\nSome of the factors, events and contingencies discussed below may have occurred in the past, and while we\nhighlight certain noteworthy examples from recent years where occurrences of such factors, events or contingencies had a material\nadverse effect on our business, such examples do not represent all of the instances where the factors, events or contingencies have\noccurred.\nRefer also to the other information set forth in this Form 10-K, including in the MD&A and Financial Statements and\nSupplemental Details sections.\nWe are in a highly competitive and rapidly changing industry."
+      },
+      "chunk_hash": "9f379df0e58f56f191c58e379c7f0339fa6e2b1d47d1107f64184ad98eaf14fa"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c8": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "The industry",
+          "predicate": "is highly competitive",
+          "object": "true",
+          "description": "The industry in which the company operates is highly competitive.",
+          "evidence_text": "The industry in which we operate is highly competitive"
+        },
+        {
+          "subject": "The industry",
+          "predicate": "is subject to rapid developments",
+          "object": "technological, geopolitical and market developments",
+          "description": "The industry is subject to rapid technological, geopolitical and market developments.",
+          "evidence_text": "subject to rapid technological, geopolitical and market developments"
+        },
+        {
+          "subject": "Competitive environment",
+          "predicate": "has intensified",
+          "object": "in recent years",
+          "description": "The competitive environment has intensified in recent years.",
+          "evidence_text": "Our competitive environment has intensified in recent years"
+        },
+        {
+          "subject": "Competitors",
+          "predicate": "have greater financial resources",
+          "object": "than the company",
+          "description": "Many of the company's competitors have substantially greater financial resources than the company.",
+          "evidence_text": "many of our competitors have substantially greater financial resources than us"
+        },
+        {
+          "subject": "The company",
+          "predicate": "faces intense competition",
+          "object": "across its product portfolio",
+          "description": "The company faces intense competition across its product portfolio.",
+          "evidence_text": "We face intense competition across our product portfolio."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c8",
+        "chunk_index": 8,
+        "page_number": 43,
+        "text": "The industry in which we operate is highly competitive and subject to rapid technological, geopolitical and market developments; changes\nin industry standards; changes in customer and end-user needs, expectations and preferences; and frequent product introductions and\nimprovements.\nWhen we do not anticipate or respond to these developments, our competitive position can weaken and our products or\ntechnologies can become uncompetitive or obsolete.\nOur competitive environment has intensified in recent years, and we expect it to\ncontinue to do so in the future, including as a result of the proliferation of AI and high demand for AI-related products and services.\nIn\naddition, many of our competitors have substantially greater financial resources than us.\nIf we are not able to compete effectively, or if our\nexternal foundry strategy is unsuccessful, our financial results will be adversely affected, including through reduced revenue and gross\nmargin, and we may be required to accelerate the write-down of the value of certain assets.\nWe face intense competition across our product portfolio."
+      },
+      "chunk_hash": "947b72aca6b27f71ee839c6a2702ad54cbb0d478ca65f873ee0c758cc2282d34"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c9": {
+      "entities": [
+        {
+          "name": "AMD",
+          "type": "Company",
+          "description": "A competitor offering platform products and accelerator products such as GPUs."
+        },
+        {
+          "name": "Qualcomm",
+          "type": "Company",
+          "description": "A competitor offering platform products."
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "A competitor offering accelerator products such as GPUs."
+        },
+        {
+          "name": "ARM",
+          "type": "Product",
+          "description": "A computing architecture and platform used by competitors."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Competitors",
+          "predicate": "include",
+          "object": "NVIDIA and AMD",
+          "description": "Competitors include companies offering accelerator products such as GPUs, including those offered by NVIDIA and AMD.",
+          "evidence_text": "accelerator products such as GPUs, including those offered by NVIDIA and AMD"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "AMD",
+          "predicate": "COMPETES_WITH",
+          "object": "Qualcomm"
+        },
+        {
+          "subject": "AMD",
+          "predicate": "COMPETES_WITH",
+          "object": "NVIDIA"
+        },
+        {
+          "subject": "Qualcomm",
+          "predicate": "COMPETES_WITH",
+          "object": "NVIDIA"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c9",
+        "chunk_index": 9,
+        "page_number": 43,
+        "text": "Our competitors include companies offering platform products, such as AMD\nand Qualcomm; accelerator products such as GPUs, including those offered by NVIDIA and AMD; other accelerator products such as\nASICs, application-specific standard products and FPGAs; memory and storage products; connectivity and networking products; and\nother semiconductor products.\nSome of these competitors have developed or utilize competing computing architectures and platforms,\nsuch as the ARM architecture, and these architectures and platforms can produce beneficial network effects for competitors when an\necosystem of customers and application developers for such architectures and platforms grows at scale.\nARM-based products and the\nARM ecosystem have seen increased development and adoption in recent years.\nWe also compete with internally developed\nsemiconductors from OEMs, cloud service providers, and others, some of whom are customers.\nSome of these customers vertically\nintegrate their own semiconductor designs with their software assets and/or customize their designs for specific computing workloads."
+      },
+      "chunk_hash": "52f31a9565e3befc6b04ed12d2ed8419ad175d79ff00e483c942be682145a160"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c10": {
+      "entities": [
+        {
+          "name": "Apple",
+          "type": "Company",
+          "description": "Company that introduced PC products utilizing its own internally developed ARM-based semiconductor designs in 2020."
+        },
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "Third-party foundry relied upon by competitors for manufacture and assembly and test of semiconductor components."
+        },
+        {
+          "name": "Samsung",
+          "type": "Company",
+          "description": "Third-party foundry relied upon by competitors for manufacture and assembly and test of semiconductor components."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Apple",
+          "predicate": "COMPETES_WITH",
+          "object": "our client CPUs"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c10",
+        "chunk_index": 10,
+        "page_number": 43,
+        "text": "For\nexample, in 2020, Apple introduced PC products utilizing its own internally developed ARM-based semiconductor designs in place of our\nclient CPUs, and we face increasing competition from Apple's products and ecosystem.\nMore recently, a number of hyperscaler customers\nhave increasingly developed their in-house semiconductor design capabilities and moved to using custom or semi-custom products.\nMost of our competitors rely on third-party foundries, such as TSMC or Samsung, for the manufacture and assembly and test of their\nsemiconductor components and products.\nManufacturing process and assembly and test improvements introduced by such foundries\nhave contributed, and may continue to contribute, to increasingly competitive offerings by our competitors."
+      },
+      "chunk_hash": "99a0b8c069d584a00d62fdde17ca56b625919f30547c84b91f5f92d676a7221a"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c11": {
+      "entities": [
+        {
+          "name": "China",
+          "type": "Location",
+          "description": "Location of new entrants and domestic semiconductor industry programs."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c11",
+        "chunk_index": 11,
+        "page_number": 43,
+        "text": "Our process technology\nroadmap to regain transistor performance and power performance competitiveness is subject to a number of risks, and we could fail to\nrealize our goals, including due to changes in competitor technology roadmaps, changes affecting our projections regarding our\ntechnology or competing technology, and the risks inherent in the development and implementation of new semiconductor products and\nmanufacturing process technologies.\nAs an integrated device manufacturer, we have higher capital expenditures and R&D spending than\nmany of our fabless competitors due to the high ongoing investments required to maintain leading-edge process technology and\nmanufacturing capacity.\nWe also face new sources of competition as a result of changes in industry participants through, for example,\nacquisitions or business collaborations, as well as new entrants, including in China, which could have a significant impact on our\ncompetitive position.\nFor example, we could face increased competition as a result of China's programs to promote a domestic\nsemiconductor industry and supply chains."
+      },
+      "chunk_hash": "1cf7b15889cf91bf97d5cca18afb8bbae9a955f89724757a44d2a53a8780119c"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c12": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c12",
+        "chunk_index": 12,
+        "page_number": 43,
+        "text": "Our products compete based on a number of factors, including performance, energy efficiency, ease-of-integration, ease-of-use,\ninnovative design, features, workload optimization, price, quality, reliability, security, software ecosystem and developer support, time-to-\nmarket, reliable product roadmap execution, brand recognition, customer support and customization and availability.\nThe importance of\nthese factors varies by product and market segment.\nTo the extent our products do not meet our customers' requirements across these\nfactors in an increasingly competitive landscape, our business and results of operations can be harmed.\nFor example, we have lost\nmarket share in recent years, including in both client and data center markets, in the market for x86-based semiconductor products, and\nmore generally in the markets for semiconductor compute products, as competitors have introduced highly competitive data center and\nclient platform products."
+      },
+      "chunk_hash": "0c418b77e43f45422d6bf63129b2e223d48f470a421d807545b90d7ee57931d4"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c13": {
+      "entities": [
+        {
+          "name": "data center business",
+          "type": "Product",
+          "description": "A business segment negatively impacted by the shift of customer spend toward GPUs optimized for AI workloads."
+        },
+        {
+          "name": "GPUs optimized for AI workloads",
+          "type": "Product",
+          "description": "A rapidly developing and very significant compute market where the entity has been unsuccessful in becoming a meaningful participant."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "GPUs optimized for AI workloads",
+          "predicate": "described_as",
+          "object": "rapidly developing and very significant compute market",
+          "description": "GPUs optimized for AI workloads are described as a rapidly developing and very significant compute market.",
+          "evidence_text": "a rapidly developing and very significant compute market"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p43_c13",
+        "chunk_index": 13,
+        "page_number": 43,
+        "text": "Our data center business has been further negatively impacted in the past few years by the significant shift of\ncustomer spend toward GPUs optimized for AI workloads, a rapidly developing and very significant compute market where we have been\nunsuccessful to date in becoming a meaningful participant.\nAdditionally, to the extent we rely upon third party foundries for our products,\nour margins may be negatively impacted.\nRisk Factors\n\n37"
+      },
+      "chunk_hash": "3416992d62837a79d2c18d925d83525645a19628346dd48a28e47def83177e73"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c0": {
+      "entities": [
+        {
+          "name": "Intel Foundry",
+          "type": "Company",
+          "description": "A provider of foundry capacity to manufacture semiconductors for others."
+        },
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "A well-established competitor in the third-party foundry business."
+        },
+        {
+          "name": "Samsung",
+          "type": "Company",
+          "description": "A well-established competitor in the third-party foundry business."
+        },
+        {
+          "name": "Global Foundries",
+          "type": "Company",
+          "description": "A well-established competitor in the third-party foundry business."
+        },
+        {
+          "name": "UMC",
+          "type": "Company",
+          "description": "A well-established competitor in the third-party foundry business."
+        },
+        {
+          "name": "SMIC",
+          "type": "Company",
+          "description": "A well-established competitor in the third-party foundry business."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Intel Foundry",
+          "predicate": "HAS_LIMITED_EXPERIENCE_IN",
+          "object": "third-party foundry business",
+          "description": "Intel Foundry has limited experience in the highly competitive and capital-intensive third-party foundry business.",
+          "evidence_text": "We have limited experience in the highly competitive and capital-intensive third-party foundry business."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "TSMC"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "Samsung"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "Global Foundries"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "UMC"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "SMIC"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c0",
+        "chunk_index": 0,
+        "page_number": 44,
+        "text": "We have limited experience in the highly competitive and capital-intensive third-party foundry business.\nWe have limited experience in the highly competitive and capital-intensive third-party foundry business.\nAs we pursue our strategy to\nestablish Intel Foundry as a major provider of foundry capacity to manufacture semiconductors for others, we face intense competition\nfrom well-established competitors such as TSMC, Samsung, Global Foundries, UMC and SMIC.\nTo succeed, we need to compete\neffectively across factors such as availability and time-to-market of manufacturing technology; advances in manufacturing processes in\nareas such as performance, performance per watt and density; multi-chip packaging; system integration; manufacturing capacity; price;\nmargin; ease of use; quality; yields; customer satisfaction; and ecosystem support.\nBuilding and maintaining a competitive foundry\nbusiness requires significant ongoing investments to maintain leading-edge process technology and manufacturing capacity, which\ninvestments in many instances must be made ahead of customer commitments and may not be recouped."
+      },
+      "chunk_hash": "9342b290838850d02664342e149ea36497474740f1df8b8aebd136fcd2fb5917"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c1": {
+      "entities": [
+        {
+          "name": "Ohio",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Germany",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Poland",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Malaysia",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Israel",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Costa Rica",
+          "type": "Location",
+          "description": "Location of an assembly and test facility being consolidated into other facilities."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "The company",
+          "predicate": "initiated consolidation of",
+          "object": "assembly and test facility in Costa Rica into our other facilities",
+          "description": "The company initiated the consolidation of its assembly and test facility in Costa Rica into its other facilities.",
+          "evidence_text": "initiated the consolidation of our assembly and test facility in Costa Rica into our other facilities"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c1",
+        "chunk_index": 1,
+        "page_number": 44,
+        "text": "As we have reassessed\ndemand and our \"shell ahead\" strategy, and our financial results in the last few years have constrained our ability to make capital\ninvestments, we have delayed or cancelled manufacturing facility construction or expansion projects in Ohio, Germany, Poland, Malaysia\nand Israel and initiated the consolidation of our assembly and test facility in Costa Rica into our other facilities, and we may have\nadditional project delays or project cancellations in the future.\nMoreover, many of the largest potential foundry customers are fabless\nsemiconductor companies whose products compete with our own.\nAs a result, our strategy requires us to overcome customer concerns\nregarding protection of confidentiality information, intellectual property, and foundry capacity, among other competitive concerns, to attract\nand retain such customers.\nOur limited third-party foundry experience also means we must continue to hire and retain talented employees\nwith relevant foundry experience with respect to both leading-edge and legacy nodes."
+      },
+      "chunk_hash": "8e31e026d6051058924a84312bd15837798d0f2a2a80d030524d2d979653a089"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c2",
+        "chunk_index": 2,
+        "page_number": 44,
+        "text": "Our efforts may be hindered by the higher costs of,\nregulatory and environmental restrictions imposed upon, and time it takes to build fabrication and assembly and test facilities in the\njurisdictions in which we operate and plan to build new or upgrade existing foundry facilities as compared to the jurisdictions in which our\ncompetitors predominantly operate their foundry facilities.\nOur construction projects to expand capacity require available sources of labor,\nmaterials and equipment.\nIncreasing demand for such sources, including from other foundries; supply constraints, labor shortages and\nother adverse market conditions; issues with permits or approvals; on-site incidents; and other construction issues arise from time to time\nand can result in significant delays and increased costs for our projects, as well as legal and reputational harm.\nThese significant hurdles\nto our foundry strategy make it highly risky and our success highly uncertain.\nWe are making significant, long-term and inherently risky investments in R&D and manufacturing\nfacilities that may not realize a favorable return."
+      },
+      "chunk_hash": "4b04a465a84ff725b5db2328a8579f57d454dd596636287af31b7a0813e3242b"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c3": {
+      "entities": [
+        {
+          "name": "xPU products",
+          "type": "Product",
+          "description": "Products and features that are a focus of R&D efforts"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "We",
+          "predicate": "incurred R&D expenses of",
+          "object": "$16.5 billion",
+          "description": "The entity incurred R&D expenses of $16.5 billion in 2024.",
+          "evidence_text": "$16.5 billion in 2024"
+        },
+        {
+          "subject": "We",
+          "predicate": "incurred R&D expenses of",
+          "object": "$16.0 billion",
+          "description": "The entity incurred R&D expenses of $16.0 billion in 2023.",
+          "evidence_text": "$16.0 billion in 2023"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c3",
+        "chunk_index": 3,
+        "page_number": 44,
+        "text": "To compete successfully, we must maintain an effective R&D program, develop new products and manufacturing processes, improve our\nproducts and processes and make significant capital investments in new and existing manufacturing facilities, all ahead of competitors\nand market demand.\nThe R&D efforts and capital investments we require are significant as we compete across both product and process\ntechnologies and we may not have the ability to fund such investments at the level needed to be competitive.\nWe incurred R&D expenses\nof $13.8 billion in 2025, $16.5 billion in 2024 and $16.0 billion in 2023.\nWe are focusing our R&D efforts across several key areas,\nincluding process and packaging technology, our xPU products and features, Al and software.\nOur investments are typically long-term\nand, even where successful, often do not contribute to our operating results for a number of years.\nWe cannot guarantee that our efforts\nwill deliver the benefits we anticipate, including as a result of our new products or technologies falling short of expectations or the offerings\nof competitors."
+      },
+      "chunk_hash": "ce63e9e0ad76c9494713825181b17361cee30c2dfd9a95895bd0bf166e563347"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c4": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "A third-party foundry used by competitors."
+        },
+        {
+          "name": "Gaudi Al accelerators",
+          "type": "Product",
+          "description": "Accelerator products used to compete in the accelerator market."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "The company",
+          "predicate": "recognized inventory-related charges for",
+          "object": "$375 million in 2025 and $922 million in 2024",
+          "description": "The company recognized Gaudi Al accelerator inventory-related charges of $375 million in 2025 and $922 million in 2024.",
+          "evidence_text": "we recognized Gaudi Al accelerator inventory-related charges of $375 million in 2025 and $922 million in 2024."
+        },
+        {
+          "subject": "The company",
+          "predicate": "missed the shift in compute demand to",
+          "object": "GPUs optimized for Al workloads",
+          "description": "The company missed the significant shift in compute demand to GPUs optimized for Al workloads.",
+          "evidence_text": "We also missed the significant shift in compute demand to GPUs optimized for Al workloads"
+        },
+        {
+          "subject": "The company",
+          "predicate": "had delays in the release of",
+          "object": "new products",
+          "description": "The company has had a number of delays in the release of new products.",
+          "evidence_text": "we have had a number of delays in the release of new products"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c4",
+        "chunk_index": 4,
+        "page_number": 44,
+        "text": "In recent years, we have had a number of delays in the release of new products, including as a result of defects or errata,\nlate changes to features due to customer requests, or other design challenges for our products.\nWe have similarly had delays in our\ndevelopment of new process technologies and advanced packaging techniques, including with respect to performance and yield.\nThese\ndelays have allowed competitors using third-party foundries, such as TSMC, to benefit from advancements in manufacturing processes\nintroduced ahead of us, including improvements in performance, energy efficiency and other features, which have helped increase the\ncompetitiveness of their products.\nWe also missed the significant shift in compute demand to GPUs optimized for Al workloads and have\nbeen unsuccessful to date in becoming a meaningful participant in that market while certain of our key competitors have been highly\nsuccessful in that market.\nOur most recent efforts to compete in the accelerator market with our Gaudi Al accelerators was unsuccessful,\nas a result of which we recognized Gaudi Al accelerator inventory-related charges of $375 million in 2025 and $922 million in 2024."
+      },
+      "chunk_hash": "fd4917b23a1688550499717134f9a543643544431d0411deb2b4a3516f7c1dee"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c5": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c5",
+        "chunk_index": 5,
+        "page_number": 44,
+        "text": "To the\nextent we do not timely introduce new products and manufacturing process technologies that improve performance, performance per watt,\ntransistor density, die utilization, core counts and/or new features such as optimizations for Al and other workloads, with sufficient\nmanufacturing yields and operational efficiency, relative to competitors and competing foundry processes, we have faced and will face\ncost, product performance and time-to-market disadvantages relative to our competitors.\nThis has in the past and may in the future result\nin higher operating costs, including as a result of additional costs from unused manufacturing capacity, higher leverage and borrowing\ncosts and pressure on our credit ratings.\nWhen the introduction of next-generation process technologies is delayed, adding cores or other competitive features to our products can\nresult in larger die size products, manufacturing supply constraints and increased product costs.\nLower manufacturing yields and longer\nmanufacturing throughput times, compared to previous process nodes, can increase our product costs, adversely affect our gross margins\nand contribute to manufacturing supply constraints."
+      },
+      "chunk_hash": "aea3d4092b9165aac039ccaaf36f65466470831956c655dbf91f71b87106f7a6"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c6": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "Company with limited experience in the third-party foundry business"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "new process node",
+          "predicate": "has higher costs compared to",
+          "object": "mature node",
+          "description": "A new process node typically has higher costs compared to a mature node due to factors that include higher depreciation costs and lower yields.",
+          "evidence_text": "A new process node typically has higher costs compared to a mature node due to\nfactors that include higher depreciation costs and lower yields"
+        },
+        {
+          "subject": "cost of new leading-edge process nodes",
+          "predicate": "continues to increase at a higher rate relative to",
+          "object": "legacy process nodes",
+          "description": "The cost of new leading-edge process nodes continues to increase at a higher rate relative to legacy process nodes due to factors including the cost of procuring and operating advanced manufacturing equipment.",
+          "evidence_text": "the cost of new leading-edge process nodes continues to increase at a higher rate relative to legacy process nodes\ndue to a number of factors, including the cost of procuring and operating advanced manufacturing equipment."
+        },
+        {
+          "subject": "intel",
+          "predicate": "has limited experience in",
+          "object": "third-party foundry business",
+          "description": "Intel has limited experience in the highly competitive and capital-intensive third-party foundry business.",
+          "evidence_text": "We have limited experience in the highly competitive and capital-intensive third-party foundry business."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c6",
+        "chunk_index": 6,
+        "page_number": 44,
+        "text": "A new process node typically has higher costs compared to a mature node due to\nfactors that include higher depreciation costs and lower yields, and costs and yields at times do not improve at the same rate as on prior\nnodes.\nIn addition, the cost of new leading-edge process nodes continues to increase at a higher rate relative to legacy process nodes\ndue to a number of factors, including the cost of procuring and operating advanced manufacturing equipment.\nAs the die size of our\nproducts has increased and our manufacturing process nodes have increased the number of transistors per die, our products and\nmanufacturing processes have grown increasingly complex and more susceptible to product defects and errata, which at times also\ncontribute to production timing delays and lower yields that may also increase our costs to manufacture and warranty our products.\n38\nintel\nRisk Factors\nWe have limited experience in the highly competitive and capital-intensive third-party foundry business."
+      },
+      "chunk_hash": "1062427c5c2931383ef158a44c3e88d4a1e422cd630da277239520487896625c"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c7": {
+      "entities": [
+        {
+          "name": "Intel Foundry",
+          "type": "Company",
+          "description": "A provider of foundry capacity to manufacture semiconductors for others."
+        },
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "A well-established competitor."
+        },
+        {
+          "name": "Samsung",
+          "type": "Company",
+          "description": "A well-established competitor."
+        },
+        {
+          "name": "Global Foundries",
+          "type": "Company",
+          "description": "A well-established competitor."
+        },
+        {
+          "name": "UMC",
+          "type": "Company",
+          "description": "A well-established competitor."
+        },
+        {
+          "name": "SMIC",
+          "type": "Company",
+          "description": "A well-established competitor."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "TSMC"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "Samsung"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "Global Foundries"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "UMC"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "COMPETES_WITH",
+          "object": "SMIC"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c7",
+        "chunk_index": 7,
+        "page_number": 44,
+        "text": "As we pursue our strategy to\nestablish Intel Foundry as a major provider of foundry capacity to manufacture semiconductors for others, we face intense competition\nfrom well-established competitors such as TSMC, Samsung, Global Foundries, UMC and SMIC.\nTo succeed, we need to compete\neffectively across factors such as availability and time-to-market of manufacturing technology; advances in manufacturing processes in\nareas such as performance, performance per watt and density; multi-chip packaging; system integration; manufacturing capacity; price;\nmargin; ease of use; quality; yields; customer satisfaction; and ecosystem support.\nBuilding and maintaining a competitive foundry\nbusiness requires significant ongoing investments to maintain leading-edge process technology and manufacturing capacity, which\ninvestments in many instances must be made ahead of customer commitments and may not be recouped."
+      },
+      "chunk_hash": "3b810cc9d03888d021be377ba396835b7c6edbddbaf30a591aa706cda765f09b"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c10": {
+      "entities": [
+        {
+          "name": "xPU products",
+          "type": "Product",
+          "description": "Products and features that are a focus of R&D efforts"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "We",
+          "predicate": "incurred R&D expenses of",
+          "object": "$16.5 billion",
+          "description": "The entity incurred R&D expenses of $16.5 billion in 2024.",
+          "evidence_text": "$16.5 billion in 2024"
+        },
+        {
+          "subject": "We",
+          "predicate": "incurred R&D expenses of",
+          "object": "$16.0 billion",
+          "description": "The entity incurred R&D expenses of $16.0 billion in 2023.",
+          "evidence_text": "$16.0 billion in 2023"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c10",
+        "chunk_index": 10,
+        "page_number": 44,
+        "text": "To compete successfully, we must maintain an effective R&D program, develop new products and manufacturing processes, improve our\nproducts and processes and make significant capital investments in new and existing manufacturing facilities, all ahead of competitors\nand market demand.\nThe R&D efforts and capital investments we require are significant as we compete across both product and process\ntechnologies and we may not have the ability to fund such investments at the level needed to be competitive.\nWe incurred R&D expenses\nof $13.8 billion in 2025, $16.5 billion in 2024 and $16.0 billion in 2023.\nWe are focusing our R&D efforts across several key areas,\nincluding process and packaging technology, our xPU products and features, AI and software.\nOur investments are typically long-term\nand, even where successful, often do not contribute to our operating results for a number of years.\nWe cannot guarantee that our efforts\nwill deliver the benefits we anticipate, including as a result of our new products or technologies falling short of expectations or the offerings\nof competitors."
+      },
+      "chunk_hash": "ec7ed8cec69e3078aee40fb78ac36ea82f9eaa381ef13082afd330078e389510"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c11": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "A third-party foundry used by competitors."
+        },
+        {
+          "name": "Gaudi AI accelerators",
+          "type": "Product",
+          "description": "Accelerator products used to compete in the accelerator market."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Company",
+          "predicate": "RECOGNIZED_INVENTORY_CHARGES",
+          "object": "$375 million in 2025",
+          "description": "The company recognized Gaudi AI accelerator inventory-related charges of $375 million in 2025.",
+          "evidence_text": "we recognized Gaudi AI accelerator inventory-related charges of $375 million in 2025"
+        },
+        {
+          "subject": "Company",
+          "predicate": "RECOGNIZED_INVENTORY_CHARGES",
+          "object": "$922 million in 2024",
+          "description": "The company recognized Gaudi AI accelerator inventory-related charges of $922 million in 2024.",
+          "evidence_text": "we recognized Gaudi AI accelerator inventory-related charges of $375 million in 2025 and $922 million in 2024"
+        },
+        {
+          "subject": "Gaudi AI accelerators",
+          "predicate": "COMPETITION_RESULT",
+          "object": "unsuccessful",
+          "description": "The company's efforts to compete in the accelerator market with Gaudi AI accelerators were unsuccessful.",
+          "evidence_text": "Our most recent efforts to compete in the accelerator market with our Gaudi AI accelerators was unsuccessful"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c11",
+        "chunk_index": 11,
+        "page_number": 44,
+        "text": "In recent years, we have had a number of delays in the release of new products, including as a result of defects or errata,\nlate changes to features due to customer requests, or other design challenges for our products.\nWe have similarly had delays in our\ndevelopment of new process technologies and advanced packaging techniques, including with respect to performance and yield.\nThese\ndelays have allowed competitors using third-party foundries, such as TSMC, to benefit from advancements in manufacturing processes\nintroduced ahead of us, including improvements in performance, energy efficiency and other features, which have helped increase the\ncompetitiveness of their products.\nWe also missed the significant shift in compute demand to GPUs optimized for AI workloads and have\nbeen unsuccessful to date in becoming a meaningful participant in that market while certain of our key competitors have been highly\nsuccessful in that market.\nOur most recent efforts to compete in the accelerator market with our Gaudi AI accelerators was unsuccessful,\nas a result of which we recognized Gaudi AI accelerator inventory-related charges of $375 million in 2025 and $922 million in 2024."
+      },
+      "chunk_hash": "e519b2464acd101f2553e9656dc7a2ca77e125348460e7fdb626b9873b6f73d3"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c12": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c12",
+        "chunk_index": 12,
+        "page_number": 44,
+        "text": "To the\nextent we do not timely introduce new products and manufacturing process technologies that improve performance, performance per watt,\ntransistor density, die utilization, core counts and/or new features such as optimizations for AI and other workloads, with sufficient\nmanufacturing yields and operational efficiency, relative to competitors and competing foundry processes, we have faced and will face\ncost, product performance and time-to-market disadvantages relative to our competitors.\nThis has in the past and may in the future result\nin higher operating costs, including as a result of additional costs from unused manufacturing capacity, higher leverage and borrowing\ncosts and pressure on our credit ratings.\nWhen the introduction of next-generation process technologies is delayed, adding cores or other competitive features to our products can\nresult in larger die size products, manufacturing supply constraints and increased product costs.\nLower manufacturing yields and longer\nmanufacturing throughput times, compared to previous process nodes, can increase our product costs, adversely affect our gross margins\nand contribute to manufacturing supply constraints."
+      },
+      "chunk_hash": "d6ffe5f7aa1fffa5a72b5564ceb7090f21a35183151ea3ac3bd7b2f367889c0d"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c13": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p44_c13",
+        "chunk_index": 13,
+        "page_number": 44,
+        "text": "A new process node typically has higher costs compared to a mature node due to\nfactors that include higher depreciation costs and lower yields, and costs and yields at times do not improve at the same rate as on prior\nnodes.\nIn addition, the cost of new leading-edge process nodes continues to increase at a higher rate relative to legacy process nodes\ndue to a number of factors, including the cost of procuring and operating advanced manufacturing equipment.\nAs the die size of our\nproducts has increased and our manufacturing process nodes have increased the number of transistors per die, our products and\nmanufacturing processes have grown increasingly complex and more susceptible to product defects and errata, which at times also\ncontribute to production timing delays and lower yields that may also increase our costs to manufacture and warranty our products.\n38\n\nRisk Factors"
+      },
+      "chunk_hash": "a51305a481c8eb008e15396b1e4d08b90d5617a26090e0b32d75180006bf1fb0"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c0",
+        "chunk_index": 0,
+        "page_number": 45,
+        "text": "We have adopted a disaggregated design architecture for most of our newer and more high-end products and a number of our future\nproducts in which different processors and components, or tiles, can be manufactured on different processes and connected by advanced\npackaging technology into a single package.\nWe have adopted a disaggregated design architecture for most of our newer and more high-end products and a number of our future\nproducts in which different processors and components, or tiles, can be manufactured on different processes and connected by advanced\npackaging technology into a single package.\nThis approach introduces new areas of complexity in design and manufacturability,\nparticularly in the deployment of advanced packaging technologies, several of which are novel, have a limited manufacturing history or\nhave increased costs.\nDelays or failures in implementing disaggregated designs or the individual components thereof could adversely\naffect our ability to timely introduce competitive products."
+      },
+      "chunk_hash": "11fa7e8ebde04e63811877fc838c827629db75fc5c0111fc3d39888cbeffe6d9"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c1": {
+      "entities": [
+        {
+          "name": "TSMC",
+          "type": "Company",
+          "description": "A key competitor on the foundry side of the business that manufactures tiles."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "TSMC",
+          "predicate": "IS_A_KEY_COMPETITOR",
+          "object": "foundry side of our business",
+          "description": "TSMC is a key competitor on the foundry side of the business.",
+          "evidence_text": "TSMC, a key competitor on the foundry side of our business"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "TSMC",
+          "predicate": "COMPETES_WITH",
+          "object": "our business"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c1",
+        "chunk_index": 1,
+        "page_number": 45,
+        "text": "Further, some of our newer and more high-end products and a number of our\nfuture products involve the use of tiles manufactured by TSMC, a key competitor on the foundry side of our business, or other third-party\nfoundry suppliers.\nTo the extent there is any interruption in the supply of tiles manufactured by TSMC or any other third-party foundry\nsupplier, whether as a result of a dispute or otherwise, we would be unable to complete assembly of complete products requiring such\ntiles until such time as we could design and manufacture replacement tiles and source such tiles from an alternative supplier, which would\nlikely involve a substantial delay given the bespoke design of each tile to the particular manufacturing process utilized.\nAs such, our\ndisaggregated design approach involves significant supply chain risk to our ability to manufacture and sell our products that could have a\nmaterial adverse impact on business and financial results."
+      },
+      "chunk_hash": "d10f8300d3c3f5ad6482552e937dcff00acb9667f4a1ddd4d9fd0ba6dac9bdd3"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c2": {
+      "entities": [
+        {
+          "name": "semiconductor manufacturing industry",
+          "type": "Company",
+          "description": "The industry that has seen significant increases in capital investments for manufacturing facilities utilizing leading-edge process technologies."
+        },
+        {
+          "name": "EUV",
+          "type": "Product",
+          "description": "A lithography tool technology mentioned in the context of capital investments."
+        },
+        {
+          "name": "high-NA EUV",
+          "type": "Product",
+          "description": "A lithography tool technology mentioned in the context of capital investments."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "semiconductor manufacturing industry",
+          "predicate": "has seen increases in",
+          "object": "capital investments required for manufacturing facilities utilizing leading-edge process technologies",
+          "description": "The semiconductor manufacturing industry has seen very significant increases in the capital investments required for manufacturing facilities utilizing leading-edge process technologies.",
+          "evidence_text": "In recent years, the semiconductor manufacturing industry has seen very\nsignificant increases in the capital investments required for manufacturing facilities utilizing leading-edge process technologies"
+        },
+        {
+          "subject": "capital investments",
+          "predicate": "increased as a result of",
+          "object": "use of EUV and high-NA EUV lithography tools",
+          "description": "The increases in capital investments are partly as a result of the use of EUV and high-NA EUV lithography tools.",
+          "evidence_text": "including\nas a result of the use of EUV and high-NA EUV lithography tools."
+        },
+        {
+          "subject": "ownership and operation of high-tech fabrication facilities",
+          "predicate": "has resulted in",
+          "object": "incurring large capital outlays and high costs",
+          "description": "The ownership and operation of high-tech fabrication facilities has resulted in incurring large capital outlays and high costs that are fixed or difficult to reduce in the short term.",
+          "evidence_text": "Our ownership and operation of such high-tech fabrication facilities, and\nour need to build new and expand or upgrade existing facilities in anticipation of future products and demand, has resulted and will\ncontinue to result in our incurring large capital outlays and high costs that are fixed or difficult to reduce in the short term."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c2",
+        "chunk_index": 2,
+        "page_number": 45,
+        "text": "Further, to the extent we adopt a disaggregated design approach for products\nthat compete with competitors' products that use a more traditional monolithic chip design, we may be at a significant cost disadvantage\nthat adversely impacts the profitability or the success of our products.\nThe investments required for our leading-edge process technology development and our worldwide manufacturing and assembly and test\nrequire capital expenditures above our historical levels.\nIn recent years, the semiconductor manufacturing industry has seen very\nsignificant increases in the capital investments required for manufacturing facilities utilizing leading-edge process technologies, including\nas a result of the use of EUV and high-NA EUV lithography tools.\nOur ownership and operation of such high-tech fabrication facilities, and\nour need to build new and expand or upgrade existing facilities in anticipation of future products and demand, has resulted and will\ncontinue to result in our incurring large capital outlays and high costs that are fixed or difficult to reduce in the short term."
+      },
+      "chunk_hash": "a4da9bbb08c75a0abebc85898ec04301d65ff2197b5bd2630a8f6991776f37ee"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c3": {
+      "entities": [
+        {
+          "name": "Ohio",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Germany",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Poland",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Malaysia",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Israel",
+          "type": "Location",
+          "description": "Location of delayed or cancelled manufacturing facility construction or expansion projects."
+        },
+        {
+          "name": "Costa Rica",
+          "type": "Location",
+          "description": "Location of an assembly and test facility being consolidated."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "The company",
+          "predicate": "initiated consolidation of",
+          "object": "assembly and test facility in Costa Rica into our other facilities",
+          "description": "The company initiated the consolidation of its assembly and test facility in Costa Rica into its other facilities.",
+          "evidence_text": "initiated the consolidation of our assembly and test facility in Costa Rica into our other facilities"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c3",
+        "chunk_index": 3,
+        "page_number": 45,
+        "text": "Such capital\noutlays and costs include those related to utilization of existing facilities, facility construction and equipment, R&D, and the employment\nand training of a highly skilled workforce.\nTo the extent customers are unwilling to pay prices to access the features that our process and\nproduct investments are expected to deliver, or if demand for our products, foundry capacity and assembly and test capacity decreases or\nwe fail to forecast demand accurately, our gross margin and operating income can be disproportionately affected due to our high fixed\ncost structure, which is difficult to reduce quickly in response to lower demand and other unfavorable market factors.\nAs we have\nreassessed demand and our \"shell ahead\" strategy, and our financial results in the last few years have constrained our ability to make\ncapital investments, we have delayed or cancelled manufacturing facility construction or expansion projects in Ohio, Germany, Poland,\nMalaysia and Israel and initiated the consolidation of our assembly and test facility in Costa Rica into our other facilities."
+      },
+      "chunk_hash": "68c84b8629603f457df3aaef70ea8926f66e920e256f19e48fdeabb381f970ff"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c4": {
+      "entities": [
+        {
+          "name": "Intel 14A",
+          "type": "Product",
+          "description": "next generation semiconductor manufacturing process technology"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c4",
+        "chunk_index": 4,
+        "page_number": 45,
+        "text": "We could also be\nrequired to write off inventory or record excess manufacturing capacity charges, which would also lower our gross margin and operating\nincome.\nTo the extent the demand decrease is prolonged, our manufacturing or assembly and test capacity could be underutilized, and we\nmay be required to write down our long-lived assets, which would increase our expenses.\nWe may also be required to shorten the useful\nlives of under-used facilities and equipment and accelerate depreciation.\nFor example, in 2025 and 2024 we recorded $950 million and\n$3.3 billion, respectively, of charges related to non-cash impairments and the accelerated depreciation for certain manufacturing assets\nthat were determined to have no remaining or reduced operational use.\nIf we are unable to secure a significant external foundry customer for Intel 14A, our next generation\nsemiconductor manufacturing process technology, we may pause or discontinue our pursuit of next\ngeneration leading-edge process technologies."
+      },
+      "chunk_hash": "44b4566286c18120c0892b153395f02693ea89314c4a3d60fd1b8b6c01a5ca4e"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c5": {
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "An integrated design manufacturer (IDM) with a products business."
+        },
+        {
+          "name": "Intel 14A",
+          "type": "Product",
+          "description": "A leading-edge node."
+        },
+        {
+          "name": "Ohio",
+          "type": "Location",
+          "description": "Location of new leading-edge fabrication facilities."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Intel",
+          "predicate": "HAS_REDUCED",
+          "object": "overall investment",
+          "description": "Intel has taken steps to reduce its overall investment.",
+          "evidence_text": "we have taken steps to reduce our overall investment"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Intel",
+          "predicate": "DEVELOPS",
+          "object": "Intel 14A"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p45_c5",
+        "chunk_index": 5,
+        "page_number": 45,
+        "text": "As an integrated design manufacturer (IDM) with a products business that depends on access to leading-edge semiconductor\nmanufacturing process technologies, or nodes, to produce competitive products, we have historically invested significant capital resources\nto continually develop new generations of leading-edge nodes and foundry capacity to produce such nodes.\nHowever, as described\nabove, the design, development and manufacturing of leading-edge nodes is risky and capital-intensive, and it takes years for capital\ninvestments to yield a return.\nIf we are unable to secure a significant external customer for our Intel 14A node, we may pause or\ndiscontinue development of Intel 14A and subsequent next generation leading-edge nodes.\nWhile we remain focused on continued\ndevelopment of Intel 14A and securing such a significant external customer, we have taken steps to reduce our overall investment and\nhave further slowed down the construction of the new leading-edge fabrication facilities we are building in Ohio."
+      },
+      "chunk_hash": "128d79b086029ac55f8158a55714455b37f7c0195f7bb7556972c43fb97e24a4"
     }
   },
   "skipped_chunks": [
@@ -10119,80 +11939,7 @@
       "reason": "duplicate_chunk"
     }
   ],
-  "failed_chunks": {
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c0": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c1": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c2": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c3": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c4": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c5": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c6": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c7": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c8": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c9": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c11": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c0": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c1": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c2": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c3": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c4": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c7": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c9": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    }
-  },
+  "failed_chunks": {},
   "selection": {
     "total_chunks": 1088,
     "selected_count": 1003,
