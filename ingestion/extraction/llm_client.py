@@ -74,6 +74,44 @@ _groq_max_retry_attempts = int(os.getenv("GROQ_MAX_RETRIES", "6"))
 # Groq so we don't burn retries on Gemini before falling back.
 _gemini_exhausted = False
 
+# Groq is now a first-class fallback with its own throttle/cooldown so parallel
+# workers do not hammer its OTPM limit. Gemini keeps a short cooldown for
+# transient (non-per-day) failures so they are retried without going stale.
+_groq_rpm = int(os.getenv("GROQ_RPM_LIMIT", "60"))
+_groq_limiter = RateLimiter(_groq_rpm)
+_groq_cooldown_until = 0.0
+_groq_cooldown_lock = threading.Lock()
+_gemini_cooldown_until = 0.0
+_gemini_cooldown_lock = threading.Lock()
+
+
+def _groq_available() -> bool:
+    return bool(_groq_api_key) and time.monotonic() >= _groq_cooldown_until
+
+
+def _gemini_available() -> bool:
+    return (not _gemini_exhausted) and time.monotonic() >= _gemini_cooldown_until
+
+
+def _set_groq_cooldown(seconds: float):
+    global _groq_cooldown_until
+    with _groq_cooldown_lock:
+        _groq_cooldown_until = max(_groq_cooldown_until, time.monotonic() + seconds)
+
+
+def _set_gemini_cooldown(seconds: float):
+    global _gemini_cooldown_until
+    with _gemini_cooldown_lock:
+        _gemini_cooldown_until = max(_gemini_cooldown_until, time.monotonic() + seconds)
+
+
+def _is_daily_quota_error(exc: Exception) -> bool:
+    msg = str(exc).lower().replace("_", " ")
+    return any(
+        token in msg
+        for token in ("per day", "perday", "quota exceeded", "resource exhausted", "limit exceeded")
+    )
+
 
 def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
     """Minimal OpenAI-compatible chat completion via requests (no new deps)."""
@@ -86,6 +124,7 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
         "temperature": 0,
         "response_format": {"type": "json_object"},
     }
+    _groq_limiter.wait()
     for attempt in range(_groq_max_retry_attempts):
         try:
             _wait_for_circuit()
@@ -96,10 +135,10 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
                 timeout=120,
             )
             if resp.status_code == 429:
-                if attempt == _groq_max_retry_attempts - 1:
-                    raise GeminiDailyQuotaExceeded("Groq rate/quota exceeded")
-                time.sleep(min(5 * (2 ** attempt), 30))
-                continue
+                # Back off this provider (not the other one) so parallel
+                # workers stop hitting it instead of piling on more 429s.
+                _set_groq_cooldown(min(30, 10 * (2 ** attempt)))
+                raise GeminiDailyQuotaExceeded("Groq rate-limited (429)")
             resp.raise_for_status()
             data = resp.json()
             return data["choices"][0]["message"]["content"]
@@ -154,14 +193,12 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
                 delay = base_delay + random.uniform(0, base_delay * 0.25)
 
             if attempt == max_attempts - 1:
-                global _gemini_exhausted
-                _gemini_exhausted = True
                 logger.exception(
-                    "Gemini generation failed after %s attempts; switching to Groq fallback.",
+                    "Gemini generation failed after %s attempts (transient).",
                     max_attempts
                 )
                 raise GeminiDailyQuotaExceeded(
-                    f"Gemini exhausted after {max_attempts} attempts"
+                    f"Gemini transient failure after {max_attempts} attempts"
                 ) from exc
 
             logger.warning(
@@ -171,51 +208,58 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
             )
             time.sleep(delay)
 def generate_text(client, prompt: str, config=None, model=None) -> str:
+    """Extract text with Gemini primary and Groq fallback.
+
+    Provider choice is state-aware: we never sleep-retry a rate-limited provider
+    while the other one is still usable. We only sleep (with jitter) when both
+    are genuinely unavailable, so a single 429 cannot stall an entire document.
+    """
     global _gemini_exhausted
-    # Try Groq first (works reliably), fall back to Gemini if Groq is also exhausted.
-    # When both are rate-limited, sleep and retry instead of failing — enables
-    # slow but steady overnight progress.
-    for cycle in range(12):
-        if _groq_api_key:
+    max_cycles = 20
+    for cycle in range(max_cycles):
+        if _gemini_available():
+            try:
+                response = generate_content_with_retry(client, prompt, config, model)
+                response_text = response.text
+                if response_text:
+                    return response_text
+            except GeminiDailyQuotaExceeded as exc:
+                if _is_daily_quota_error(exc):
+                    _gemini_exhausted = True
+                else:
+                    # Transient Gemini failure: brief cooldown, keep retryable.
+                    _set_gemini_cooldown(15)
+
+        if _groq_available():
             try:
                 response_text = _groq_generate(prompt, config, model)
                 if response_text:
                     return response_text
-            except GeminiDailyQuotaExceeded as e:
-                if cycle < 11:
-                    logger.warning(
-                        "Both providers rate-limited; sleeping 30s before retry (cycle %s/12).",
-                        cycle + 1,
-                    )
-                    time.sleep(30)
-                    continue
-                raise GeminiDailyQuotaExceeded("Both Groq and Gemini exhausted after retries") from e
+            except GeminiDailyQuotaExceeded:
+                # Groq set a cooldown on 429; fall through and try Gemini.
+                pass
 
-        if _gemini_exhausted:
-            if cycle < 11:
-                logger.warning(
-                    "Gemini exhausted; sleeping 30s before retry (cycle %s/12).",
-                    cycle + 1,
-                )
-                time.sleep(30)
-                continue
-            raise GeminiDailyQuotaExceeded("Gemini exhausted after retries")
+        if cycle < max_cycles - 1:
+            delay = min(30 * (2 ** min(cycle, 4)), 120) + random.uniform(0, 15)
+            # Do not sleep longer than the shortest active provider cooldown,
+            # so we recover as soon as a provider is usable again.
+            now = time.monotonic()
+            cooldowns = []
+            if not _gemini_exhausted:
+                cooldowns.append(max(0.0, _gemini_cooldown_until - now))
+            if _groq_api_key:
+                cooldowns.append(max(0.0, _groq_cooldown_until - now))
+            if cooldowns:
+                delay = min(delay, min(cooldowns) + random.uniform(0, 2))
+            logger.warning(
+                "Both providers unavailable; sleeping %.1fs before retry "
+                "(cycle %s/%s).",
+                delay, cycle + 1, max_cycles,
+            )
+            time.sleep(delay)
+            continue
 
-        try:
-            response = generate_content_with_retry(client, prompt, config, model)
-            response_text = response.text
-            if response_text:
-                return response_text
-        except GeminiDailyQuotaExceeded:
-            _gemini_exhausted = True
-            if cycle < 11:
-                logger.warning(
-                    "Gemini quota exhausted; sleeping 30s before retry (cycle %s/12).",
-                    cycle + 1,
-                )
-                time.sleep(30)
-                continue
-            raise
+        raise GeminiDailyQuotaExceeded("Both providers exhausted after all retry cycles")
 
     raise GeminiDailyQuotaExceeded("Both providers exhausted after all retry cycles")
 
