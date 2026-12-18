@@ -66,7 +66,7 @@ def create_gemini_client():
 # exhausted. Fully transparent: the Gemini path is unchanged. Set GROQ_API_KEY
 # and optionally GROQ_MODEL (default llama-3.3-70b-versatile) in .env.
 _groq_api_key = os.getenv("GROQ_API_KEY")
-_groq_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+_groq_model = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
 _groq_base_url = "https://api.groq.com/openai/v1"
 _groq_max_retry_attempts = int(os.getenv("GROQ_MAX_RETRIES", "6"))
 
@@ -154,11 +154,15 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
                 delay = base_delay + random.uniform(0, base_delay * 0.25)
 
             if attempt == max_attempts - 1:
+                global _gemini_exhausted
+                _gemini_exhausted = True
                 logger.exception(
-                    "Gemini generation failed after %s attempts",
+                    "Gemini generation failed after %s attempts; switching to Groq fallback.",
                     max_attempts
                 )
-                raise
+                raise GeminiDailyQuotaExceeded(
+                    f"Gemini exhausted after {max_attempts} attempts"
+                ) from exc
 
             logger.warning(
                 "Gemini HTTP %s. Retrying in %.1f seconds "
@@ -168,24 +172,52 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
             time.sleep(delay)
 def generate_text(client, prompt: str, config=None, model=None) -> str:
     global _gemini_exhausted
-    if _gemini_exhausted and _groq_api_key:
-        response_text = _groq_generate(prompt, config, model)
-    else:
+    # Try Groq first (works reliably), fall back to Gemini if Groq is also exhausted.
+    # When both are rate-limited, sleep and retry instead of failing — enables
+    # slow but steady overnight progress.
+    for cycle in range(12):
+        if _groq_api_key:
+            try:
+                response_text = _groq_generate(prompt, config, model)
+                if response_text:
+                    return response_text
+            except GeminiDailyQuotaExceeded as e:
+                if cycle < 11:
+                    logger.warning(
+                        "Both providers rate-limited; sleeping 30s before retry (cycle %s/12).",
+                        cycle + 1,
+                    )
+                    time.sleep(30)
+                    continue
+                raise GeminiDailyQuotaExceeded("Both Groq and Gemini exhausted after retries") from e
+
+        if _gemini_exhausted:
+            if cycle < 11:
+                logger.warning(
+                    "Gemini exhausted; sleeping 30s before retry (cycle %s/12).",
+                    cycle + 1,
+                )
+                time.sleep(30)
+                continue
+            raise GeminiDailyQuotaExceeded("Gemini exhausted after retries")
+
         try:
             response = generate_content_with_retry(client, prompt, config, model)
             response_text = response.text
+            if response_text:
+                return response_text
         except GeminiDailyQuotaExceeded:
-            logger.warning(
-                "Gemini daily quota exhausted; falling back to Groq (%s).",
-                _groq_model,
-            )
             _gemini_exhausted = True
-            response_text = _groq_generate(prompt, config, model)
+            if cycle < 11:
+                logger.warning(
+                    "Gemini quota exhausted; sleeping 30s before retry (cycle %s/12).",
+                    cycle + 1,
+                )
+                time.sleep(30)
+                continue
+            raise
 
-    if not response_text:
-        raise ValueError("Gemini returned an empty response.")
-
-    return response_text
+    raise GeminiDailyQuotaExceeded("Both providers exhausted after all retry cycles")
 
 
 _circuit_lock = threading.Lock()

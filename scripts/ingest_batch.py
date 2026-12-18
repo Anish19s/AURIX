@@ -48,7 +48,7 @@ def main():
             [sys.executable, "-u", "scripts/ingest_one.py",
              "--file", file, "--url", url, "--title", title,
              "--publisher", publisher, "--published-at", published_at,
-             "--source-type", source_type, "--workers", "4", "--batch-size", "8"],
+             "--source-type", source_type, "--workers", "1", "--batch-size", "1"],
         )
         print(f"[{i}] exit={rc} {file}", flush=True)
         # refresh set

@@ -1,0 +1,687 @@
+{
+  "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+  "completed_chunks": {
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p13_c2": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Customer in the diversified customer base"
+        },
+        {
+          "name": "Meta",
+          "type": "Company",
+          "description": "Customer in the diversified customer base"
+        },
+        {
+          "name": "Cursor",
+          "type": "Company",
+          "description": "World-class model builder"
+        },
+        {
+          "name": "Perplexity",
+          "type": "Company",
+          "description": "World-class model builder"
+        },
+        {
+          "name": "Thinking Machines Lab",
+          "type": "Company",
+          "description": "World-class model builder"
+        },
+        {
+          "name": "Reflection",
+          "type": "Company",
+          "description": "World-class model builder"
+        },
+        {
+          "name": "Skild",
+          "type": "Company",
+          "description": "World-class model builder"
+        },
+        {
+          "name": "Azure",
+          "type": "Company",
+          "description": "Cloud service provider with significant buildouts"
+        },
+        {
+          "name": "OCI",
+          "type": "Company",
+          "description": "Cloud service provider with significant buildouts"
+        },
+        {
+          "name": "AWS",
+          "type": "Company",
+          "description": "Cloud service provider that announced plans for major NVIDIA GPU infrastructure expansions"
+        },
+        {
+          "name": "Google",
+          "type": "Company",
+          "description": "Cloud service provider that announced plans for major NVIDIA GPU infrastructure expansions"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Company associated with GPU infrastructure expansions and AI cloud partners"
+        },
+        {
+          "name": "CoreWeave",
+          "type": "Company",
+          "description": "NVIDIA AI cloud partner"
+        },
+        {
+          "name": "Nebius",
+          "type": "Company",
+          "description": "NVIDIA AI cloud partner"
+        },
+        {
+          "name": "Nscale",
+          "type": "Company",
+          "description": "NVIDIA AI cloud partner"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p13_c2",
+        "chunk_index": 2,
+        "page_number": 13,
+        "text": "Since GTC DC\nin October 2025, we have received\nadditional purchase orders and further\ndiversified our customer base, including\nAnthropic, Meta, and a growing\nset of world-class model builders\nsuch as Cursor, Perplexity, Thinking\nMachines Lab, Reflection, and Skild.\nAt the same time, the scale of our\ncloud service providers continues to\naccelerate.\nIn addition to the significant\nbuildouts already underway at Azure\nand OCI, AWS and Google have\nannounced plans for major NVIDIA GPU\ninfrastructure expansions through 2027.\nNVIDIA AI cloud partners\u2014including\nCoreWeave, Nebius, and Nscale\u2014\nare also experiencing exponential\ndemand and have secured significant\nlong-term offtake agreements.\nThis momentum reflects the\neconomics of this new industry: AI\nfactories are revenue-generating\ninfrastructure.\nThey produce tokens,\nand tokens produce revenue.\nAI is a new industry:\nThe Five-Layer Cake\nLike steam power, electricity, and\ninformation technology before it, AI is\nforming a new industry.\nAI is more than\na model\u2014it\u2019s a new industry with a five-\nlayer stack: energy at the foundation;\ncompute\u2014chips and systems\u2014above\nit; then infrastructure, models, and\nfinally applications at the top."
+      },
+      "chunk_hash": "880970bcd5f95e93c35928b0942a5868494f4b1393a333f6382b17f3c2a1c81d"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p13_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p13_c3",
+        "chunk_index": 3,
+        "page_number": 13,
+        "text": "In the industrial age, turbines and\ngenerators produced electricity, priced\nin dollars per kilowatt-hour, distributed\nglobally, and enabled entirely new\nindustries.\nIn the AI era, electricity\npowers GPUs that produce digital\nintelligence, priced in dollars per\nmillion tokens\u2014transforming existing\nindustries and creating new ones.\nAI\nfactories are not designed to store\ninformation, but to produce intelligence.\nEach industrial revolution created new\ninfrastructure and companies.\nPower\nplants and utilities emerged in the\nage of electricity.\nData centers, chips,\nand software companies defined the\ninformation technology era.\nToday,\nAI factories have emerged as the\ninfrastructure of this new age, alongside\nentirely new classes of chips, systems,\nand computing platforms\u2014and tens\nof thousands of AI-native startups."
+      },
+      "chunk_hash": "d80c31a877311b574c5bd91d6473fd5220e6c6cf3676e18bf983756beda04991"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p14_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Revenue",
+          "predicate": "GREW_TO",
+          "object": "$216 billion",
+          "description": "Revenue grew 65 percent to $216 billion.",
+          "evidence_text": "Revenue grew 65 percent to $216 billion."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p14_c0",
+        "chunk_index": 0,
+        "page_number": 14,
+        "text": "Above the infrastructure are models.\nAbove the infrastructure are models.\nWhile large language models are\nwidely known, the frontier extends\nmuch further.\nAI now includes models\nthat understand biology, chemistry,\nphysics, finance, medicine, and the\nphysical world\u2014bringing intelligence\ninto the core of every major industry.\nAt the top are applications\u2014where AI\ncreates economic and social value\u2014such\nas software development, customer\nsupport, drug discovery, industrial\nautomation, autonomous vehicles, and\nrobotics.\nIn the years ahead, companies\nwill orchestrate tens of billions of digital\nand physical agents working alongside\npeople to help us be more productive,\nmore creative, and more capable.\nEvery successful AI application pulls\non every layer beneath it\u2014from\nenergy to chips to infrastructure to\nmodels.\nApplications are where AI\ninfrastructure becomes productivity,\ngrowth, and national capability.\nFiscal 2026: A Defining Year\nRevenue grew 65 percent to $216 billion.\nOperating income rose 60 percent to\n$130 billion.\nDiluted EPS increased\n67 percent to $4.90.\nWe generated\n$103 billion in operating cash flow and\nreturned $41 billion to shareholders."
+      },
+      "chunk_hash": "f7e9c8219d00e146c994abfa13d656864f0e5c1c2c659a0fa7014cfa436982a2"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p14_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p14_c1",
+        "chunk_index": 1,
+        "page_number": 14,
+        "text": "Demand remained strong across cloud\nproviders, hyperscalers, AI model\nmakers, enterprises, and sovereigns.\nAI infrastructure is now essential, and\ninvestment is accelerating worldwide.\nFiscal 2026 also marked a turning\npoint in adoption.\nAI moved from\nexperimentation to measurable\nrevenue and efficiency, with software\ndevelopment, healthcare, customer\nsupport, and industrial automation\namong the first domains to show\nstrong productivity gains.\nInference Inflection\nDriving Compute Growth\nMarking a fundamental shift, inference\nhas overtaken training as the dominant\nworkload.\nAI is no longer just being\nbuilt; it is being used at scale.\nWith that\nshift, the economics of AI have changed.\nDemand is no longer conceptual\u2014\nthe AI flywheel is accelerating.\nInference demand is surging as multiple\nexponential forces converge.\nModels are\nbecoming more capable.\nAgents built on\nthese models can reason, plan, and solve\ncomplex problems, generating tokens\nat every step.\nAs these agents prove\ntheir value, they are deployed across\nmore workflows, by more users, in more\nindustries\u2014generating still more tokens.\nMore tokens require more compute.\nMore compute enables smarter\nAI."
+      },
+      "chunk_hash": "971e1aae2d9ccc0343a9896d3ac843496a2b50ca9ca3574d86d95d7da8896e51"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p14_c2": {
+      "entities": [
+        {
+          "name": "Blackwell",
+          "type": "Product",
+          "description": "AI factory capacity"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p14_c2",
+        "chunk_index": 2,
+        "page_number": 14,
+        "text": "Compute produces intelligence,\nintelligence drives demand, and\ndemand drives more compute.\nThe supply-demand flywheel\nis formed and accelerating.\nIn fiscal 2026, Data Center revenue\nreached $194 billion, up 68 percent\nyear over year.\nMajor cloud service\nproviders, hyperscalers, AI model\nmakers, and enterprises have\ndeployed nearly 9 gigawatts of\nBlackwell AI factory capacity.\nOur\nnetworking revenue exceeded $31\nbillion.\nOur sovereign AI business\nmore than tripled to over $30 billion.\nComputing Architecture\nDefines AI Factory\nEconomics\nAn AI factory is not a conventional\ndata center.\nIt is a production system\u2014\na revenue-generating engine.\nIts purpose is to manufacture tokens\nat scale\u2014with the highest intelligence,\nthe highest throughput, the lowest\nlatency, and the greatest energy and\ncost efficiency.\nIn an AI factory, token\nthroughput determines how much\nwork can be performed.\nCost per token\ndetermines the economics.\nTokens per\nwatt determine revenue per megawatt."
+      },
+      "chunk_hash": "047e4be05fe5e5c38e1cfed65a9b65b33b608523f52623c92a9e8f45f0af7914"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p15_c0": {
+      "entities": [
+        {
+          "name": "Blackwell",
+          "type": "Product",
+          "description": "Changed the economics of inference"
+        },
+        {
+          "name": "Hopper",
+          "type": "Product",
+          "description": "Earlier product compared in independent benchmarks"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Delivers lowest cost per token and highest revenue potential"
+        },
+        {
+          "name": "Grace Blackwell",
+          "type": "Product",
+          "description": "World's first rack-scale system integrating multiple technologies"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "NVIDIA",
+          "predicate": "DEVELOPS",
+          "object": "Grace Blackwell"
+        }
+      ],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p15_c0",
+        "chunk_index": 0,
+        "page_number": 15,
+        "text": "Computing architecture determines it\nall\u2014directly shaping the performance,\neconomics, and revenue of the AI factory.\nComputing architecture determines it\nall\u2014directly shaping the performance,\neconomics, and revenue of the AI factory.\nBlackwell changed the economics of\ninference, and the results are reflected\nin our FY26 scale.\nIndependent\nbenchmarks show up to 50x higher\nthroughput per megawatt and up\nto 35x lower cost per token than\nHopper, with the greatest gains in\nlow-latency workloads.\nNVIDIA delivers\nthe lowest cost per token and the\nhighest revenue potential for the AI\nfactories our customers operate.\nOur\nextreme co-design across silicon,\nsystems, networking, and software\nis what makes that possible.\nInference is one of the hardest\ncomputing challenges and is mission-\ncritical to our customers\u2019 businesses.\nThat is why we made it a company-wide\npriority.\nWith Grace Blackwell, NVIDIA\nleads across the full lifecycle of AI\u2014from\ntraining to inference.\nGrace Blackwell\u2014\nthe world\u2019s first rack-scale system\u2014\nintegrates NVLink, NVFP4, TensorRT-\nLLM, Spectrum-X, and InfiniBand into a\nsingle, unified computer."
+      },
+      "chunk_hash": "8292b86342b625958ed1e29e7b90cf9b4eba8f653845666ce744861f4deb4b30"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p15_c1": {
+      "entities": [
+        {
+          "name": "Dynamo",
+          "type": "Product",
+          "description": "Inference operating system"
+        },
+        {
+          "name": "Grace Blackwell",
+          "type": "Product",
+          "description": "Delivered a step-function leap in LLM training and inference"
+        },
+        {
+          "name": "Vera Rubin",
+          "type": "Product",
+          "description": "Platform built to run agents and extend to pod-scale production"
+        },
+        {
+          "name": "CUDA",
+          "type": "Product",
+          "description": "Revolutionary programming model and foundation of the NVIDIA platform"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Company associated with the CUDA platform"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "NVIDIA",
+          "predicate": "DEVELOPS",
+          "object": "CUDA"
+        }
+      ],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p15_c1",
+        "chunk_index": 1,
+        "page_number": 15,
+        "text": "Dynamo\u2014our\ninference operating system\u2014optimizes\nevery query, every token, every watt\u2014\nmaximizing throughput, minimizing\ncost, and increasing factory output.\nGrace Blackwell delivered a step-\nfunction leap in LLM training and\ninference.\nWe built the Vera Rubin\nplatform to run agents.\nWhere\nGrace Blackwell introduced rack-\nscale systems, Vera Rubin extends\nto pod-scale production.\nVera Rubin is not a chip.\nIt is an AI\nfactory platform\u2014realized through\nextreme co-design across Rubin\nGPUs, Vera CPUs, Groq LPUs,\nBlueField DPUs, NVLink switching,\nSpectrum-X and InfiniBand networking,\nstorage, systems, and software.\nWith the addition of Groq technology,\nthe platform now includes a new tier\nof ultra-low-latency inference\u2014built\nfor real-time, agentic workloads.\nThe computing demands of agentic\nsystems are massive and complex.\nVera Rubin has arrived just in time.\nCUDA Installed Base\nPowering AI Flywheel\nThis year marked the 20th anniversary\nof CUDA.\nCUDA is a revolutionary programming\nmodel\u2014and the foundation of the\nNVIDIA platform.\nOver two decades,\nCUDA has created a powerful\ndeveloper flywheel that continues to\ncompound performance, adoption,\nand innovation across a global\necosystem."
+      },
+      "chunk_hash": "f2dcd32a2b8a1145310483a9bc29c461cd1ca4f88cb790b095c299bfea33a7ca"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p15_c2": {
+      "entities": [
+        {
+          "name": "CUDA",
+          "type": "Product",
+          "description": "Programming model that attracts developers and customers"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Company with systems and platforms compatible across generations"
+        },
+        {
+          "name": "Blackwell",
+          "type": "Product",
+          "description": "Generation of systems customers build with confidence"
+        },
+        {
+          "name": "Vera Rubin",
+          "type": "Product",
+          "description": "Generation of systems customers build with confidence"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p15_c2",
+        "chunk_index": 2,
+        "page_number": 15,
+        "text": "Its capabilities attract\ndevelopers.\nDevelopers create new\nalgorithms.\nNew algorithms drive\nbreakthroughs.\nBreakthroughs create\nnew markets.\nNew markets expand\nthe installed base.\nAnd the installed\nbase attracts more developers.\nThe\nflywheel is now accelerating.\nCUDA also extends the lifespan of\nNVIDIA systems.\nOur platforms are\narchitecturally compatible across\ngenerations, and we continuously\noptimize the software stack.\nImprovements in libraries, runtimes,\ncompilers, and frameworks benefit the\nentire installed base.\nCustomers do not\njust get the hardware\u2019s performance\non day one\u2014they get continuous\nperformance gains and runtime cost\nreductions over the life of the system.\nThis dynamic is foundational to AI\ninfrastructure builders and operators.\nCUDA attracts developers and\ncustomers.\nIt lowers the total cost of\nownership for operators and users.\nIt\nextends the useful life of every system.\nIt is why prior-generation products\nremain valuable.\nIt is why customers\nbuild with confidence across\nBlackwell, Vera Rubin, and beyond.\nThe confidence to build on NVIDIA\u2014\ndriven by CUDA\u2014is one of the\ndeepest moats we have created."
+      },
+      "chunk_hash": "4c166c457b1767302891278b87153b45e110b4bd562df05e6cf969be48145f4c"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p1_c0": {
+      "entities": [
+        {
+          "name": "NVIDIA Corporation",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p1_c0",
+        "chunk_index": 0,
+        "page_number": 1,
+        "text": "2026\nNVIDIA Corporation\nAnnual Review\nNotice of Annual Meeting\nProxy Statement\nForm 10-K"
+      },
+      "chunk_hash": "df0b7df418d41ced177889d15e98ab21199394db307ed58ba49cd3a5789fbdff"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p2_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p2_c0",
+        "chunk_index": 0,
+        "page_number": 2,
+        "text": "For most of computing history, software was pre-recorded.\nHumans described an algorithm. Computers executed it.\nNow software is trained. It learns from data and generates\nintelligence in real time.\nGeneral-purpose computing has run its course. Moore\u2019s Law slowed.\nDennard scaling ended. Accelerated computing became foundational.\nBecause intelligence is produced in real time, the entire computing\nstack beneath it had to be reinvented.\nAI runs on real hardware, real energy, and real economics. It takes\nraw materials and converts them into intelligence at scale.\nThis is not a normal upgrade cycle.\nThe world is going through a platform shift."
+      },
+      "chunk_hash": "daa35c38889aba1a0df6a5637dcc2f8dabcad0433a131d822a49880dc8aa361e"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p3_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p3_c0",
+        "chunk_index": 0,
+        "page_number": 3,
+        "text": "AI Is a Five-Layer Cake\nIt is not a clever app or a single model; it is essential infrastructure, like electricity\nand the internet.\nWhen you look at AI industrially, it resolves into a five-layer stack. Energy\nchips and\nsystems\ninfrastructure\nmodels\napplications.\nEvery successful application pulls on every layer beneath it, all the way down to the\npower plant that powers it.\nEnergy becomes computation. Computation becomes intelligence. The amount\nof intelligence a system can produce is bounded by energy.\nWhen applications scale, the entire stack must scale with them."
+      },
+      "chunk_hash": "5d9dd9df81e48c376f5f0f6b39bbc318a42b464f932a8e994915067b1bb10f72"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p4_c0": {
+      "entities": [
+        {
+          "name": "Rubin DSX",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Omniverse",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "DSX Blueprint",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "DSX Max-Q",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "DSX Flex",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "DSX Sim",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "DSX Exchange",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p4_c0",
+        "chunk_index": 0,
+        "page_number": 4,
+        "text": "Reference Designs,\nBest Practices,\nMethodologies\nDSX Libraries,\nAPIs, Software\nChips, Systems,\nFacilities\nRubin DSX\nReference Designs\nDSX\nEcosystem\nOmniverse\nDSX Blueprint\nDSX Max-Q\nDSX Flex\nDSX Sim\nLiquid Cooling\nDSX Exchange\nPower\nData centers are becoming AI factories.\nLand, power, cooling, networking, and systems must scale in parallel.\nEvery company will use AI. Every country will build AI infrastructure.\nThis is the next industrial revolution. We are only a few hundred billion\ndollars into it. Trillions more still need to be built.\nAI Is Driving the Largest\nInfrastructure Buildout\nin Human History"
+      },
+      "chunk_hash": "94f255975aec67c053ba2e2d4bdb25a3fe59a80c9efde3cf38ef280347f34ee2"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p5_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p5_c0",
+        "chunk_index": 0,
+        "page_number": 5,
+        "text": "AI Factories\nManufacture Intelligence\nIntelligence is now produced, not stored.\nModern data centers are AI factories, converting energy into\ntokens\u2014just as power plants convert energy into electricity.\nThroughput per megawatt defines production. Cost per token\ndefines efficiency.\nToken output and performance per watt directly determine revenue."
+      },
+      "chunk_hash": "ce4af5ed3a25afd55fbbd0568730d413cbd53fa8730b8e926cb403086d65da28"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p6_c0": {
+      "entities": [
+        {
+          "name": "SemiAnalysis InferenceX",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "GB300 NVL72",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Hopper",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "GB300 NVL72",
+          "predicate": "OUTPERFORMS",
+          "object": "Hopper"
+        }
+      ],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p6_c0",
+        "chunk_index": 0,
+        "page_number": 6,
+        "text": "Inference Defines\nthe Economics of AI\nFor agentic AI\u2014low-latency, long-context, multi-step\nreasoning\u2014throughput per megawatt determines cost per token.\nInference runs continuously and directly drives revenue.\nReasoning models generate dramatically more tokens. They generate\nmany more \u201cthinking\u201d tokens before they answer, and they have to\ndo it fast enough to stay interactive.\nSemiAnalysis InferenceX measured GB300 NVL72 delivering up to 50x\nhigher throughput per megawatt and up to 35x lower cost per token\ncompared to Hopper, with the greatest gains in low-latency workloads.\nInference is not a chip problem. It is a systems architecture\nproblem\u2014GPU, networking, memory, and software designed as one."
+      },
+      "chunk_hash": "3233f573d89b2b1cdf367d1f17ee0bb2ecf5a5a97587c8f7c86b6001e22bc630"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p7_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p7_c0",
+        "chunk_index": 0,
+        "page_number": 7,
+        "text": "Open Models Power\nthe Ecosystem\nOpen models have reached the frontier.\nResearchers, startups, enterprises, and entire nations rely on\nopen models to participate in advanced AI. Most of the world\u2019s\nmodels are free.\nAt this level of capability, they do not just change software.\nThey activate demand across the entire stack.\nOpen models lower barriers to entry. They enable deep\ncustomization. They allow teams to build domain-specific systems\non common platforms.\nAs developers build, customize, and deploy intelligence, token\ngeneration grows\u2014and demand for AI infrastructure grows with it."
+      },
+      "chunk_hash": "0480606c93bb36a03345d96dca67b42a97ed1446ad733b28cabcbe52f1f263ac"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p8_c0": {
+      "entities": [
+        {
+          "name": "OpenClaw",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p8_c0",
+        "chunk_index": 0,
+        "page_number": 8,
+        "text": "Agentic AI Enters\nProduction\nAI now perceives, reasons, plans, and acts.\n\nAgentic systems break complex problems into steps. They evaluate\nalternatives. They use tools. They retrieve information. They act across\nlong-running workflows. They coordinate across models, tools, and\nenvironments in real time.\n\nOpenClaw showed what happens when agentic AI becomes open:\nevery developer can build agents that put AI to work. As agents move\nfrom chat to work, they will access data, use tools, execute code, and\ncommunicate with other systems. All of this must happen securely,\nprivately, and under policy control.\n\nAgentic AI is moving into enterprise workflows and critical systems."
+      },
+      "chunk_hash": "55b9446a089ba332242e0a98efd763e6e59b2b642f83bdffa6885d6d8d681e6e"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p9_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p9_c0",
+        "chunk_index": 0,
+        "page_number": 9,
+        "text": "Physical AI Puts\nIntelligence in Motion\nRobotics, autonomous vehicles, and intelligent machines combine\nperception and reasoning with an understanding of physics.\nThey operate in dynamic environments and act in the physical world.\nFoundation models are trained at scale, refined in simulation, and\ndeployed at the edge\u2014creating a continuous loop between virtual\ntraining and real-world experience.\nPhysical AI is transforming factories, warehouses, transportation,\nand healthcare.\nEverything that moves will be autonomous."
+      },
+      "chunk_hash": "dc6245d8ea9e9c17f97f5b703e90e12004537adce49048c7e723d12ab05be3db"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p10_c0": {
+      "entities": [
+        {
+          "name": "GeForce",
+          "type": "Product",
+          "description": "Brought AI to the world"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "GeForce",
+          "predicate": "DEVELOPS",
+          "object": "AI"
+        }
+      ],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p10_c0",
+        "chunk_index": 0,
+        "page_number": 10,
+        "text": "AI Reinvents\nComputer Graphics\nGeForce brought AI to the world. Now AI has\ncome home to GeForce.\nComputer graphics is no longer limited by\ntraditional rendering.\nWith neural rendering and DLSS, AI predicts\npixels instead of computing them directly.\nFor every pixel we render, AI generates the rest\nin real time.\nNeural networks now run alongside shaders\nand ray tracing cores. AI does not replace graphics.\nIt enhances it.\nIn the era of neural rendering, graphics is learned."
+      },
+      "chunk_hash": "35f6c25b1937b14b4a338488eb50d2d8bff193dd0a5b0736193b550560635d7a"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p11_c0": {
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Building the platform to power factories that manufacture intelligence"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p11_c0",
+        "chunk_index": 0,
+        "page_number": 11,
+        "text": "\u201c\u0007AI has crossed the threshold from\ngenerating answers to performing\nwork. The next industrial revolution will\nbe built on factories that manufacture\nintelligence\u2014and NVIDIA is building the\nplatform to power them.\u201d"
+      },
+      "chunk_hash": "abe126a3271fdddf5726ed40657927143766f1026e94b4c9f01f6fa0dd21c239"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p12_c0": {
+      "entities": [
+        {
+          "name": "IBM",
+          "type": "Company",
+          "description": "Introduced modern computing with the System/360 in 1964"
+        },
+        {
+          "name": "System/360",
+          "type": "Product",
+          "description": "Introduced modern computing in 1964"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Driving this platform shift, building the computing infrastructure of the AI era"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "IBM",
+          "predicate": "DEVELOPS",
+          "object": "System/360"
+        }
+      ],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p12_c0",
+        "chunk_index": 0,
+        "page_number": 12,
+        "text": "Computing platforms shift\nevery 10 to 15 years\u2014from\nmainframe to PC to internet\nto cloud to mobile-cloud.\nComputing platforms shift\nevery 10 to 15 years\u2014from\nmainframe to PC to internet\nto cloud to mobile-cloud.\nWhat is happening now is bigger.\nComputing is undergoing a\ncomplete reset not seen since IBM\nintroduced modern computing with\nthe System/360 in 1964.\nWe are\nmoving from computers as tools to\na new kind of infrastructure that\nmanufactures intelligence in real time.\nNVIDIA is driving this platform\nshift, building the computing\ninfrastructure of the AI era.\nAI is transforming every layer of the\ncomputing stack\u2014shifting from\nhuman coding to machine learning,\nfrom running code on CPUs to\nrunning neural networks on GPUs.\nAI is more than a model\u2014it is a new\ncomputing paradigm.\nIntelligence, unlike\ninformation, cannot be prerecorded,\nstored, and retrieved.\nIt is generated in\nreal time, taking into account context,\nprior knowledge, and instructions.\nAI is still software running on chips.\nBut because the computer can\nnow understand, reason, plan, and\nuse tools, it appears intelligent\u2014\nhence, artificial intelligence."
+      },
+      "chunk_hash": "f728b782727d1c52379f63dfbaa3a9507108195e63ead8d1f6647977439ce8e1"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p12_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p12_c1",
+        "chunk_index": 1,
+        "page_number": 12,
+        "text": "Over the past year, investors and\nenterprises questioned the ROI in AI\u2014\nand for good reason.\nEarly systems, such\nas chatbots, greatly improved access\nto information but did little productive\nwork.\nOver the past six months, however,\nthe landscape has shifted sharply.\nEnterprise adoption has surged.\nInference\u2014running trained AI\nmodels to generate responses,\nreasoning, and actions\u2014is driving\ncloud demand, and demand for\nGPU compute is accelerating.\nAgentic AI has arrived and is delivering\nremarkable results.\nGenerative AI\ncreates.\nReasoning AI thinks through\nproblems.\nAgentic AI uses tools to\nperform tasks after thoughtful planning,\nresearch, and learning.\nAI has crossed an\nimportant threshold: it no longer simply\nanswers questions\u2014it does useful work.\nThe first major enterprise breakout\nuse case is AI coding agents, now\nsweeping across the industry.\nWithin\na few years, AI will generate much of\nthe world\u2019s software.\nSoon after, AI\nwill produce orders of magnitude\nmore software than all human\nengineers combined.\nLimited only by\nimagination, the pace of innovation\nwill accelerate across industries.\nSoftware can codify nearly all enterprise\ninformation."
+      },
+      "chunk_hash": "75ed471eb274b32c66caba8838b9fcb95491cdb7016cf70b6b3436623d213290"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p12_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p12_c2",
+        "chunk_index": 2,
+        "page_number": 12,
+        "text": "As a result, AI agents\ncan accelerate or fully automate every\nbusiness process through the software\nthey generate.\nOrganizations will\nrethink their operations end-to-end,\nfrom customer engagement through\ninternal workflows and across the supply\nchain.\nEvery business process will be\nenhanced and accelerated by AI agents.\nCompanies that adopt AI agents\u2014and\nbuild the infrastructure to support\nthem\u2014will out-innovate, out-execute,\nand attract the world\u2019s best talent.\nThis shift is driving a fundamental\nchange in the economics of computing.\nDear NVIDIANs\nand Stakeholders,"
+      },
+      "chunk_hash": "8bfeea9fcd2c4d935097e06a95dcc9605d3aedb959c5d892ce920113d12455eb"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p13_c0": {
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Delivers a full-stack AI computing platform"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p13_c0",
+        "chunk_index": 0,
+        "page_number": 13,
+        "text": "Compute is no longer just a\ncost to support software; it is a\nproductive asset that generates\nintelligence, productivity, and\nrevenue.\nCompute is no longer just a\ncost to support software; it is a\nproductive asset that generates\nintelligence, productivity, and\nrevenue.\nCompute is now the\ninfrastructure of this new economy.\nA computer used to be a tool.\nIn the age\nof AI, it is manufacturing equipment.\nAI requires a new kind of computing\ninfrastructure that runs continuously.\nTraditional data centers were built to\nstore and serve files.\nToday, they are AI\nfactories\u2014systems designed to turn\nenergy into tokens, the basic units of\ndigital intelligence, and tokens into\nanswers, reasoning, actions, and work.\nAI\nfactories are not cost centers\u2014they are\nproductive assets that generate revenue.\nNVIDIA delivers a full-stack AI\ncomputing platform that spans\nthe entire AI lifecycle\u2014from\ntraining to inference\u2014and every\ndomain of intelligence, from\nlanguage and video to biology,\nautonomous driving, and robotics.\nNVIDIA is a vertically integrated,\nhorizontally open platform."
+      },
+      "chunk_hash": "f22930f0f3c62b57a494b51cb52dbb48e42b0c8a11f25e3018ce341d291ba36b"
+    },
+    "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p13_c1": {
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Building the computing infrastructure of the AI era"
+        },
+        {
+          "name": "Blackwell",
+          "type": "Product",
+          "description": "Blackwell revenue roadmap"
+        },
+        {
+          "name": "Blackwell Ultra",
+          "type": "Product",
+          "description": "Roadmap product"
+        },
+        {
+          "name": "Vera Rubin",
+          "type": "Product",
+          "description": "Roadmap product"
+        },
+        {
+          "name": "Vera Rubin Ultra",
+          "type": "Product",
+          "description": "Roadmap product"
+        },
+        {
+          "name": "Feynman",
+          "type": "Product",
+          "description": "Roadmap product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c",
+        "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p13_c1",
+        "chunk_index": 1,
+        "page_number": 13,
+        "text": "We architect\nwith a vertically integrated mindset,\nexecuting extreme co-design across\nchips, systems, networking, storage, and\nsoftware\u2014spanning GPUs, CPUs, LPUs,\nDPUs, and full AI factory systems.\nAt\nthe same time, our platform remains\nopen and integrates with the broadest\nsoftware and hardware ecosystems.\nOur platform powers AI wherever it\nruns\u2014across clouds, on-premises data\ncenters, telecom networks, medical\ninstruments, vehicles, and robots.\nNVIDIA is building the computing\ninfrastructure of the AI era.\nDriving the AI Platform Shift\nGTC is where the industry comes\ntogether across every layer of the\nAI stack, from land, power, and\ninfrastructure to chips, models, and\napplications.\nThis year, what has become\nunmistakably clear is that AI has moved\nfrom experimentation to production.\nWe laid out the roadmap from\nBlackwell to Blackwell Ultra to\nVera Rubin to Vera Rubin Ultra to\nFeynman.\nAI infrastructure builders\nplan over years, across factories,\necosystems, and supply chains.\nToday, we have visibility into more\nthan $1 trillion in cumulative Blackwell\nand Rubin revenue from the start of\n2025 through 2027."
+      },
+      "chunk_hash": "fb3302ec2ac4178905be9e16d073c1b2b014e84c104a8dc8abde2dd9f34ffc28"
+    }
+  },
+  "skipped_chunks": [
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p19_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p19_c2",
+      "chunk_index": 2,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p21_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p22_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p24_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p24_c2",
+      "chunk_index": 2,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p25_c2",
+      "chunk_index": 2,
+      "reason": "very_short_chunk"
+    },
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p107_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "0e725ba048221539dca3eb1a4e70febfcbb785e9afb96cd3ff0b035d7d734e5c_p171_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    }
+  ],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 681,
+    "selected_count": 672,
+    "skipped_count": 9
+  }
+}

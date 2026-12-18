@@ -7598,6 +7598,2098 @@
         "text": "Such an adverse change, after taking into account balance sheet hedges only and offsetting recorded monetary asset and\nliability positions outstanding as of December 27, 2025 and December 28, 2024 would result in an adverse impact on income before taxes\nof less than $38 million and less than $54 million, respectively.\nInterest Rates\nWe are exposed to interest rate risk related to our fixed-rate investment portfolio and outstanding debt.\nThe primary objective of our\ninvestment policy is to preserve principal and provide financial flexibility to fund our business while maximizing yields, which generally\ntrack SOFR.\nWe generally enter into interest rate contracts to convert the returns on our fixed-rate debt investments with remaining\nmaturities longer than six months into SOFR-based returns.\nWe also entered into swaps to convert fixed-rate coupon payments into\nfloating-rate coupon payments for a portion of our existing indebtedness.\nGains or losses on these instruments are generally offset by\ncorresponding losses or gains on the related hedging instruments."
       },
       "chunk_hash": "8d4e794424d44a861c761d9a061dede3cf1693ce7b16ad735df99ebb97fbf68c"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c4": {
+      "entities": [
+        {
+          "name": "Altera",
+          "type": "Company",
+          "description": "Retained non-marketable equity interest accounted for as an equity method investment"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c4",
+        "chunk_index": 4,
+        "page_number": 30,
+        "text": "As of September 12, 2025, our retained non-marketable\nequity interest in Altera is accounted for as an equity method investment.\nSee \"Note 10: Acquisitions and Divestitures\" within Notes to\nConsolidated Financial Statements for further information.\nAll Other Financial Performance1\nYears Ended ($ In Millions)\nDec 27, 2025\nDec 28, 2024\nDec 30, 2023\nRevenue\n$\n3,563 $\n3,601 $\n5,463\nCost of sales and operating expenses"
+      },
+      "chunk_hash": "e6371665fa87d29962d7c79946035315e421fde761920151ccadddb194779b46"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c6": {
+      "entities": [
+        {
+          "name": "Altera",
+          "type": "Company",
+          "description": "A business segment with revenue of $1.5 billion in the reported period."
+        },
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "A business segment with revenue of $1.7 billion in the reported period."
+        },
+        {
+          "name": "EyeQ\u00ae",
+          "type": "Product",
+          "description": "A product line associated with Mobileye."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "All other revenue",
+          "predicate": "was",
+          "object": "$3.6 billion",
+          "description": "All other revenue was $3.6 billion, down $1.9 billion from 2023.",
+          "evidence_text": "All other revenue was $3.6 billion, down $1.9 billion from 2023."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Mobileye",
+          "predicate": "DEVELOPS",
+          "object": "EyeQ\u00ae"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c6",
+        "chunk_index": 6,
+        "page_number": 30,
+        "text": "2023\nAll other revenue was $3.6 billion, down $1.9 billion from 2023.\nAltera revenue was $1.5 billion, down $1.3 billion from 2023, as customers\ntempered purchases to reduce existing inventories across all product lines.\nMobileye revenue was $1.7 billion, down $425 million from\n2023, as customers tempered purchases to reduce existing inventories of EyeQ\u00ae products.\nSegments Operating Income (Loss) Summary\n2025 vs.\n2024\nAll other operating income was $264 million in 2025, compared to an operating loss of $57 million in 2024, primarily driven by higher\nMobileye 2025 revenue and improved 2025 operating income contribution from Altera.\n2024 vs.\n2023\nAll other operating loss was $57 million in 2024 compared to operating income of $1.5 billion in 2023, primarily driven by lower Altera and\nMobileye revenue.\n24\n\nMD&A"
+      },
+      "chunk_hash": "ec0012549475692bb254126e77e7715347ab7baed483eacf998b8b764a10165b"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c5": {
+      "entities": [
+        {
+          "name": "Altera",
+          "type": "Company",
+          "description": "Divested in Q3 2025"
+        },
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "Segment with revenue of $1.9 billion in 2025"
+        },
+        {
+          "name": "Eye Q\u00ae",
+          "type": "Product",
+          "description": "Product with higher demand in 2025"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "All other revenue",
+          "predicate": "was",
+          "object": "$3.6 billion",
+          "description": "All other revenue was $3.6 billion in 2025.",
+          "evidence_text": "All other revenue was $3.6 billion, down $38 million from 2024"
+        },
+        {
+          "subject": "All other revenue",
+          "predicate": "decreased by",
+          "object": "$38 million",
+          "description": "All other revenue was down $38 million from 2024.",
+          "evidence_text": "down $38 million from 2024"
+        },
+        {
+          "subject": "Mobileye revenue",
+          "predicate": "increased by",
+          "object": "$240 million",
+          "description": "Mobileye revenue was up $240 million from 2024.",
+          "evidence_text": "up $240 million from 2024"
+        },
+        {
+          "subject": "Mobileye revenue increase",
+          "predicate": "due to",
+          "object": "improved customer inventory levels and higher demand for Eye Q\u00ae products",
+          "description": "The increase in Mobileye revenue was due to improved customer inventory levels and higher demand for Eye Q\u00ae products.",
+          "evidence_text": "due to improved customer inventory levels and higher demand for Eye Q\u00ae products."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c5",
+        "chunk_index": 5,
+        "page_number": 30,
+        "text": "3,299\n3,658\n3,956\nOperating income (loss)\n$\n264 $\n(57) $\n1,507\nOperating margin (loss) %\n7 %\n(2) %\n28 %\n1 Operating segment results include intersegment financial activity; refer to \"Note 3: Operating Segments\" within Notes to Consolidated Financial\nStatements for a reconciliation between our operating segment and consolidated financial results for the periods presented.\n3,299\n3,658\n3,956\nOperating income (loss)\n$\n264 $\n(57) $\n1,507\nOperating margin (loss) %\n7 %\n(2) %\n28 %\n1 Operating segment results include intersegment financial activity; refer to \"Note 3: Operating Segments\" within Notes to Consolidated Financial\nStatements for a reconciliation between our operating segment and consolidated financial results for the periods presented.\nOperating Segments Revenue Summary\n2025 vs.\n2024\nAll other revenue was $3.6 billion, down $38 million from 2024, primarily driven by lower revenue from our other non-reportable segments\ndue to the Q3 2025 divestiture of Altera.\nThis 2025 decrease was substantially offset by higher 2025 Mobileye revenue, which totaled $1.9\nbillion, up $240 million from 2024 due to improved customer inventory levels and higher demand for Eye Q\u00ae products.\n2024 vs."
+      },
+      "chunk_hash": "93e93e142e52b62e445939757066d895bbb4d34407ad61352065d5645d5ce563"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c0": {
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "Company reporting consolidated results of operations"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Intel",
+          "predicate": "had cost of sales of",
+          "object": "$34,478 million",
+          "description": "Intel's cost of sales for the year ended December 27, 2025 was $34,478 million.",
+          "evidence_text": "Cost of sales\n34,478\n65.2 %\n35,756\n67.3 %\n32,517\n60.0 %"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "had gross profit of",
+          "object": "$18,375 million",
+          "description": "Intel's gross profit for the year ended December 27, 2025 was $18,375 million.",
+          "evidence_text": "Gross profit\n18,375\n34.8 %\n17,345\n32.7 %\n21,711\n40.0 %"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "had research and development expenses of",
+          "object": "$13,774 million",
+          "description": "Intel's research and development expenses for the year ended December 27, 2025 were $13,774 million.",
+          "evidence_text": "Research and development\n13,774\n26.1 %\n16,546\n31.2 %\n16,046\n29.6 %"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "had operating loss of",
+          "object": "$2,214 million",
+          "description": "Intel's operating loss for the year ended December 27, 2025 was $2,214 million.",
+          "evidence_text": "Operating income (loss)\n(2,214)\n(4.2)%\n(11,678)\n(22.0)%\n93\n0.2 %"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "had net income of",
+          "object": "$26 million",
+          "description": "Intel's net income for the year ended December 27, 2025 was $26 million.",
+          "evidence_text": "Net income (loss)\n26\n-\n%\n(19,233)\n(36.2)%\n1,675\n3.1 %"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "had net loss attributable to Intel of",
+          "object": "$267 million",
+          "description": "Intel's net loss attributable to Intel for the year ended December 27, 2025 was $267 million.",
+          "evidence_text": "Net income (loss) attributable to Intel\n(267)\n(0.5)% $\n(18,756)\n(35.3)% $\n1,689\n3.1 %"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "had diluted earnings per share of",
+          "object": "$ (0.06)",
+          "description": "Intel's diluted earnings per share attributable to Intel for the year ended December 27, 2025 was $ (0.06).",
+          "evidence_text": "Earnings (loss) per share attributable to Intel\n\u2014diluted\n$\n(0.06)\n$\n(4.38)\n0.40"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c0",
+        "chunk_index": 0,
+        "page_number": 31,
+        "text": "Consolidated Results of Operations\nYears Ended\n(In Millions, Except Per Share Amounts)\nDecember 27, 2025\nDecember 28, 2024\nDecember 30, 2023\nAmount\n% of Net\nRevenue'\nAmount\n% of Net\nRevenue'\nAmount\n% of Net\nRevenue'\nNet revenue\n$\n52,853\n100.0 % $\n53,101\n100.0 % $\n54,228\n100.0 %\nCost of sales\n34,478\n65.2 %\n35,756\n67.3 %\n32,517\n60.0 %\nGross profit\n18,375\n34.8 %\n17,345\n32.7 %\n21,711\n40.0 %\nResearch and development\n13,774\n26.1 %\n16,546\n31.2 %\n16,046\n29.6 %\nMarketing, general, and administrative\n4,624\n8.7 %\n5,507\n10.4 %\n5,634\n10.4 %\nRestructuring and other charges\n2,191\n4.1 %\n6,970\n13.1 %\n(62)\n(0.1)%\nOperating income (loss)\n(2,214)\n(4.2)%\n(11,678)\n(22.0)%\n93\n0.2 %\nGains (losses) on equity investments, net\n514\n1.0 %\n242\n0.5 %\n40\n0.1 %\nInterest and other, net\n3,257\n6.2 %\n226\n0.4 %\n629\n1.2 %\nIncome (loss) before taxes\n1,557\n2.9 %\n(11,210)\n(21.1)%\n762\n1.4 %\nProvision for (benefit from) taxes\n1,531\n2.9 %\n8,023\n15.1 %\n(913)\n(1.7)%\nNet income (loss)\n26\n-\n%\n(19,233)\n(36.2)%\n1,675\n3.1 %\nLess: net income (loss) attributable to non-\ncontrolling interests\n293\n0.6 %\n(477)\n(0.9)%\n(14)\n-\nNet income (loss) attributable to Intel\n(267)\n(0.5)% $\n(18,756)\n(35.3)% $\n1,689\n3.1 %\nEarnings (loss) per share attributable to Intel\n\u2014diluted\n$\n(0.06)\n$\n(4.38)\n0.40\nI Totals may not sum due to rounding."
+      },
+      "chunk_hash": "50a85f5b5fbd490f1d974ad20b12d98f3ed669b031b648832182b76f1735c39f"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c4": {
+      "entities": [
+        {
+          "name": "Arizona SCIP",
+          "type": "Company",
+          "description": "Entity that placed the first tranche of manufacturing assets into service."
+        },
+        {
+          "name": "18A process node",
+          "type": "Product",
+          "description": "Process node associated with the ramp of manufacturing assets."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "capital investments classified as construction in progress",
+          "predicate": "totaled",
+          "object": "$50.4 billion",
+          "description": "As of December 28, 2024, capital investments classified as construction in progress totaled $50.4 billion.",
+          "evidence_text": "($50.4 billion as of December 28, 2024)"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Arizona SCIP",
+          "predicate": "MADE",
+          "object": "18A process node"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c4",
+        "chunk_index": 4,
+        "page_number": 32,
+        "text": "As of December 27, 2025, our capital investments classified as\nconstruction in progress totaled $34.5 billion ($50.4 billion as of December 28, 2024) and decreased in 2025 as Arizona SCIP placed the\nfirst tranche of manufacturing assets into service in connection with the ramp of our 18A process node.\nConstruction in progress assets\nhave not yet been placed into service and have not yet begun depreciating.\nAs these construction-in-progress assets are placed into\nservice, we expect to incur depreciation expense that impacts future production costs and ultimately cost of sales.\nTo the extent we are\nunable to grow our revenues to offset these production costs, our gross margin and operating income will be unfavorably affected.\nAdditionally, we could incur asset impairments on property, plant and equipment assets if our strategy is not successful.\n26\n\nMD&A"
+      },
+      "chunk_hash": "3690c903cc29a3c4e3ba0a196fc170c069fd465977e0ae6774f5904750ad5612"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c1": {
+      "entities": [
+        {
+          "name": "senior notes",
+          "type": "Investment",
+          "description": "Debt instruments that matured in March 2025 and July 2025"
+        },
+        {
+          "name": "364-day $5.0 billion credit facility agreement",
+          "type": "Investment",
+          "description": "A credit facility agreement maturing at the end of January 2026"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Net cash provided by (used for) operating activities",
+          "predicate": "was",
+          "object": "$9,697 million",
+          "description": "Net cash provided by (used for) operating activities was $9,697 million for the year ended Dec 27, 2025.",
+          "evidence_text": "Net cash provided by (used for) operating\nactivities\n$\n9,697"
+        },
+        {
+          "subject": "Net cash provided by (used for) operating activities",
+          "predicate": "was",
+          "object": "$8,288 million",
+          "description": "Net cash provided by (used for) operating activities was $8,288 million for the year ended Dec 28, 2024.",
+          "evidence_text": "Net cash provided by (used for) operating\nactivities\n$\n9,697\n$\n8,288"
+        },
+        {
+          "subject": "Net cash provided by (used for) operating activities",
+          "predicate": "was",
+          "object": "$11,471 million",
+          "description": "Net cash provided by (used for) operating activities was $11,471 million for the year ended Dec 30, 2023.",
+          "evidence_text": "Net cash provided by (used for) operating\nactivities\n$\n9,697\n$\n8,288\n$\n11,471"
+        },
+        {
+          "subject": "Net purchase of property, plant and equipment (net capital expenditures)",
+          "predicate": "was",
+          "object": "$(11,204) million",
+          "description": "Net purchase of property, plant and equipment (net capital expenditures) was $(11,204) million for the year ended Dec 27, 2025.",
+          "evidence_text": "Net purchase of property, plant and equipment\n(net capital expenditures)\n(11,204)"
+        },
+        {
+          "subject": "Net purchase of property, plant and equipment (net capital expenditures)",
+          "predicate": "was",
+          "object": "$(10,515) million",
+          "description": "Net purchase of property, plant and equipment (net capital expenditures) was $(10,515) million for the year ended Dec 28, 2024.",
+          "evidence_text": "Net purchase of property, plant and equipment\n(net capital expenditures)\n(11,204)\n(10,515)"
+        },
+        {
+          "subject": "Net purchase of property, plant and equipment (net capital expenditures)",
+          "predicate": "was",
+          "object": "$(23,228) million",
+          "description": "Net purchase of property, plant and equipment (net capital expenditures) was $(23,228) million for the year ended Dec 30, 2023.",
+          "evidence_text": "Net purchase of property, plant and equipment\n(net capital expenditures)\n(11,204)\n(10,515)\n(23,228)"
+        },
+        {
+          "subject": "Payments on finance leases",
+          "predicate": "was",
+          "object": "$(105) million",
+          "description": "Payments on finance leases were $(105) million for the year ended Dec 27, 2025.",
+          "evidence_text": "Payments on finance leases\n(105)"
+        },
+        {
+          "subject": "Payments on finance leases",
+          "predicate": "was",
+          "object": "$(1) million",
+          "description": "Payments on finance leases were $(1) million for the year ended Dec 28, 2024.",
+          "evidence_text": "Payments on finance leases\n(105)\n(1)"
+        },
+        {
+          "subject": "Payments on finance leases",
+          "predicate": "was",
+          "object": "$(96) million",
+          "description": "Payments on finance leases were $(96) million for the year ended Dec 30, 2023.",
+          "evidence_text": "Payments on finance leases\n(105)\n(1)\n(96)"
+        },
+        {
+          "subject": "Adjusted free cash flow",
+          "predicate": "was",
+          "object": "$(1,612) million",
+          "description": "Adjusted free cash flow was $(1,612) million for the year ended Dec 27, 2025.",
+          "evidence_text": "Adjusted free cash flow\n(1,612) $"
+        },
+        {
+          "subject": "Adjusted free cash flow",
+          "predicate": "was",
+          "object": "$(2,228) million",
+          "description": "Adjusted free cash flow was $(2,228) million for the year ended Dec 28, 2024.",
+          "evidence_text": "Adjusted free cash flow\n(1,612) $\n(2,228) $"
+        },
+        {
+          "subject": "Adjusted free cash flow",
+          "predicate": "was",
+          "object": "$(11,853) million",
+          "description": "Adjusted free cash flow was $(11,853) million for the year ended Dec 30, 2023.",
+          "evidence_text": "Adjusted free cash flow\n(1,612) $\n(2,228) $\n(11,853)"
+        },
+        {
+          "subject": "Net cash provided by (used for) investing activities",
+          "predicate": "was",
+          "object": "$(14,821) million",
+          "description": "Net cash provided by (used for) investing activities was $(14,821) million for the year ended Dec 27, 2025.",
+          "evidence_text": "Net cash provided by (used for) investing\nactivities\n$\n(14,821)"
+        },
+        {
+          "subject": "Net cash provided by (used for) investing activities",
+          "predicate": "was",
+          "object": "$(18,256) million",
+          "description": "Net cash provided by (used for) investing activities was $(18,256) million for the year ended Dec 28, 2024.",
+          "evidence_text": "Net cash provided by (used for) investing\nactivities\n$\n(14,821) $\n(18,256)"
+        },
+        {
+          "subject": "Net cash provided by (used for) investing activities",
+          "predicate": "was",
+          "object": "$(24,041) million",
+          "description": "Net cash provided by (used for) investing activities was $(24,041) million for the year ended Dec 30, 2023.",
+          "evidence_text": "Net cash provided by (used for) investing\nactivities\n$\n(14,821) $\n(18,256) $\n(24,041)"
+        },
+        {
+          "subject": "Net cash provided by (used for) financing activities",
+          "predicate": "was",
+          "object": "$11,587 million",
+          "description": "Net cash provided by (used for) financing activities was $11,587 million for the year ended Dec 27, 2025.",
+          "evidence_text": "Net cash provided by (used for) financing\nactivities\n11,587"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c1",
+        "chunk_index": 1,
+        "page_number": 36,
+        "text": "GAAP measure to our non-GAAP measure presented:\nYears Ended (In Millions)\nDec 27, 2025\nDec 28, 2024\nDec 30, 2023\nNet cash provided by (used for) operating\nactivities\n$\n9,697\n$\n8,288\n$\n11,471\nNet purchase of property, plant and equipment\n(net capital expenditures)\n(11,204)\n(10,515)\n(23,228)\nPayments on finance leases\n(105)\n(1)\n(96)\nAdjusted free cash flow\n(1,612) $\n(2,228) $\n(11,853)\nNet cash provided by (used for) investing\nactivities\n$\n(14,821) $\n(18,256) $\n(24,041)\nNet cash provided by (used for) financing\nactivities\n11,587\n$\n11,138\n$\n8,505\nShort-Term Investing and Borrowing\nWhen assessing our current sources of liquidity, we consider our total cash and short-term investments balances as follows:\n(In Millions)\nDec 27, 2025\nDec 28, 2024\nCash and cash equivalents\n$\n14,265\n$\n8,249\nShort-term investments\n23,151\n13,813\nTotal cash and short-term investments\n37,416\n$\n22,062\nTotal debt\n46,585\n$\n50,011\nIn 2025, we settled in cash $3.7 billion of our senior notes that matured in March 2025 and July 2025.\nWe expect to replace or amend the\n364-day $5.0 billion credit facility agreement prior to its maturity at the end of January 2026."
+      },
+      "chunk_hash": "db36cc160fd46892d3b157dcb6aa14ae86111a108df3175ddbb784a619b043ae"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c0": {
+      "entities": [
+        {
+          "name": "Intel Products",
+          "type": "Product",
+          "description": "Business segment contributing to consolidated gross profit"
+        },
+        {
+          "name": "CCG",
+          "type": "Company",
+          "description": "Operating segment"
+        },
+        {
+          "name": "DCAI",
+          "type": "Company",
+          "description": "Operating segment"
+        },
+        {
+          "name": "Gaudi AI accelerator",
+          "type": "Product",
+          "description": "Product with inventory-related charges"
+        },
+        {
+          "name": "Intel 7 process node",
+          "type": "Product",
+          "description": "Manufacturing process node associated with asset impairments"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Consolidated gross profit",
+          "predicate": "increased",
+          "object": "$1.0 billion",
+          "description": "Consolidated gross profit in 2025 increased by $1.0 billion compared to 2024.",
+          "evidence_text": "Our consolidated gross profit in 2025 increased by $1.0 billion, or 6%, compared to 2024"
+        },
+        {
+          "subject": "Consolidated gross profit",
+          "predicate": "increased by percentage",
+          "object": "6%",
+          "description": "Consolidated gross profit in 2025 increased by 6% compared to 2024.",
+          "evidence_text": "Our consolidated gross profit in 2025 increased by $1.0 billion, or 6%, compared to 2024"
+        },
+        {
+          "subject": "Non-cash impairments and accelerated depreciation charges",
+          "predicate": "recognized in 2024",
+          "object": "$3.3 billion",
+          "description": "In 2024, $3.3 billion of non-cash impairments and accelerated depreciation charges were recognized.",
+          "evidence_text": "compared to $3.3 billion of non-cash\nimpairments and accelerated depreciation charges recognized in 2024"
+        },
+        {
+          "subject": "2024 impairments",
+          "predicate": "related to",
+          "object": "Intel 7 process node",
+          "description": "The 2024 impairments were primarily related to manufacturing assets for the Intel 7 process node.",
+          "evidence_text": "primarily related to manufacturing assets for our Intel 7 process\nnode."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Intel Products",
+          "predicate": "PART_OF",
+          "object": "CCG"
+        },
+        {
+          "subject": "Intel Products",
+          "predicate": "PART_OF",
+          "object": "DCAI"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c0",
+        "chunk_index": 0,
+        "page_number": 32,
+        "text": "Consolidated Gross Profit\nWe derived a majority of our consolidated gross profit in 2025 and 2024 from our Intel Products business sales through our CCG and\nDCAI operating segments.\nConsolidated Gross Profit\nWe derived a majority of our consolidated gross profit in 2025 and 2024 from our Intel Products business sales through our CCG and\nDCAI operating segments.\nGross Profit $B\n(Percentages in chart indicate gross profit as a percentage of total revenue)\n$21.7\n$18.4\n34.8%\n2025\n2025 vs.\n2024\n$17.3\n32.7%\n2024\n40.0%\n2023\nOur consolidated gross profit in 2025 increased by $1.0 billion, or 6%, compared to 2024, primarily due to a reduction in asset\nimpairments and accelerated depreciation charges.\nIn 2025, we incurred $950 million of asset impairments and accelerated depreciation\ncharges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash\nimpairments and accelerated depreciation charges recognized in 2024, primarily related to manufacturing assets for our Intel 7 process\nnode.\nIn addition, our consolidated gross profit in 2025 benefited from reduced Gaudi AI accelerator inventory-related charges relative to\n2024."
+      },
+      "chunk_hash": "f0b2a8a5b43d5a6a0475877ec869d4291769097098219367ee677fe4c90a4c13"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p35_c3": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "The company reporting financial results in the MD&A."
+        },
+        {
+          "name": "Altera",
+          "type": "Company",
+          "description": "A company in which Intel sold 51% of its stake."
+        },
+        {
+          "name": "NAND memory business",
+          "type": "Product",
+          "description": "A business segment sold by Intel."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "intel",
+          "predicate": "had income before taxes of",
+          "object": "$1,557 million",
+          "description": "Intel's income before taxes was $1,557 million for the year ended Dec 27, 2025.",
+          "evidence_text": "Income (loss) before taxes\n$\n1,557\n$\n(11,210)\n$\n762"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had provision for taxes of",
+          "object": "$1,531 million",
+          "description": "Intel's provision for taxes was $1,531 million for the year ended Dec 27, 2025.",
+          "evidence_text": "Provision for (benefit from) taxes\n$\n1,531\n$\n8,023\n$\n(913)"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had effective tax rate of",
+          "object": "98.3 %",
+          "description": "Intel's effective tax rate was 98.3% for the year ended Dec 27, 2025.",
+          "evidence_text": "Effective tax rate\n98.3 %\n71.6 %\n(119.8) %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had income before taxes of",
+          "object": "$(11,210) million",
+          "description": "Intel's income before taxes was $(11,210) million for the year ended Dec 28, 2024.",
+          "evidence_text": "Income (loss) before taxes\n$\n1,557\n$\n(11,210)\n$\n762"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had provision for taxes of",
+          "object": "$8,023 million",
+          "description": "Intel's provision for taxes was $8,023 million for the year ended Dec 28, 2024.",
+          "evidence_text": "Provision for (benefit from) taxes\n$\n1,531\n$\n8,023\n$\n(913)"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had effective tax rate of",
+          "object": "71.6 %",
+          "description": "Intel's effective tax rate was 71.6% for the year ended Dec 28, 2024.",
+          "evidence_text": "Effective tax rate\n98.3 %\n71.6 %\n(119.8) %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had income before taxes of",
+          "object": "$762 million",
+          "description": "Intel's income before taxes was $762 million for the year ended Dec 30, 2023.",
+          "evidence_text": "Income (loss) before taxes\n$\n1,557\n$\n(11,210)\n$\n762"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had benefit from taxes of",
+          "object": "$(913) million",
+          "description": "Intel's benefit from taxes was $(913) million for the year ended Dec 30, 2023.",
+          "evidence_text": "Provision for (benefit from) taxes\n$\n1,531\n$\n8,023\n$\n(913)"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had effective tax rate of",
+          "object": "(119.8) %",
+          "description": "Intel's effective tax rate was (119.8)% for the year ended Dec 30, 2023.",
+          "evidence_text": "Effective tax rate\n98.3 %\n71.6 %\n(119.8) %"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "intel",
+          "predicate": "MADE",
+          "object": "Altera"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p35_c3",
+        "chunk_index": 3,
+        "page_number": 35,
+        "text": "MD&A\nintel\n29\nInterest and Other, Net\n2025 vs.\n2024\nIn 2025, interest and other, net, increased primarily due to a gain recognized from the sale of 51% of Altera, which resulted in a $5.6 billion\npre-tax gain.\nThis was partially offset by a $1.8 billion net loss from the change in fair value of the derivative liability for the Escrowed\nShares and $229 million in charges related to the sale of our NAND memory business.\nRefer to \"Note 5: Earnings (Loss) Per Share and\nStockholders' Equity\" and \"Note 10: Acquisitions and Divestitures\" within Notes to Consolidated Financial Statements.\nProvision for (Benefit from) Taxes\nYears Ended ($ In Millions)\nDec 27, 2025\nDec 28, 2024\nDec 30, 2023\nIncome (loss) before taxes\n$\n1,557\n$\n(11,210)\n$\n762\nProvision for (benefit from) taxes\n$\n1,531\n$\n8,023\n$\n(913)\nEffective tax rate\n98.3 %\n71.6 %\n(119.8) %\n2025 vs.\n2024\nOur effective tax rate increased in 2025 compared to 2024, primarily related to a change in 2025 valuation allowance against current year\ntax attributes relative to the corresponding 2024 activity, offset by a nonrecurring 2025 gain on the Altera divestiture."
+      },
+      "chunk_hash": "509923078ad92750187e87e156a399d4975e3b889f8bd96b019b100395fd26e6"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c2": {
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "Company reporting consolidated financial results"
+        },
+        {
+          "name": "CCG",
+          "type": "Product",
+          "description": "Revenue segment"
+        },
+        {
+          "name": "DCAI",
+          "type": "Product",
+          "description": "Revenue segment"
+        },
+        {
+          "name": "Intel Foundry",
+          "type": "Product",
+          "description": "Revenue segment"
+        },
+        {
+          "name": "All Other",
+          "type": "Product",
+          "description": "Revenue segment"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Intel",
+          "predicate": "had revenue of",
+          "object": "$52.9 billion",
+          "description": "Intel's 2025 revenue was $52.9 billion.",
+          "evidence_text": "Our 2025 revenue was $52.9 billion, down $248 million from 2024."
+        },
+        {
+          "subject": "Intel",
+          "predicate": "revenue decreased by",
+          "object": "$248 million",
+          "description": "Intel's 2025 revenue was down $248 million from 2024.",
+          "evidence_text": "Our 2025 revenue was $52.9 billion, down $248 million from 2024."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "CCG",
+          "predicate": "PART_OF",
+          "object": "Intel"
+        },
+        {
+          "subject": "DCAI",
+          "predicate": "PART_OF",
+          "object": "Intel"
+        },
+        {
+          "subject": "Intel Foundry",
+          "predicate": "PART_OF",
+          "object": "Intel"
+        },
+        {
+          "subject": "All Other",
+          "predicate": "PART_OF",
+          "object": "Intel"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c2",
+        "chunk_index": 2,
+        "page_number": 31,
+        "text": "The following discussion includes the 2025, 2024 and 2023 consolidated financial results and related discussion of our consolidated\nresults of operations for 2025 relative to 2024.\nA discussion regarding our consolidated results of operations for 2024 relative to 2023 is\nincluded in our 2024 Form 10-K.\nOur consolidated results exclude all intersegment transactions.\nConsolidated Revenue\nConsolidated Revenue Walk $B1\n$54.2\n1.0\n0.1\n(0.4)\n(1.9)\n$53.1\n0.8\n0.1\n(1.1)\n(0.1)\n2023\nCCG\nDCAI\nIntel\nFoundry\nAll Other\n2024\nCCG\nDCAI\nIntel\nFoundry\nI Excludes intersegment revenue; totals may not sum due to rounding.\n$52.9\nAll Other\n2025\n2025 vs.\n2024\nOur 2025 revenue was $52.9 billion, down $248 million from 2024.\nIntel Products revenue was roughly flat with 2024, primarily due to\nlower CCG revenue that was substantially offset by higher DCAI revenue.\nCCG revenue decreased 3% from 2024 primarily due to lower\nclient revenue in the first half of 2025 driven by lower client volumes that were primarily attributable to the reduction of incremental\nincentives offered to certain customers in the first half of 2024."
+      },
+      "chunk_hash": "dc469fd3cb9b55d048837521328877dd1534a606c3734b0fa32743a6721fda07"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c3": {
+      "entities": [
+        {
+          "name": "CCG",
+          "type": "Product",
+          "description": "A product line or segment with revenue impacted by inventory reductions and supply constraints."
+        },
+        {
+          "name": "DCAI",
+          "type": "Product",
+          "description": "A product line or segment with revenue increased by 5% from 2024."
+        },
+        {
+          "name": "Intel 7",
+          "type": "Product",
+          "description": "A process node used for manufacturing products."
+        },
+        {
+          "name": "Intel 3",
+          "type": "Product",
+          "description": "A process node affected by wafer fabrication supply constraints."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "DCAI",
+          "predicate": "revenue_increased",
+          "object": "5% from 2024",
+          "description": "DCAI revenue increased 5% from 2024.",
+          "evidence_text": "DCAI revenue increased 5% from 2024"
+        },
+        {
+          "subject": "DCAI",
+          "predicate": "constraint_process_nodes",
+          "object": "Intel 7 and Intel 3 process nodes",
+          "description": "Supply constraints were primarily with respect to Intel 7 and Intel 3 process nodes.",
+          "evidence_text": "primarily with respect to our Intel 7 and Intel 3 process nodes"
+        },
+        {
+          "subject": "Supply constraints",
+          "predicate": "expected_to_persist",
+          "object": "2026",
+          "description": "Supply constraints are expected to persist into 2026.",
+          "evidence_text": "We expect these supply constraints to persist into 2026"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c3",
+        "chunk_index": 3,
+        "page_number": 31,
+        "text": "In addition, CCG 2025 revenue was impacted by customer inventory\nlevel reductions in 2025 and by supply constraints on our internally manufactured wafers in 2025 which affected our ability to fully meet\nmarket demand primarily for our products manufactured using our Intel 7 process node.\nDCAI revenue increased 5% from 2024 driven\nby higher server revenue due to higher hyperscale customer-related demand and higher product revenue from higher networking\ncustomer-related demand.\nOur 2025 DCAI revenue was limited in Q4 2025 by our available supply of products due to wafer fabrication\nsupply constraints at our manufacturing facilities, primarily with respect to our Intel 7 and Intel 3 process nodes, which impacted our\nability to fully meet customer demand.\nWe expect these supply constraints to persist into 2026 and industry wide shortages of\nsubstrates, memory and other critical components may further limit our ability to meet CCG and DCAI customer demand in 2026."
+      },
+      "chunk_hash": "cf189e5bbcc22e7856da2fc65e00c60e3784807d233e34e99d313a7a01bdf68c"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c4": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "Company reporting consolidated results of operations"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "intel",
+          "predicate": "had net revenue of",
+          "object": "$52,853 million",
+          "description": "Intel's net revenue for the year ended December 27, 2025 was $52,853 million.",
+          "evidence_text": "Net revenue\n$\n52,853\n100.0 %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had net revenue of",
+          "object": "$53,101 million",
+          "description": "Intel's net revenue for the year ended December 28, 2024 was $53,101 million.",
+          "evidence_text": "$\n53,101\n100.0 %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had net revenue of",
+          "object": "$54,228 million",
+          "description": "Intel's net revenue for the year ended December 30, 2023 was $54,228 million.",
+          "evidence_text": "$\n54,228\n100.0 %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had cost of sales of",
+          "object": "$34,478 million",
+          "description": "Intel's cost of sales for the year ended December 27, 2025 was $34,478 million.",
+          "evidence_text": "Cost of sales\n\n34,478\n65.2 %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had gross profit of",
+          "object": "$18,375 million",
+          "description": "Intel's gross profit for the year ended December 27, 2025 was $18,375 million.",
+          "evidence_text": "Gross profit\n\n18,375\n34.8 %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had research and development expenses of",
+          "object": "$13,774 million",
+          "description": "Intel's research and development expenses for the year ended December 27, 2025 were $13,774 million.",
+          "evidence_text": "Research and development\n\n13,774\n26.1 %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had operating income (loss) of",
+          "object": "($2,214) million",
+          "description": "Intel's operating income (loss) for the year ended December 27, 2025 was ($2,214) million.",
+          "evidence_text": "Operating income (loss)\n\n(2,214)\n(4.2) %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had net income (loss) of",
+          "object": "$26 million",
+          "description": "Intel's net income (loss) for the year ended December 27, 2025 was $26 million.",
+          "evidence_text": "Net income (loss)\n\n26\n\u2014 %"
+        },
+        {
+          "subject": "intel",
+          "predicate": "had net income (loss) of",
+          "object": "$1,675 million",
+          "description": "Intel's net income (loss) for the year ended December 30, 2023 was $1,675 million.",
+          "evidence_text": "1,675\n3.1 %"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c4",
+        "chunk_index": 4,
+        "page_number": 31,
+        "text": "MD&A\nintel\n25\nConsolidated Results of Operations\nYears Ended\n(In Millions, Except Per Share Amounts)\nDecember 27, 2025\nDecember 28, 2024\nDecember 30, 2023\nAmount\n% of Net\nRevenue1\nAmount\n% of Net\nRevenue1\nAmount\n% of Net\nRevenue1\nNet revenue\n$\n52,853\n100.0 % $\n53,101\n100.0 % $\n54,228\n100.0 %\nCost of sales\n\n34,478\n65.2 %\n35,756\n67.3 %\n32,517\n60.0 %\nGross profit\n\n18,375\n34.8 %\n17,345\n32.7 %\n21,711\n40.0 %\nResearch and development\n\n13,774\n26.1 %\n16,546\n31.2 %\n16,046\n29.6 %\nMarketing, general, and administrative\n\n4,624\n8.7 %\n5,507\n10.4 %\n5,634\n10.4 %\nRestructuring and other charges\n\n2,191\n4.1 %\n6,970\n13.1 %\n(62)\n(0.1) %\nOperating income (loss)\n\n(2,214)\n(4.2) %\n(11,678)\n(22.0) %\n93\n0.2 %\nGains (losses) on equity investments, net\n\n514\n1.0 %\n242\n0.5 %\n40\n0.1 %\nInterest and other, net\n\n3,257\n6.2 %\n226\n0.4 %\n629\n1.2 %\nIncome (loss) before taxes\n\n1,557\n2.9 %\n(11,210)\n(21.1) %\n762\n1.4 %\nProvision for (benefit from) taxes\n\n1,531\n2.9 %\n8,023\n15.1 %\n(913)\n(1.7) %\nNet income (loss)\n\n26\n\u2014 %\n(19,233)\n(36.2) %\n1,675\n3.1 %\nLess: net income (loss) attributable to non-\ncontrolling interests"
+      },
+      "chunk_hash": "01f91ebad5b8aeb687c9de28dd1a269c0bc171536f1166fa137deddcd03742d4"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c5": {
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "Company reporting consolidated financial results for 2025, 2024, and 2023."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Intel",
+          "predicate": "had net income (loss) attributable to",
+          "object": "$ (267) million",
+          "description": "Intel's net income (loss) attributable to Intel was $ (267) million.",
+          "evidence_text": "Net income (loss) attributable to Intel\n$\n(267)"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "had earnings (loss) per share attributable to (diluted)",
+          "object": "$ (0.06)",
+          "description": "Intel's earnings (loss) per share attributable to Intel\u2014diluted was $ (0.06).",
+          "evidence_text": "Earnings (loss) per share attributable to Intel\n\u2014diluted\n$\n(0.06)"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "had 2025 revenue of",
+          "object": "$52.9 billion",
+          "description": "Intel's 2025 revenue was $52.9 billion.",
+          "evidence_text": "Our 2025 revenue was $52.9 billion"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "revenue change from 2024 to 2025",
+          "object": "down $248 million",
+          "description": "Intel's 2025 revenue was down $248 million from 2024.",
+          "evidence_text": "down $248 million from 2024"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c5",
+        "chunk_index": 5,
+        "page_number": 31,
+        "text": "293\n0.6 %\n(477)\n(0.9) %\n(14)\n\u2014 %\nNet income (loss) attributable to Intel\n$\n(267)\n(0.5) % $\n(18,756)\n(35.3) % $\n1,689\n3.1 %\nEarnings (loss) per share attributable to Intel\n\u2014diluted\n$\n(0.06)\n$\n(4.38)\n$\n0.40\n1 Totals may not sum due to rounding.\n293\n0.6 %\n(477)\n(0.9) %\n(14)\n\u2014 %\nNet income (loss) attributable to Intel\n$\n(267)\n(0.5) % $\n(18,756)\n(35.3) % $\n1,689\n3.1 %\nEarnings (loss) per share attributable to Intel\n\u2014diluted\n$\n(0.06)\n$\n(4.38)\n$\n0.40\n1 Totals may not sum due to rounding.\nThe following discussion includes the 2025, 2024 and 2023 consolidated financial results and related discussion of our consolidated\nresults of operations for 2025 relative to 2024.\nA discussion regarding our consolidated results of operations for 2024 relative to 2023 is\nincluded in our 2024 Form 10-K.\nOur consolidated results exclude all intersegment transactions.\nConsolidated Revenue\nConsolidated Revenue Walk $B1\n$54.2\n1.0\n0.1\n(0.4)\n(1.9)\n(1.1)\n0.8\n0.1\n(0.1)\n$53.1\n$52.9\n2023\nCCG\nDCAI\nIntel\nFoundry\nAll Other\n2024\nCCG\nDCAI\nIntel\nFoundry\nAll Other\n2025\n1 Excludes intersegment revenue; totals may not sum due to rounding.\n2025 vs.\n2024\nOur 2025 revenue was $52.9 billion, down $248 million from 2024."
+      },
+      "chunk_hash": "439d1d73d9351c460081283f1b8eeb9f4cc3d55ae2f97af2cf9831450f585774"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c6": {
+      "entities": [
+        {
+          "name": "Intel Products",
+          "type": "Product",
+          "description": "Product line with revenue roughly flat with 2024"
+        },
+        {
+          "name": "CCG",
+          "type": "Product",
+          "description": "Product line with revenue decreased 3% from 2024"
+        },
+        {
+          "name": "DCAI",
+          "type": "Product",
+          "description": "Product line with revenue increased 5% from 2024"
+        },
+        {
+          "name": "Intel 7 process node",
+          "type": "Product",
+          "description": "Manufacturing process node affected by supply constraints"
+        },
+        {
+          "name": "Intel 3 process node",
+          "type": "Product",
+          "description": "Manufacturing process node affected by supply constraints"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Intel Products",
+          "predicate": "had revenue roughly flat with",
+          "object": "2024",
+          "description": "Intel Products revenue was roughly flat with 2024.",
+          "evidence_text": "Intel Products revenue was roughly flat with 2024"
+        },
+        {
+          "subject": "CCG",
+          "predicate": "revenue decreased",
+          "object": "3% from 2024",
+          "description": "CCG revenue decreased 3% from 2024.",
+          "evidence_text": "CCG revenue decreased 3% from 2024"
+        },
+        {
+          "subject": "DCAI",
+          "predicate": "revenue increased",
+          "object": "5% from 2024",
+          "description": "DCAI revenue increased 5% from 2024.",
+          "evidence_text": "DCAI revenue increased 5% from 2024"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "CCG",
+          "predicate": "PART_OF",
+          "object": "Intel Products"
+        },
+        {
+          "subject": "DCAI",
+          "predicate": "PART_OF",
+          "object": "Intel Products"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c6",
+        "chunk_index": 6,
+        "page_number": 31,
+        "text": "Intel Products revenue was roughly flat with 2024, primarily due to\nlower CCG revenue that was substantially offset by higher DCAI revenue.\nCCG revenue decreased 3% from 2024 primarily due to lower\nclient revenue in the first half of 2025 driven by lower client volumes that were primarily attributable to the reduction of incremental\nincentives offered to certain customers in the first half of 2024.\nIn addition, CCG 2025 revenue was impacted by customer inventory\nlevel reductions in 2025 and by supply constraints on our internally manufactured wafers in 2025 which affected our ability to fully meet\nmarket demand primarily for our products manufactured using our Intel 7 process node.\nDCAI revenue increased 5% from 2024 driven\nby higher server revenue due to higher hyperscale customer-related demand and higher product revenue from higher networking\ncustomer-related demand.\nOur 2025 DCAI revenue was limited in Q4 2025 by our available supply of products due to wafer fabrication\nsupply constraints at our manufacturing facilities, primarily with respect to our Intel 7 and Intel 3 process nodes, which impacted our\nability to fully meet customer demand."
+      },
+      "chunk_hash": "a83c2f8f3f7e1b11f0a6928db88e5e85b98a8dcbffc6f4d8b1a677e98584cb66"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c7": {
+      "entities": [
+        {
+          "name": "CCG",
+          "type": "Company",
+          "description": "Customer segment or entity mentioned in the context of demand"
+        },
+        {
+          "name": "DCAI",
+          "type": "Company",
+          "description": "Customer segment or entity mentioned in the context of demand"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "supply constraints",
+          "predicate": "expected to persist into",
+          "object": "2026",
+          "description": "Supply constraints are expected to persist into 2026.",
+          "evidence_text": "We expect these supply constraints to persist into 2026"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c7",
+        "chunk_index": 7,
+        "page_number": 31,
+        "text": "We expect these supply constraints to persist into 2026 and industry wide shortages of\nsubstrates, memory and other critical components may further limit our ability to meet CCG and DCAI customer demand in 2026.\nMD&A\n\n25"
+      },
+      "chunk_hash": "def7bc7f63508b64ac4bda09dce093c761b422b3fff9ee7baecc9964236223a7"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c1": {
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "Company manufacturing products on the 18A process node"
+        },
+        {
+          "name": "Arizona SCIP",
+          "type": "Location",
+          "description": "Location where the first tranche of manufacturing assets was placed into service"
+        },
+        {
+          "name": "18A process node",
+          "type": "Product",
+          "description": "Process node for which products are manufactured and assets are being ramped"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "2025 gross margin",
+          "predicate": "was partially offset by",
+          "object": "$878 million of higher 2025 inventory reserves",
+          "description": "Favorable impacts to 2025 gross margin were partially offset by $878 million of higher 2025 inventory reserves.",
+          "evidence_text": "These favorable impacts to 2025 gross margin were partially offset by $878 million of higher 2025 inventory reserves"
+        },
+        {
+          "subject": "capital investments classified as construction in progress",
+          "predicate": "totaled",
+          "object": "$50.4 billion",
+          "description": "As of December 28, 2024, capital investments classified as construction in progress totaled $50.4 billion.",
+          "evidence_text": "($50.4 billion as of December 28, 2024)"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Intel",
+          "predicate": "DEVELOPS",
+          "object": "18A process node"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c1",
+        "chunk_index": 1,
+        "page_number": 32,
+        "text": "These favorable impacts to 2025 gross margin were partially offset by $878 million of higher 2025 inventory reserves, primarily\nrelated to lower of cost or net realizable value charges for products manufactured on the early ramp of our Intel 18A process node.\nWe are making capital investments in furtherance of our strategy.\nAs of December 27, 2025, our capital investments classified as\nconstruction in progress totaled $34.5 billion ($50.4 billion as of December 28, 2024) and decreased in 2025 as Arizona SCIP placed the\nfirst tranche of manufacturing assets into service in connection with the ramp of our 18A process node.\nConstruction in progress assets\nhave not yet been placed into service and have not yet begun depreciating.\nAs these construction-in-progress assets are placed into\nservice, we expect to incur depreciation expense that impacts future production costs and ultimately cost of sales.\nTo the extent we are\nunable to grow our revenues to offset these production costs, our gross margin and operating income will be unfavorably affected.\nAdditionally, we could incur asset impairments on property, plant and equipment assets if our strategy is not successful."
+      },
+      "chunk_hash": "711247eb3ac755c98e7c56b8d2e329517d1bc2e132cee398ad32672dca58ab5a"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c2": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "Company reporting consolidated gross profit"
+        },
+        {
+          "name": "Intel Products",
+          "type": "Product",
+          "description": "Business segment contributing to gross profit"
+        },
+        {
+          "name": "CCG",
+          "type": "Company",
+          "description": "Operating segment"
+        },
+        {
+          "name": "DCAI",
+          "type": "Company",
+          "description": "Operating segment"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "CCG",
+          "predicate": "PART_OF",
+          "object": "intel"
+        },
+        {
+          "subject": "DCAI",
+          "predicate": "PART_OF",
+          "object": "intel"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c2",
+        "chunk_index": 2,
+        "page_number": 32,
+        "text": "26\nintel\nMD&A\nConsolidated Gross Profit\nWe derived a majority of our consolidated gross profit in 2025 and 2024 from our Intel Products business sales through our CCG and\nDCAI operating segments.\nGross Profit $B\n(Percentages in chart indicate gross profit as a percentage of total revenue)"
+      },
+      "chunk_hash": "750e13e3cd73e9486e7f813f6a6c2a78c4a9a5c3f944c353c5d2915e8cd7510b"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c3": {
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "Company",
+          "description": "The company reporting on gross profit, asset impairments, and process nodes."
+        },
+        {
+          "name": "Gaudi",
+          "type": "Product",
+          "description": "AI accelerator product line."
+        },
+        {
+          "name": "Intel 7",
+          "type": "Product",
+          "description": "Manufacturing process node."
+        },
+        {
+          "name": "Intel 18A",
+          "type": "Product",
+          "description": "Manufacturing process node."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Intel",
+          "predicate": "DEVELOPS",
+          "object": "Gaudi"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "DEVELOPS",
+          "object": "Intel 7"
+        },
+        {
+          "subject": "Intel",
+          "predicate": "DEVELOPS",
+          "object": "Intel 18A"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c3",
+        "chunk_index": 3,
+        "page_number": 32,
+        "text": "$18.4\n$17.3\n$21.7\n34.8%\n32.7%\n40.0%\n2025\n2024\n2023\n2025 vs.\n$18.4\n$17.3\n$21.7\n34.8%\n32.7%\n40.0%\n2025\n2024\n2023\n2025 vs.\n2024\nOur consolidated gross profit in 2025 increased by $1.0 billion, or 6%, compared to 2024, primarily due to a reduction in asset\nimpairments and accelerated depreciation charges.\nIn 2025, we incurred $950 million of asset impairments and accelerated depreciation\ncharges related to certain manufacturing assets determined to have no remaining operational use, compared to $3.3 billion of non-cash\nimpairments and accelerated depreciation charges recognized in 2024, primarily related to manufacturing assets for our Intel 7 process\nnode.\nIn addition, our consolidated gross profit in 2025 benefited from reduced Gaudi AI accelerator inventory-related charges relative to\n2024.\nThese favorable impacts to 2025 gross margin were partially offset by $878 million of higher 2025 inventory reserves, primarily\nrelated to lower of cost or net realizable value charges for products manufactured on the early ramp of our Intel 18A process node.\nWe are making capital investments in furtherance of our strategy."
+      },
+      "chunk_hash": "a1e212d238df920c15a1d5bf9d93ed4bdcf0f082aa04ecc3893bcb5469f8dfe5"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p33_c0": {
+      "entities": [
+        {
+          "name": "Altera",
+          "type": "Company",
+          "description": "A company that was divested."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Total R&D and MG&A expenses",
+          "predicate": "amount",
+          "object": "$18.4 billion",
+          "description": "Total R&D and MG&A expenses for 2025 were $18.4 billion.",
+          "evidence_text": "Total R&D and MG&A expenses for 2025 were $18.4 billion, down 17% compared to 2024."
+        },
+        {
+          "subject": "Total R&D and MG&A expenses",
+          "predicate": "change",
+          "object": "down 17%",
+          "description": "Total R&D and MG&A expenses for 2025 were down 17% compared to 2024.",
+          "evidence_text": "Total R&D and MG&A expenses for 2025 were $18.4 billion, down 17% compared to 2024."
+        },
+        {
+          "subject": "Total R&D and MG&A expenses",
+          "predicate": "expected_trend",
+          "object": "decrease in 2026",
+          "description": "Total R&D and MG&A expenses are expected to decrease in 2026 relative to recent historical periods.",
+          "evidence_text": "we expect total R&D and MG&A expenses to decrease in 2026 relative to recent historical periods."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p33_c0",
+        "chunk_index": 0,
+        "page_number": 33,
+        "text": "Consolidated R&D and MG&A Expenses\nTotal R&D and MG&A expenses for 2025 were $18.4 billion, down 17% compared to 2024.\nConsolidated R&D and MG&A Expenses\nTotal R&D and MG&A expenses for 2025 were $18.4 billion, down 17% compared to 2024.\nThese expenses represented 34.8% of\nrevenue for 2025 and 41.5% of revenue for 2024.\nIn support of our strategy, we continue to make investments to advance our product and\nprocess technology roadmaps.\nAs a result of our 2025 and 2024 Restructuring Plans and other related cost-reduction measures and the\ndivestiture of Altera, we expect total R&D and MG&A expenses to decrease in 2026 relative to recent historical periods.\nResearch and Development $B\nMarketing, General, and Administrative $B\n(Percentages in chart indicate operating expenses as a percentage of total revenue)\n$13.8\n$16.5\n$16.0\n$4.6\n$5.5\n$5.6\n31.2%\n29.6%\n26.1%\n10.4%\n10.4%\n8.7%\n2025\n2024\n2023\n2025\n2024\n2023\nResearch and Development\n2025 vs."
+      },
+      "chunk_hash": "c106464c2e229671b9cbdf0363e688781a14a1bd87aa355131583d6649cede3f"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p35_c5": {
+      "entities": [
+        {
+          "name": "Arizona SCIP partner",
+          "type": "Company",
+          "description": "A partner that provides contributions to the company's liquidity."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Company",
+          "predicate": "has sufficient sources of funding for",
+          "object": "next 12 months and in the longer term",
+          "description": "The company believes it has sufficient sources of funding to meet its business requirements for the next 12 months and in the longer term.",
+          "evidence_text": "We believe we have sufficient sources of funding to meet our business requirements for the next 12 months and in the longer term."
+        },
+        {
+          "subject": "Company",
+          "predicate": "has primary sources of liquidity including",
+          "object": "cash generated by operations and total cash and short-term investments",
+          "description": "The company's primary sources of liquidity are cash generated by operations and its total cash and short-term investments.",
+          "evidence_text": "Our\nprimary sources of liquidity are cash generated by operations and our total cash and short-term investments (defined below),"
+        },
+        {
+          "subject": "Company",
+          "predicate": "supplements liquidity with",
+          "object": "undrawn committed credit facilities and other borrowing capacity, recent equity securities agreements and issuances, possible future debt and equity issuances pursuant to our shelf registration statement, monetization of non-core assets and contributions from our Arizona SCIP partner",
+          "description": "The company's liquidity is supplemented by undrawn committed credit facilities, other borrowing capacity, recent equity securities agreements and issuances, possible future debt and equity issuances, monetization of non-core assets, and contributions from its Arizona SCIP partner.",
+          "evidence_text": "supplemented by undrawn committed credit facilities and other borrowing capacity, recent equity securities agreements and issuances,\npossible future debt and equity issuances pursuant to our shelf registration statement, monetization of non-core assets and contributions\nfrom our Arizona SCIP partner."
+        },
+        {
+          "subject": "Cash from Operating Activities",
+          "predicate": "was",
+          "object": "$9.7B",
+          "description": "Cash from Operating Activities was $9.7B in 2025.",
+          "evidence_text": "$9.7\n$8.3\n$11.5\n$(1.6)\n$(2.2)\n$(11.9)\n2025\n2024\n2023\n\u25a0 Cash from Operating Activities\n\u25a0 Adjusted Free Cash Flow"
+        },
+        {
+          "subject": "Cash from Operating Activities",
+          "predicate": "was",
+          "object": "$8.3B",
+          "description": "Cash from Operating Activities was $8.3B in 2024.",
+          "evidence_text": "$9.7\n$8.3\n$11.5\n$(1.6)\n$(2.2)\n$(11.9)\n2025\n2024\n2023\n\u25a0 Cash from Operating Activities\n\u25a0 Adjusted Free Cash Flow"
+        },
+        {
+          "subject": "Cash from Operating Activities",
+          "predicate": "was",
+          "object": "$11.5B",
+          "description": "Cash from Operating Activities was $11.5B in 2023.",
+          "evidence_text": "$9.7\n$8.3\n$11.5\n$(1.6)\n$(2.2)\n$(11.9)\n2025\n2024\n2023\n\u25a0 Cash from Operating Activities\n\u25a0 Adjusted Free Cash Flow"
+        },
+        {
+          "subject": "Adjusted Free Cash Flow",
+          "predicate": "was",
+          "object": "$(1.6)B",
+          "description": "Adjusted Free Cash Flow was $(1.6)B in 2025.",
+          "evidence_text": "$9.7\n$8.3\n$11.5\n$(1.6)\n$(2.2)\n$(11.9)\n2025\n2024\n2023\n\u25a0 Cash from Operating Activities\n\u25a0 Adjusted Free Cash Flow"
+        },
+        {
+          "subject": "Adjusted Free Cash Flow",
+          "predicate": "was",
+          "object": "$(2.2)B",
+          "description": "Adjusted Free Cash Flow was $(2.2)B in 2024.",
+          "evidence_text": "$9.7\n$8.3\n$11.5\n$(1.6)\n$(2.2)\n$(11.9)\n2025\n2024\n2023\n\u25a0 Cash from Operating Activities\n\u25a0 Adjusted Free Cash Flow"
+        },
+        {
+          "subject": "Adjusted Free Cash Flow",
+          "predicate": "was",
+          "object": "$(11.9)B",
+          "description": "Adjusted Free Cash Flow was $(11.9)B in 2023.",
+          "evidence_text": "$9.7\n$8.3\n$11.5\n$(1.6)\n$(2.2)\n$(11.9)\n2025\n2024\n2023\n\u25a0 Cash from Operating Activities\n\u25a0 Adjusted Free Cash Flow"
+        },
+        {
+          "subject": "Cash from operations",
+          "predicate": "is primarily made up of",
+          "object": "collections from customers and non-capital payments related to the manufacturing and sale of our products, including employee-related expenses",
+          "description": "Cash from operations is primarily made up of collections from customers and non-capital payments related to the manufacturing and sale of products, including employee-related expenses.",
+          "evidence_text": "Cash from operations is primarily made up of collections from customers and non-capital payments related to the manufacturing and sale\nof our products, including employee-related expenses."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p35_c5",
+        "chunk_index": 5,
+        "page_number": 35,
+        "text": "Liquidity and Capital Resources\nWe believe we have sufficient sources of funding to meet our business requirements for the next 12 months and in the longer term.\nOur\nprimary sources of liquidity are cash generated by operations and our total cash and short-term investments (defined below),\nsupplemented by undrawn committed credit facilities and other borrowing capacity, recent equity securities agreements and issuances,\npossible future debt and equity issuances pursuant to our shelf registration statement, monetization of non-core assets and contributions\nfrom our Arizona SCIP partner.\nCash from Operating Activities and Adjusted Free Cash Flow $B\n$9.7\n$8.3\n$11.5\n$(1.6)\n$(2.2)\n$(11.9)\n2025\n2024\n2023\n\u25a0 Cash from Operating Activities\n\u25a0 Adjusted Free Cash Flow\nCash from Operating Activities\nCash from operations is primarily made up of collections from customers and non-capital payments related to the manufacturing and sale\nof our products, including employee-related expenses.\nThe amount of cash generated from our operations can vary depending on factors\nsuch as product pricing, volumes sold, production-related costs and other factors."
+      },
+      "chunk_hash": "3d3e8c463a6304fc4addf15e83090ef3a8bdb9fffb3c85cb0c7a03d031852862"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Adjusted Free Cash Flow",
+          "predicate": "IS",
+          "object": "non-GAAP financial measure",
+          "description": "Adjusted Free Cash Flow is a non-GAAP financial measure.",
+          "evidence_text": "Adjusted Free Cash Flow is a non-GAAP financial measure"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c0",
+        "chunk_index": 0,
+        "page_number": 36,
+        "text": "Adjustments to Cash from Operating Activities\nAdjusted Free Cash Flow is a non-GAAP financial measure and an additional means used by management to evaluate the cash flow\ntrends of our business as it is viewed as helpful in understanding our capital requirements and sources of liquidity.\nAdjustments to Cash from Operating Activities\nAdjusted Free Cash Flow is a non-GAAP financial measure and an additional means used by management to evaluate the cash flow\ntrends of our business as it is viewed as helpful in understanding our capital requirements and sources of liquidity.\nThe measure is\ncalculated using cash flow from operations and adjusted for the following:\nadditions to property, plant and equipment, net of proceeds from capital-related government incentives and net SCIP partner\ncontributions; and\npayments on financing leases.\nThis non-GAAP financial measure should not be considered a substitute for, or superior to, financial measures calculated in accordance\nwith U.S.\nGAAP, and the financial results calculated in accordance with U.S.\nGAAP and reconciliations from these results should be\ncarefully evaluated.\nThe following is the reconciliation of our most comparable U.S."
+      },
+      "chunk_hash": "da1e8137cf1d6fd7e9f34df6262bbe4b9539cec0f644de54753542a93d25a32f"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c2": {
+      "entities": [
+        {
+          "name": "SEC",
+          "type": "Company",
+          "description": "Regulatory body with which the automatic shelf registration statement is on file"
+        },
+        {
+          "name": "Board of Directors",
+          "type": "Company",
+          "description": "Body that provides authorization for borrowing under the commercial paper program"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "$7.0 billion revolving credit facility",
+          "predicate": "AVAILABLE_UNTIL",
+          "object": "February 2029",
+          "description": "The $7.0 billion revolving credit facility remains available until February 2029.",
+          "evidence_text": "which remains available until February 2029"
+        },
+        {
+          "subject": "Company",
+          "predicate": "HAS_LIQUIDITY_SOURCE",
+          "object": "commercial paper program",
+          "description": "The company has a commercial paper program as a potential source of liquidity.",
+          "evidence_text": "including a $7.0 billion revolving credit facility, which remains available until February 2029, our commercial paper program"
+        },
+        {
+          "subject": "Company",
+          "predicate": "BORROWED_AND_REPAID",
+          "object": "$3.5 billion",
+          "description": "The company borrowed and repaid $3.5 billion in 2025 pursuant to its commercial paper program.",
+          "evidence_text": "We borrowed and repaid $3.5 billion in 2025 pursuant to our commercial paper program."
+        },
+        {
+          "subject": "Company",
+          "predicate": "HAS_OUTSTANDING_BORROWINGS_ON_REVOLVING_CREDIT_FACILITIES",
+          "object": "none",
+          "description": "As of December 27, 2025, the company had no outstanding borrowings on the revolving credit facilities.",
+          "evidence_text": "and no outstanding borrowings on the revolving credit facilities"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c2",
+        "chunk_index": 2,
+        "page_number": 36,
+        "text": "We have other potential sources of liquidity,\nincluding a $7.0 billion revolving credit facility, which remains available until February 2029, our commercial paper program and our\nautomatic shelf registration statement on file with the SEC, pursuant to which we may offer an unspecified amount of debt, equity and\nother securities.\nUnder our commercial paper program, we have an ongoing authorization from our Board of Directors to borrow up to\n$10.0 billion.\nWe borrowed and repaid $3.5 billion in 2025 pursuant to our commercial paper program.\nAs of December 27, 2025, we had\nno commercial paper obligations outstanding and no outstanding borrowings on the revolving credit facilities.\nSee \"Note 13: Borrowings\"\nwithin Notes to Consolidated Financial Statements for further information.\nOur total cash and investments and related cash flows may be affected by certain discretionary actions we may take with customers and\nsuppliers to accelerate or delay certain cash receipts or payments to manage liquidity, among other factors, for our strategic business\nrequirements."
+      },
+      "chunk_hash": "2175c7790a7b7fd94fef9dd883affd0a5a2cdd13eae428bd63cb78d5c5245942"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c3": {
+      "entities": [
+        {
+          "name": "third-party financial institutions",
+          "type": "Company",
+          "description": "Entities to which accounts receivable were sold on a non-recourse basis"
+        },
+        {
+          "name": "major credit rating agency",
+          "type": "Company",
+          "description": "Agency that downgraded the corporate credit rating in August 2025"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "the company",
+          "predicate": "sold accounts receivable to",
+          "object": "third-party financial institutions",
+          "description": "The company sold certain of its accounts receivable on a non-recourse basis to third-party financial institutions in 2025.",
+          "evidence_text": "selling certain of our accounts receivable on a non-recourse basis to third-party financial institutions"
+        },
+        {
+          "subject": "major credit rating agency",
+          "predicate": "downgraded corporate credit rating from",
+          "object": "BBB+ to BBB",
+          "description": "In August 2025, a major credit rating agency downgraded the company's corporate credit rating from BBB+ to BBB.",
+          "evidence_text": "In August 2025, a major credit rating agency downgraded our corporate credit rating from BBB+ to BBB"
+        },
+        {
+          "subject": "the company",
+          "predicate": "maintains",
+          "object": "diverse investment portfolio",
+          "description": "The company maintains a diverse investment portfolio that is continually analyzed based on issuer, industry, and country.",
+          "evidence_text": "We maintain a diverse investment portfolio that we continually analyze based on issuer, industry and country."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c3",
+        "chunk_index": 3,
+        "page_number": 36,
+        "text": "In 2025, these actions included, among others, negotiating with suppliers to optimize our payment terms and conditions,\nadjusting the amounts and timing of cash flows associated with customer sales programs and collections, managing inventory levels and\npurchasing practices and selling certain of our accounts receivable on a non-recourse basis to third-party financial institutions.\nWhile such\nactions have benefited, and may further benefit, cash flow in the near term, we may experience a corresponding detriment to cash flow in\nfuture periods as these actions cease or as the impacts of these actions reverse or normalize.\nIn August 2025, a major credit rating agency downgraded our corporate credit rating from BBB+ to BBB, citing execution risks tied to our\ntechnology roadmap and foundry strategy, delayed deleveraging and weaker than expected demand for our offerings.\nThe downgrade\nmay affect our future borrowing costs and access to capital markets.\nWe maintain a diverse investment portfolio that we continually analyze based on issuer, industry and country.\nSubstantially all of our\ninvestments in debt instruments were in investment-grade securities in 2025."
+      },
+      "chunk_hash": "35748e4d84633f4242775ba900fac3cb4d3be43bb64be11fc941b611082b8886"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c4": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "Company providing Management's Discussion and Analysis (MD&A) regarding Adjusted Free Cash Flow."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Adjusted Free Cash Flow",
+          "predicate": "IS",
+          "object": "non-GAAP financial measure",
+          "description": "Adjusted Free Cash Flow is a non-GAAP financial measure.",
+          "evidence_text": "Adjusted Free Cash Flow is a non-GAAP financial measure"
+        },
+        {
+          "subject": "Adjusted Free Cash Flow",
+          "predicate": "IS_ADJUSTED_FOR",
+          "object": "payments on financing leases",
+          "description": "The measure is adjusted for payments on financing leases.",
+          "evidence_text": "payments on financing leases"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c4",
+        "chunk_index": 4,
+        "page_number": 36,
+        "text": "30\nintel\nMD&A\nAdjustments to Cash from Operating Activities\nAdjusted Free Cash Flow is a non-GAAP financial measure and an additional means used by management to evaluate the cash flow\ntrends of our business as it is viewed as helpful in understanding our capital requirements and sources of liquidity.\nThe measure is\ncalculated using cash flow from operations and adjusted for the following:\n\u25aa\nadditions to property, plant and equipment, net of proceeds from capital-related government incentives and net SCIP partner\ncontributions; and\n\u25aa\npayments on financing leases.\nThis non-GAAP financial measure should not be considered a substitute for, or superior to, financial measures calculated in accordance\nwith U.S.\nGAAP, and the financial results calculated in accordance with U.S.\nGAAP and reconciliations from these results should be\ncarefully evaluated.\nThe following is the reconciliation of our most comparable U.S.\nGAAP measure to our non-GAAP measure presented:\nYears Ended (In Millions)\nDec 27, 2025\nDec 28, 2024\nDec 30, 2023\nNet cash provided by (used for) operating\nactivities\n$\n9,697\n$\n8,288\n$\n11,471\nNet purchase of property, plant and equipment\n(net capital expenditures)"
+      },
+      "chunk_hash": "45d0644455eca795ee0ec9d8fc5959fce23cebc4bf9fe1882f52f682fa666ba8"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c5": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Adjusted free cash flow",
+          "predicate": "HAS_VALUE",
+          "object": "$ (1,612)",
+          "description": "Adjusted free cash flow was $ (1,612).",
+          "evidence_text": "Adjusted free cash flow\n$\n(1,612)"
+        },
+        {
+          "subject": "Adjusted free cash flow",
+          "predicate": "HAS_VALUE",
+          "object": "$ (2,228)",
+          "description": "Adjusted free cash flow was $ (2,228).",
+          "evidence_text": "Adjusted free cash flow\n$\n(1,612) $\n(2,228)"
+        },
+        {
+          "subject": "Adjusted free cash flow",
+          "predicate": "HAS_VALUE",
+          "object": "$ (11,853)",
+          "description": "Adjusted free cash flow was $ (11,853).",
+          "evidence_text": "Adjusted free cash flow\n$\n(1,612) $\n(2,228) $\n(11,853)"
+        },
+        {
+          "subject": "Net cash provided by (used for) investing activities",
+          "predicate": "HAS_VALUE",
+          "object": "$ (14,821)",
+          "description": "Net cash provided by (used for) investing activities was $ (14,821).",
+          "evidence_text": "Net cash provided by (used for) investing\nactivities\n$\n(14,821)"
+        },
+        {
+          "subject": "Net cash provided by (used for) investing activities",
+          "predicate": "HAS_VALUE",
+          "object": "$ (18,256)",
+          "description": "Net cash provided by (used for) investing activities was $ (18,256).",
+          "evidence_text": "Net cash provided by (used for) investing\nactivities\n$\n(14,821) $\n(18,256)"
+        },
+        {
+          "subject": "Net cash provided by (used for) investing activities",
+          "predicate": "HAS_VALUE",
+          "object": "$ (24,041)",
+          "description": "Net cash provided by (used for) investing activities was $ (24,041).",
+          "evidence_text": "Net cash provided by (used for) investing\nactivities\n$\n(14,821) $\n(18,256) $\n(24,041)"
+        },
+        {
+          "subject": "Net cash provided by (used for) financing activities",
+          "predicate": "HAS_VALUE",
+          "object": "$ 11,587",
+          "description": "Net cash provided by (used for) financing activities was $ 11,587.",
+          "evidence_text": "Net cash provided by (used for) financing\nactivities\n$\n11,587"
+        },
+        {
+          "subject": "Net cash provided by (used for) financing activities",
+          "predicate": "HAS_VALUE",
+          "object": "$ 11,138",
+          "description": "Net cash provided by (used for) financing activities was $ 11,138.",
+          "evidence_text": "Net cash provided by (used for) financing\nactivities\n$\n11,587\n$\n11,138"
+        },
+        {
+          "subject": "Net cash provided by (used for) financing activities",
+          "predicate": "HAS_VALUE",
+          "object": "$ 8,505",
+          "description": "Net cash provided by (used for) financing activities was $ 8,505.",
+          "evidence_text": "Net cash provided by (used for) financing\nactivities\n$\n11,587\n$\n11,138\n$\n8,505"
+        },
+        {
+          "subject": "Cash and cash equivalents",
+          "predicate": "HAS_VALUE",
+          "object": "$ 14,265",
+          "description": "Cash and cash equivalents was $ 14,265 as of Dec 27, 2025.",
+          "evidence_text": "Dec 27, 2025\nDec 28, 2024\nCash and cash equivalents\n$\n14,265"
+        },
+        {
+          "subject": "Cash and cash equivalents",
+          "predicate": "HAS_VALUE",
+          "object": "$ 8,249",
+          "description": "Cash and cash equivalents was $ 8,249 as of Dec 28, 2024.",
+          "evidence_text": "Dec 27, 2025\nDec 28, 2024\nCash and cash equivalents\n$\n14,265\n$\n8,249"
+        },
+        {
+          "subject": "Short-term investments",
+          "predicate": "HAS_VALUE",
+          "object": "23,151",
+          "description": "Short-term investments was 23,151.",
+          "evidence_text": "Short-term investments\n\n23,151"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c5",
+        "chunk_index": 5,
+        "page_number": 36,
+        "text": "(11,204)\n(10,515)\n(23,228)\nPayments on finance leases\n\n(105)\n(1)\n(96)\nAdjusted free cash flow\n$\n(1,612) $\n(2,228) $\n(11,853)\nNet cash provided by (used for) investing\nactivities\n$\n(14,821) $\n(18,256) $\n(24,041)\nNet cash provided by (used for) financing\nactivities\n$\n11,587\n$\n11,138\n$\n8,505\nShort-Term Investing and Borrowing\nWhen assessing our current sources of liquidity, we consider our total cash and short-term investments balances as follows:\n(In Millions)\nDec 27, 2025\nDec 28, 2024\nCash and cash equivalents\n$\n14,265\n$\n8,249\nShort-term investments\n\n23,151"
+      },
+      "chunk_hash": "0a97d44277a9022bb88281aca8898ff1b7cf283149ebcb4dba85965ca0d806b8"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c6": {
+      "entities": [
+        {
+          "name": "SEC",
+          "type": "Company",
+          "description": "Regulatory body with which the automatic shelf registration statement is on file"
+        },
+        {
+          "name": "Board of Directors",
+          "type": "Company",
+          "description": "Body that provides authorization for borrowing under the commercial paper program"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Total cash and short-term investments",
+          "predicate": "amount",
+          "object": "$37,416",
+          "description": "Total cash and short-term investments were $37,416.",
+          "evidence_text": "Total cash and short-term investments\n$\n37,416"
+        },
+        {
+          "subject": "Total cash and short-term investments",
+          "predicate": "amount",
+          "object": "$22,062",
+          "description": "Total cash and short-term investments were $22,062.",
+          "evidence_text": "Total cash and short-term investments\n$\n37,416\n$\n22,062"
+        },
+        {
+          "subject": "Total debt",
+          "predicate": "amount",
+          "object": "$46,585",
+          "description": "Total debt was $46,585.",
+          "evidence_text": "Total debt\n$\n46,585"
+        },
+        {
+          "subject": "Total debt",
+          "predicate": "amount",
+          "object": "$50,011",
+          "description": "Total debt was $50,011.",
+          "evidence_text": "Total debt\n$\n46,585\n$\n50,011"
+        },
+        {
+          "subject": "Senior notes",
+          "predicate": "settled in cash",
+          "object": "$3.7 billion",
+          "description": "In 2025, $3.7 billion of senior notes that matured in March 2025 and July 2025 were settled in cash.",
+          "evidence_text": "In 2025, we settled in cash $3.7 billion of our senior notes that matured in March 2025 and July 2025."
+        },
+        {
+          "subject": "364-day $5.0 billion credit facility agreement",
+          "predicate": "expected to be replaced or amended",
+          "object": "prior to its maturity at the end of January 2026",
+          "description": "The 364-day $5.0 billion credit facility agreement is expected to be replaced or amended prior to its maturity at the end of January 2026.",
+          "evidence_text": "We expect to replace or amend the\n364-day $5.0 billion credit facility agreement prior to its maturity at the end of January 2026."
+        },
+        {
+          "subject": "Revolving credit facility",
+          "predicate": "amount",
+          "object": "$7.0 billion",
+          "description": "There is a $7.0 billion revolving credit facility.",
+          "evidence_text": "including a $7.0 billion revolving credit facility"
+        },
+        {
+          "subject": "Revolving credit facility",
+          "predicate": "available until",
+          "object": "February 2029",
+          "description": "The revolving credit facility remains available until February 2029.",
+          "evidence_text": "which remains available until February 2029"
+        },
+        {
+          "subject": "Commercial paper program",
+          "predicate": "borrowing authorization limit",
+          "object": "$10.0 billion",
+          "description": "The Board of Directors has an ongoing authorization to borrow up to $10.0 billion under the commercial paper program.",
+          "evidence_text": "Under our commercial paper program, we have an ongoing authorization from our Board of Directors to borrow up to\n$10.0 billion."
+        },
+        {
+          "subject": "Commercial paper program",
+          "predicate": "borrowed and repaid amount in 2025",
+          "object": "$3.5 billion",
+          "description": "$3.5 billion was borrowed and repaid in 2025 pursuant to the commercial paper program.",
+          "evidence_text": "We borrowed and repaid $3.5 billion in 2025 pursuant to our commercial paper program."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c6",
+        "chunk_index": 6,
+        "page_number": 36,
+        "text": "13,813\nTotal cash and short-term investments\n$\n37,416\n$\n22,062\nTotal debt\n$\n46,585\n$\n50,011\nIn 2025, we settled in cash $3.7 billion of our senior notes that matured in March 2025 and July 2025.\n13,813\nTotal cash and short-term investments\n$\n37,416\n$\n22,062\nTotal debt\n$\n46,585\n$\n50,011\nIn 2025, we settled in cash $3.7 billion of our senior notes that matured in March 2025 and July 2025.\nWe expect to replace or amend the\n364-day $5.0 billion credit facility agreement prior to its maturity at the end of January 2026.\nWe have other potential sources of liquidity,\nincluding a $7.0 billion revolving credit facility, which remains available until February 2029, our commercial paper program and our\nautomatic shelf registration statement on file with the SEC, pursuant to which we may offer an unspecified amount of debt, equity and\nother securities.\nUnder our commercial paper program, we have an ongoing authorization from our Board of Directors to borrow up to\n$10.0 billion.\nWe borrowed and repaid $3.5 billion in 2025 pursuant to our commercial paper program."
+      },
+      "chunk_hash": "7ab4e20bf339be060c940be9db968724d2a9a32aadac327e10d62d3d573e26e1"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c7": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "The company",
+          "predicate": "negotiated with suppliers to optimize payment terms and conditions",
+          "object": "In 2025",
+          "description": "In 2025, the company negotiated with suppliers to optimize its payment terms and conditions.",
+          "evidence_text": "In 2025, these actions included, among others, negotiating with suppliers to optimize our payment terms and conditions"
+        },
+        {
+          "subject": "The company",
+          "predicate": "adjusted amounts and timing of cash flows associated with customer sales programs and collections",
+          "object": "In 2025",
+          "description": "In 2025, the company adjusted the amounts and timing of cash flows associated with customer sales programs and collections.",
+          "evidence_text": "adjusting the amounts and timing of cash flows associated with customer sales programs and collections"
+        },
+        {
+          "subject": "The company",
+          "predicate": "sold certain accounts receivable on a non-recourse basis to third-party financial institutions",
+          "object": "In 2025",
+          "description": "In 2025, the company sold certain of its accounts receivable on a non-recourse basis to third-party financial institutions.",
+          "evidence_text": "selling certain of our accounts receivable on a non-recourse basis to third-party financial institutions"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c7",
+        "chunk_index": 7,
+        "page_number": 36,
+        "text": "As of December 27, 2025, we had\nno commercial paper obligations outstanding and no outstanding borrowings on the revolving credit facilities.\nSee \"Note 13: Borrowings\"\nwithin Notes to Consolidated Financial Statements for further information.\nOur total cash and investments and related cash flows may be affected by certain discretionary actions we may take with customers and\nsuppliers to accelerate or delay certain cash receipts or payments to manage liquidity, among other factors, for our strategic business\nrequirements.\nIn 2025, these actions included, among others, negotiating with suppliers to optimize our payment terms and conditions,\nadjusting the amounts and timing of cash flows associated with customer sales programs and collections, managing inventory levels and\npurchasing practices and selling certain of our accounts receivable on a non-recourse basis to third-party financial institutions.\nWhile such\nactions have benefited, and may further benefit, cash flow in the near term, we may experience a corresponding detriment to cash flow in\nfuture periods as these actions cease or as the impacts of these actions reverse or normalize."
+      },
+      "chunk_hash": "10fb30ea7d89633cf2eed296773fb47231639c3466bd3a638bd648f8e8b91984"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c8": {
+      "entities": [
+        {
+          "name": "major credit rating agency",
+          "type": "Company",
+          "description": "An entity that downgraded the corporate credit rating in August 2025."
+        },
+        {
+          "name": "our",
+          "type": "Company",
+          "description": "The company whose credit rating was downgraded and which maintains an investment portfolio."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "major credit rating agency",
+          "predicate": "downgraded corporate credit rating",
+          "object": "from BBB+ to BBB",
+          "description": "In August 2025, a major credit rating agency downgraded the corporate credit rating from BBB+ to BBB.",
+          "evidence_text": "In August 2025, a major credit rating agency downgraded our corporate credit rating from BBB+ to BBB"
+        },
+        {
+          "subject": "our",
+          "predicate": "maintains",
+          "object": "diverse investment portfolio",
+          "description": "The company maintains a diverse investment portfolio that is continually analyzed based on issuer, industry, and country.",
+          "evidence_text": "We maintain a diverse investment portfolio that we continually analyze based on issuer, industry and country."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c8",
+        "chunk_index": 8,
+        "page_number": 36,
+        "text": "In August 2025, a major credit rating agency downgraded our corporate credit rating from BBB+ to BBB, citing execution risks tied to our\ntechnology roadmap and foundry strategy, delayed deleveraging and weaker than expected demand for our offerings.\nThe downgrade\nmay affect our future borrowing costs and access to capital markets.\nWe maintain a diverse investment portfolio that we continually analyze based on issuer, industry and country.\nSubstantially all of our\ninvestments in debt instruments were in investment-grade securities in 2025.\n30\n\nMD&A"
+      },
+      "chunk_hash": "26bda2c5cd74e9791a2ccf7394c2d2110ec5af8b03e58b649960e507780fd82d"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c0": {
+      "entities": [
+        {
+          "name": "Altera",
+          "type": "Company",
+          "description": "Subject of a divestiture and retained equity investment"
+        },
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "Issuer of Class A shares"
+        },
+        {
+          "name": "Mobileye Class A shares",
+          "type": "Product",
+          "description": "Shares sold for net proceeds of $921 million"
+        },
+        {
+          "name": "NAND memory business",
+          "type": "Product",
+          "description": "Business divested in a second phase"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Mobileye",
+          "predicate": "received net proceeds",
+          "object": "$921 million",
+          "description": "Mobileye received net proceeds of $921 million from the net sale of 57.5 million of its Mobileye Class A shares in 2025.",
+          "evidence_text": "Also in 2025, we received net proceeds of $921 million from the net sale of 57.5 million of our Mobileye Class A shares"
+        },
+        {
+          "subject": "Mobileye",
+          "predicate": "sold shares",
+          "object": "57.5 million Mobileye Class A shares",
+          "description": "Mobileye sold 57.5 million of its Mobileye Class A shares in 2025.",
+          "evidence_text": "Also in 2025, we received net proceeds of $921 million from the net sale of 57.5 million of our Mobileye Class A shares"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Mobileye",
+          "predicate": "MADE",
+          "object": "Mobileye Class A shares"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c0",
+        "chunk_index": 0,
+        "page_number": 37,
+        "text": "Other Sources of Liquidity\nAs described in the introduction of this MD&A section, in the second half of 2025 we entered into and concluded upon certain investing\nand financing transactions, including the Altera divestiture and retained equity investment, an amendment to our CHIPS Act commercial\nagreement that accelerated $5.7 billion of funding to us, and private placement share sales agreements.\nOther Sources of Liquidity\nAs described in the introduction of this MD&A section, in the second half of 2025 we entered into and concluded upon certain investing\nand financing transactions, including the Altera divestiture and retained equity investment, an amendment to our CHIPS Act commercial\nagreement that accelerated $5.7 billion of funding to us, and private placement share sales agreements.\nAlso in 2025, we received net proceeds of $921 million from the net sale of 57.5 million of our Mobileye Class A shares, and we received\n$1.8 billion of cash proceeds, net of certain adjustments, related to the completion of the second phase of our NAND memory business\ndivestiture."
+      },
+      "chunk_hash": "295b48c760d943e72e54bb8def15b898974f6ad0fe9ca3da7304b4772a483bfe"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c1": {
+      "entities": [
+        {
+          "name": "Arizona",
+          "type": "Location",
+          "description": "Location of existing operations"
+        },
+        {
+          "name": "New Mexico",
+          "type": "Location",
+          "description": "Location of existing operations"
+        },
+        {
+          "name": "Oregon",
+          "type": "Location",
+          "description": "Location of existing operations"
+        },
+        {
+          "name": "Ohio",
+          "type": "Location",
+          "description": "Location of a new leading-edge manufacturing facility"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Short-term funding requirements",
+          "predicate": "include",
+          "object": "capital expenditures for worldwide manufacturing and assembly and test",
+          "description": "Short-term funding requirements include capital expenditures for worldwide manufacturing and assembly and test.",
+          "evidence_text": "Our short-term funding requirements include capital expenditures for worldwide manufacturing and assembly and test"
+        },
+        {
+          "subject": "Short-term funding requirements",
+          "predicate": "include",
+          "object": "investments in our product roadmap",
+          "description": "Short-term funding requirements include investments in the product roadmap.",
+          "evidence_text": "investments in our product roadmap"
+        },
+        {
+          "subject": "Short-term funding requirements",
+          "predicate": "include",
+          "object": "working capital requirements",
+          "description": "Short-term funding requirements include working capital requirements.",
+          "evidence_text": "working capital requirements"
+        },
+        {
+          "subject": "Working capital requirements",
+          "predicate": "include",
+          "object": "prepayments we may enter into to secure supply",
+          "description": "Working capital requirements include prepayments that may be entered into to secure supply.",
+          "evidence_text": "and prepayments we may enter into to secure supply"
+        },
+        {
+          "subject": "Short-term funding requirements",
+          "predicate": "include",
+          "object": "pending and potential acquisitions",
+          "description": "Short-term funding requirements include pending and potential acquisitions.",
+          "evidence_text": "pending and potential acquisitions"
+        },
+        {
+          "subject": "Short-term funding requirements",
+          "predicate": "include",
+          "object": "strategic investments",
+          "description": "Short-term funding requirements include strategic investments.",
+          "evidence_text": "and strategic investments"
+        },
+        {
+          "subject": "Manufacturing expansion plans",
+          "predicate": "include",
+          "object": "expanding existing operations in Arizona, New Mexico and Oregon",
+          "description": "Manufacturing expansion plans include expanding existing operations in Arizona, New Mexico, and Oregon.",
+          "evidence_text": "These plans include expanding existing operations in Arizona, New Mexico and Oregon"
+        },
+        {
+          "subject": "Investment cadence",
+          "predicate": "adjusted based on",
+          "object": "execution of our roadmap and changing business conditions",
+          "description": "The cadence of investments is adjusted based on the execution of the roadmap and changing business conditions.",
+          "evidence_text": "We adjust the cadence of our investments based on the execution of our roadmap and changing business conditions."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c1",
+        "chunk_index": 1,
+        "page_number": 37,
+        "text": "See \"Note 4: Non-Controlling Interests\" and \"Note 10: Acquisitions and Divestitures\" within Notes to Consolidated Financial\nStatements for further information.\nFunding Requirements\nOur short-term funding requirements include capital expenditures for worldwide manufacturing and assembly and test, including\ninvestments in our process technology roadmap; investments in our product roadmap; working capital requirements, including cash\noutlays associated with the 2025 Restructuring Plan and prepayments we may enter into to secure supply; partner distributions to our\nnon-controlling interest holders; pending and potential acquisitions; and strategic investments.\nOur long-term funding requirements\nincrementally contemplate investments in significant manufacturing expansion plans and investments to accelerate our process\ntechnology.\nThese plans include expanding existing operations in Arizona, New Mexico and Oregon and investing in a new leading-edge\nmanufacturing facility in Ohio in the long term.\nWe adjust the cadence of our investments based on the execution of our roadmap and changing business conditions."
+      },
+      "chunk_hash": "e3d491ef44d519eafcc1dc3a764506834fafba077cc2e1ea985e2af92838bfb6"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c2": {
+      "entities": [
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "Company that entered into a definitive agreement to acquire Mentee Robotics."
+        },
+        {
+          "name": "Mentee Robotics",
+          "type": "Company",
+          "description": "Company being acquired by Mobileye."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "we",
+          "predicate": "had commitments for capital expenditures",
+          "object": "$9.1 billion for 2026",
+          "description": "As of December 27, 2025, the company had commitments for capital expenditures of $9.1 billion for 2026.",
+          "evidence_text": "As of December 27,\n2025, we had commitments for capital expenditures of $9.1 billion for 2026"
+        },
+        {
+          "subject": "we",
+          "predicate": "had capital expenditures committed in the long term",
+          "object": "$3.7 billion",
+          "description": "As of December 27, 2025, the company had $3.7 billion in capital expenditures committed in the long term.",
+          "evidence_text": "and had $3.7 billion in capital expenditures committed in the\nlong term."
+        },
+        {
+          "subject": "we",
+          "predicate": "had other purchase obligations and commitments in 2026",
+          "object": "$2.2 billion",
+          "description": "As of December 27, 2025, other purchase obligations and commitments in 2026 under binding commitments for purchases of goods and services were $2.2 billion.",
+          "evidence_text": "As of December 27, 2025, other purchase obligations and commitments in 2026 under our binding commitments for purchases\nof goods and services were $2.2 billion"
+        },
+        {
+          "subject": "we",
+          "predicate": "had additional long-term commitments",
+          "object": "$4.5 billion",
+          "description": "As of December 27, 2025, there was an additional $4.5 billion committed in the long term for purchases of goods and services.",
+          "evidence_text": "with an additional $4.5 billion committed in the long term."
+        },
+        {
+          "subject": "we",
+          "predicate": "recorded a benefit from the reduction of the previously accrued EC-imposed fine",
+          "object": "$163 million",
+          "description": "In 2025, the company recorded a $163 million benefit from the reduction of the previously accrued EC-imposed fine of $401 million recorded in 2023.",
+          "evidence_text": "In 2025, we recorded a $163 million benefit from the reduction of the previously accrued EC-imposed fine of $401 million recorded in\n2023."
+        },
+        {
+          "subject": "we",
+          "predicate": "funded the guarantee by depositing",
+          "object": "$340 million in legally restricted accounts",
+          "description": "In 2025, the company funded the guarantee for the EC-imposed fine by depositing $340 million in legally restricted accounts.",
+          "evidence_text": "We funded the guarantee in 2025 by\ndepositing $340 million in legally restricted accounts."
+        },
+        {
+          "subject": "Mobileye",
+          "predicate": "entered into a definitive agreement to acquire",
+          "object": "Mentee Robotics",
+          "description": "In January 2026, Mobileye entered into a definitive agreement to acquire Mentee Robotics for an aggregate purchase price of approximately $900 million.",
+          "evidence_text": "In January 2026, Mobileye entered into a definitive agreement to acquire Mentee Robotics for an aggregate purchase price of\napproximately $900 million, subject to customary adjustments and closing conditions."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Mobileye",
+          "predicate": "INVESTS_IN",
+          "object": "Mentee Robotics"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c2",
+        "chunk_index": 2,
+        "page_number": 37,
+        "text": "As of December 27,\n2025, we had commitments for capital expenditures of $9.1 billion for 2026 and had $3.7 billion in capital expenditures committed in the\nlong term.\nAs of December 27, 2025, other purchase obligations and commitments in 2026 under our binding commitments for purchases\nof goods and services were $2.2 billion, with an additional $4.5 billion committed in the long term.\nIn 2025, we recorded a $163 million benefit from the reduction of the previously accrued EC-imposed fine of $401 million recorded in\n2023.\nWhile the fine remains unpaid on appeal, our obligation is guaranteed by a third party.\nWe funded the guarantee in 2025 by\ndepositing $340 million in legally restricted accounts.\nIn January 2026, Mobileye entered into a definitive agreement to acquire Mentee Robotics for an aggregate purchase price of\napproximately $900 million, subject to customary adjustments and closing conditions.\nRefer to \"Note 10: Acquisitions and Divestitures\"\nwithin Notes to Consolidated Financial Statements for additional details."
+      },
+      "chunk_hash": "7d9131095927686bed108cbe1ee5bbf17215515123ca5267535cc4d249b218bd"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c3": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "The company",
+          "predicate": "has",
+          "object": "lease obligations",
+          "description": "The company has lease obligations which include supply agreements structured as leases.",
+          "evidence_text": "lease obligations which include supply agreements structured as leases;"
+        },
+        {
+          "subject": "The company",
+          "predicate": "has",
+          "object": "debt obligations",
+          "description": "The company has debt obligations.",
+          "evidence_text": "debt obligations."
+        },
+        {
+          "subject": "Expected timing of payments",
+          "predicate": "is estimated based on",
+          "object": "current information",
+          "description": "The expected timing of payments of obligations is estimated based on current information.",
+          "evidence_text": "The expected timing of payments of our obligations is estimated based on current information."
+        },
+        {
+          "subject": "Purchasing requirements",
+          "predicate": "are not included in",
+          "object": "amounts above",
+          "description": "Some purchasing requirements are not current obligations and are therefore not included in the amounts above.",
+          "evidence_text": "In addition, some of our purchasing requirements are not current obligations and are therefore not included in the amounts above."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c3",
+        "chunk_index": 3,
+        "page_number": 37,
+        "text": "We have additional obligations as part of our ordinary course of business, which include the following:\n\u2022\nrelated to our SCIP arrangements: variable distribution payments that we expect to make to our co-investment partners and\nliquidated damage provisions that trigger should we fail to meet certain construction milestones or operational metrics;\n\u2022\nlease obligations which include supply agreements structured as leases; and\n\u2022\ndebt obligations.\nObligations outlined above are discussed in greater detail in \"Note 4: Non-Controlling Interests\", \"Note 19: Commitments and\nContingencies\" and \"Note 13: Borrowings\" within Notes to Consolidated Financial Statements.\nThe expected timing of payments of our obligations is estimated based on current information.\nTiming of payments and actual amounts\npaid may be different, depending on the timing of receipt of goods or services or changes to agreed-upon amounts for some obligations.\nIn addition, some of our purchasing requirements are not current obligations and are therefore not included in the amounts above."
+      },
+      "chunk_hash": "cd078091a846be786f41eead436f4f0ec4229f31d8d818ea78c04d56824b0077"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c4": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "The company reporting in the MD&A section."
+        },
+        {
+          "name": "Altera",
+          "type": "Company",
+          "description": "Subject of a divestiture and retained equity investment."
+        },
+        {
+          "name": "Mobileye",
+          "type": "Company",
+          "description": "Company whose Class A shares were sold."
+        },
+        {
+          "name": "Mobileye Class A shares",
+          "type": "Product",
+          "description": "Shares sold by Intel."
+        },
+        {
+          "name": "NAND memory business",
+          "type": "Product",
+          "description": "Business divested by Intel."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "intel",
+          "predicate": "received net proceeds",
+          "object": "$921 million",
+          "description": "Intel received net proceeds of $921 million from the net sale of 57.5 million of its Mobileye Class A shares in 2025.",
+          "evidence_text": "we received net proceeds of $921 million from the net sale of 57.5 million of our Mobileye Class A shares"
+        },
+        {
+          "subject": "intel",
+          "predicate": "sold shares",
+          "object": "57.5 million Mobileye Class A shares",
+          "description": "Intel sold 57.5 million of its Mobileye Class A shares in 2025.",
+          "evidence_text": "we received net proceeds of $921 million from the net sale of 57.5 million of our Mobileye Class A shares"
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "intel",
+          "predicate": "INVESTS_IN",
+          "object": "Altera"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p37_c4",
+        "chunk_index": 4,
+        "page_number": 37,
+        "text": "For\nexample, some of these requirements are not subject to binding contractual arrangements or are fulfilled by vendors on a purchase order\nbasis within short time horizons.\nMD&A\nintel\n31\nOther Sources of Liquidity\nAs described in the introduction of this MD&A section, in the second half of 2025 we entered into and concluded upon certain investing\nand financing transactions, including the Altera divestiture and retained equity investment, an amendment to our CHIPS Act commercial\nagreement that accelerated $5.7 billion of funding to us, and private placement share sales agreements.\nAlso in 2025, we received net proceeds of $921 million from the net sale of 57.5 million of our Mobileye Class A shares, and we received\n$1.8 billion of cash proceeds, net of certain adjustments, related to the completion of the second phase of our NAND memory business\ndivestiture.\nSee \"Note 4: Non-Controlling Interests\" and \"Note 10: Acquisitions and Divestitures\" within Notes to Consolidated Financial\nStatements for further information."
+      },
+      "chunk_hash": "6c48bd35cc618139765c1cdd2d19ca4bb36a015838ece3da73d49261336ec1db"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c0": {
+      "entities": [
+        {
+          "name": "U.S. GAAP",
+          "type": "Product",
+          "description": "Accounting standard used to prepare Consolidated Financial Statements"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "We",
+          "predicate": "are not directly affected by",
+          "object": "commodity price risk to a material degree",
+          "description": "The company is not directly affected by commodity price risk to a material degree despite operating facilities that consume commodities.",
+          "evidence_text": "Although we operate facilities that consume commodities, we are not directly affected by commodity price risk to a material degree."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c0",
+        "chunk_index": 0,
+        "page_number": 40,
+        "text": "Commodity Price Risk\nAlthough we operate facilities that consume commodities, we are not directly affected by commodity price risk to a material degree.\nCommodity Price Risk\nAlthough we operate facilities that consume commodities, we are not directly affected by commodity price risk to a material degree.\nWe\nhave established forecasted transaction risk management programs to protect against fluctuations in commodity prices.\nWe may use\ncommodity derivatives contracts, such as commodity swaps, in these hedging programs.\nIn addition, we have sourcing plans in place that\nare designed to mitigate the risk of a potential supplier concentration for our key commodities.\nCritical Accounting Estimates\nOur Consolidated Financial Statements are prepared in accordance with U.S.\nGAAP, which requires us to make certain estimates,\njudgments and assumptions that can affect the reported amounts of assets, liabilities, revenues, expenses and related disclosures.\nCritical accounting estimates are those estimates that involve a significant level of estimation uncertainty and have had, or are reasonably\nlikely to have, a material impact on our financial condition or results of operations."
+      },
+      "chunk_hash": "2ee70e0c382501be42ae0cb2a4eb106f15345815d65264b1ca3017b3278e5818"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c1": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Inventory",
+          "predicate": "is valued at",
+          "object": "the lower of cost or net realizable value",
+          "description": "Inventory is valued at the lower of cost or net realizable value.",
+          "evidence_text": "Inventory is valued at the lower of cost or net realizable value and includes assumptions about future demand and market conditions."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c1",
+        "chunk_index": 1,
+        "page_number": 40,
+        "text": "We believe that the estimates, judgments and\nassumptions upon which we rely are reasonable based upon information available to us at the time such estimates, judgments and\nassumptions are made.\nTo the extent that there are differences between these estimates, judgments or assumptions and actual results,\nour Consolidated Financial Statements could be affected.\nWe have critical accounting estimates in the areas of inventories, property, plant\nand equipment, goodwill and loss contingencies.\nThe discussion below supplements \"Note 2: Accounting Policies\" within Notes to\nConsolidated Financial Statements.\nInventories\nInventory is valued at the lower of cost or net realizable value and includes assumptions about future demand and market conditions.\nThe\nvaluation of inventory requires us to estimate obsolete and excess inventory, as well as inventory that is not of saleable quality.\nWe use a\ndemand forecast to develop our short-term manufacturing plans to enable consistency between inventory valuations and build decisions."
+      },
+      "chunk_hash": "5cdc00a018be4d1574c72a7f5ad3f1bb972d85c558af9f066410f342565379a3"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c2": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "other factors",
+          "predicate": "include",
+          "object": "tariff and export controls",
+          "description": "Other factors include tariff and export controls.",
+          "evidence_text": "other factors, including tariff and export controls."
+        },
+        {
+          "subject": "obsolete or excess inventory",
+          "predicate": "is reflected in",
+          "object": "cost of sales",
+          "description": "Obsolete or excess inventory is reflected in cost of sales.",
+          "evidence_text": "which would be reflected in cost of sales"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c2",
+        "chunk_index": 2,
+        "page_number": 40,
+        "text": "Significant assumptions and estimates, which evolve each forecast cycle, that are utilized in our demand forecast and obsolete and\nexcess inventory reserves process include:\ncustomer and product-related factors, including a review of our customer base, the stage of the product life cycle, including\nlimitations to demand forecasting for new products with minimal historical data, variations in market pricing and an assessment of\nselling price in relation to product cost;\n\u2022\nmarket and economic factors, including cyclical changes in market conditions, the introduction of new or alternative products in\nthe marketplace and the associated pricing environment; and\n\u2022\nother factors, including tariff and export controls.\nEach reporting period, we compare our demand forecast estimate to work-in-process and finished goods inventory levels to determine the\namount, if any, of obsolete or excess inventory, which would be reflected in cost of sales and result in a negative impact to our gross profit\nin that period."
+      },
+      "chunk_hash": "59eb62e6030805c24d06db4ff2419960be55f0c2c1a564eb9d0ca2275d96995e"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c3": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "the company",
+          "predicate": "evaluates at least annually",
+          "object": "the period over which we expect to recover the economic value of our property, plant and equipment",
+          "description": "The company evaluates at least annually the period over which it expects to recover the economic value of its property, plant and equipment.",
+          "evidence_text": "At least annually, we evaluate the period over which we expect to recover the economic value of our property, plant and equipment"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c3",
+        "chunk_index": 3,
+        "page_number": 40,
+        "text": "If our assumptions and estimates for our demand forecast materially fluctuate and we fail to adjust manufacturing output\naccordingly or such assumptions and estimates are materially inaccurate, the related obsolete and excess inventory reserves can be\nmaterially impacted and result in reduced inventory values for products that we estimate have substantial sales risk.\nOur estimates for\nobsolete and excess inventory reserves were materially consistent with actual results in 2025, 2024 and 2023; however, our assumptions\nand estimates are inherently uncertain, and our gross profit would be adversely affected if future demand is less favorable than\nforecasted.\nProperty, Plant and Equipment\nAt least annually, we evaluate the period over which we expect to recover the economic value of our property, plant and equipment,\nconsidering factors such as the process technology cadence between node transitions, changes in machinery and equipment technology,\nand re-use of machinery and tools across each generation of process technology."
+      },
+      "chunk_hash": "68a233d3a7dcffd3de3d5d3cbad8219b200ac56838c29a623248f7c2c188bbec"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c4": {
+      "entities": [
+        {
+          "name": "2025 Restructuring Plan",
+          "type": "Product",
+          "description": "A restructuring plan associated with business exits in 2025."
+        },
+        {
+          "name": "2024 Restructuring Plan",
+          "type": "Product",
+          "description": "A restructuring plan associated with business exits in 2024."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c4",
+        "chunk_index": 4,
+        "page_number": 40,
+        "text": "As we make manufacturing process conversions and\nother factory planning decisions, we use assumptions involving the use of management judgments regarding the remaining useful lives of\nassets, primarily process-specific semiconductor manufacturing tools and building improvements.\nWhen we determine that the useful lives\nof assets are shorter or longer than we had originally estimated, we adjust the rate of depreciation to reflect the assets' revised useful\nlives.\nIn 2025 and 2024, we evaluated our current process technology node capacities relative to projected market demand for our\nproducts and services, and concluded that our manufacturing asset portfolio exceeded manufacturing capacity requirements, which\nresulted in us shortening the useful lives of certain placed-in-service equipment and recording accelerated depreciation charges of $456\nmillion and $992 million, respectively.\nThese amounts exclude charges associated with certain business exits that we incurred in\nconnection with our 2025 Restructuring Plan and 2024 Restructuring Plan."
+      },
+      "chunk_hash": "79a634986274ce3b5b34b2b04f5b9eb4d5943ac56a432c75ba028f5fe84303ba"
+    },
+    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c5": {
+      "entities": [
+        {
+          "name": "intel",
+          "type": "Company",
+          "description": "Company operating facilities that consume commodities and preparing Consolidated Financial Statements."
+        },
+        {
+          "name": "U.S. GAAP",
+          "type": "Product",
+          "description": "Accounting standard in accordance with which Consolidated Financial Statements are prepared."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "intel",
+          "predicate": "is not directly affected by",
+          "object": "commodity price risk to a material degree",
+          "description": "Intel is not directly affected by commodity price risk to a material degree.",
+          "evidence_text": "Although we operate facilities that consume commodities, we are not directly affected by commodity price risk to a material degree."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "intel",
+          "predicate": "MADE",
+          "object": "Consolidated Financial Statements"
+        }
+      ],
+      "metadata": {
+        "document_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef",
+        "chunk_id": "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c5",
+        "chunk_index": 5,
+        "page_number": 40,
+        "text": "34\nintel\nMD&A\nCommodity Price Risk\nAlthough we operate facilities that consume commodities, we are not directly affected by commodity price risk to a material degree.\nWe\nhave established forecasted transaction risk management programs to protect against fluctuations in commodity prices.\nWe may use\ncommodity derivatives contracts, such as commodity swaps, in these hedging programs.\nIn addition, we have sourcing plans in place that\nare designed to mitigate the risk of a potential supplier concentration for our key commodities.\nCritical Accounting Estimates\nOur Consolidated Financial Statements are prepared in accordance with U.S.\nGAAP, which requires us to make certain estimates,\njudgments and assumptions that can affect the reported amounts of assets, liabilities, revenues, expenses and related disclosures.\nCritical accounting estimates are those estimates that involve a significant level of estimation uncertainty and have had, or are reasonably\nlikely to have, a material impact on our financial condition or results of operations."
+      },
+      "chunk_hash": "034101d44c407123ec667a2288ab40d98457789cde0854c95ef411aa4b6979e2"
     }
   },
   "skipped_chunks": [
@@ -8028,70 +10120,6 @@
     }
   ],
   "failed_chunks": {
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c4": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c5": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p30_c6": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c2": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c3": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c4": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c5": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c6": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p31_c7": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c1": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c2": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c3": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p32_c4": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p33_c0": {
-      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "round": "initial"
-    },
     "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c0": {
       "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
       "round": "initial"
@@ -8124,38 +10152,6 @@
       "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
       "round": "initial"
     },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p35_c3": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p35_c5": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c0": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c1": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c2": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c3": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c4": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p36_c5": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
     "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p41_c8": {
       "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
       "round": "initial"
@@ -8185,30 +10181,6 @@
       "round": "initial"
     },
     "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p42_c4": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c0": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c1": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c2": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c3": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c4": {
-      "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
-      "round": "initial"
-    },
-    "4925fb2e012774ada311b8b38354002733e097910686c4929fcecef4f4483bef_p40_c5": {
       "error": "400 Client Error: Bad Request for url: https://api.groq.com/openai/v1/chat/completions",
       "round": "initial"
     },

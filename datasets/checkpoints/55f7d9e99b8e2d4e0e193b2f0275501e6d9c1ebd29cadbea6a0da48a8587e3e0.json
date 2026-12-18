@@ -1,0 +1,17 @@
+{
+  "document_id": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0",
+  "completed_chunks": {},
+  "skipped_chunks": [
+    {
+      "chunk_id": "55f7d9e99b8e2d4e0e193b2f0275501e6d9c1ebd29cadbea6a0da48a8587e3e0_p1_c0",
+      "chunk_index": 0,
+      "reason": "very_short_chunk"
+    }
+  ],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 1,
+    "selected_count": 0,
+    "skipped_count": 1
+  }
+}
