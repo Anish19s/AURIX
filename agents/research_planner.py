@@ -1,6 +1,5 @@
 import json
-from ingestion.extraction.llm_client import generate_content_with_retry
-
+from ingestion.extraction.llm_client import generate_content_with_failover
 def research_planner(client,query:str)->dict:
     prompt=f''' 
         You are a research planning agent.
@@ -30,7 +29,7 @@ def research_planner(client,query:str)->dict:
     
     '''
 
-    response=generate_content_with_retry(
+    response=generate_content_with_failover(
         client,
         prompt,
         config={"response_mime_type": "application/json"}

@@ -49,7 +49,7 @@ def research_data():
     return initial, followup
 
 
-@patch("agents.semantic_citation_validator.generate_content_with_retry")
+@patch("agents.semantic_citation_validator.generate_content_with_failover")
 def test_verify_citation_support_collects_all_source_types(
     mock_generate, research_data
 ):
@@ -101,7 +101,7 @@ def test_verify_citation_support_collects_all_source_types(
     assert result["unsupported"] == []
 
 
-@patch("agents.semantic_citation_validator.generate_content_with_retry")
+@patch("agents.semantic_citation_validator.generate_content_with_failover")
 def test_verify_citation_support_classifies_unsupported(
     mock_generate, research_data
 ):
@@ -127,7 +127,7 @@ def test_verify_citation_support_classifies_unsupported(
     assert result["supported"] == []
 
 
-@patch("agents.semantic_citation_validator.generate_content_with_retry")
+@patch("agents.semantic_citation_validator.generate_content_with_failover")
 def test_verify_citation_support_rejects_empty_response(
     mock_generate, research_data
 ):
@@ -143,7 +143,7 @@ def test_verify_citation_support_rejects_empty_response(
         )
 
 
-@patch("agents.semantic_citation_validator.generate_content_with_retry")
+@patch("agents.semantic_citation_validator.generate_content_with_failover")
 def test_verify_citation_support_rejects_invalid_json(
     mock_generate, research_data
 ):

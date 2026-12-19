@@ -1,9 +1,7 @@
-
 import re
 import json
 
-from ingestion.extraction.llm_client import generate_content_with_retry
-
+from ingestion.extraction.llm_client import generate_content_with_failover
 
 def verify_citation_support(
     client,
@@ -137,7 +135,7 @@ def verify_citation_support(
     - uncertain
     """
 
-    response = generate_content_with_retry(
+    response = generate_content_with_failover(
         client,
         prompt,
         config={"response_mime_type": "application/json"}

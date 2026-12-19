@@ -1,6 +1,5 @@
 import json
-from ingestion.extraction.llm_client import generate_content_with_retry
-
+from ingestion.extraction.llm_client import generate_content_with_failover
 def analyze_research_gaps(client, original_query: str, research_results: dict) -> dict:
     
     prompt = f'''
@@ -58,8 +57,9 @@ def analyze_research_gaps(client, original_query: str, research_results: dict) -
     '''
 
 
-    response=generate_content_with_retry(
+    response = generate_content_with_failover(
         client,
         prompt,
+        config={"response_mime_type": "application/json"},
     )
     return json.loads(response.text)

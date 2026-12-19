@@ -1,5 +1,4 @@
-from ingestion.extraction.llm_client import generate_content_with_retry
-
+from ingestion.extraction.llm_client import generate_content_with_failover
 
 def synthesize_research(client, original_query: str, initial_results: dict, followup_results: dict) -> str:
     prompt = f'''
@@ -55,7 +54,7 @@ def synthesize_research(client, original_query: str, initial_results: dict, foll
     '''
         
 
-    response=generate_content_with_retry(
+    response=generate_content_with_failover(
         client,
         prompt,
     )

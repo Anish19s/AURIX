@@ -38,7 +38,31 @@ class TestLLMFailover(unittest.TestCase):
 
         self.assertEqual(result, '{"result": "success"}')
         mock_groq.assert_called_once()
+    @patch.object(llm_client, "_groq_generate")
+    @patch.object(llm_client, "generate_content_with_retry")
+    def test_gemini_per_minute_rate_limit_falls_back_to_groq(
+        self, mock_gemini, mock_groq
+    ):
+        mock_gemini.side_effect = llm_client.errors.APIError(
+            429,
+            {
+                "error": (
+                    "Generate content input tokens per minute "
+                    "limit exceeded. Please retry in 57s."
+                )
+            }
+        )
+        mock_groq.return_value = '{"result": "groq success"}'
 
+        result = llm_client.generate_text(
+            client=None, prompt="test"
+        )
+
+        self.assertEqual(result, '{"result": "groq success"}')
+        mock_groq.assert_called_once()
+
+        # A per-minute limit must not permanently exhaust Gemini.
+        self.assertFalse(llm_client._gemini_exhausted)
     @patch.object(llm_client, "_groq_generate")
     @patch.object(llm_client, "generate_content_with_retry")
     def test_gemini_auth_failure_disables_gemini(
@@ -93,6 +117,52 @@ class TestLLMFailover(unittest.TestCase):
                 client=None, prompt="test"
             )
 
+    @patch.object(llm_client, "generate_text")
+    def test_failover_wrapper_returns_text_response(self, mock_generate):
+        mock_generate.return_value = '{"result": "success"}'
 
+        response = llm_client.generate_content_with_failover(
+            client=None,
+            prompt="test",
+        )
+
+        self.assertEqual(response.text, '{"result": "success"}')
+        mock_generate.assert_called_once()
+
+    @patch.object(llm_client.requests, "post")
+    def test_groq_uses_json_mode_when_requested(self, mock_post):
+        response = mock_post.return_value
+        response.status_code = 200
+        response.json.return_value = {
+            "choices": [
+                {"message": {"content": '{"result": "success"}'}}
+            ]
+        }
+
+        llm_client._groq_generate(
+            "test",
+            config={"response_mime_type": "application/json"},
+        )
+
+        payload = mock_post.call_args.kwargs["json"]
+        self.assertEqual(
+            payload["response_format"],
+            {"type": "json_object"},
+        )
+
+    @patch.object(llm_client.requests, "post")
+    def test_groq_uses_text_mode_without_json_config(self, mock_post):
+        response = mock_post.return_value
+        response.status_code = 200
+        response.json.return_value = {
+            "choices": [
+                {"message": {"content": "Research report"}}
+            ]
+        }
+
+        llm_client._groq_generate("test", config=None)
+
+        payload = mock_post.call_args.kwargs["json"]
+        self.assertNotIn("response_format", payload)
 if __name__ == "__main__":
     unittest.main()

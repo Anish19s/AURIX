@@ -8,7 +8,7 @@ from google import genai
 from google.genai import errors, types
 import random
 logger = logging.getLogger(__name__)
-
+from types import SimpleNamespace
 
 class GeminiDailyQuotaExceeded(Exception):
     pass
@@ -197,9 +197,8 @@ def _is_daily_quota_error(exc: Exception) -> bool:
     msg = str(exc).lower().replace("_", " ")
     return any(
         token in msg
-        for token in ("per day", "perday", "quota exceeded", "resource exhausted", "limit exceeded")
+        for token in ("perday", "per day", "daily quota")
     )
-
 def _is_permanent_provider_error(exc: Exception) -> bool:
     """Identify provider errors that retries cannot fix."""
 
@@ -248,8 +247,16 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0,
-        "response_format": {"type": "json_object"},
     }
+
+    response_mime_type = (
+        config.get("response_mime_type")
+        if isinstance(config, dict)
+        else getattr(config, "response_mime_type", None)
+    )
+
+    if response_mime_type == "application/json":
+        payload["response_format"] = {"type": "json_object"}
 
     for attempt in range(_groq_max_retry_attempts):
         try:
@@ -353,13 +360,12 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
                 delay = base_delay + random.uniform(0, base_delay * 0.25)
 
             if attempt == max_attempts - 1:
-                logger.exception(
-                    "Gemini generation failed after %s attempts (transient).",
+                logger.error(
+                    "Gemini generation failed after %s attempts. "
+                    "Propagating original provider error.",
                     max_attempts
                 )
-                raise GeminiDailyQuotaExceeded(
-                    f"Gemini transient failure after {max_attempts} attempts"
-                ) from exc
+                raise
 
             logger.warning(
                 "Gemini HTTP %s. Retrying in %.1f seconds "
@@ -497,3 +503,19 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
     raise GeminiDailyQuotaExceeded(
         "Both providers unavailable after all retry cycles"
     )
+
+def generate_content_with_failover(
+    client, prompt: str, config=None, model=None
+):
+    """Generate content with Gemini primary and Groq fallback.
+
+    Returns a response-compatible object exposing `.text`.
+    """
+    response_text = generate_text(
+        client,
+        prompt,
+        config=config,
+        model=model,
+    )
+
+    return SimpleNamespace(text=response_text)
