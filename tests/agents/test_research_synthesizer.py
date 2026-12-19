@@ -57,7 +57,7 @@ def test_synthesize_research(monkeypatch):
     )
 
     assert result == "NVIDIA's AI business report [evidence_001]"
-    assert captured["model"] == "gemini-2.5-flash"
+    assert captured["model"] == "gemini-3.5-flash-lite"
     assert "Analyse NVIDIA's AI business" in captured["prompt"]
     assert "evidence_001" in captured["prompt"]
     assert "https://example.com/nvidia" in captured["prompt"]

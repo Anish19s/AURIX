@@ -107,6 +107,13 @@ class CircuitBreaker:
                     self.name,
                     self.reset_timeout,
                 )
+    def retry_after(self) -> float:
+        """Seconds remaining before an OPEN circuit can be retried."""
+        with self.lock:
+            if self.state == "OPEN":
+                return max(0.0, self.open_until - time.monotonic())
+
+            return 0.0
 
 _gemini_circuit = CircuitBreaker(
     name="Gemini",
@@ -138,7 +145,7 @@ def create_gemini_client():
     if not api_key:
         raise ValueError("GEMINI_API_KEY is not set")
 
-    http_options = types.HttpOptions(timeout=30)
+    http_options = types.HttpOptions(timeout=30000)
     return genai.Client(api_key=api_key, http_options=http_options)
 # Optional Groq fallback (free tier) used only when Gemini daily quota is
 # exhausted. Fully transparent: the Gemini path is unchanged. Set GROQ_API_KEY
@@ -151,7 +158,7 @@ _groq_max_retry_attempts = int(os.getenv("GROQ_MAX_RETRIES", "6"))
 # Once Gemini's daily quota is exhausted for this process, skip straight to
 # Groq so we don't burn retries on Gemini before falling back.
 _gemini_exhausted = False
-
+_groq_disabled = False
 # Groq is now a first-class fallback with its own throttle/cooldown so parallel
 # workers do not hammer its OTPM limit. Gemini keeps a short cooldown for
 # transient (non-per-day) failures so they are retried without going stale.
@@ -164,8 +171,11 @@ _gemini_cooldown_lock = threading.Lock()
 
 
 def _groq_available() -> bool:
-    return bool(_groq_api_key) and time.monotonic() >= _groq_cooldown_until
-
+    return (
+        bool(_groq_api_key)
+        and not _groq_disabled
+        and time.monotonic() >= _groq_cooldown_until
+    )
 
 def _gemini_available() -> bool:
     return (not _gemini_exhausted) and time.monotonic() >= _gemini_cooldown_until
@@ -190,8 +200,23 @@ def _is_daily_quota_error(exc: Exception) -> bool:
         for token in ("per day", "perday", "quota exceeded", "resource exhausted", "limit exceeded")
     )
 
+def _is_permanent_provider_error(exc: Exception) -> bool:
+    """Identify provider errors that retries cannot fix."""
+
+    if isinstance(exc, errors.APIError):
+        status_code = getattr(exc, "code", None)
+        return status_code in (401, 403, 404)
+
+    if isinstance(exc, requests.HTTPError):
+        response = exc.response
+        return response is not None and response.status_code in (
+            400,401, 403, 404
+        )
+
+    return False
+
 def _is_transient_provider_error(exc: Exception) -> bool:
-    """Return whether an exception indicates temporary provider unavailability."""
+    """Identify temporary provider failures."""
 
     if isinstance(exc, GeminiDailyQuotaExceeded):
         return True
@@ -347,8 +372,11 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
 
 def generate_text(client, prompt: str, config=None, model=None) -> str:
     """Generate text using Gemini primary and Groq fallback."""
-    global _gemini_exhausted
-
+    global _gemini_exhausted, _groq_disabled
+    if _gemini_exhausted and (_groq_disabled or not _groq_api_key):
+        raise GeminiDailyQuotaExceeded(
+            "No available LLM providers: Gemini and Groq are disabled."
+        )
     max_cycles = 20
 
     for cycle in range(max_cycles):
@@ -379,13 +407,21 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
                     _set_gemini_cooldown(15)
 
             except Exception as exc:
-                if _is_transient_provider_error(exc):
+                if _is_permanent_provider_error(exc):
+                    _gemini_circuit.record_neutral()
+                    _gemini_exhausted = True
+                    logger.error(
+                        "Gemini disabled for this process due to "
+                        "permanent API error: %s", exc
+                    )
+
+                elif _is_transient_provider_error(exc):
                     _gemini_circuit.record_failure()
                     _set_gemini_cooldown(15)
+
                 else:
                     _gemini_circuit.record_neutral()
-
-                logger.exception("Gemini generation failure.")
+                    logger.exception("Gemini generation failure.")
 
         # ---------- GROQ FALLBACK ----------
         if _groq_available() and _groq_circuit.allow_request():
@@ -399,14 +435,29 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
                 return response_text
 
             except Exception as exc:
-                if _is_transient_provider_error(exc):
+                if _is_permanent_provider_error(exc):
+                    _groq_circuit.record_neutral()
+                    _groq_disabled = True
+                    logger.error(
+                        "Groq disabled for this process due to "
+                        "permanent API error: %s", exc
+                    )
+
+                elif _is_transient_provider_error(exc):
                     _groq_circuit.record_failure()
+
                 else:
                     _groq_circuit.record_neutral()
-
-                logger.exception("Groq generation failure.")
+                    logger.exception("Groq generation failure.")
 
         # ---------- WAIT AND RETRY ----------
+                # Stop if no provider can recover.
+        if _gemini_exhausted and (
+            _groq_disabled or not _groq_api_key
+        ):
+            raise GeminiDailyQuotaExceeded(
+                "No available LLM providers."
+            )
         if cycle < max_cycles - 1:
             delay = min(30 * (2 ** min(cycle, 4)), 120)
             delay += random.uniform(0, 15)
@@ -415,14 +466,22 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
             cooldowns = []
 
             if not _gemini_exhausted:
-                cooldowns.append(
-                    max(0.0, _gemini_cooldown_until - now)
+                gemini_wait = max(
+                    0.0, _gemini_cooldown_until - now
                 )
+                gemini_wait = max(
+                    gemini_wait, _gemini_circuit.retry_after()
+                )
+                cooldowns.append(gemini_wait)
 
             if _groq_api_key:
-                cooldowns.append(
-                    max(0.0, _groq_cooldown_until - now)
+                groq_wait = max(
+                    0.0, _groq_cooldown_until - now
                 )
+                groq_wait = max(
+                    groq_wait, _groq_circuit.retry_after()
+                )
+                cooldowns.append(groq_wait)
 
             if cooldowns:
                 delay = min(delay, min(cooldowns) + random.uniform(0, 2))

@@ -70,4 +70,4 @@ def test_research_planner_sends_correct_query():
     prompt = call_args.kwargs["contents"]
 
     assert query in prompt
-    assert call_args.kwargs["model"] == "gemini-2.5-flash"
+    assert call_args.kwargs["model"] == "gemini-3.5-flash-lite"

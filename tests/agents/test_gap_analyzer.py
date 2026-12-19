@@ -59,7 +59,7 @@ def test_analyze_research_gaps_sends_correct_prompt():
 
     assert query in prompt
     assert str(research_results) in prompt
-    assert call_args.kwargs["model"] == "gemini-2.5-flash"
+    assert call_args.kwargs["model"] == "gemini-3.5-flash-lite"
 
 
 
