@@ -11,13 +11,9 @@ document is persisted to Neo4j, then embedded.
 """
 import argparse
 import hashlib
-import json
 import os
 import subprocess
 import sys
-from pathlib import Path
-
-CHECKPOINT_DIR = Path("datasets/checkpoints")
 
 
 def sha256(path: str) -> str:
@@ -48,7 +44,6 @@ def main():
     args = ap.parse_args()
 
     document_id = sha256(args.file)
-    checkpoint = CHECKPOINT_DIR / f"{document_id}.json"
     env = env_with(EXTRACTION_WORKERS=args.workers,
                    EXTRACTION_BATCH_SIZE=args.batch_size)
 
@@ -66,33 +61,23 @@ def main():
           flush=True)
     rc = extract()
     if rc != 0:
-        print(f"Extraction exited {rc}; checkpoint exists={checkpoint.exists()}",
-              flush=True)
+        print(f"ERROR: Extraction/persistence failed (exit code {rc}).", flush=True)
+        sys.exit(rc)
 
-    # Report checkpoint state and, if complete but not persisted, force persist.
-    if checkpoint.exists():
-        cp = json.load(open(checkpoint))
-        done = len(cp.get("completed_chunks", {}))
-        failed = len(cp.get("failed_chunks", {}))
-        print(f"Checkpoint: done={done} failed={failed}", flush=True)
-        if failed == 0 and done > 0:
-            # ensure persistence (idempotent MERGE)
-            subprocess.call(
-                [sys.executable, "-u", "scripts/ingest_document.py",
-                 "--persist-only", "--document-id", document_id,
-                 "--url", args.url, "--title", args.title,
-                 "--publisher", args.publisher,
-                 "--published-at", args.published_at,
-                 "--source-type", args.source_type],
-                env=env,
-            )
+    
 
     print(f"=== Embedding {document_id[:12]}... ===", flush=True)
-    subprocess.call(
+    embed_rc = subprocess.call(
         [sys.executable, "-u", "scripts/test_neo4j_gemini.py",
          "--document-id", document_id],
         env=env,
     )
+
+    if embed_rc != 0:
+        print(f"ERROR: Embedding failed (exit code {embed_rc}).", flush=True)
+        sys.exit(embed_rc)
+
+    print("=== Ingestion completed successfully ===", flush=True)
 
 
 if __name__ == "__main__":
