@@ -1,0 +1,739 @@
+{
+  "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+  "completed_chunks": {
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p1_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p1_c0",
+        "chunk_index": 0,
+        "page_number": 1,
+        "text": "Recommendations on\nPowering Artificial Intelligence and Data\nCenter Infrastructure\n\nPresented to the Secretary of Energy on July 30, 2024"
+      },
+      "chunk_hash": "c937652a5c9cf6b4c8a0e5436735a17f06ef234a6913e3f228d9ac8658e65c99"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p2_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p2_c0",
+        "chunk_index": 0,
+        "page_number": 2,
+        "text": "2\n\nData center power demands are growing rapidly. Connection requests for hyperscale facilities of 300-\n1000MW or larger with lead times of 1-3 years are stretching the capacity of local grids to deliver and\nsupply power at that pace. A significant factor today and in the medium-term (2030+) is expanding power\ndemand of AI applications. Advancements in both hardware and software have enabled development of\nlarge language models (LLMs) that now approach human capabilities on a wide range of valuable tasks.\nAs these models have grown larger, so have concerns about sizeable future increases in the energy to\ndeploy LLMs as AI tools become more deeply woven into society. With DOE\u2019s leadership role in energy\nefficiency, clean energy deployment, innovative grid technologies, and AI-related energy consumption\nand research, the department can play a central role in helping the nation meet these new, strategic energy\nneeds."
+      },
+      "chunk_hash": "6b24c59e5e00df015c5e4dc88f997495479444ce2342bbd7e10e50ef8ffa3fd3"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p2_c1": {
+      "entities": [
+        {
+          "name": "SEAB Working Group on Powering AI and Data Center Infrastructure",
+          "type": "Company",
+          "description": "Working group examining options for supporting growing power demands"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p2_c1",
+        "chunk_index": 1,
+        "page_number": 2,
+        "text": "The SEAB Working Group on Powering AI and Data Center Infrastructure has examined options for\nsupporting these growing power demands reliably and affordably without harming existing customers and\nwhile limiting greenhouse gas emission impacts. The inquiry proceeded along three closely coordinated\ntracks:\n\n1. Examination of energy efficiency and power dynamics in LLM training and inference.\n2. Exploration of an operational flexibility framework to address current bottlenecks, based upon\nactive collaboration between electricity companies and data center developers and operators.\n3. Study of generation and storage technologies available today and in the future, examining\napproaches to more accurately project power needs, address supply chain constraints, and\naccelerate deployment at scale."
+      },
+      "chunk_hash": "fa3ec787491857ade56bac5a88ea324032e52f108b23979c57eab86de8732b69"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p2_c2": {
+      "entities": [
+        {
+          "name": "Amazon",
+          "type": "Company"
+        },
+        {
+          "name": "Google",
+          "type": "Company"
+        },
+        {
+          "name": "Meta",
+          "type": "Company"
+        },
+        {
+          "name": "Microsoft",
+          "type": "Company"
+        },
+        {
+          "name": "OpenAI",
+          "type": "Company"
+        },
+        {
+          "name": "Blackstone/QTS Data Centers",
+          "type": "Company"
+        },
+        {
+          "name": "Digital Realty",
+          "type": "Company"
+        },
+        {
+          "name": "Verrus",
+          "type": "Company"
+        },
+        {
+          "name": "Fervo",
+          "type": "Company"
+        },
+        {
+          "name": "General Electric",
+          "type": "Company"
+        },
+        {
+          "name": "Hitachi",
+          "type": "Company"
+        },
+        {
+          "name": "Intel",
+          "type": "Company"
+        },
+        {
+          "name": "HPE",
+          "type": "Company"
+        },
+        {
+          "name": "Long Duration Energy Storage Council",
+          "type": "Company"
+        },
+        {
+          "name": "Nvidia",
+          "type": "Company"
+        },
+        {
+          "name": "Associated Electric Cooperative",
+          "type": "Company"
+        },
+        {
+          "name": "Constellation",
+          "type": "Company"
+        },
+        {
+          "name": "Duke Energy",
+          "type": "Company"
+        },
+        {
+          "name": "Evergy",
+          "type": "Company"
+        },
+        {
+          "name": "NPPD",
+          "type": "Company"
+        },
+        {
+          "name": "NextEra",
+          "type": "Company"
+        },
+        {
+          "name": "PPL",
+          "type": "Company"
+        },
+        {
+          "name": "Portland General",
+          "type": "Company"
+        },
+        {
+          "name": "PSEG",
+          "type": "Company"
+        },
+        {
+          "name": "Southern Company/Georgia Power",
+          "type": "Company"
+        },
+        {
+          "name": "Vistra",
+          "type": "Company"
+        },
+        {
+          "name": "CAISO",
+          "type": "Company"
+        },
+        {
+          "name": "MISO",
+          "type": "Company"
+        },
+        {
+          "name": "PJM",
+          "type": "Company"
+        },
+        {
+          "name": "SPP",
+          "type": "Company"
+        },
+        {
+          "name": "NRDC",
+          "type": "Company"
+        },
+        {
+          "name": "Association for Computing Machinery",
+          "type": "Company"
+        },
+        {
+          "name": "Brattle",
+          "type": "Company"
+        },
+        {
+          "name": "Caltech",
+          "type": "Company"
+        },
+        {
+          "name": "Carnegie Mellon",
+          "type": "Company"
+        },
+        {
+          "name": "Department of Energy",
+          "type": "Company"
+        },
+        {
+          "name": "EPRI",
+          "type": "Company"
+        },
+        {
+          "name": "Johns Hopkins",
+          "type": "Company"
+        },
+        {
+          "name": "IEEE",
+          "type": "Company"
+        },
+        {
+          "name": "LBNL",
+          "type": "Company"
+        },
+        {
+          "name": "MIT Lincoln Lab",
+          "type": "Company"
+        },
+        {
+          "name": "NYU",
+          "type": "Company"
+        },
+        {
+          "name": "UC-Santa Barbara",
+          "type": "Company"
+        },
+        {
+          "name": "University of Chicago",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p2_c2",
+        "chunk_index": 2,
+        "page_number": 2,
+        "text": "Methodology\nThe Working Group reviewed available information and reached out to a diverse set of stakeholders to\nsolicit their views. These stakeholders included:\n\u2022\nHyperscalers: Amazon, Google, Meta, Microsoft, OpenAI\n\u2022\nData center developers/innovators: Blackstone/QTS Data Centers, Digital Realty, Verrus\n\u2022\nTechnology providers: Fervo, General Electric, Hitachi, Intel, HPE, Long Duration Energy Storage\nCouncil, Nvidia\n\u2022\nElectricity companies: Associated Electric Cooperative, Constellation, Duke Energy, Evergy, NPPD,\nNextEra, PPL, Portland General, PSEG, Southern Company/Georgia Power, Vistra\n\u2022\nIndependent system operators and regional transmission operators: CAISO, MISO, PJM, SPP\n\u2022\nEnvironmental NGOs: NRDC\n\u2022\nResearchers: Association for Computing Machinery, Brattle, Caltech, Carnegie Mellon, Department\nof Energy, EPRI, Johns Hopkins, IEEE, LBNL, MIT Lincoln Lab, NYU, UC-Santa Barbara,\nUniversity of Chicago"
+      },
+      "chunk_hash": "9a1dce6bbe2e57487d18f3ae682ffee9a31ef1b59a2eeb06d8d9a0ac3b5b4109"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p2_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p2_c3",
+        "chunk_index": 3,
+        "page_number": 2,
+        "text": "Overarching Consideration\nBefore the detailed recommendations are made, it is worth noting some overarching considerations. The\nscale of the potential growth of both the electricity and the information technology sectors due to AI is\nextraordinary and represents the leading edge of projected electricity demand growth. This will\ninvariably impact tribes and communities across our nation both as potential opportunities and challenges.\nIt is important that the DOE and the electricity and information technology business sectors engage with\nlocal tribes and communities sufficiently early for planning and to address two critical issues: (a) to\ndevelop community benefits plans; (b) to streamline and mitigate risks for infrastructure development."
+      },
+      "chunk_hash": "f168fa08f0f4e945418d0dba5ccff01cc17682217f2d80303a1ab00c25b46b85"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p3_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p3_c0",
+        "chunk_index": 0,
+        "page_number": 3,
+        "text": "3\n\nHighlighted Recommendations\nRecommendations are provided for each track.\nHighlighted Recommendations\nRecommendations are provided for each track.\nWe highlight six here, addressing immediate and longer-\nterm challenges for each track:\nTrack 1 \u2013 Energy efficiency and power dynamics in LLM training and inference\n\u2022\nFor immediate impact, the Secretary should direct relevant offices across DOE to explore\nopportunities for temporal and spatial flexibility in AI training and inference, and to demonstrate\nand publicize these capabilities in collaboration with the national labs and private partners.\n\u2022\nFor immediate and longer-term impact, the Secretary should establish a data-center-scale AI\ntestbed in DOE, which should be complementary to, but distinct from, the current set of high-\nperformance computing facilities operated by DOE."
+      },
+      "chunk_hash": "4b1cc91806a2ca2a3a129a35ce3382aa7baca632b82afc68f8912a3a31469017"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p3_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p3_c1",
+        "chunk_index": 1,
+        "page_number": 3,
+        "text": "This testbed can allow researchers from the\nnational labs, academia, and industry to collaborate in development and assessment of algorithms\nfor energy-efficient and/or energy-flexible AI training and inference, advancing the nation\u2019s AI\ncapabilities and building on the success of comparable public-private efforts that have accelerated\nadvances in high-performance computing.\nTrack 2 \u2013 Examine secure operational frameworks that allow data centers to optimize their energy\nconsumption, contribute to grid peak load management, and provide other grid services.\n\u2022\nFor immediate impact, the Secretary should convene energy utilities, data center developers and\noperators, and other key stakeholders to start active dialog on how to address current electricity\nsupply bottlenecks, to advance understanding of real-time data sharing and protocols to govern\ndata center operational flexibility (including both computational flexibility and backup power\nstrategies), and to develop strategies for how to generate and deliver the power needed to sustain\nAI leadership into the future."
+      },
+      "chunk_hash": "259ddca4205a9ac58ebad783cc76ef6ae1e2b0777a7a76bb135d020ab5f591fa"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p3_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p3_c2",
+        "chunk_index": 2,
+        "page_number": 3,
+        "text": "\u2022\nFor longer-term impact, the Secretary should work with other government agencies and the\nprivate sector to develop a standard taxonomy and framework for defining and orchestrating grid\nservices for large energy users that is adaptable to local and regional circumstances and priorities.\nTrack 3: Explore generation, storage and grid technologies to power data centers\n\u2022\nFor immediate impact, all stakeholders emphasized the need for increased flexible, firm\nelectricity supply to address current reliability concerns that are exacerbated by load growth.\nThe\nSecretary should direct DOE and the national labs to conduct a rapid assessment of cost,\nperformance, reliability, availability, and supply chain issues facing generation, storage, and grid\ntechnologies to support regional data center expansion."
+      },
+      "chunk_hash": "0aa75a86a106723a40a174ee4b7380a74d4cb344e6c6268d1ef1dc138c6dfa34"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p3_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p3_c3",
+        "chunk_index": 3,
+        "page_number": 3,
+        "text": "This technological and modeling\nassessment should include technology strategies (consistent with regulatory requirements) for\naddressing the economics and carbon footprint of new natural gas capacity additions, broader use\nof existing gas generation, delayed retirements of coal and nuclear, uprates of nuclear and\nhydroelectric facilities, as well as demand-side efficiency and flexibility improvements in data\ncenters and other electric end-uses.\nFurthermore, the Secretary should direct DOE and the\nnational labs to assess and deploy opportunities for reconductoring and integration of other grid\nenhancing technologies to increase their power carrying capacity of existing transmission rights-\nof-way.\n\u2022\nFor longer-term impact, the Secretary should accelerate private investment in emerging\ntechnologies by supporting legislation that de-risks private investment in new technologies and by\nproviding technical support to data center owners interested in making long-term financial\ncommitments to next-of-a-kind technologies in nuclear, geothermal, long-duration energy storage,\nand CCS that are aligned with DOE liftoff reports."
+      },
+      "chunk_hash": "b5088f248a6ac06b096ddd53ec6f4013792774d91ab8e547038fe90cc2ae41cd"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c0": {
+      "entities": [
+        {
+          "name": "John Dabiri",
+          "type": "Person",
+          "description": "Led track 1"
+        },
+        {
+          "name": "California Institute of Technology",
+          "type": "Company",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "John Dabiri",
+          "predicate": "WORKS_FOR",
+          "object": "California Institute of Technology"
+        }
+      ],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c0",
+        "chunk_index": 0,
+        "page_number": 4,
+        "text": "4\n\nThe remainder of the report summarizes key findings from listening sessions and recommended actions\nfor each track.\n\nTrack 1: Energy efficiency and power dynamics in large language model training and inference\n\nLed by John Dabiri (California Institute of Technology), track 1 focused on opportunities to leverage\nimprovements in how AI models are trained and queried (\u201ctraining\u201d and \u201cinference\u201d, respectively) to\nmitigate stresses on the energy grid or even to provide new mechanisms of load-balancing."
+      },
+      "chunk_hash": "e1e6252f377675be139782e7ce11ca978df5ca49221a780ae53dc2eb69875278"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c1",
+        "chunk_index": 1,
+        "page_number": 4,
+        "text": "Findings\n1.\nFindings\n1.\nPredictions of future energy demand are fraught with uncertainties due to: (i) lack of visibility into\nproprietary private sector planning for new model training; (ii) speculative and duplicative requests for\nnew data center capacity from third party vendors that may ultimately go unfulfilled; and (iii) possible\nfuture breakthroughs in energy efficiency of training and inference that could reduce energy demand\nbelow current projections.\n2.\nWhile many LLMs are trained at a single data center, some large models are now being trained across\ngeographically distributed data centers.\nThis regional distribution, while largely static, can alleviate\nspatially concentrated energy loads during AI training if planned appropriately.\nThere is flexibility in\nsiting of training centers because they are not purposed to serve large population centers like other cloud\ncomputing and AI inference tools are.\nAlso, flexibility opportunities and reliability requirements at these\nAI training centers may differ from data centers supporting LLM inference or non-AI applications, with\nsome arguing that their loads may be more like high-performance computing facilities.\n3."
+      },
+      "chunk_hash": "a1ea98b575916508cfe2e30b3f81798e72e0781c1421ab53d9b1e6307901344c"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c2",
+        "chunk_index": 2,
+        "page_number": 4,
+        "text": "LLM inference (i.e., creating responses to user requests) is amenable to real-time, geographic\ndistribution of individual queries according to local grid load and renewables penetration, with limited\nnegative impacts for user experience when response latency is not critical.\nReliability is essential for these\ncustomer-facing functions.\n4.\nResearchers in the private sector, academia, and government are actively exploring a diverse set of\nhardware and algorithmic improvements to further reduce AI energy consumption.\nPrivate sector\ninvestment far outweighs other funding and there is limited visibility into private sector progress.\nPublic\ninvestment tends to be more forward-looking, aimed at developing the next generation of technology, and\nincreasingly focused on public-private partnerships to accelerate progress."
+      },
+      "chunk_hash": "562a8d3822b041c82dcb8cd010f88645f41db35ce1b26c25c3f6abecb9097490"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c3",
+        "chunk_index": 3,
+        "page_number": 4,
+        "text": "5. Private industry is concerned about energy procurement timelines within the U.S. and is considering\nlocating outside the U.S. if energy cannot be procured domestically. Siting of large AI training facilities\ncan be more flexible than siting of data centers that need to be located near population centers, but their\nsiting is somewhat constrained by national and regional laws governing data storage."
+      },
+      "chunk_hash": "88efe4330cc46bc6e2d1f030c6d314dd14d5b7ee6d498f78c9362b7ba371e2f3"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p4_c4",
+        "chunk_index": 4,
+        "page_number": 4,
+        "text": "Recommendations\n1. Gain better understanding of power needs through transparent energy use data and bottom-up\nscenario analysis. To address Finding 1, the Secretary should charge the Industrial Efficiency and\nDecarbonization Office (IEDO) to benchmark current data center energy use by center type and\nfunction. Recognizing the strategic importance of AI to the U.S., the Secretary should ask Congress\nto request routine collection of data that would allow quarterly tracking of trends in new data center\ncommissioning and (to the extent possible) actual energy use for AI training and for AI inference, to\nrefine models for more accurate projection of future AI energy needs and load shapes. DOE and the\nnational labs should perform scenario analysis of data center power needs that address plausible"
+      },
+      "chunk_hash": "18eed6de91d0c3165beb87f2aa4151320d210edeee0d89d81f5c46d136446f3a"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p5_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p5_c0",
+        "chunk_index": 0,
+        "page_number": 5,
+        "text": "5\n\nscenarios of computation demands, compute efficiency, and algorithmic efficiency, including possible\nfeedbacks where efficiency gains help drive greater computational demands.\nscenarios of computation demands, compute efficiency, and algorithmic efficiency, including possible\nfeedbacks where efficiency gains help drive greater computational demands.\n2.\nCharacterize training and inference flexibility.\nTo address Findings 2 and 3, the Secretary should\nexpand the Frontiers in Artificial Intelligence for Science, Security, and Technology (FASST)\ninitiative to direct relevant offices across DOE to explore opportunities for temporal and spatial\nflexibility in AI training and inference, and to demonstrate and publicize these capabilities in\ncollaboration with the national labs and private partners.\n3.\nDevelop public-private efforts to advance computational technologies."
+      },
+      "chunk_hash": "b42a10451a6b85f1ef0dec4fee806d91b68ec9c1c9f8ff2ae6896c3440165b8c"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p5_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p5_c1",
+        "chunk_index": 1,
+        "page_number": 5,
+        "text": "The Secretary should request\nadditional funding from Congress to support DOE labs, Office of Science, and National Nuclear\nSecurity Administration efforts to partner with industry to advance compute efficiency and\nalgorithmic efficiency for AI, advancing the nation\u2019s AI capabilities and building on the success of\ncomparable public-private efforts that have accelerated advances in high-performance computing.\n4.\nEstablish AI testbed in DOE.\nThe Secretary should establish a data-center-scale AI testbed in DOE,\nwhich should be complementary to, but distinct from, the current set of high-performance computing\nfacilities operated by DOE.\nThis testbed can allow researchers from the national labs, academia, and\nindustry to collaborate in development and assessment of algorithms for energy-efficient and/or\nenergy-flexible AI training and inference.\n5.\nImprove training and inference methodologies.\nTo activate private sector and academic researchers in\nthe context of Finding 4, the Secretary should task DOE with developing a benchmark LLM and\ncreating a funded prize challenge for open-source, energy-efficient training and inference of LLMs\nand other large AI models."
+      },
+      "chunk_hash": "fc88dde7adbbf9a7af7087cc8458afacb13b4dc8457cc9678eb2c85fdf282338"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c0": {
+      "entities": [
+        {
+          "name": "Maria Pope",
+          "type": "Person",
+          "description": "CEO of Portland General Electric"
+        },
+        {
+          "name": "Portland General Electric",
+          "type": "Company",
+          "description": "Electric utility company"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Maria Pope",
+          "predicate": "WORKS_FOR",
+          "object": "Portland General Electric"
+        }
+      ],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c0",
+        "chunk_index": 0,
+        "page_number": 6,
+        "text": "6\n\nTrack 2: Examine secure operational frameworks that allow data centers to optimize their energy\nconsumption and contribute to grid peak load and critical stress management.\nTrack 2: Examine secure operational frameworks that allow data centers to optimize their energy\nconsumption and contribute to grid peak load and critical stress management.\nLed by Maria Pope, CEO of Portland General Electric, track 2 focused on the cross-industry collaboration\nneeded to transition data centers from passive purchasers of power to active participants in the grid.\nSpecifically, it explored approaches to operationalize the flexibility opportunities identified in Track 1 and\nmodels for grid utilization of data center backup power.\nFindings\n1.\nHyperscalers and technology providers state that temporal and spatial computational flexibility is\npossible if they are given appropriate signals."
+      },
+      "chunk_hash": "1eed205abcf54a159d4c1a9257c2705e5ee223d8aea06d31c5a5c6e5fe3bd13b"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c1": {
+      "entities": [
+        {
+          "name": "Google",
+          "type": "Company",
+          "description": "Company employing carbon-minimizing geographic optimization"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c1",
+        "chunk_index": 1,
+        "page_number": 6,
+        "text": "Despite this perception of technical capability, we\nidentified no examples of grid-aware flexible operation at data centers today other than the carbon-\nminimizing geographic optimization that Google has employed for several years, recent efforts to\nrespond to energy shortages in the European Union resulting from the Russian-Ukraine war, and\nflexibility requirements in Ireland.\nThis lack of flexible operations in the U.S.\nmay result from the fact\nthat electricity providers only recently started having to say no to data center interconnection requests.\n2.\nThere is no standard terminology in the U.S.\nfor flexible operation of any type of assets, including\ndata centers, which is a significant impediment to rapid the scale-up of flexibility programs even\nwhen multiple parties want to cooperate.\n3.\nIn transmission-constrained locations, electricity providers often can accommodate the energy and\ncapacity requests of a data center for (say) 350 days but need to find a win-win solution for the\nremaining 15 days."
+      },
+      "chunk_hash": "bd320fab456217d410100a206a0c728d8dfa2d1fdd30aa13dfc508c895893621"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c2",
+        "chunk_index": 2,
+        "page_number": 6,
+        "text": "Data center backup generation and storage could provide a solution, but with\ntypical permits only allowing emergency operation of diesel backup generation, this would likely\nrequire use of alternative fuels or installation of advanced backup technologies.\nData centers are\nexperimenting with or considering natural gas, renewable natural gas, batteries, clean hydrogen, and\nother technologies to address this challenge.\nRecommendations\n1.\nConvene key stakeholders to accelerate data center interconnection.\nThe Secretary should convene\nenergy utilities, data center developers and operators, and other key stakeholders to start active dialog\non how to get through the current energy supply bottlenecks, to advance understanding of real-time\ndata sharing and protocols to govern flexibility, and to develop strategies for how to provide the clean\npower needed to sustain AI leadership into the future.\n2.\nDevelop a flexibility taxonomy and framework that explores the financial incentives and policy\nchanges needed to drive flexible operation."
+      },
+      "chunk_hash": "a7e2e1f1ba858853e2fb06d44c270f4bfebea271738d00bc9bc2eb55cc7b6544"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c3",
+        "chunk_index": 3,
+        "page_number": 6,
+        "text": "To address Finding 2, the Secretary should work with\nother government agencies and the private sector to develop a standard taxonomy and framework for\ndefining and orchestrating flexibility services that is adaptable to regional circumstances and\npriorities.\nThe working group developed a starting point for a taxonomy (Appendix A).\nStandard\ninterconnection requirements could be a practical way to operationalize this idea.\nBuilding support for\nthe idea requires: 1) analysis to demonstrate the benefits and costs of flexibility, 2) the flexibility\ntaxonomy, 3) policy and contractual advances to enable and support flexibility, and 4) model tariffs\nfor data centers and other large loads that incentivize both efficiency and flexibility/demand response\ncapabilities.\nDue to accelerating investments in data centers, the sooner the better for standard\nrequirements.\n3.\nProvide technical, business model and permitting support for novel backup power strategies.\nTo\naddress Finding 3, the Secretary should provide data center support via DOE staff and the national\nlabs to help the centers, utilities, and state-and-local governments to explore and demonstrate\ninnovative, flexibility solutions."
+      },
+      "chunk_hash": "70f335043e7c072f623d8c6680f7a47c65c161ba063924995a12ceffd9632781"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p7_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p7_c0",
+        "chunk_index": 0,
+        "page_number": 7,
+        "text": "7\n\nand additional options are possible for new construction.\nand additional options are possible for new construction.\nDOE\u2019s work on virtual power plants and\nmicrogrids could provide an important starting point.\n4.\nExpand technical support of state energy planning departments to include analysis of infrastructure\ninvestments for data centers and other large, strategic loads, including assessments of their potential\nimpacts on people and communities.\nThe Secretary should direct DOE and the national labs to\ndevelop new planning tools for projecting future infrastructure needs to support data centers and other\nlarge loads (recognizing both potential load growth and flexibility) and to expand technical support to\nstate energy planning departments.\nKey to this effort is an evaluation of the potential impacts of this\nrapid buildout of infrastructure on people and communities.\nIn addition, the Secretary should convene\nthe Power Marketing Administrations to develop strategies, where appropriate, to support these large\nstrategic loads.\n5.\nBetter utilize the existing grid."
+      },
+      "chunk_hash": "55c1dccca7a9e0fcb667cde1c4e2d63f10829136cc933828c5df0b1b35967b28"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p7_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p7_c1",
+        "chunk_index": 1,
+        "page_number": 7,
+        "text": "For regions limited primarily by transmission (rather than generation),\ngrid-enhancing technologies (GETs) may provide a bridge to the future.\nDOE\u2019s efforts to advance\nGETs provide a starting point, but studies examining the specific needs of data centers would be\nvaluable.\nIt is recommended that DOE explore model tariffs that have data centers share or pay in full\nfor required grid upgrades, to reduce the cost impact on other ratepayers.\n6.\nRevisit Federal Power Act 202(c) authorities to leverage data center backup capacity.\nAs part of an\non-going reassessment of FPA 202(c) authorities, the Secretary should consider the potential\nstrategies of allowing data center and other large sources of backup generation to provide grid\nservices to meet public needs in emergency situations and provide technical support to guide state\u2019s\nefforts to enable broader use of backup generation in emergency situations.\n7.\nPromote facility level solutions."
+      },
+      "chunk_hash": "bc59b3e70c58056a22c1a1d384dc5f8af686f15bf6529f6857b17505b18d39ce"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p7_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p7_c2",
+        "chunk_index": 2,
+        "page_number": 7,
+        "text": "To address Finding 2, DOE should increase awareness and encourage\nadoption of leading-edge building efficiency technologies and energy management best practices by\nincreasing private sector participation in on-going programs such as DOE\u2019s Better Buildings Initiative\nand the Center for Expertise for Energy Efficiency at LBNL.\nAs an example, installation of advanced\ncooling technologies demonstrated by these programs could reduce load significantly to help the\nsystem ride through heat waves.\nTo encourage experimentation, DOE should create a prize to explore\ninnovative technologies and methods for reduction of power, water, utilization of waste heat, and\nfacility level electricity supply.\nIn addition, the Secretary should support legislation to develop a\nspecific demonstration program for innovative flexible solutions for technologies and methods\ndeployed at the data center facility level to maximize data center flexibilities, avoid infrastructure\nrequirements to serve peak demand, and ease grid integration."
+      },
+      "chunk_hash": "1ac6e060db97109f8f490ca94d50a2206855bd74b15a37cd1e72617d15716657"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p8_c0": {
+      "entities": [
+        {
+          "name": "Shirley Ann Jackson",
+          "type": "Person",
+          "description": "former President of RPI and former chair of the Nuclear Regulatory Commission"
+        },
+        {
+          "name": "RPI",
+          "type": "Location",
+          "description": "Institution"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p8_c0",
+        "chunk_index": 0,
+        "page_number": 8,
+        "text": "8\n\nTrack 3: Explore generation, storage, and transmission technologies to power data centers\nLed by Shirley Ann Jackson, former President of RPI and former chair of the Nuclear Regulatory\nCommission, track 3 focused on the generation and storage technologies needed to power data center\ngrowth while maintaining and enhancing U.S.\nTrack 3: Explore generation, storage, and transmission technologies to power data centers\nLed by Shirley Ann Jackson, former President of RPI and former chair of the Nuclear Regulatory\nCommission, track 3 focused on the generation and storage technologies needed to power data center\ngrowth while maintaining and enhancing U.S.\nleadership in AI.\nSpecifically, it explored approaches to\noperationalize the flexibility opportunities identified in Track 1 and models for grid utilization of data\ncenter backup power.\nFindings\n1.\nWith data centers largely relying on diesel generation for backup, there is little experience with the\ncost and performance of cleaner backup technologies that provide similar site reliability.\n2."
+      },
+      "chunk_hash": "1d9169499884199318c6c945614ce50eeb0f11e4b47fe7fba2dd6cf26f75594e"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p10_c0": {
+      "entities": [
+        {
+          "name": "DOE",
+          "type": "Company",
+          "description": "Department of Energy"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p10_c0",
+        "chunk_index": 0,
+        "page_number": 10,
+        "text": "10\n\nadvance CCS, LDES, and advanced nuclear over the past few decades have had limited success.\nRather than cost-sharing a few demo projects, DOE could develop strategies to address the challenge\nthat investors cannot get a firm cost contract for key, emerging technologies. One shared-risk\napproach that builds upon the strong response to the hydrogen hub concept would be to develop\ncomparable hubs for data center flexibility, small modular reactors, long-duration energy storages,\nand other key technologies. In addition, the Secretary can direct DOE to provide technical support to\ndata center owners interested in making long-term financial commitments to next-of-a-kind\ntechnologies in nuclear, enhanced geothermal, fuel cells, long-duration energy storage, and CCS that\nare aligned with DOE liftoff reports. Additionally, the Secretary can direct the national labs to verify\nand communicate the cost and performance of emerging technologies, such as enhanced geothermal,\nto help support investment decisions by other entities."
+      },
+      "chunk_hash": "6e79cfe63cdc74b629ea07e7f23216d25137c57f21454be806845075dd7af090"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p11_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p11_c0",
+        "chunk_index": 0,
+        "page_number": 11,
+        "text": "11\n\nAppendix A \u2013 Flexibility Taxonomy\nTaxonomy for Data Center Power Flexibility\nThe electric grid is undergoing great change with renewable generation sources replacing traditional\ndispatchable carbon emitting resources and now, new large loads associated with data centers.\nAppendix A \u2013 Flexibility Taxonomy\nTaxonomy for Data Center Power Flexibility\nThe electric grid is undergoing great change with renewable generation sources replacing traditional\ndispatchable carbon emitting resources and now, new large loads associated with data centers.\nGrid\nflexibility is more important than ever to balance the needs of the system.\nGrid flexibility refers to the\nability of the grid to respond dynamically to variability in electricity supply and demand.\nThe flexibility\nneeds will vary regionally based on generation resource mix, storage, and active load profiles.\nThe needs\ngenerally increase with rising penetration of variable renewables and differ significantly for solar- and\nwind-dominant regions.\nHowever, the magnitude of new large loads across the nation far exceeds the\ntypical load growths of the past 2-3 decades."
+      },
+      "chunk_hash": "9edb90bd136984c63c8cd69103c064e228106eabcb68fa62ef5bf828858625c8"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p11_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p11_c1",
+        "chunk_index": 1,
+        "page_number": 11,
+        "text": "Understanding the characteristics of the load combined with\nthe regional dynamics will determine methods available to orchestrate the flexibility of these new large\nloads.\nData centers can potentially provide energy flexibility either through varying the processing of their\ntransactions based upon timing and/or location.\nThe following is proposed as a common taxonomy to\ncharacterize flexibility needs of the grid and to explore opportunities for data centers to participate.\nGeneral Data Center Power Supply Characteristics\n\u2022\nLocation on grid: point at which data center is connected (e.g., generation bus or physical\nlocation).\n\u2022\nDemand magnitude/shape: MW maximum demand and load shape characteristics.\n\u2022\nOn-site supply: local generation (type, capacity, fuel constraints) and storage assets (type,\ncapacity, duration).\n\u2022\nMultiple locations and the data center ecosystem: location of data centers to provide\noperational flexibility for large learning models.\nDifferent designs can provide different usage\npatterns.\nSo the ability to move and time transactions provides flexibility."
+      },
+      "chunk_hash": "58566d993229db355b112ef3a426be8b594b73758215c3d4bbe9870eff064876"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p11_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p11_c2",
+        "chunk_index": 2,
+        "page_number": 11,
+        "text": "Factors that Influence When Data Center Flexibility Is Dispatched\n\u2022\nLeadtime: driven by data center characteristics and by grid operation.\no Response speed: how quickly the data center can respond to a signal.\no Notification time: time lapse from notification of need to delivery of services, e.g., hour-\nahead, day-ahead, or other to correspond with times steps for grid management.\n\u2022\nSystem level price: flexibility triggered by the price to which the load is exposed.\n\u2022\nContractual: flexibility triggered by a non-price measure such as reserve margin, excess\ngeneration, or other dispatch construct.\n\u2022\nData Center ownership & operations: many data centers are owned and operated by 3rd parties\nwith service level agreements with companies processing AI. Management of the data processing\nis through the AI processing company and not the owner operator of the facility.\n\nFlexibility Characteristics \u2013 Both for On-site and Geographic Load Management"
+      },
+      "chunk_hash": "5ce2089a016e53b51facd3f1130472626bd1de7fb2011863061606fa4549871c"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p12_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p12_c0",
+        "chunk_index": 0,
+        "page_number": 12,
+        "text": "12\n\n\u2022\nAvailable flex capacity: available MW considering load shape and other potential dependencies\n(e.g., if response depends on price, contract, time of day, etc.).\n\u2022\nResponse frequency: maximum number of calls or frequency of calls for flexibility.\n\u2022\nFlex response duration: maximum consecutive minutes or hours flexibility can be provided.\n\u2022\nRamp rate up-and-down: maximum rate at which response can be delivered.\n\u2022\nAdditional on-site generation permitting limits: e.g., limits on hours/seasons of operation.\n\u2022\nAbility to provide ancillary services: e.g., frequency regulation.\n\u2022\nAbility to shift load: ability to adjust time of load vs. curtailing demand completely.\n\u2022\nPerformance under extremes: response limits due to extreme weather or data processing load.\n\u2022\nUncertainty in response magnitude/speed: any conditional factors limiting response.\nThese characteristics have to be known by the energy provider and operational coordination is critical\nbetween the energy provider and the AI processing companies. Similar to other industrial demand\nresponse programs of the past, such as the aluminum industry, these operating parameters must be\nunderstood at the plant and by the grid operators."
+      },
+      "chunk_hash": "ac0317b33474bc447cf7c323c9bdfdcec11e6a260ed61252fb07730d02dbd77f"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p8_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p8_c1",
+        "chunk_index": 1,
+        "page_number": 8,
+        "text": "A broad concern about resource adequacy and reliability of today\u2019s grid was expressed by electricity\nproviders, data center customers, and other large customers that were interviewed.\nThis concern\nexisted prior to consideration of increases in data center power demand.\nAlmost uniformly, they\nrecommended accelerating generation and storage additions, delaying retirements, making additional\ninvestments in existing resources (e.g., uprating and relicensing of existing nuclear and hydroelectric\nfacilities), and demonstrating new clean, firm, affordable, dispatchable technologies as soon as\npossible.\nIn most cases, they see new natural gas capacity additions \u2013 in addition to solar, wind, and\nbatteries -- as the primary option available today to maintain reliability.\n3.\nThere is limited knowledge about the cost and performance of emerging technologies -- such as\nbatteries, renewable natural gas, long-duration energy storage, small modular reactors, enhanced\ngeothermal \u2013 nor reliable estimates of how long it might take for them to deploy at scale."
+      },
+      "chunk_hash": "4a08e8da230fe6a3a883345844651bb051c5480500c8978a2eb7597cbd729180"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p8_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p8_c2",
+        "chunk_index": 2,
+        "page_number": 8,
+        "text": "These\ntechnologies will be critical to electricity companies to maintain reliability as they shutter coal plants\nand to data centers for on- or near-site power with minimal transmission build.\n4.\nThere is uncertainty regarding the broader grid cost, adequacy and reliability impacts of supplying\nlarge data centers demands.\nWe need to better understand the costs and benefits of both behind-the-\nmeter and grid-supplied alternatives that are emerging.\nWhile most operating data centers are grid\nconnected, lengthy lead times to construct new high voltage transmission lines has increased interest\nin co-location for larger data centers seeking connection today.\n5.\nGrowing data center load exacerbates on-going supply chain concerns for electrical equipment (e.g.,\ntransformers, switching equipment, generation equipment, advanced transmission technologies) both\nin the near- and longer-term.\n6.\nThe power needs of future data centers are unclear both in terms of magnitude and temporal shape.\nFor a large, flat load, characteristic of many data centers today, technologies such as nuclear or gas\nwith CCS may be preferred."
+      },
+      "chunk_hash": "311630f52e061d46804f788b6be01d30e3af50ccee8fb9f9d8c18cc891a5d442"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p8_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p8_c3",
+        "chunk_index": 3,
+        "page_number": 8,
+        "text": "If data center computational activities increasingly have flexible or\nfluctuating requirements, other generation and storage technologies may be preferred.\n7.\nThe historical time that it takes to move from technology demonstration to widespread deployment of\nnew generation technologies is measured in decades.\nApproaches are needed to de-risk new\ntechnologies more broadly to encourage increased testing and, if successful, adoption.\nRecommendations\n1.\nPerform critical evaluation of generation and storage technologies commercially available for on-site\nbackup power today.\nTo address Findings 1 and 5, the Secretary should direct DOE and the national\nlabs to conduct a rapid assessment of cost, performance, reliability, availability, space requirements,\nemissions, and supply chain issues for current technologies, including renewable diesel, natural gas,\nrenewable natural gas, fuel cells, battery storage, enhanced geothermal, long-duration energy storage,\nand other potentially viable technologies available to support regional data center expansion.\nThis\nassessment should explore operational modes in which backup power provides grid services."
+      },
+      "chunk_hash": "a3f397b2611675851aec364441976ed87a1df52bbaf546268a5b7b04c7f74a95"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c0",
+        "chunk_index": 0,
+        "page_number": 9,
+        "text": "9\n\n2.\n2.\nEvaluate how best to increase flexible, firm generation on the grid while minimizing emissions.\nTo\naddress Finding 2, the Secretary should direct DOE and the national labs to conduct a rapid\nassessment of cost, performance, reliability, availability, and supply chain issues facing current and\nemerging generation and storage technologies that could address data center demand in the near term.\nThis assessment should include technology strategies and an assessment of potential for expanding\nuse of existing, low-carbon generation, (e.g., through operational improvements, uprates and\nrelicensing of nuclear and hydroelectric facilities), assessments of storage technologies, evaluations of\ndemand-side efficiency potential, and evaluation of flexibility improvements in data centers and other\nelectric end-uses.\nThe strategy can also consider approaches for addressing the carbon footprint of\nnew natural gas capacity additions, broader use of existing gas generation and delayed retirements of\ncoal consistent with existing and proposed regulatory approaches."
+      },
+      "chunk_hash": "063cd400271ea3818c7459743d7ca5a015231bf1932e4c62d2c82ba015abcf0e"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c1",
+        "chunk_index": 1,
+        "page_number": 9,
+        "text": "Furthermore, the Secretary should\ndirect DOE and the national labs to assess and deploy opportunities for reconductoring and\nintegration of other grid enhancing technologies to increase their power carrying capacity of existing\ntransmission rights-of-way.\n3.\nDevelop technology strategies to limit the carbon footprint of new gas generation.\nThe Secretary\nshould commission an assessment of technological approaches to limit the lifetime carbon emissions\nof natural gas capacity additions, e.g., through use of renewable natural gas, hydrogen-ready, CCS-\nready, and other means.\nThe Secretary should develop a strategy for DOE to provide assistance to\nstate regulators, state energy offices, and grid operators in assessing and planning for the role of new\nnatural gas facilities, to help ensure that new gas capacity can transition to lower utilization over time,\nshift to low-carbon fuels, or install control technologies consistent with regulations.\nManaged well,\nnew gas additions are consistent with a least-cost, net-zero emissions future."
+      },
+      "chunk_hash": "2129a33d0d3e7f138eab706a44c41fc52628838ff7ca20fd7ee014e182680eb0"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c2",
+        "chunk_index": 2,
+        "page_number": 9,
+        "text": "Most published net-zero\nscenarios conducted with models that consider both energy and capacity project new natural gas\nadditions on the least-cost path to net-zero emissions by 2050.\nThe new gas additions provide both\nenergy and capacity value in the near-term and primarily capacity value in the 2040s when they are\nseldom used if their emissions are uncontrolled.\n4.\nAssess lead times for emerging technologies to reach scale.\nTo address Finding 3, the Secretary\nshould direct DOE to perform realistic assessments of technology timelines, focusing both on general\ngrid applications and examining any issues specific to onsite application at data centers.\nThis\nassessment should build upon the excellent \u201cLiftoff\u201d living documents that DOE has developed and\ninclude supply chain development necessary to support new energy systems (e.g., clean hydrogen\nproduction, transport, storage, and use, or needed infrastructure for CCS or advanced nuclear at\nscale).\n5.\nImprove regional and national projections of load and load flexibility from data centers."
+      },
+      "chunk_hash": "897c82423f4941b74fc8c78c8a5180c9550f1bc07aa1aa24327da1da8ade86c9"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c3",
+        "chunk_index": 3,
+        "page_number": 9,
+        "text": "Wise\ninvestment hinges on robust plans that anticipate where and when power demand will occur, but also\nrecognizes the potential impacts of efficiency gains.\nRecent DOE assessments for national\ntransmission planning and EIA assessments of load growth provide a starting point but need to be\nupdated to reflect current realities and future likelihoods and the opportunities for both temporal and\nspatial flexibility in compute needs, including recognition of the market and regulatory drivers for\nwhere these facilities may be located.\nThe Secretary should ask Congress to provide new authority for\nDOE or EIA to collect and maintain a confidential database of prospective large electric demand\nrequests to improve efficient power system planning and address speculative and possible double\ncounting.\nThis would help the Department provide more public information about where load is likely\nto emerge, when it will emerge, and how flexible it will be.\nWith rapid change in the electric industry,\nregional plans that integrate generation, transmission, distribution, and load flexibility are\nincreasingly valuable.\n6."
+      },
+      "chunk_hash": "cdc5c8e7670709b820b6c96a8d62ee45cb9f431230cffce99831fb114b4ceba0"
+    },
+    "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8",
+        "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p9_c4",
+        "chunk_index": 4,
+        "page_number": 9,
+        "text": "De-risk investment for first movers by advocating approaches to deal with non-firm pricing for\nemerging technologies (e.g., through innovation hubs).\nThe Secretary should support the development\nof strategies, and if needed, legislation that de-risks private investment in new technologies.\nEfforts to"
+      },
+      "chunk_hash": "e94d4279213d53d8d3afb118080291760f0dd65db801f8fbfac861842d1a05b5"
+    }
+  },
+  "skipped_chunks": [
+    {
+      "chunk_id": "8f5e9f3c3378a80c21f1dc7cf1899b065ecd4f0af75d849c645e820fa8379df8_p6_c4",
+      "chunk_index": 4,
+      "reason": "very_short_chunk"
+    }
+  ],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 38,
+    "selected_count": 37,
+    "skipped_count": 1
+  }
+}

@@ -1,0 +1,1119 @@
+{
+  "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+  "completed_chunks": {
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c0": {
+      "entities": [
+        {
+          "name": "Esha Choukse",
+          "type": "Person"
+        },
+        {
+          "name": "Brijesh Warrier",
+          "type": "Person"
+        },
+        {
+          "name": "Scot Heath",
+          "type": "Person"
+        },
+        {
+          "name": "Luz Belmont",
+          "type": "Person"
+        },
+        {
+          "name": "April Zhao",
+          "type": "Person"
+        },
+        {
+          "name": "Hassan Ali Khan",
+          "type": "Person"
+        },
+        {
+          "name": "Brian Harry1",
+          "type": "Person"
+        },
+        {
+          "name": "Matthew Kappel",
+          "type": "Person"
+        },
+        {
+          "name": "Russell J.",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c0",
+        "chunk_index": 0,
+        "page_number": 1,
+        "text": "Power Stabilization for AI Training Datacenters\nEsha Choukse, Brijesh Warrier, Scot Heath, Luz Belmont, April Zhao, Hassan Ali Khan, Brian Harry1,\nMatthew Kappel, Russell J.\nPower Stabilization for AI Training Datacenters\nEsha Choukse, Brijesh Warrier, Scot Heath, Luz Belmont, April Zhao, Hassan Ali Khan, Brian Harry1,\nMatthew Kappel, Russell J."
+      },
+      "chunk_hash": "9d3ac127971a317e6c15da4093034528373bfbade1346ce956a45ed34974c845"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c1": {
+      "entities": [
+        {
+          "name": "Microsoft",
+          "type": "Company"
+        },
+        {
+          "name": "OpenAI",
+          "type": "Company"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company"
+        },
+        {
+          "name": "Aaron Hurst",
+          "type": "Person"
+        },
+        {
+          "name": "Reza Zamani",
+          "type": "Person"
+        },
+        {
+          "name": "Xin Li",
+          "type": "Person"
+        },
+        {
+          "name": "Michael Petrov",
+          "type": "Person"
+        },
+        {
+          "name": "Gene Oden",
+          "type": "Person"
+        },
+        {
+          "name": "Rory Carmichael",
+          "type": "Person"
+        },
+        {
+          "name": "Tom Li",
+          "type": "Person"
+        },
+        {
+          "name": "Apoorv Gupta",
+          "type": "Person"
+        },
+        {
+          "name": "Pratikkumar Patel",
+          "type": "Person"
+        },
+        {
+          "name": "Nilesh Dattani",
+          "type": "Person"
+        },
+        {
+          "name": "Lawrence Marwong",
+          "type": "Person"
+        },
+        {
+          "name": "Rob Nertney",
+          "type": "Person"
+        },
+        {
+          "name": "Hirofumi Kobayashi",
+          "type": "Person"
+        },
+        {
+          "name": "Jeff Liott",
+          "type": "Person"
+        },
+        {
+          "name": "Miro Enev",
+          "type": "Person"
+        },
+        {
+          "name": "Divya Ramakrishnan",
+          "type": "Person"
+        },
+        {
+          "name": "Ian Buck",
+          "type": "Person"
+        },
+        {
+          "name": "Jonah Alben",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Aaron Hurst",
+          "predicate": "WORKS_FOR",
+          "object": "Microsoft"
+        },
+        {
+          "subject": "Reza Zamani",
+          "predicate": "WORKS_FOR",
+          "object": "Microsoft"
+        },
+        {
+          "subject": "Xin Li",
+          "predicate": "WORKS_FOR",
+          "object": "Microsoft"
+        },
+        {
+          "subject": "Michael Petrov",
+          "predicate": "WORKS_FOR",
+          "object": "Microsoft"
+        },
+        {
+          "subject": "Gene Oden",
+          "predicate": "WORKS_FOR",
+          "object": "Microsoft"
+        },
+        {
+          "subject": "Rory Carmichael",
+          "predicate": "WORKS_FOR",
+          "object": "Microsoft"
+        },
+        {
+          "subject": "Tom Li",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Apoorv Gupta",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Pratikkumar Patel",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Nilesh Dattani",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Lawrence Marwong",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Rob Nertney",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Hirofumi Kobayashi",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Jeff Liott",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Miro Enev",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Divya Ramakrishnan",
+          "predicate": "WORKS_FOR",
+          "object": "OpenAI"
+        },
+        {
+          "subject": "Ian Buck",
+          "predicate": "WORKS_FOR",
+          "object": "NVIDIA"
+        },
+        {
+          "subject": "Jonah Alben",
+          "predicate": "WORKS_FOR",
+          "object": "NVIDIA"
+        }
+      ],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c1",
+        "chunk_index": 1,
+        "page_number": 1,
+        "text": "Hewett1, Kushal Datta, Yu Pei, Caroline Lichtenberger, John Siegler,\nDavid Lukofsky1, Zaid Kahn1, Gurpreet Sahota, Andy Sullivan, Charles Frederick, Hien Thai,\nRebecca Naughton1, Daniel Jurnove, Justin Harp1, Reid Carper, Nithish Mahalingam,\nSrini Varkala, Alok Gautam Kumbhare, Satyajit Desai, Venkatesh Ramamurthy,\nPraneeth Gottumukkala, Girish Bhatia, Kelsey Wildstone, Laurentiu Olariu,\nIleana Incorvaia, Alex Wetmore, Prabhat Ram, Melur Raghuraman\nMohammed Ayna, Mike Kendrick, Ricardo Bianchini\nMicrosoft\nAaron Hurst, Reza Zamani, Xin Li, Michael Petrov, Gene Oden, Rory Carmichael\nOpenAI\nTom Li, Apoorv Gupta, Pratikkumar Patel, Nilesh Dattani, Lawrence Marwong, Rob Nertney,\nHirofumi Kobayashi, Jeff Liott, Miro Enev, Divya Ramakrishnan, Ian Buck, Jonah Alben\nNVIDIA\nAbstract\u2014 Large Artificial Intelligence (AI) training work-\nloads spanning several tens of thousands of GPUs present\nunique power management challenges.\nThese arise due to the\nhigh variability in power consumption during the training."
+      },
+      "chunk_hash": "416a24ff4794ca6cddcce9f8d130d1ed640973fca2560e1cece022c831590cd1"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c2",
+        "chunk_index": 2,
+        "page_number": 1,
+        "text": "Given the synchronous nature of these jobs, during every\niteration there is a computation-heavy phase, where each GPU\nworks on the local data, and a communication-heavy phase\nwhere all the GPUs synchronize on the data.\nBecause compute-\nheavy phases require much more power than communication\nphases, large power swings occur.\nThe amplitude of these\npower swings is ever increasing with the increase in the size\nof training jobs.\nAn even bigger challenge arises from the\nfrequency spectrum of these power swings which, if harmonized\nwith critical frequencies of utilities, can cause physical damage\nto the power grid infrastructure.\nTherefore, to continue scaling\nAI training workloads safely, we need to stabilize the power\nof such workloads.\nThis paper introduces the challenge with\nproduction data and explores innovative solutions across the\nstack: software, GPU hardware, and datacenter infrastructure.\nWe present the pros and cons of each of these approaches\nand finally present a multi-pronged approach to solving the\nchallenge."
+      },
+      "chunk_hash": "7d6ceb6b3f1f38daf13f64458f436031d8b00617ce654c215a0363b2d173af26"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c3": {
+      "entities": [
+        {
+          "name": "Microsoft",
+          "type": "Company"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c3",
+        "chunk_index": 3,
+        "page_number": 1,
+        "text": "The proposed solutions are rigorously tested using a\ncombination of real hardware and Microsoft\u2019s in-house cloud\npower simulator, providing critical insights into the efficacy of\nthese interventions under real-world conditions.\nI.\nINTRODUCTION\nThe past few years have seen a fast increase in the size and\nspeed of deployment of training clusters for frontier founda-\ntional large AI models [20], [18].\nA single training job can\nspan more than a hundred thousand GPUs, [15], [23].\nDuring\na training job, the participating GPUs work in lockstep under\nthe bulk synchronous paradigm [16], [19].\nAlthough most\nof the training time is spent doing computational work,\nthere are phases where all the participating GPUs need to\n1Work was done when they were employees at Microsoft.\ncommunicate, or do other tasks.\nThis could be during the all-\nreduce communication collective in an iteration [16], where\nthe participating GPUs need to synchronize on the model-\nweight update, or when a checkpoint is being recorded."
+      },
+      "chunk_hash": "75858aa5b720baefbf96c9afbf17989bf9cab3fb6a6bde989b291908c82ccb12"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c4",
+        "chunk_index": 4,
+        "page_number": 1,
+        "text": "While the power utilized in a computationally heavy phase\nin a GPU can be close to its TDP (Thermal Design Power),\nthe power utilized during the communication phase can be\nclose to the idle power.\nSuch huge variations in power draw lead to swings at the\nnode level (Figure 1).\nFurthermore, due to the large and\nsynchronous nature of the job, participating nodes are co-\nlocated to form a majority of a datacenter, or even multiple\ndatacenters in the same grid, making the power swings\nvisible at the rack, datacenter, and power grid levels.\nAt\nscale, these swings can amount to tens or hundreds of\nmegawatts, occurring at frequencies that, if poorly aligned\nwith the resonant characteristics of power grid components\n(e.g., turbine generators or long transmission lines), can risk\ngrid instability and mechanical failure.\nThese issues are not\ntheoretical \u2014 multiple utility providers have now docu-\nmented the impact of harmonics induced by synchronized\ncomputing loads [11].\nThis paper proposes a multi-faceted approach to miti-\ngate these risks, grounded in real-world production teleme-\ntry."
+      },
+      "chunk_hash": "9dc5e1ef7d47482bd2e773a93d65ea0a3753b063851d287f99bfe62ab5e46447"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c5": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p1_c5",
+        "chunk_index": 5,
+        "page_number": 1,
+        "text": "We first characterize the amplitude and frequency of\npower oscillations observed in hyperscale training clusters.\nThen, we evaluate three classes of mitigation: (1) software-\nbased approaches that inject controlled workloads to smooth\ntransitions, (2) GPU-level firmware features that enforce\nramping constraints and power floors, and (3) rack-level\nenergy storage to absorb and release power as needed.\nEach\ntechnique is assessed for its effectiveness, energy efficiency,\nand deployability.\nFinally, we advocate for cross-industry\narXiv:2508.14318v2 [cs.AR] 21 Aug 2025"
+      },
+      "chunk_hash": "c39e7cb32f2dc7f7b33d070feb8205e29b757b02083873282bedad2e65154ac2"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c0": {
+      "entities": [
+        {
+          "name": "DGX-H100",
+          "type": "Product",
+          "description": "Server racks used in at-scale training job"
+        },
+        {
+          "name": "AlexNet",
+          "type": "Product",
+          "description": "Popular model containing on the order of 60 million parameters"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c0",
+        "chunk_index": 0,
+        "page_number": 2,
+        "text": "0\n50\n100\n150\n200\nTime (s)\n0.0\n0.1\n0.2\n0.3\n0.4\n0.5\n0.6\n0.7\n0.8\n0.9\n1.0\nGPU Power Draw (W) Normalized\nGPU Power Draw Time Series (Normalized)\nGPU Power Draw (W) (Normalized)\nFig.\n0\n50\n100\n150\n200\nTime (s)\n0.0\n0.1\n0.2\n0.3\n0.4\n0.5\n0.6\n0.7\n0.8\n0.9\n1.0\nGPU Power Draw (W) Normalized\nGPU Power Draw Time Series (Normalized)\nGPU Power Draw (W) (Normalized)\nFig.\n1.\nPower readings from an at-scale training job on DGX-H100 racks.\nco-design across software, hardware, and infrastructure to\nensure that AI systems remain both scalable and power-\naware.\nII.\nBACKGROUND AND MOTIVATION\nA.\nRise of large training jobs\nOver the past several years, the field of artificial intelli-\ngence has seen explosive growth in the size and complexity\nof neural networks.\nOriginally, popular models such as\nAlexNet [7] contained on the order of 60 million parameters\nand could be trained on a single GPU.\nHowever, in the\ntime since, the community has rapidly embraced \u201cfoundation\nmodels\u201d with billions, and even hundreds of billions of\nparameters."
+      },
+      "chunk_hash": "7a73ec577e5e02bff70421feeca1d68fb4731cd9c01d61761a72656edde3dece"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c1": {
+      "entities": [
+        {
+          "name": "GPT-3",
+          "type": "Product",
+          "description": "Massive-scale model with 175B parameters"
+        },
+        {
+          "name": "Grok1",
+          "type": "Product",
+          "description": "Massive-scale model with 314B parameters"
+        },
+        {
+          "name": "PaLM",
+          "type": "Product",
+          "description": "Massive-scale model with 540B parameters"
+        },
+        {
+          "name": "Llama3.1",
+          "type": "Product",
+          "description": "Massive-scale model with 405B parameters"
+        },
+        {
+          "name": "Phi",
+          "type": "Product",
+          "description": "Model family"
+        },
+        {
+          "name": "DeepSeek",
+          "type": "Product",
+          "description": "Model family"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c1",
+        "chunk_index": 1,
+        "page_number": 2,
+        "text": "The scaling of AI models has been driven by\nreinforcing trends in: (1) architectural advances such as\nTransformers, (2) system design strategies like data, tensor,\nand pipeline parallelism that enable the distribution of com-\nputation, (3) hardware evolution, including higher bandwidth\ninterconnects and specialized datacenter GPU devices, and\n(4) datacenter deployment sizes that have grown from <\n10MW to > 100MW.\nIn particular, the training of GPT-3 (175B parameters) [2]\nand successors like Grok1 (314B parameters) [23], PaLM\n(540B parameters) [3], Llama3.1 (405B parameters) [21],\netc., has showcased the trend toward massive-scale models\nthat demand equally massive computational resources.\nWhile\ndomain-targeted training, model size efficiency, and the use\nof pretrained backbones has recently enabled cheaper train-\ning runs for model families like Phi [10] and DeepSeek [5],\ntrends show that the foundation model training will still span\nseveral tens-of-thousands of GPUs.\nB.\nCompute and communication phases\nLarge-scale training of models proceeds in iterations, each\niteration going over a small batch of the training data,\nencompassing distinct compute and communication phases."
+      },
+      "chunk_hash": "31a125c033ed26ed99b92d083ffc8676ae5314bda048899fc840714c762554a2"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c2": {
+      "entities": [
+        {
+          "name": "NVIDIA NCCL",
+          "type": "Product",
+          "description": "optimized libraries"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c2",
+        "chunk_index": 2,
+        "page_number": 2,
+        "text": "The model and the data are distributed across the partici-\npating GPUs using various parallelism techniques [19].\nIn\nthe forward pass of each iteration, each GPU processes its\nown portion of the mini-batch independently, calculating\npartial predictions based on the current model parameters.\nSubsequently, during the backward pass, these devices com-\npute local gradients of the loss function with respect to\ntheir assigned subset of data.\nBecause all participating GPUs\nmust converge to the same global model state, the locally\ncomputed gradients must be aggregated and shared after each\niteration.\nThis aggregation is typically performed via an all-reduce\noperation, most commonly implemented using optimized\nlibraries (e.g., NVIDIA NCCL [14]).\nThrough the all-reduce,\npartial gradients are summed or averaged across all GPUs,\nensuring that every model replica obtains an identical final\ngradient vector.\nAfter this communication step, model pa-\nrameters are synchronously updated on each GPU, thereby\npreserving consistency across the distributed system."
+      },
+      "chunk_hash": "dc8dccfb0841ef5f03fc8b5bbb37813acfe6050c2ebc7d272ea8c51e104a3991"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c3",
+        "chunk_index": 3,
+        "page_number": 2,
+        "text": "This\niteration of local computation and all-reduce communication\nforms the core of bulk-synchronous parallelism [16], wherein\ntraining cannot advance to the next iteration until all devices\ncomplete the gradient synchronization phase.\nLess frequent communication phases occur during check-\npointing, when model states are periodically saved to per-\nsistent storage.\nCheckpointing preserves the training state\nat regular intervals, safeguarding long-running jobs against\ncommon hardware or software failures [9].\nBy periodically\nwriting model parameters\u2014and, in some cases, optimizer\nstates\u2014to persistent storage, checkpointing enables a faster\nand more consistent recovery, allowing training to resume\nwithout losing significant computational effort or compro-\nmising convergence guarantees.Though not as frequent as\ngradient synchronization, checkpointing can still introduce\nnon-trivial network and I/O overhead across the cluster.\nAlthough techniques for overlapping communication and\ncomputation (e.g., dedicated DMA engines or asynchronous\nkernel launches) can reduce idle time, most data-parallel\nworkloads retain a significant synchronization step at the end\nof each iteration [19], [5]."
+      },
+      "chunk_hash": "7895aaf030fa2540163b9bafd640f9a6a6cd794081d1bd21b5b41f9fe90dd261"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p2_c4",
+        "chunk_index": 4,
+        "page_number": 2,
+        "text": "Checkpointing and other transient\nphases, such as failure recovery or dynamic load balancing,\ncan further exacerbate power variations by introducing addi-\ntional patterns of activity and inactivity across the GPU fleet.\nAsynchronous training methods with lazy weight updates\navoid this synchronicity challenge, but have been shown to\nhave accuracy and convergence trade-offs [8]."
+      },
+      "chunk_hash": "37fbba2e4d857d29a17448c682ac7f23dcd1cc015bd33eb2e0e2d0209fd58cf1"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c0": {
+      "entities": [
+        {
+          "name": "GB200",
+          "type": "Product",
+          "description": "GB200 server power breakdown"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c0",
+        "chunk_index": 0,
+        "page_number": 3,
+        "text": "Fig.\nFig.\n2.\nGB200 server power breakdown.\nC.\nPower consumption during training\nThe power draw of GPUs can rapidly swing as the\napplication transitions between compute and communication\nphases (Figure 1).\nIn the compute phase, the GPU tensor\ncores typically run at or near full utilization, drawing power\nclose to the TDP of the device [17].\nBy contrast, during\nthe communication phase, in which the GPUs synchronize\ngradients via collective operations (e.g., all-reduce), or are\nworking on checkpointing the model, compute resources sit\nidle or underutilized.\nAs a result, the same GPU may exhibit\na dramatic drop in power consumption over relatively short\ntimescales \u2014 ranging from once per second or less, to once\nevery tens of seconds, depending on the scale of the job.\nAt the server-level, GPUs contribute more than 50%\nof the provisioned power, as shown in Figure 2.\nThere-\nfore, these cyclical changes in utilization across thousands\nof tightly synchronized GPUs manifest as large-amplitude\npower swings at the rack, row, and potentially even the\ndatacenter power feed levels."
+      },
+      "chunk_hash": "a9c3971200fa8ff2c31516eccb4efd3f5dbc5ee69624aaafe3b9efd507fe9df4"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c1",
+        "chunk_index": 1,
+        "page_number": 3,
+        "text": "The amplitude of these swings\ngrows proportionally with the number of GPUs participat-\ning in the job and their peak per-GPU power.\nIn extreme\ncases, aggregate power consumption can oscillate by tens\nof megawatts within a single datacenter [20].\nSuch high-\nmagnitude variability can strain power distribution units,\naffect upstream transformers, and introduce harmonic fre-\nquencies that may interfere with the broader utility grid.\nIn summary, while modern GPU clusters continue to\ndeliver exceptional FLOPS (floating point operations per\nsecond) performance for large-scale AI training, the in-\nherent synchronicity of deep learning workloads leads to\npronounced swings in power draw.\nThese swings pose new\nchallenges in utility and grid-level stability, motivating the\nneed for systemic solutions that address variability at the\nsoftware, hardware, and infrastructure layers.\nD.\nChallenges to generation systems\nThe higher-order risk for this emerges when these cyclical\nload fluctuations align with or excite torsional resonances\nin upstream turbine-generator powertrains [4], [6]."
+      },
+      "chunk_hash": "6aefedd331da7deee7f85f7158f3bc92f3fe908caf43ae157c61f70a9bf6e7bd"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c2",
+        "chunk_index": 2,
+        "page_number": 3,
+        "text": "As doc-\numented in analyses of large steam turbine rotors, torsional\nvibration occurs at particular natural frequencies, and an\nexternal disturbance at or near these frequencies can induce\nhigh-amplitude oscillations in the rotor shafts.\nProlonged\nresonance, even if partial, risks mechanical fatigue or shaft\nfailure, particularly in large 2-pole and 4-pole turbine de-\nsigns.\nE.\nChallenges at utility grid systems\nAI workload frequencies fall into the sub-synchronous\nregime.\nThese can excite resonant modes in transmission\nnetworks potentially leading to sub-synchronous resonance\n(SSR) [22] or inter-area oscillations.\nFurthermore, rapid,\ncyclical power swings can lead to voltage flicker visible on\nlighting systems and frequency modulation that impacts grid\nfrequency regulation, particularly in isolated or constrained\nregions.\nThis is further complicated by the size of the training\nclusters: as GPU counts grow, the aggregate load swing am-\nplitude at these critical frequencies increases (Figure 3), mag-\nnifying the potential resonance effects in any interconnected\nturbine or generator."
+      },
+      "chunk_hash": "c3111f1107ed7061814e5c6aff765fe5fc51a1368577dab4dc4a5891ae06d9b7"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c3",
+        "chunk_index": 3,
+        "page_number": 3,
+        "text": "To eliminate the possibility that shaft\ndamage or other less severe effects (e.g., breakers opening\nresulting in islands) occur, prevention of the excitation of\nthese critical frequencies is required.\nIII.\nSPECIFICATIONS AND REQUIREMENTS\nWe present the utility-level specifications and additional\nrecommended requirements for effective mitigation strate-\ngies.\nA.\nUtility-level specification\nThe specification can vary from one utility to the other.\nUtility-level specification can be divided into time-domain\nspec and frequency-domain spec.\n1.\nTime-domain spec.\nUtility operators may impose time-\ndomain constraints on how quickly a load may change its\npower draw.\nThese constraints include:\n\u2022 Ramp-Up Rate: The maximum permitted rate of\nincrease in power demand, typically expressed in\nmegawatts per second (MW/s).\n\u2022 Ramp-Down Rate: The maximum permitted decrease\nin power consumption over time.\n\u2022 Dynamic Power Range: The allowed short-term de-\nviation in power draw before ramp constraints are\ntriggered.\nFigure 4 illustrates the time-domain spec with a power\nwaveform."
+      },
+      "chunk_hash": "a726aa28a57249aaa8d9b4feb92777f537bdd9ae37df14345f3321cc96b6fc3a"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p3_c4",
+        "chunk_index": 4,
+        "page_number": 3,
+        "text": "Time-domain constraints ensure the grid can respond\neffectively to load changes without triggering oscillations or\nfrequency disturbances.\nIn practice, utilities monitor planned\nversus actual power usage using 5- to 15-minute scheduling\nintervals.\nDeviations beyond allowed margins may result in\nfinancial penalties or curtailment notices.\nThese planning\nconstraints are vital for maintaining reliability in modern\npower systems, especially in real-time operations and day-\nahead markets.\nThe dynamic power range specification is particularly\nrelevant for fast-changing workloads.\nIt defines how much\ninstantaneous fluctuation in power draw is acceptable, usu-\nally over sub-second intervals.\nThese tolerances are often\ninformed by grid standards such as IEC 61000-3-3 [1], which"
+      },
+      "chunk_hash": "c5e8c16e6b1ff7994db3d219a41c33937f651b55c7cc22f2bab5ddeecbb0abdb"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p4_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p4_c0",
+        "chunk_index": 0,
+        "page_number": 4,
+        "text": "DC\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\nFrequency (Hz)\n0.000\n0.005\n0.010\n0.015\n0.020\n0.025\nFraction of total Magnitude\nFFT of GPU Power Draw\nFFT Magnitude\nFig.\nDC\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\nFrequency (Hz)\n0.000\n0.005\n0.010\n0.015\n0.020\n0.025\nFraction of total Magnitude\nFFT of GPU Power Draw\nFFT Magnitude\nFig.\n3.\nFrequency components of the power waveform shown in Figure 1.\nFig.\n4.\nSpecification for power stabilization in time domain.\nPL denotes the device TDP here, and floor denotes MPF.\nRamp-up and ramp-down times\nare calculated from the programmed ramp rates.\nPower between MPF and ceiling is allowed as a dynamic power range.\nsets thresholds for allowable voltage flicker and short-term\nharmonic disturbances.\n2.\nFrequency-domain spec.\nIn addition to ramp lim-\nits, utility providers need frequency-domain specifications\nto prevent resonance with power system components.\nAI\nworkloads, due to their periodic, synchronized nature, can\nemit power oscillations that align with grid or generator\nresonant frequencies, causing sub-synchronous resonance\n(SSR), voltage flicker, or equipment stress."
+      },
+      "chunk_hash": "06c976bf286cabcbf1d8b097a3405c3be54b88aae7ba44193d2987c97954077f"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p4_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p4_c1",
+        "chunk_index": 1,
+        "page_number": 4,
+        "text": "A typical frequency-domain spec includes:\n\u2022 A critical frequency range, e.g., 0.1 \u221220 Hz.\n\u2022 A maximum allowed spectral magnitude, e.g.\ncapped\nat 20% of total harmonic energy within that range.\nAI workload power traces like those in Figure 1 show FFT\nenergy concentrated between 0.2\u20133 Hz (Figure 3)\u2014close\nto known resonant modes of turbine-generator shafts and\nlong transmission lines.\nAs workload behavior evolves, the\nemitted frequency can shift, so specs must cover a dynamic\nrange.\nB.\nUnderstanding the frequency-domain spec\nThe primary issue unique to a periodic large synchronous\nload is the excitation of resonant frequencies in the power\ngeneration and delivery network.\nResonant frequencies exist\nfrom approximately 0.16Hz to greater than 60Hz in various\ncomponents of the system:"
+      },
+      "chunk_hash": "4e89278e07b4e60ab395eb1737014753649fb99fe011cb0b878b24b2c3852c7f"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c0",
+        "chunk_index": 0,
+        "page_number": 5,
+        "text": "1.\n1.\n<1Hz \u2013 Resonance in this range is present due to\nthe naturally occurring characteristics of long transmission\nlines connecting portions of the grid which are independently\nstrong.\nA 2019 NERC study [12] of interconnection-wide\noscillatory behavior observed that most dominant modes are\nhighly damped, though damping varies based on system\ntopology and configuration.\nThe damping ratio refers to the\nability of the system to stop oscillating after a step excitation\nand values much greater than 1 are desirable as they indicate\ngreater speed at which the resulting oscillations are reduced.\nIn the case of periodic load variations, there is a danger\nof instability despite the damping ratios being greater than\none.\nAn incident in January 2019 caused by an unstable\ncombined cycle unit in Florida quickly grew in magnitude to\na somewhat stable point and not until the unit was taken out\nof service did the oscillations cease [11].\nThe magnitude of\nthe driving source was approximately 200MW.\nThe potential\nmagnitude of the synchronous portion of the load for large\ntraining jobs can be much greater."
+      },
+      "chunk_hash": "1f56af0593d55a21437b82931e9be9e49d52e04ef1c9cf54cb52c9d2726c8cb9"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c1",
+        "chunk_index": 1,
+        "page_number": 5,
+        "text": "While the oscillations\nproduced during the event in 2019 did not cause serious\ndisruptions, a much larger distributed load could have greater\nconsequences.\n2.\n1Hz to\n2.5Hz \u2013 In this range, oscillations between\nclosely coupled sources are possible, for instance, units in\nthe same plant or plant to plant in close proximity.\n3.\n7 Hz to >100 Hz \u2013 This is the range occupied by shaft\ntorsional critical frequencies as discussed earlier.\nThese are\nthe result of one of more masses on a turbine-generator set\noscillating against the other masses on the shaft.\nIn a large\nsteam turbine generator, there are many stages.\nTypically, the\nhigh-pressure stage, the re-heat stage and then one or more\nlow-pressure stages.\nEach of these stages is coupled by a\nlength of shaft with the final connection existing between the\nlast low-pressure section and the generator where the torque\nfrom the entire output of all turbine sections is transmitted.\nC.\nAdditional requirements\nSuccessful mitigation of the large, synchronous power\nswings must satisfy four additional requirements:\n\u2022 Ability to meet different utility specifications."
+      },
+      "chunk_hash": "e2adaa7f99a7d14f4b9d51d4aee4bc9cb17bb852e51ae75a88310a6266f246ef"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c2",
+        "chunk_index": 2,
+        "page_number": 5,
+        "text": "Power\nregulations and reliability constraints vary across util-\nities and geographic regions.\nTherefore, any proposed\nintervention must be adaptable to diverse power quality\nstandards and address the range of critical frequencies\nidentified by different transmission and distribution op-\nerators.\n\u2022 Minimal performance loss.\nAI training jobs run for\nextended periods at substantial computational expense.\nAny load-shaping or smoothing mechanism should in-\ntroduce negligible degradation to training throughput or\nconvergence times.\nSolutions that impose undue latency\nor stall critical training steps risk driving up operational\ncosts, resources, and undermining the effectiveness of\nlarge-scale model development.\n\u2022 Minimal wasted energy.\nThe ideal solution should\nreduce or eliminate power variability with little to no net\nincrease in energy consumption, preserving both cost-\neffectiveness and sustainability goals.\n\u2022 Control EDP.\nDatacenter GPUs allow power overshoots\nat shorter time-scales (50ms), called electrical design\npower (EDP) peaks (or, EDPp) [13], while still main-\ntaining the TDP at a granularity of 1 second.\nThese\npeaks can be seen in Figure 5 each time the workload\nspikes up."
+      },
+      "chunk_hash": "f7af4f71e15619a30126c4112cb28576ddeb5718d95531506f7802b887d510cb"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c3",
+        "chunk_index": 3,
+        "page_number": 5,
+        "text": "Although usually the systems are designed\nsuch that the EDP peaks should not be visible beyond\nthe rack power supply units (PSUs), depending on the\nsystem design, this may change.\nIf the EDP peaks are\nvisible at the PDU and utility level, the EDP might need\nto be set to a lower value to ensure compliance with the\nutility spec.\nIV.\nMITIGATION STRATEGIES\nThe critical frequencies, and the magnitude acceptable at a\ncritical frequency, together represent a specifications from the\nutility.\nThe specification can vary between utilities.\nSolutions\nin this space should be able to meet even the most stringent\nspecifications.\nA.\nSoftware-only mitigation\nA purely software-based approach to mitigating power\nswings from the primary workload focuses on dynami-\ncally introducing power-hungry secondary workloads such as\nGEMM kernels, whenever the GPU activity level or power\nfalls below a designated threshold.\nBy doing so, the system\ncan sustain a more uniform power draw across the compute\nand communication phases of each training iteration, thereby\nreducing the amplitude of power fluctuations visible to the\ndatacenter and utility infrastructure.\nSecondary\nworkload."
+      },
+      "chunk_hash": "291f5aa60fc3a2279444410e7c777a221bafdd71976fb4ac7333d0b8d1e1e7a0"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c4": {
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Datacenter GPU manufacturer"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c4",
+        "chunk_index": 4,
+        "page_number": 5,
+        "text": "This\npower-hungry\nsecondary\nworkload could either be a lower-priority, useful job, or an\nartificial workload.\nThe challenge with a useful job is that\nthe job\u2019s state would need to be saved and restored, causing\nadditional delay in power smoothing, and performance im-\npact to the primary workload.\nAn artificial workload would\navoid such challenges, with the downside of wasted energy.\nMonitoring.\nAn important note is that the secondary\nworkload cannot be deterministically called within a com-\nmunication library.\nThe core of the problem is that the GPU\npower drop is the result of several compute kernels end-\ning, rather than a communication kernel starting.\nTherefore,\ninstead of a compiler-based solution, we prefer a software\nmechanism that uses real-time, fine-grained power and ac-\ntivity monitoring of the GPUs.\nToday, NVIDIA datacenter\nGPUs have capability to expose instantaneous or averaged\nin-band power and activity readings at a minimum of 1-\n100ms latency, depending on the acceptable reliability of\nthe counters."
+      },
+      "chunk_hash": "b30a90ad8488bb0fd6f530b895b49d04b891e2e8f0c7327e111ebeb44a5c565a"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c5": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p5_c5",
+        "chunk_index": 5,
+        "page_number": 5,
+        "text": "The reliable 100ms counters are too slow for\na use-case where we would want to detect power swings at\n20Hz for instance, needing us to inject a secondary workload\nevery 50 ms.\nTherefore, this solution will have to be built\nupon faster telemetry sources.\nSecondary workload start and stop conditions.\nThe\nsecondary workload is started as soon as the block activity"
+      },
+      "chunk_hash": "27d85236c495cb4a30c872911f8bb10edd40871a39c84a53e6c97d8e7241b4d1"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c0": {
+      "entities": [
+        {
+          "name": "Firefly",
+          "type": "Product",
+          "description": "A solution built to mitigate power swings in software"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Company that provides Multi-Process Service (MPS)"
+        },
+        {
+          "name": "Multi-Process Service (MPS)",
+          "type": "Product",
+          "description": "Service that allows multiple CUDA processes to share a single GPU context"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Firefly",
+          "predicate": "increase",
+          "object": "100% of the TDP",
+          "description": "Firefly was able to increase the power utilization all the way up to 100% of the TDP.",
+          "evidence_text": "Firefly was able to increase\nthe power utilization all the way up to 100% of the TDP."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Firefly",
+          "predicate": "DEVELOPS",
+          "object": "Firefly"
+        }
+      ],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c0",
+        "chunk_index": 0,
+        "page_number": 6,
+        "text": "(and thus power draw) drops below a preset level, preventing\na drastic power dip.\n(and thus power draw) drops below a preset level, preventing\na drastic power dip.\nAs soon as the utilization for the primary\nworkload ramps up again, the secondary workload needs\nto back off.\nHowever, since there are no activity or power\ncounters per process today, the secondary workload will need\nto periodically back off and read the activity counters.\nThe ramp-up and ramp-down requirement is easy to meet\nin a software-mitigation by either stepping up the load\nsynchronously, or staggering the load ramp-up across all the\nparticipating GPUs.\nFirefly.\nWith these insights, we built a solution, named\nFirefly, to mitigate the power swings in software.\nWe\nused NVIDIA\u2019s Multi-Process Service (MPS), which allows\nmultiple CUDA processes to share a single GPU context,\nwith the provisioning to carve up resources as needed.\nFor\nmonitoring we used block activity counters from the GPU,\nand as a secondary workload, we used a series of matrix\nmultiplications scaled as needed.\nFirefly was able to increase\nthe power utilization all the way up to 100% of the TDP.\nChallenges."
+      },
+      "chunk_hash": "24ff1dac62a068c24760860616792221d9fd8dafd61e956e1bf698d0f4b34c28"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c1": {
+      "entities": [
+        {
+          "name": "Firefly",
+          "type": "Product",
+          "description": "Software mitigation solution"
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Technology company"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Firefly",
+          "predicate": "bring down",
+          "object": "< 5%",
+          "description": "With NVIDIA's MPS, the performance overhead to the primary workload was brought down to < 5%.",
+          "evidence_text": "With NVIDIA\u2019s MPS, we were able to bring down\nthe performance overhead to the primary workload down to\n< 5%."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c1",
+        "chunk_index": 1,
+        "page_number": 6,
+        "text": "Although Firefly does not require any addi-\ntional hardware features or infrastructure for mitigation, it\ndoes present a few challenges.\nThe first one is related to\nperformance overheads.\nThe secondary workload needs some\nmemory and compute resources of its own.\nAdditionally,\nthe back-off based mechanism for stopping the secondary\nworkload leads to performance loss for the primary work-\nload.\nWith NVIDIA\u2019s MPS, we were able to bring down\nthe performance overhead to the primary workload down to\n< 5%.\nHowever, there was a considerable amount of CPU\ncores and host-device bandwidth dedicated for processing\nthe GPU power data continuously at a 1 ms granularity.\nAs\ntraining jobs become more heterogeneous, requiring more\nCPU work, this can become a challenge too, making the\nsoftware solution very expensive from a resource standpoint.\nSecond, since the GPUs are used in direct-device access\nmode by most virtual machine offerings from large cloud\nproviders today, this mitigation requires close collaboration\nbetween the end customer and the cloud provider, which\nmight be difficult in certain settings."
+      },
+      "chunk_hash": "b9bbb9cff0f900688ee5606499e9a05d8c0cdc1c93786526ed8eb790f8ffadc0"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c2",
+        "chunk_index": 2,
+        "page_number": 6,
+        "text": "The solution may even\nneed tuning as the primary workload changes, to ensure that\nthe primary power patterns are well hidden.\nThird challenge is the reliability of this solution.\nIn\nparticular, the MPS feature ties the failure domain of the\nprimary and secondary workloads at the GPU scale, since\nthey share the same GPU context.\nA fault in one workload\ncan propagate to the other, making the setup more error-\nprone at scale.\nImproving reliability will require software\nenhancements across multiple layers of the stack.\nAnd finally, an artificial secondary workload, if not per-\nforming real work, wastes energy.\nPotential optimizations.\n1.\nSeparate failure domains: If the primary and secondary\njobs could be run in a way that the failure of secondary job\ndoes not lead to a crash in the primary workload, the at-scale\nreliability of this solution would benefit a lot.\n2.\nAdaptive throttling of the secondary workload: Instead\nof being completely dependent on monitoring, the software\nFig.\n5.\nGB200 Power smoothing results with a square-wave microbench-\nmark.\ncould try predictive modeling of forthcoming communica-\ntion/computation phases."
+      },
+      "chunk_hash": "2807ae96b244db4baafb962757246da897a33ecc1f2b3b78381b6d5082fc7d82"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c3",
+        "chunk_index": 3,
+        "page_number": 6,
+        "text": "This could help reduce the perfor-\nmance impact of this solution.\n3.\nPriority scheduling: Faster, priority-based scheduling\nmechanisms in the GPU could further avoid the need to self-\npreempt the secondary workload, reducing the interference\nfor the primary workload.\n4.\nSoftware solution in the firmware: The hardware vendor\ncould provide the software solution in a way that is tightly\ncoupled with the scheduler and monitoring.\nThis would re-\nduce the overheads, and the dependency on the end customer.\nOverall, software-based smoothing offers a flexible and\nrelatively quick-to-deploy solution, providing immediate re-\nlief from large power swings without hardware modifi-\ncations.\nHowever, it requires a careful trade-off between\nlimiting performance impact and minimizing wasted energy,\nthus underscoring the importance of precise telemetry, well-\ndesigned fallback logic, and ongoing calibration as the work-\nloads scale.\nB.\nGPU power smoothing\nTo avoid the performance loss, secondary workload tuning\nwith primary workload changes, and the close collaboration\nrequirements in cloud provider settings, we discuss a possible\nGPU-level solution."
+      },
+      "chunk_hash": "65f514ea235e153b45d9ea84870b5d63ab950e1eeff1f39cbe9d385d71f2e86e"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c4": {
+      "entities": [
+        {
+          "name": "NVIDIA GB200",
+          "type": "Product",
+          "description": "Introduced the GPU power smoothing feature"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p6_c4",
+        "chunk_index": 4,
+        "page_number": 6,
+        "text": "The GPU power smoothing feature, as\nintroduced in NVIDIA GB200, allows the developers in-\nband, and the cloud provider out-of-band, to program a\npreset profile to each GPU.\nThe profile includes the following\nnotable settings:\n1.\nRamp-up rate and ramp-down rate: These settings\ncan be programmed to directly meet the requirements of\nutility\u2019s time domain spec.\nThese can be programmed in a\nwatts per second format.\n2.\nMinimum Power Floor (MPF): This setting allows\nthe user to set the floor for the power utilization by the\nGPU during stable periods of execution.\nIn combination with\nthe maximum allowed power (thermal design power) of the\nGPU, this allows us to meet the dynamic power range of\nthe utility\u2019s spec, ensuring that the power changes in short\ntime-scales are within the spec.\n3.\nStop delay: This setting specifies how long the GPU\nshould stay at the minimum power floor without any real"
+      },
+      "chunk_hash": "83430f9d3eace3503757e77bc78f6413f94a5f2fdc90b9487aada3fb5c3c8b19"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c0",
+        "chunk_index": 0,
+        "page_number": 7,
+        "text": "0\n50\n100\n150\n200\nTime (s)\n0.0\n0.1\n0.2\n0.3\n0.4\n0.5\n0.6\n0.7\n0.8\n0.9\n1.0\nNormalized Power Draw\nNormalized MPF Time Series\nOriginal Power Draw (normalized)\nMPF Ceil (normalized)\nMPF Floor (normalized)\nFinal GPU + MPF Power Draw (normalized)\nMPF Added Power (normalized)\nFig.\n0\n50\n100\n150\n200\nTime (s)\n0.0\n0.1\n0.2\n0.3\n0.4\n0.5\n0.6\n0.7\n0.8\n0.9\n1.0\nNormalized Power Draw\nNormalized MPF Time Series\nOriginal Power Draw (normalized)\nMPF Ceil (normalized)\nMPF Floor (normalized)\nFinal GPU + MPF Power Draw (normalized)\nMPF Added Power (normalized)\nFig.\n6.\nPower smoothing to the minimum power floor (MPF) simulated on the training waveform from Figure 1.\nworkload activity before ramping down.\nThis stop delay\npresents a trade-off between performance impact and energy\nburn, while meeting the spec.\nSince this feature implementation uses hardware counters\nand the GPU\u2019s power controller, the power floor engage and\ndisengage latencies can be very small, allowing us to meet\nthe frequency spec from the utility.\nNote that a high MPF\nvalue will maximize the energy burn.\nOn the other hand, the\ndynamic power range specification leads to least performance\nimpact at a high MPF."
+      },
+      "chunk_hash": "7bb4270c892e57c5202f2706e0c7d189fff6979f3264b61cee670b354bef7bda"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c1": {
+      "entities": [
+        {
+          "name": "GB200",
+          "type": "Product",
+          "description": "Hardware featuring power smoothing and square-wave power micro-benchmark"
+        },
+        {
+          "name": "StratoSim",
+          "type": "Product",
+          "description": "Microsoft's in-house power simulator"
+        },
+        {
+          "name": "Microsoft",
+          "type": "Company",
+          "description": "Company with an in-house power simulator called StratoSim"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "power smoothing feature",
+          "predicate": "causes",
+          "object": "10.5% total energy overhead",
+          "description": "At a 90% floor setting for the power simulation, there is a total energy overhead of 10.5% due to the power smoothing feature.",
+          "evidence_text": "At such a high setting, for the power\nwaveform in Figure 1, we note a total energy overhead of\n10.5% due to the power smoothing feature."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "StratoSim",
+          "predicate": "MADE",
+          "object": "Microsoft"
+        }
+      ],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c1",
+        "chunk_index": 1,
+        "page_number": 7,
+        "text": "Figure 5 shows this feature on a GB200 with a square-\nwave power micro-benchmark with high power utilization\nacross all the GPUs.\nThe power floor was set to 65% of\nthe TDP of the GPU.\nThe figure shows the ramp-up, steady\nphase, stop delay, and ramp-down phases of the run.\nNote\nthat the workload stays the same throughout, until the stop\ndelay phase, where the workload has no activity.\nSince the micro-benchmark shown in Figure 5 is not\nrepresentative of the true ups and downs in the power\nwaveform during a training workload, we use Microsoft\u2019s in-\nhouse power simulator called StratoSim, to show the impact\nof power smoothing on the real waveform from Figure 1.\nFigure 6 shows the results.\nThe floor was set to 90% of the\nTDP for this simulation.\nAt such a high setting, for the power\nwaveform in Figure 1, we note a total energy overhead of\n10.5% due to the power smoothing feature.\nChallenges.\nSimilar to the software solution, the addi-\ntional energy burned with the GPU power smoothing is the\nmain downside of this solution.\nThe GB200 solution includes\na built-in lifetime counter because its durability is limited."
+      },
+      "chunk_hash": "9f23038243ea4da0cc226f31b3e6a34fa61917e24d812b83e37d4f7728fc437b"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c2": {
+      "entities": [
+        {
+          "name": "GB200",
+          "type": "Product",
+          "description": "Hardware with power smoothing solution"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c2",
+        "chunk_index": 2,
+        "page_number": 7,
+        "text": "The actual lifetime depends on how frequently the feature is\nused and the extra energy it consumes.\nWhile the expected\nlifespan is reasonable compared to the typical 5-year GPU\nlifetime, real usage in training jobs over the coming years\nwill provide a more accurate picture of its endurance.\nFur-\nthermore, since the current solution in GB200 only allows\na maximum MPF of 90% of TDP, and a minimum EDP of\n1.1\u00d7 of TDP, we are left with at least 20% of the TDP as\nthe dynamic range (Section III-A) of the power fluctuations\nat the GPU level.\nThis creates challenges in meeting tighter\nspecs.\nLet us say for instance, the utility company requires\nus to meet a 10MW dynamic range, and we are running a\njob using 100MW of power.\nThis requires a dynamic power\nrange of 10% being allowed, which cannot be met with GPU\npower smoothing today.\nC.\nEnergy-storage solution\nThe best-case solution to the training power-stabilization\nchallenge is an energy-storage solution that\n1.\nCan directly measure the load,\n2.\nHas enough capacitance to support the workload,\n3.\nCan meet the sudden rise/drop needs in power, and\n4.\nCan switch modes between charging and discharging\nquickly."
+      },
+      "chunk_hash": "06825d0a29c1f626a4e5b42c87c60ecba29aebf6192fac5f13fa0e2b6e39f7e3"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c3",
+        "chunk_index": 3,
+        "page_number": 7,
+        "text": "An energy-storage solution does not waste energy to solve\nthe power stabilization problem.\nInstead, it can potentially\neven reduce peak power needs in training, by using the low-\npower communication phases to charge, and release energy\nduring high-power computation phases.\nFigure 7 shows a\nsimulated example of how this solution could work.\nWe show\nthe battery charge along with the final waveform.\nPlacement level.\nThe main design question concerns the\nplacement of the energy-storage solution.\nIt could be added\nat the server-level, rack-level, row-level, or colo/datacenter-\nlevel.\nThe higher up in the hierarchy we add the energy\nstorage, more devices like UPSes and PDUs become exposed\nto the power and voltage perturbations.\nAlthough a higher\nhierarchy level can theoretically offer more power demand\nmultiplexing from the servers, since we are concerned about\nlarge synchronous training jobs that have identical power\ndemands across all participating servers, this is not a factor\nthat affects us.\nA more distributed energy-storage also allows\nfor a more relaxed reliability metric, since the failure domain\nof a rack-level should not have a big effect on the datacenter-\nwide power waveform."
+      },
+      "chunk_hash": "37ffab501c352e9ecb449ce77489abfc2e631ed01c0e880deb1a740527ca909c"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p7_c4",
+        "chunk_index": 4,
+        "page_number": 7,
+        "text": "Furthermore, the AC-DC converters\nare present at the rack-level already, making that an optimal\nplace for a DC block energy storage.\nTherefore, a rack-level\nenergy storage emerges as the best option."
+      },
+      "chunk_hash": "001a5dbb2798851ff5dae6ed4a784c3a27770c9c15ae41e745a68264a03c8341"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p8_c0": {
+      "entities": [
+        {
+          "name": "Rack-Level Energy Storage",
+          "type": "Product",
+          "description": "Rack-level energy storage solution"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p8_c0",
+        "chunk_index": 0,
+        "page_number": 8,
+        "text": "0.0\n0.1\n0.2\n0.3\n0.4\n0.5\n0.6\n0.7\n0.8\n0.9\n1.0\nNormalized Power Draw\nRack-Level Energy Storage Power Draw Time Series (Normalized)\nOriginal Rack Power Draw (W)\nMoving Average Power Draw (W)\nUpdated Rack Power Draw (W)\nRack-Level Energy Storage Charge\nRack-Level Energy Storage Discharge\n0\n50\n100\n150\n200\nTime (s)\n50\n52\n54\nCharge (%)\nCharge Over Time (Normalized)\nCharge (%)\nFig.\n0.0\n0.1\n0.2\n0.3\n0.4\n0.5\n0.6\n0.7\n0.8\n0.9\n1.0\nNormalized Power Draw\nRack-Level Energy Storage Power Draw Time Series (Normalized)\nOriginal Rack Power Draw (W)\nMoving Average Power Draw (W)\nUpdated Rack Power Draw (W)\nRack-Level Energy Storage Charge\nRack-Level Energy Storage Discharge\n0\n50\n100\n150\n200\nTime (s)\n50\n52\n54\nCharge (%)\nCharge Over Time (Normalized)\nCharge (%)\nFig.\n7.\nEnergy-storage solution simulated on the power waveform from Figure 1.\nSolution\nReliability\nPerformance\nEnergy\nCost\nAbility to meet\nDependency on the\nLifetime\ntightest spec\ndeveloper\nSoftware-only mitigation\nMedium\nMedium\nHigh\nMedium\nHigh\nHigh\nHigh\nGPU power smoothing\nHigh\nMedium\nHigh\nLow\nMedium\nMedium\nMedium\nRack-level energy storage\nHigh\nHigh\nLow\nHigh\nHigh\nLow\nHigh\nTABLE I\nSUMMARY OF VARIOUS PROPOSED SOLUTIONS."
+      },
+      "chunk_hash": "268ff96245ab1c6a7202419d3659791b263f3e6cfec8da0a63727bdab4696663"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p8_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p8_c1",
+        "chunk_index": 1,
+        "page_number": 8,
+        "text": "FOR ENERGY, COST, AND DEPENDENCY ON THE DEVELOPER, LOWER IS BETTER.\nChallenges.\nGiven the range of frequencies that need to be\nhandled, one of the main challenges that emerges is an energy\nstorage solution that can meet demands across this spectrum.\nHigher frequencies are easier to filter out, compared to the\nlower frequencies.\nAdditionally, ramp-up and ramp-down\ncan require very large capacitance from the energy storage.\nSuch large capacitance would be very expensive from cost,\nrack-level space, and embodied carbon perspectives.\nGiven\nthat these events happen rarely, compared to the rest of the\nworkload run, designing enough capacity for this does not\nnecessarily pay off.\nD.\nPutting a solution together.\nThe three solutions we discussed have various pros and\ncons.\nWe summarize these in Table I.\nThe software and hardware solutions are readily available\nwith the latest hardware, and both have similar energy\noverheads.\nThe hardware solution is much more reliable at\nscale today, and does not lead to resource overheads unlike\nthe software-solution."
+      },
+      "chunk_hash": "66987b163d0e52f29833a72bea96f36d08ad679d2b5b74936607c289055a0bde"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p8_c2": {
+      "entities": [
+        {
+          "name": "Firefly",
+          "type": "Product",
+          "description": "A solution that can be used in combination to meet requirements"
+        },
+        {
+          "name": "GPU",
+          "type": "Product",
+          "description": "Graphics Processing Unit"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p8_c2",
+        "chunk_index": 2,
+        "page_number": 8,
+        "text": "However, in regions where utilities\nenforce stricter time-domain specifications (e.g., dynamic\nrange power), hardware alone may not be sufficient due to the\n90% limit on MPF; in such cases, a Firefly-like solution can\nbe used in combination to meet the requirements.\nThe energy\nstorage solution requires additional hardware deployment,\nleading to higher cost and embodied carbon in lieu of lower\ntraining energy.\nUsing energy storage alone would require\nhigh capacitance to meet the ramp-up and ramp-down phase\nspecs.\nTherefore, we propose a combination of the solutions:\nGPU level power smoothing using software/hardware so-\nlutions, and a rack-level energy storage.\nThe GPU-level\nsolution can be used to meet the ramp-up, ramp-down specs,\nand any corner case scenarios where the energy storage runs\nout of capacity.\nSuch a combination of solutions is optimal\nfrom wasted energy, cost, and space perspectives.\nHowever,\nit does require a co-design of the solutions, such that the\nrack-level energy storage and the GPU should be able to\ncommunicate regarding the state of charge."
+      },
+      "chunk_hash": "6493bf8eda24b5c2d3cd7f94fcdfdd4fd1c07562a3594b601acf07dc1c81c891"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p8_c3": {
+      "entities": [
+        {
+          "name": "BESS",
+          "type": "Product",
+          "description": "battery energy storage system"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p8_c3",
+        "chunk_index": 3,
+        "page_number": 8,
+        "text": "For even larger AI training deployments in the future, long\nstorage BESS (battery energy storage system) should also\nbe considered.\nIn general a combined approach of solutions\ncloser to the rack (the mitigation strategies we discussed in\ndetail), supplemented with battery storage systems at larger\nscale would help alleviate the power swing challenges."
+      },
+      "chunk_hash": "6777c613a52ee2185461bfebecb13e400fe1f37d4e4eed0856115f2112cc84e5"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c0",
+        "chunk_index": 0,
+        "page_number": 9,
+        "text": "E.\nE.\nFast telemetry-based backstop\nWhile proactive smoothing strategies can mitigate most\npower fluctuations, large-scale AI training jobs can still\noccasionally excite critical sub-synchronous frequencies.\nTo\nsafeguard against this, a fast telemetry-based backstop sys-\ntem is necessary.\nThis system continuously monitors power\nwaveforms across the datacenter, looking for early signs of\ninstability or resonance that may not be addressed in time\nby primary mitigation techniques.\nBy leveraging fine-grained, low-latency telemetry and real-\ntime spectral analysis (e.g., FFT bin monitoring), the system\ncan identify the emergence of problematic frequencies and\ninitiate tiered responses.\nInitial interventions might include\nsoft throttling or load shaping; if ineffective, more aggressive\nresponses can follow\u2014such as circuit-level power shedding\nor coordinated disconnects\u2014executed in collaboration with\nsite-specific infrastructure logic.\nV.\nCALL TO ACTION\nAs the scale and complexity of AI training workloads\ncontinue to grow, power variability and grid impact will\nonly become more severe."
+      },
+      "chunk_hash": "af428507d3d3bd43494137848e5a1f3753c41a39eb8c4784b4962cce69fde24c"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c1": {
+      "entities": [
+        {
+          "name": "Open Compute Project",
+          "type": "Company",
+          "description": "Pre-competitive, open forum"
+        },
+        {
+          "name": "OCP",
+          "type": "Company",
+          "description": "Open Compute Project"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c1",
+        "chunk_index": 1,
+        "page_number": 9,
+        "text": "Addressing this challenge requires\nproactive collaboration across software, hardware, infrastruc-\nture, and utility domains.\nWe outline three critical calls to\naction:\n1.\nAI Framework and System Designers: Explore less\nsynchronous, more power-aware training algorithms that\nreduce large-scale power swings without compromising con-\nvergence.\nThis includes asynchronous training techniques,\nstaggered scheduling, and overlap of compute and commu-\nnication.\n2.\nUtility Providers and Grid Operators: Share resonance\nand ramp specifications openly and establish standardized\ncommunication pathways with datacenter operators.\nThis\ncoordination is essential to ensure safe grid operation and\navoid unplanned outages or equipment degradation.\n3.\nIndustry Collaboration: Support and participate in\npre-competitive, open forums\u2014such as the Open Com-\npute Project (OCP)\u2014to establish interoperable standards for\ntelemetry, load signaling, and sub-synchronous oscillation\nmitigation.\nIt is extremely difficult for a single customer,\nvendor, or hyperscaler to solve this problem in isolation.\nVI."
+      },
+      "chunk_hash": "e810c5119c51acf9416a3e9d30f3fe28d596413b951f1065bad3914f23d32aac"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c2": {
+      "entities": [
+        {
+          "name": "Open Compute Project",
+          "type": "Company",
+          "description": "Venue for shared standards, validation frameworks, and architectural best practices."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c2",
+        "chunk_index": 2,
+        "page_number": 9,
+        "text": "CONCLUSION\nPower stabilization is emerging as a critical bottleneck in\nthe continued scaling of AI training workloads.\nIn this paper,\nwe detailed the impact such workloads can lead to, and\ngave examples of the specifications needed for mitigation.\nWe have presented a cross-stack approach that combines\nsoftware-based smoothing, GPU-level controls, and rack-\nlevel energy storage, backed by real-world measurements and\nsimulation.\nThese techniques offer practical and immediate\nrelief for today\u2019s deployments.\nHowever, this work is just the beginning.\nEnsuring that\nAI infrastructure remains both performant and grid-safe will\nrequire sustained collaboration across research, industry, and\nutilities.\nWe urge the community to come together\u2014through\nvenues such as the Open Compute Project (OCP) and be-\nyond\u2014to drive forward shared standards, validation frame-\nworks, and architectural best practices.\nTogether, we can\ndesign for a future where AI training is not only powerful,\nbut also power-aware.\nREFERENCES\n[1] Iec 61000-3-3:2013 \u2014 electromagnetic compatibility (emc), 2013.\nStandard for voltage flicker and power swing limitations.\n[2] Tom B."
+      },
+      "chunk_hash": "f8b5e4afe7d170968d00ab677b203188e6d04f9ba887de33a7cd24757d64c636"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c3": {
+      "entities": [
+        {
+          "name": "General Electric Company",
+          "type": "Company",
+          "description": "Company behind GE Power & Water."
+        },
+        {
+          "name": "GE Power & Water",
+          "type": "Company",
+          "description": "Division or entity associated with General Electric Company."
+        },
+        {
+          "name": "Electric Power Research Institute",
+          "type": "Company",
+          "description": "Research institute."
+        },
+        {
+          "name": "DeepSeek-AI",
+          "type": "Company",
+          "description": "AI research organization."
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Palm",
+          "predicate": "has_parameters",
+          "object": "540-billion",
+          "description": "Palm is a 540-billion-parameter model.",
+          "evidence_text": "540-billion-parameter model."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c3",
+        "chunk_index": 3,
+        "page_number": 9,
+        "text": "Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah,\nJared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam,\nGirish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss,\nGretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh,\nDaniel M.\nZiegler, Jeffrey Wu, Clemens Winter, Christopher Hesse,\nMark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess,\nJack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya\nSutskever, and Dario Amodei.\nLanguage models are few-shot learners,\n2020.\n[3] Aakanksha Chowdhery, Sharan Narang, ..., Jason Wei, and [and\nmany others] ...\nPetrafikowski.\nPalm: Scaling language modeling with\npathways.\nIn JMLR Workshop and Conference Proceedings, 2023.\n540-billion-parameter model.\n[4] General Electric Company.\nTorsional dynamics: Large 2-pole and\n4-pole steam turbine powertrains.\nTechnical report (ger-4724), GE\nPower & Water, 2013.\nBased on EPRI 1011679, Electric Power\nResearch Institute, 2005.\n[5] DeepSeek-AI, Aixin Liu, Bei Feng, Bing Xue, ..., and many others.\nDeepseek-v3 technical report.\nTechnical report, DeepSeek-AI / CoRR,\nDecember 2024.\nMixture-of-Experts language model with 671 B\nparameters (37 B activated per token)."
+      },
+      "chunk_hash": "f268bf20e2bee7fc1bf20597ad1f88603189b2a35597c201344c56a168066268"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c4": {
+      "entities": [
+        {
+          "name": "Electric Power Research Institute",
+          "type": "Company",
+          "description": "Organization in Palo Alto, CA."
+        },
+        {
+          "name": "Curran Associates, Inc.",
+          "type": "Company",
+          "description": "Publisher."
+        },
+        {
+          "name": "Meta Engineering",
+          "type": "Company",
+          "description": "Engineering blog / team."
+        },
+        {
+          "name": "Microsoft",
+          "type": "Company",
+          "description": "Technology company."
+        },
+        {
+          "name": "Microsoft Azure AI Team",
+          "type": "Company",
+          "description": "Team within Microsoft."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Microsoft Azure AI Team",
+          "predicate": "WORKS_FOR",
+          "object": "Microsoft"
+        }
+      ],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c4",
+        "chunk_index": 4,
+        "page_number": 9,
+        "text": "[6] Electric Power Research Institute.\nTorsional interaction between\nelectrical network phenomena and turbine-generator shafts: Plant\nvulnerability.\nTechnical Report 1013460, EPRI, Palo Alto, CA, 2006.\n[7] Alex Krizhevsky, Ilya Sutskever, and Geoffrey E.\nHinton.\nImagenet\nclassification with deep convolutional neural networks.\nIn Advances in\nNeural Information Processing Systems 25, pages 1097\u20131105.\nCurran\nAssociates, Inc., 2012.\n[8] Xiangru Lian, Wei Zhang, Ce Zhang, and Ji Liu.\nAsynchronous\ndecentralized parallel stochastic gradient descent.\nIn Jennifer G.\nDy\nand Andreas Krause, editors, Proceedings of the 35th International\nConference on Machine Learning (ICML), volume 80 of Proceedings\nof Machine Learning Research, pages 3049\u20133058.\nPMLR, 2018.\n[9] Meta Engineering.\nHow meta keeps its ai hardware reliable.\nEngi-\nneering blog, July 2025.\nAccessed: 2025-08-06.\n[10] Microsoft Azure AI Team.\nPhi-3: A highly capable small language\nmodel locally on your phone.\nTechnical report, Microsoft, April 2024.\nIntroduced in Microsoft Azure AI blog; technical report available on\narXiv.\n[11] North American Electric Reliability Corporation (NERC)."
+      },
+      "chunk_hash": "eb5df5c16350ef72a55c5db547d0217680b6582e4260a6a4c9b8a0cb8e58b58c"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c5": {
+      "entities": [
+        {
+          "name": "North American Electric Reliability Corporation (NERC)",
+          "type": "Company",
+          "description": "Reliability assessment organization."
+        },
+        {
+          "name": "NVIDIA",
+          "type": "Company",
+          "description": "Technology company."
+        },
+        {
+          "name": "OpenAI",
+          "type": "Company",
+          "description": "AI research and deployment company."
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "NVIDIA",
+          "predicate": "DEVELOPS",
+          "object": "NVIDIA GB200 NVL Multi-Node Tuning Guide \u2014 Power and Thermals"
+        }
+      ],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p9_c5",
+        "chunk_index": 5,
+        "page_number": 9,
+        "text": "Disturbance\nmonitoring and analysis of oscillatory events.\nhttps://www.\nnerc.com, 2019.\n[Online; accessed 2025-08-06].\n[12] North American Electric Reliability Corporation (NERC).\nIntercon-\nnection oscillation analysis.\nReliability assessment technical report,\nNorth American Electric Reliability Corporation, July 2019.\nReport\npublished July 2019; includes analysis of inter-area oscillations, no-\ntable events (e.g., Alberta separation 2000, WECC 2005, EI 2016),\nand modal characteristics of the Eastern, Western, and ERCOT inter-\nconnections.\n[13] NVIDIA.\nNVIDIA GB200 NVL Multi-Node Tuning Guide \u2014 Power\nand Thermals.\nNVIDIA, April 2025.\nProvides GPU power and thermal\nmanagement tuning for data center systems.\n[14] NVIDIA Corporation.\nNvidia collective communications library\n(nccl).\nhttps://developer.nvidia.com/nccl, 2025.\nAc-\ncessed: 2025-08-06.\n[15] OpenAI.\nScaling kubernetes to 7,500 nodes.\nhttps://openai.\ncom/index/scaling-kubernetes-to-7500-nodes/, Jan-\nuary 2021.\n[16] OpenAI.\nTechniques\nfor\ntraining\nlarge\nneu-\nral\nnetworks.\nhttps://openai.com/index/\ntechniques-for-training-large-neural-networks/,\nJune 2022."
+      },
+      "chunk_hash": "66fc2b97b02fdf459ee447cad1d7f2225e5a66ee8fa41ec4d604300d874e3b4b"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p10_c0": {
+      "entities": [
+        {
+          "name": "Association for Computing Machinery",
+          "type": "Company",
+          "description": "Publisher."
+        },
+        {
+          "name": "Super Micro Computer, Inc.",
+          "type": "Company",
+          "description": "Company that helped build the xAI Colossus cluster."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p10_c0",
+        "chunk_index": 0,
+        "page_number": 10,
+        "text": "[17] Pratyush Patel, Esha Choukse, Chaojie Zhang, \u00b4I\u02dcnigo Goiri, Brijesh\nWarrier, Nithish Mahalingam, and Ricardo Bianchini.\n[17] Pratyush Patel, Esha Choukse, Chaojie Zhang, \u00b4I\u02dcnigo Goiri, Brijesh\nWarrier, Nithish Mahalingam, and Ricardo Bianchini.\nCharacterizing\npower management opportunities for llms in the cloud.\nIn Proceedings\nof the 29th ACM International Conference on Architectural Support\nfor Programming Languages and Operating Systems (ASPLOS), vol-\nume 3, pages 207\u2013222, La Jolla, CA, USA, 2024.\nAssociation for\nComputing Machinery.\n[18] Konstantin F.\nPilz, James Sanders, Robi Rahman, and Lennart Heim.\nTrends in ai supercomputers, 2025.\n[19] Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGres-\nley, Jared Casper, and Bryan Catanzaro.\nMegatron-lm: Training\nmulti-billion parameter language models using model parallelism.\narXiv preprint arXiv:1909.08053, 2019.\nhttp://arxiv.org/\nabs/1909.08053.\n[20] Super Micro Computer, Inc.\nInside the 100k gpu xai colos-\nsus cluster that supermicro helped build for elon musk.\nCase\nstudy\n/\nsuccess\nstory,\nSuper\nMicro\nComputer,\nInc.,\nDecem-\nber 2024.\nhttps://www.supermicro.com/CaseStudies/\nSuccess_Story_xAI_Colossus_Cluster.pdf."
+      },
+      "chunk_hash": "31bcb6f5a4883fc76b6f7a0521ea9e8dcbbdc8331df029a5437692eb8d2c96d1"
+    },
+    "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p10_c1": {
+      "entities": [
+        {
+          "name": "xAI",
+          "type": "Company",
+          "description": "AI company that released grok-1."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4",
+        "chunk_id": "a4af5d1b6bfa9fae4535b01c91941739b1cd1d8c6f28139aab19416dc6025af4_p10_c1",
+        "chunk_index": 1,
+        "page_number": 10,
+        "text": "[21] Hugo Touvron, Thibaut Lavril, ..., and Guillaume Lample.\nLlama:\nOpen and efficient foundation language models.\narXiv preprint\narXiv:2302.13971, 2023.\n[22] L.\nWang.\nReview of emerging ssr/sso issues and their classifications.\nJournal of Operational Engineering (JOE), 2017.\nOnline.\n[23] xAI.\nOpen release of grok-1: A 314b parameter mixture-of-experts\nmodel.\nWeb page, 2024.\nReleased March 17, 2024."
+      },
+      "chunk_hash": "e8512480c60da20e43b1bef8888a65c4bf4a7ff351f665d4c54298fb9729619f"
+    }
+  },
+  "skipped_chunks": [],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 46,
+    "selected_count": 46,
+    "skipped_count": 0
+  }
+}
