@@ -29,8 +29,13 @@ def main():
     client = genai.Client(api_key=api_key)
     driver = create_neo4j_driver()
     try:
-        result = embed_all_evidence(driver, client, document_id=args.document_id)
-        print(result)
+        result = embed_all_evidence(
+            driver, client, document_id=args.document_id
+        )
+        print(result, flush=True)
+
+        if result["failed"] > 0 or result["remaining"] > 0:
+            raise SystemExit(1)
     finally:
         driver.close()
 

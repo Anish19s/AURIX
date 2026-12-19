@@ -256,7 +256,20 @@ def extract_with_checkpoint(document: dict, client, checkpoint_path: Path) -> di
             f"{len(missing)} chunks failed extraction. "
             "Progress is saved, rerun to retry only those."
         )
+    
+    selected_ids = {chunk["chunk_id"] for chunk in selected_chunks}
+    completed_ids = set(completed.keys())
 
+    if not selected_ids.issubset(completed_ids):
+        raise RuntimeError("Checkpoint is incomplete; refusing to persist.")
+
+    if any(
+        completed[chunk_id].get("chunk_hash") != _hash_text(
+            next(c["text"] for c in selected_chunks if c["chunk_id"] == chunk_id)
+        )
+        for chunk_id in selected_ids
+    ):
+        raise RuntimeError("Checkpoint hash validation failed; refusing to persist.")
     results = [
         completed[chunk["chunk_id"]]
         for chunk in selected_chunks
@@ -323,54 +336,6 @@ def ingest_and_persist(
     finally:
         driver.close()
 
-
-def persist_checkpoint_only(document_id: str, source_url: str, source_metadata: dict) -> dict:
-    """Persist a completed checkpoint without parsing PDF or calling Gemini."""
-    checkpoint_path = CHECKPOINT_DIR / f"{document_id}.json"
-    checkpoint = load_checkpoint(checkpoint_path)
-
-    if checkpoint.get("document_id") != document_id:
-        raise ValueError("Checkpoint document ID mismatch.")
-
-    completed = checkpoint.get("completed_chunks", {})
-    if not isinstance(completed, dict):
-        raise ValueError("Checkpoint completed_chunks must be a dictionary.")
-
-    results = list(completed.values())
-    if not results:
-        raise RuntimeError("Checkpoint contains no completed extraction results.")
-
-    file_name = source_metadata.get("title") or f"{document_id}.pdf"
-    extracted_document = {
-        "document_id": document_id,
-        "source_url": source_url,
-        "source_metadata": source_metadata,
-        "file_name": file_name,
-        "metadata": {
-            "title": source_metadata.get("title"),
-            "author": source_metadata.get("publisher"),
-        },
-        "extraction": {
-            "results": results,
-            "errors": [],
-            "skipped": checkpoint.get("skipped_chunks", []),
-            "selection": checkpoint.get("selection", {}),
-        },
-    }
-
-    logger.info(
-        "[Neo4j] Reconstructing persistence from checkpoint: %s (%s chunks)",
-        checkpoint_path,
-        len(results),
-    )
-
-    driver = create_neo4j_driver()
-    try:
-        return persist_document(driver, extracted_document)
-    finally:
-        driver.close()
-
-
 def main():
     parser = argparse.ArgumentParser(
         description="Resumable AURIX PDF ingestion"
@@ -382,30 +347,12 @@ def main():
     parser.add_argument("--publisher")
     parser.add_argument("--published-at")
     parser.add_argument("--document-id")
-    parser.add_argument("--persist-only", action="store_true")
     parser.add_argument("--source-type", default="technical_report")
 
     args = parser.parse_args()
 
-    if args.persist_only:
-        if not args.document_id:
-            raise ValueError("--document-id is required with --persist-only")
-
-        source_metadata = {
-            "title": args.title or "AI Index Report 2026",
-            "publisher": args.publisher or "Stanford Institute for Human-Centered Artificial Intelligence",
-            "published_at": args.published_at or "2026-04",
-            "source_type": args.source_type,
-        }
-        persist_checkpoint_only(
-            document_id=args.document_id,
-            source_url=args.url or "https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf",
-            source_metadata=source_metadata,
-        )
-        return
-
     if not args.file:
-        raise ValueError("--file is required without --persist-only")
+        raise ValueError("--file is required")
     if not args.url or not args.title or not args.publisher or not args.published_at:
         raise ValueError("--url, --title, --publisher, and --published-at are required")
 
@@ -417,13 +364,15 @@ def main():
         "source_type": args.source_type,
     }
 
-    ingest_and_persist(
+    result = ingest_and_persist(
         file_path=args.file,
         document_id=document_id,
         source_url=args.url,
         source_metadata=source_metadata,
     )
 
+    if result.get("status") == "paused":
+        raise SystemExit(2)
 
 if __name__ == "__main__":
     main()
