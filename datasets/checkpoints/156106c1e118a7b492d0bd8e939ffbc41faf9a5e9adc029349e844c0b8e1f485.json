@@ -1,0 +1,1864 @@
+{
+  "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+  "completed_chunks": {
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p1_c0": {
+      "entities": [
+        {
+          "name": "Magistral",
+          "type": "Product",
+          "description": "Mistral\u2019s first reasoning model"
+        },
+        {
+          "name": "Mistral",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Trained for reasoning on top of Mistral Medium 3 with RL alone"
+        },
+        {
+          "name": "Mistral Medium 3",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Magistral Small",
+          "type": "Product",
+          "description": "Open-source model under Apache 2.0"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Mistral",
+          "predicate": "DEVELOPS",
+          "object": "Magistral"
+        },
+        {
+          "subject": "Magistral Medium",
+          "predicate": "PART_OF",
+          "object": "Mistral Medium 3"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p1_c0",
+        "chunk_index": 0,
+        "page_number": 1,
+        "text": "Magistral\nAbstract\nWe introduce Magistral, Mistral\u2019s first reasoning model and our own scalable rein-\nforcement learning (RL) pipeline.\nMagistral\nAbstract\nWe introduce Magistral, Mistral\u2019s first reasoning model and our own scalable rein-\nforcement learning (RL) pipeline.\nInstead of relying on existing implementations\nand RL traces distilled from prior models, we follow a ground up approach, relying\nsolely on our own models and infrastructure.\nNotably, we demonstrate a stack that\nenabled us to explore the limits of pure RL training of LLMs, present a simple\nmethod to force the reasoning language of the model, and show that RL on text\ndata alone maintains most of the initial checkpoint\u2019s capabilities.\nWe find that RL\non text maintains or improves multimodal understanding, instruction following and\nfunction calling.\nWe present Magistral Medium, trained for reasoning on top of\nMistral Medium 3 with RL alone, and we open-source Magistral Small (Apache\n2.0) which further includes cold-start data from Magistral Medium.\n1\nIntroduction\nEnhancing the reasoning abilities of large language models (LLMs) has emerged as a key frontier in\nmodern AI research."
+      },
+      "chunk_hash": "56e28365b3e49794ed27a9d3c1970f00e7012a5917d65b829e6945bcc99a7eaf"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p1_c1": {
+      "entities": [
+        {
+          "name": "o1",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "DeepSeek-AI",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "Mistral",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "Magistral Small",
+          "type": "Product",
+          "description": "Mistral's first reasoning model"
+        },
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Mistral's first reasoning model"
+        },
+        {
+          "name": "Mistral Small 3",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Mistral Medium 3",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Mistral",
+          "predicate": "DEVELOPS",
+          "object": "Magistral Small"
+        },
+        {
+          "subject": "Mistral",
+          "predicate": "DEVELOPS",
+          "object": "Magistral Medium"
+        },
+        {
+          "subject": "Magistral Small",
+          "predicate": "PART_OF",
+          "object": "Mistral Small 3"
+        },
+        {
+          "subject": "Magistral Medium",
+          "predicate": "PART_OF",
+          "object": "Mistral Medium 3"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p1_c1",
+        "chunk_index": 1,
+        "page_number": 1,
+        "text": "Reasoning models such as o1 [Jaech et al., 2024] differ widely from classic\nchatbots, leveraging longer chains-of-thought to improve performance on complex tasks.\nThe seminal\nwork by DeepSeek-AI et al.\n[2025] gave the community crucial insights on the Reinforcement\nLearning from Verifiable Rewards (RLVR) recipe, for creating reasoning models at scale.\nIn this paper, we introduce Mistral\u2019s first reasoning models: Magistral Small and Magistral Medium,\nbased on the Mistral Small 3 and Mistral Medium 3 models respectively, and outline our proposed\nRLVR framework in detail.\nThe key contributions of our paper are the following:\n\u2022 We present in detail how we trained Magistral Medium with RL alone, with no distillation\nfrom pre-existing reasoning models, yielding a nearly 50% boost in AIME-24 (pass@1).\n\u2022 We discuss in depth the infrastructure and design choices that enable large-scale online\nRL.\nOur asynchronous system enables fast, continuous RL training by updating generators\nfrequently without interrupting them, balancing efficiency with on-policyness."
+      },
+      "chunk_hash": "b332b31fb12d19da1b1c06e52131fefded5972af314f31dec410642e71807db0"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p1_c2": {
+      "entities": [
+        {
+          "name": "Magistral Small",
+          "type": "Product",
+          "description": "24B model"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Magistral Small",
+          "predicate": "released under license",
+          "object": "Apache 2 license",
+          "description": "The weights of Magistral Small (24B) are released under the Apache 2 license.",
+          "evidence_text": "We release the weights of Magistral Small (24B) under the Apache 2 license1."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p1_c2",
+        "chunk_index": 2,
+        "page_number": 1,
+        "text": "\u2022 We present a simple yet effective strategy to make the model multilingual, where both the\nchain-of-thought and the final response are written in the user\u2019s language.\n\u2022 We contribute insights that add to, or contradict, existing RLVR literature, for example on\nwhether RL can improve upon the distillation SFT baseline for small models.\nWe also show\nthat multimodal reasoning capabilities emerge with online RL with textual data on top of\na multimodal model.\nWe share the results of our unsuccessful experiments.\n\u2022 We release the weights of Magistral Small (24B) under the Apache 2 license1.\n1https://huggingface.co/mistralai/Magistral-Small-2506\narXiv:2506.10910v1 [cs.CL] 12 Jun 2025"
+      },
+      "chunk_hash": "051d58477adbfb8000a824a13b151db612bea0772e10ba1dd347c071664e9051"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p2_c0": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Mistral Medium 3",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "DeepSeek-AI",
+          "type": "Company",
+          "description": ""
+        },
+        {
+          "name": "DeepSeek-v3",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "DeepSeek-R1",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Magistral Medium",
+          "predicate": "accuracy on AIME-24",
+          "object": "90%",
+          "description": "Magistral Medium reaches 90% accuracy on AIME-24 with majority voting.",
+          "evidence_text": "Magistral Medium reaches 90% accuracy on AIME-24 with majority voting."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "DeepSeek-AI",
+          "predicate": "DEVELOPS",
+          "object": "DeepSeek-v3"
+        },
+        {
+          "subject": "DeepSeek-AI",
+          "predicate": "DEVELOPS",
+          "object": "DeepSeek-R1"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p2_c0",
+        "chunk_index": 0,
+        "page_number": 2,
+        "text": "Figure 1: Performance of Magistral Medium on common reasoning benchmarks.\nFigure 1: Performance of Magistral Medium on common reasoning benchmarks.\nWe highlight the\nstrength of our proposed RLVR framework, which yields a 50% increase in AIME-24 (pass@1) over the initial\nMistral Medium 3 checkpoint, without any cold-start reasoning traces.\nWe compare against analogous results\nfrom [DeepSeek-AI et al., 2025], which show RL improvements from DeepSeek-v3 to DeepSeek-R1 (January\n25).\nMagistral Medium reaches 90% accuracy on AIME-24 with majority voting."
+      },
+      "chunk_hash": "b6a6cc4119cda934c6d8ed3b0dd69f50a09e27d3f22fdadeef154f6a20903eac"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p2_c1": {
+      "entities": [
+        {
+          "name": "Magistral",
+          "type": "Product",
+          "description": ""
+        },
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p2_c1",
+        "chunk_index": 1,
+        "page_number": 2,
+        "text": "The paper is organized as follows: Section 2 details the RL algorithm we used, along with the design\nchoices implemented to guide the reasoning models in terms of language and format; Section 3\npresents our scalable infrastructure that supports efficient training on a large cluster of GPUs;\nSection 4 discusses the data selection process we employed for efficient and effective training;\nSection 5 presents the performance of Magistral on reasoning and multilingual benchmarks; Section 6\nshows the ablations done to motivate the training choices; Section 7 presents a PCA-based study\nof the model weights\u2019 trajectory during RL, demonstrates that RL on text data preserves or even\nimproves multimodal capabilities, and includes methods that worked poorly for Magistral; Section 8\nshows that one can train a model to perform on par with R1 with distillation followed by RL, which\nwe did not use for Magistral Medium; Finally, we conclude with some future directions in Section 9.\n2\nMethodology\nIn this section, we outline the training methodology used to develop the Magistral models."
+      },
+      "chunk_hash": "0614bffe069b34c023e282a049bdc7bd1555e31218804cc740feccde8e31b636"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p2_c2": {
+      "entities": [
+        {
+          "name": "GRPO",
+          "type": "Product",
+          "description": "Group Relative Policy Optimization"
+        },
+        {
+          "name": "PPO",
+          "type": "Product",
+          "description": ""
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p2_c2",
+        "chunk_index": 2,
+        "page_number": 2,
+        "text": "This\nincludes our optimizations of the GRPO algorithm for training stability (Section 2.1) and our training\nreward to improve both mathematical and coding capabilities, while ensuring the model adheres to\nproper format, length, and language usage (Section 2.2).\n2.1\nReinforcement learning algorithm\nWe use Group Relative Policy Optimization (GRPO) [Shao et al., 2024] as our RL algorithm.\nUnlike\nPPO [Schulman et al., 2017], GRPO eliminates the need for a \u2018critic model\u2019, and instead uses the aver-\nage reward from multiple generations per prompt from the policy to compute a baseline for advantage\ncalculation.\nSpecifically, GRPO optimizes the policy \u03c0\u03b8 to maximize the following objective:\nJGRPO(\u03b8) = Eq\u223cP (Q),{oi}G\ni=1\u223c\u03c0\u03b8old(\u00b7|q)\n\"\nG\nX\ni=1\n|oi|\nX\nt=1\n1\n|oi|\n\u0010\nmin\n\u0014 \u03c0\u03b8(oi,t|q, oi,<t)\n\u03c0\u03b8old(oi,t|q, oi,<t)\n\u02c6Ai,t, clip( \u03c0\u03b8(oi,t|q, oi,<t)\n\u03c0\u03b8old(oi,t|q, oi,<t), 1 \u2212\u03b5, 1 + \u03b5) \u02c6Ai,t\n\u0015\n\u2212\u03b2DKL[\u03c0\u03b8(\u00b7|q)\u2225\u03c0ref(\u00b7|q)]\n\u0011#\n,\nwhere q represents queries drawn from the input dataset, o represents the generation of the model, \u03b5\nis the PPO clipping threshold, \u03b2 is the KL penalty coefficient, and DKL denotes the Kullback\u2013Leibler\ndivergence between the current policy \u03c0\u03b8 and the reference policy \u03c0ref."
+      },
+      "chunk_hash": "67dd91eb15c26d6b9767cb10b54214c464705dd72578d417a23647215df14e77"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p2_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p2_c3",
+        "chunk_index": 3,
+        "page_number": 2,
+        "text": "The relative advantage, or\nthe group normalized advantage, is given by \u02c6Ai,t = ri\u2212\u00b5\n\u03c3\nwhere \u00b5 and \u03c3 are the mean and standard\n2"
+      },
+      "chunk_hash": "160b81c378e840751ca748672f3feda21975a9da11afc7faeec14b82a6821d24"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p3_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p3_c0",
+        "chunk_index": 0,
+        "page_number": 3,
+        "text": "deviation of rewards computed within a single group.\ndeviation of rewards computed within a single group.\nBuilding on prior work adapting GRPO for\nreasoning tasks [Yu et al., 2025, Liu et al., 2025, Hu et al., 2025], we introduced several modifications:\nEliminating KL divergence.\nThe KL divergence penalty constrains the online policy from deviating\ntoo much from a reference policy, helping to maintain alignment with the initial model.\nHowever, in\nGRPO, the policy diverges substantially regardless, and maintaining a copy of the reference model\nfor KL computation incurs a compute cost we find unjustified.\nWe remove the KL penalty entirely.\nLoss normalization.\nTo avoid introducing length biases between generations in one group, we\nnormalize the loss by first adding token-wise loss for all tokens and all generations and then dividing\nby the total length of generations in the group PG\ni=1 |oi|.\nAdvantage normalization.\nWe estimate the advantage of each token simply as \u02c6Ai,t = \u02c6Ai = ri \u2212\u00b5,\nwhere \u00b5 is the mean of rewards within a group.\nFollowing Andrychowicz et al."
+      },
+      "chunk_hash": "c26c59ffe03bc0a43c33eec2cb394ebe79723ec5320045a5c00641bc46d11a8a"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p3_c1": {
+      "entities": [
+        {
+          "name": "Clip-Higher",
+          "type": "Product",
+          "description": "Strategy adopted to address entropy collapse"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Clip-Higher",
+          "predicate": "adopted_to",
+          "object": "address entropy collapse",
+          "description": "We adopt the Clip-Higher [Yu et al., 2025] strategy to address entropy collapse.",
+          "evidence_text": "We adopt the Clip-Higher [Yu et al.,\n2025] strategy to address entropy collapse."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p3_c1",
+        "chunk_index": 1,
+        "page_number": 3,
+        "text": "[2020], we additionally\nnormalize the advantages in each minibatch as \u02c6Anorm\ni,t\n= ( \u02c6Ai \u2212\u02c6Amean)/ \u02c6Astd where \u02c6Amean and \u02c6Astd are\nthe sequence-wise mean and standard deviation of the advantages \u02c6Ai in a minibatch.\nRelaxing the trust region\u2019s upper bound.\nWe allow the model to explore rare but potentially\ninsightful reasoning steps, preventing deterministic policies.\nWe adopt the Clip-Higher [Yu et al.,\n2025] strategy to address entropy collapse.\nIn standard GRPO, \u03b5-clipping limits exploration by\nrestricting the increase in probability of low-likelihood tokens, hindering the reinforcement of rare\nbut important reasoning paths.\nBy increasing the upper clipping threshold to \u03b5high, low-probability\ntokens have more room to grow, enhancing entropy and diversity in outputs, and improving reasoning\nexploration.\nWe found that careful tuning of \u03b5high is crucial to maintaining stability in the RL run.\nWe\nadjusted it between 0.26 and 0.28 during the training to keep the group entropy stable.\nEliminating non-diverse groups.\nGroups where all generations are either entirely correct or wrong\nhave zero advantage and therefore contribute nothing to the batch loss."
+      },
+      "chunk_hash": "1aac8a965932904f3696f4affa43f4a0361e6cad822cab05bf726470c33eabe3"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p3_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p3_c2",
+        "chunk_index": 2,
+        "page_number": 3,
+        "text": "This results in smaller\ngradients with increased noise sensitivity.\nTo address this, we filter out all groups with zero advantage\nwhen forming training batches.\nThe final GRPO loss with all modifications highlighted in red is\nJGRPO(\u03b8) = Eq\u223cP (Q),{oi}G\ni=1\u223c\u03c0\u03b8old(\u00b7|q)\n1\nPG\ni=1 |oi|\nG\nX\ni=1\n|oi|\nX\nt=1\nmin\n\u0014 \u03c0\u03b8(oi,t|q, oi,<t)\n\u03c0\u03b8old(oi,t|q, oi,<t)\n\u02c6Anorm\ni,t , clip( \u03c0\u03b8(oi,t|q, oi,<t)\n\u03c0\u03b8old(oi,t|q, oi,<t), 1 \u2212\u03b5low, 1 + \u03b5high) \u02c6Anorm\ni,t\n\u0015\n,\ns.\nt.\n\u22031 \u2264m < n \u2264G, rm\u0338 = rn.\n2.2\nReward shaping\nChoosing the appropriate reward is crucial for the RL algorithm to work effectively.\nDuring training,\nmodel generations are evaluated along four axes: formatting, correctness, length, and language\nconsistency, which we describe below.\n2.2.1\nFormatting\nFor both math and code problems, we instruct the model to follow a specific format, which facilitates\nthe extraction of the model\u2019s answer:\n1.\nTag requirements: (i) The model response must start with a <think> tag and must include\na corresponding </think> tag.\n(ii) There should be exactly one set of these tags present in\nthe response.\n2."
+      },
+      "chunk_hash": "1f3fb26e1cc5993027c0e3ed223eb133d76f563c83abe6f40b9b28655471c29f"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p3_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p3_c3",
+        "chunk_index": 3,
+        "page_number": 3,
+        "text": "Mathematical responses: For mathematical outputs, the response must include the final\nanswer enclosed in \\boxed{} within the answer section, following the </think> tag.\n3.\nCode responses: For code outputs, the response must include at least one markdown block,\nformatted with triple backticks followed by the programming language specification, in the\nanswer section.\n3"
+      },
+      "chunk_hash": "6786a5404939045471abb036677473a95534ebe7b8a09ba8e2f6c383a3a0e39e"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p4_c0": {
+      "entities": [
+        {
+          "name": "SymPy2",
+          "type": "Product",
+          "description": "Used to evaluate outputs and compare them to the original ground truth"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p4_c0",
+        "chunk_index": 0,
+        "page_number": 4,
+        "text": "Failure to meet any of these conditions results in a reward of 0, and the response will not be graded\nfurther.\nFailure to meet any of these conditions results in a reward of 0, and the response will not be graded\nfurther.\nOtherwise, the response gets a reward of 0.1 and proceeds to grading.\n2.2.2\nCorrectness\nIf the generated answer follows the required formatting, we extract the model solution and use a\nverifier to assess its correctness.\nMath correctness.\nThe final answer is extracted from inside the last \\boxed{} in the solution and\ncompared against the reference answer using a rule-based verifier.\nIt normalizes both the ground-truth\nand the generated answer to correctly reward semantically identical responses with different syntaxes.\nWe leverage a combination of different parsers and SymPy2 to evaluate outputs and compare them\nto the original ground truth.\nAn additional reward of 0.9 is given if the answer is correct, making\nthe total reward 1.0.\nCode correctness.\nCode is extracted from the first markdown code block in the answer section.\nIf the\ncode is written in C++, it is compiled with a timeout of 10 seconds, using the C++20 standard."
+      },
+      "chunk_hash": "4932911f6f65482bb45051083761655401091d5025462013f7a6f8d413149d30"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p4_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p4_c1",
+        "chunk_index": 1,
+        "page_number": 4,
+        "text": "We\npre-compile the bits/stdc++.h standard library header, which is commonly used in competitive\nprogramming, to speed up the compilation process.\nWe randomly select 20 tests from the available\ntest cases, ensuring that the same tests are used within a given response group.\nThe code is then\nexecuted against these tests, with each test having a timeout of 4 seconds and a memory limit of 300\nMB.\nAn additional reward of 0.9 is given if the code successfully passes all the tests.\n2.2.3\nLength penalty\nFollowing [Yu et al., 2025], we use soft length penalty to signal the model that the hard cutoff on\nmaximal completion length is near.\nWe fix two lengths lmax and lcache and compute length penalty as\nRlength(y) =\n\uf8f1\n\uf8f4\n\uf8f2\n\uf8f4\n\uf8f3\n0,\n|y| \u2264lmax \u2212lcache\n\u22120.1 \u00b7 |y|\u2212lmax+lcache\nlcache\n,\nlmax \u2212lcache < |y| \u2264lmax,\n\u22120.1,\nlmax < |y|\n(1)\n2.2.4\nLanguage consistency reward\nA core design principle for Magistral is for it to reason in the same language as the user.\nReinforcement\nlearning on math and coding problems without any treatment often results in mixed-language model\nresponses."
+      },
+      "chunk_hash": "59eddb3a5e0a50d7c2b9ade8a382e5086ee4ad80a3c522f2d17e7ae778d3502a"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p4_c2": {
+      "entities": [
+        {
+          "name": "Magistral",
+          "type": "Product",
+          "description": "A model designed to reason in the same language as the user"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p4_c2",
+        "chunk_index": 2,
+        "page_number": 4,
+        "text": "In preliminary experiments without language constraints, we frequently observed outputs\nthat mixed English, Chinese, and Russian words.\nWhile these outputs were coherent, they were\nundesirable from a user perspective.\nTo prevent language switching, we translated 10% of our problems written in English to the following\nlanguages: French, Spanish, Italian, German, Chinese, and Russian.\nWhen calculating the reward\nfor a conversation\u2014a triple of (problem, thoughts, answer)\u2014we first normalized each of the three\ncomponents by removing LaTeX content and code blocks, and then applied a fastText classifier [Joulin\net al., 2016] to each.\nIf the classifier indicates that all three parts used the same language, we give an\nadditional reward of 0.1.\nThese simple modifications are sufficient to enable the model to closely follow the language of the\nuser, with minimal code-switching, while maintaining performance on reasoning tasks.\nAlthough we\nonly translated the original English problems into a few languages, we observed that the model could\nsuccessfully generate chains of thought in arbitrary languages.\nSystem prompt."
+      },
+      "chunk_hash": "daa5430f8f0dc3be15422d2bcf4b4fb0c8caa30d9acc757feadf53c8d818ec99"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p4_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p4_c3",
+        "chunk_index": 3,
+        "page_number": 4,
+        "text": "We specify the format and the language requirements in the system prompt, which\ncan be found in Figure 2.\nWe find that RL training is quite sensitive to the system prompt we use.\nFor example, the Be as casual and as long as you want part of the system prompt increases the\nentropy of the model and therefore improves the exploration of the model.\n4"
+      },
+      "chunk_hash": "ee61af8e6390638030bba8e4af96fae527a593f1ad532be16b660e39422b252e"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p5_c0": {
+      "entities": [
+        {
+          "name": "Magistral",
+          "type": "Product",
+          "description": "Model with a system prompt"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p5_c0",
+        "chunk_index": 0,
+        "page_number": 5,
+        "text": "Magistral\u2019s system prompt\nA user will ask you to solve a task.\nMagistral\u2019s system prompt\nA user will ask you to solve a task.\nYou should first draft your thinking process (inner\nmonologue) until you have derived the final answer.\nAfterwards, write a self-contained\nsummary of your thoughts (i.e.\nyour summary should be succinct but contain all the critical\nsteps you needed to reach the conclusion).\nYou should use Markdown and Latex to format\nyour response.\nWrite both your thoughts and summary in the same language as the task\nposed by the user.\nYour thinking process must follow the template below:\n<think>\nYour thoughts or/and draft, like working through an exercise on scratch paper.\nBe as casual\nand as long as you want until you are confident to generate a correct answer.\n</think>\nHere, provide a concise summary that reflects your reasoning and presents a clear final\nanswer to the user.\nProblem:\n{problem}\nFigure 2: Magistral\u2019s system prompt.\nThe system prompt spells out the format and language guidelines for\nthe model.\nThe same system prompt is utilized for both mathematical and coding problems.\n3\nInfrastructure\nIn this section, we present our infrastructure for online training."
+      },
+      "chunk_hash": "15878881f70d5177406756f38ba6c4e445d74b7bd6f13a57f09f94e8bada98fd"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p5_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p5_c1",
+        "chunk_index": 1,
+        "page_number": 5,
+        "text": "We adopt a distributed RL training\nsystem similar to those proposed in several prior works [Espeholt et al., 2018, Hu et al., 2024,\nNoukhovitch et al., 2024, Sheng et al., 2024, Wu et al., 2025] that coordinates three kinds of workers:\n\u2022 Trainers maintain the main copy of the model weights and perform gradient updates.\n\u2022 Generators perform \u2018roll-outs\u2019, using the latest policy to return completions with log-\nprobabilities from the training prompts.\n\u2022 Verifiers evaluate the completions produced by the generators and return a reward (see\nSection 2.2 for details).\nChallenges with distributed RL.\nGenerators are a significant part of the total compute and the\npart that\u2019s unique to online RL.\nTheir workload is highly heterogeneous and hard to predict as the\ndistribution of sequence lengths is highly skewed and changes over the course of training: the longest\ncompletions can take up to 5 times longer than the shortest.\nOne of the main constraints of the system\nis to introduce no bias on sequence lengths: the distribution of completion lengths must be exactly\nthat of the training data, even though shorter completions finish more quickly."
+      },
+      "chunk_hash": "203a7c4a7bc2d8c70669f80d3b54f187ae69de6bcaddfeabbc06f3d1e16bf6d7"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p5_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p5_c2",
+        "chunk_index": 2,
+        "page_number": 5,
+        "text": "A competing goal is\nto update the generator weights as soon as possible.\nWe want the generations to be as on-policy as\npossible, but we also want the generators to operate without waiting for each other or the trainers.\nAsynchronous generations.\nIn order to train without any approximation, we could process batches\nsequentially: start generators on a batch, wait for all sequences to complete, update the model weights\nfor both trainers and generators, and repeat.\nHowever, this approach leads to idle generators and\nlow pipeline efficiency due to heterogeneous completion times.\nInstead, we prioritize efficiency and\noperate the generators continuously at maximum throughput without ever waiting for the trainers.\nWe constantly gather groups from the generators, verify them, and update the trainers.\nAfter these\nupdates, the trainers send the new weights to the generators via NCCL, without discarding the in-flight\nsequences currently being generated.\nBroadcasting weights from GPUs to GPUs is crucial as it\nreduces the time required for a single update to below 5 seconds, even with large models and large\nworld sizes.\nWe illustrate this process in Figure 3."
+      },
+      "chunk_hash": "8644b10cbd84d546180c8d1c1cd1b6eca9e967d876fb913bd82109724537b5c9"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p6_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p6_c0",
+        "chunk_index": 0,
+        "page_number": 6,
+        "text": "Inference workers\nTrainers\n\u03c0i+1\n\u03c0i\n\u03c0i-1\n\u03c0i-2\n1.\nInference workers\nTrainers\n\u03c0i+1\n\u03c0i\n\u03c0i-1\n\u03c0i-2\n1.\nGeneration\n3.\nBatching\n4.\nWeight update\n2.\nScoring\nVerifiers\n\u03c0i+1 = \u03c0i + \u2207 J\nGenerators\n2\n3\n1\n4\nReward\nEnd of sequence\nBeginning of sequence\nPolicy change\nStep i batch\n\u03c0i\nSequence for step i\nSequence from previous batch\nFigure 3: Online training pipeline.\n1) Generators continuously output completions to prompts from input\ndata sources.\n2) Whenever a completion is finished, it is sent to the appropriate verifier.\n3) Each sequence is\nsent to a different data parallel group using a pre-set permutation until every data parallel group has enough\nsequences to form a batch.\n4) A single gradient step is performed and the trainer and generators are updated.\nIn the generators, weights are replaced mid-generation, which means that in-flight generations continue with\na slightly outdated key-value cache, as we do not refresh the cache.\nSince the model resides on GPUs in both the\ntrainer and the generators, the weights are transferred using NCCL for optimal performance.\nThe model weights\nare dynamically consolidated to accommodate the different sharding topologies between trainers and generators."
+      },
+      "chunk_hash": "f47ef8de5e37c94ca7e0729e96dd3e58e718c85f0e243f487d55b1d0c7624f51"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p6_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p6_c1",
+        "chunk_index": 1,
+        "page_number": 6,
+        "text": "As a solution is generated for a single prompt, it may experience multiple updates to the model\nweights, reflecting the latest improvements from the trainers.\nBy the time it is fully processed and\nsent to the trainers, the model weights may have been updated several times, but the latest tokens are\nalways generated on-policy.\nWhen updating the model weights, the hidden states previously stored in\nthe key-value cache become slightly outdated because they were computed by previous versions of the\nmodel.\nFor performance, we find that recomputing the key-value cache is not necessary, potentially\ndue to off-policy corrections inherent to the loss function [Schulman et al., 2017].\nTrainer optimization.\nWe define a batch as a fixed number of generated completions, rather than a\nfixed number of tokens.\nGenerators send each finished completion to a random trainer rank according\nto a pre-set permutation.\nA gradient update is performed when each data parallel rank has received\nenough completions to make a batch."
+      },
+      "chunk_hash": "ddb3695f9cb47e2ec06c1bfd1358487d5ca68023b0f996d35e43cd4eadebee91"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p6_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p6_c2",
+        "chunk_index": 2,
+        "page_number": 6,
+        "text": "If the trainers are the bottleneck, as is the case in early training\nwhen the generations are still short, we accumulate incoming generations into a blocking queue\nwith a fixed size limit that controls off-policy degree.\nA batch may be partitioned into minibatches\nto perform several optimization steps (see Section 6.3).\nEach minibatch has a fixed number of\ncompletions but a variable number of tokens, so it is further divided into microbatches of a fixed\ntoken size.\nSince we accumulate the gradient over microbatches, the order of samples does not matter.\nWe take advantage of this property to implement a greedy collation algorithm, sorting the sequences\nby descending size and trying to fit them one by one into a free microbatch if there is one or starting\na new otherwise.\nThis ensures a homogeneous workload across training workers for each minibatch,\nreducing padding by 19%.\n4\nData curation\nWe limit ourselves to problems with verifiable solutions; we use mathematical problems whose\nsolution is a numerical answer or expression, and code problems with associated tests.\nWe apply\nextensive filtering, which we describe here.\n6"
+      },
+      "chunk_hash": "bfdcb498785698b7f460c836fc2e7232f4fcc59ddc312c086ca8021a0a4fb818"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p7_c0": {
+      "entities": [
+        {
+          "name": "Mistral Large 2",
+          "type": "Product",
+          "description": "Model used for initial difficulty assessment"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "problem set",
+          "predicate": "initial size",
+          "object": "around 700k samples",
+          "description": "The initial problem set started with around 700k samples.",
+          "evidence_text": "We started with a large but noisy problem set of around 700k samples."
+        }
+      ],
+      "relationships": [
+        {
+          "subject": "Mistral Large 2",
+          "predicate": "DEVELOPS",
+          "object": "MistralAI"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p7_c0",
+        "chunk_index": 0,
+        "page_number": 7,
+        "text": "4.1\nMath\nFormat filtering.\n4.1\nMath\nFormat filtering.\nWe started with a large but noisy problem set of around 700k samples.\nWe\nfirst perform comprehensive pre-processing and filtering of the data to ensure all the problems\nare complete and that the final answers were accurate and verifiable with a rule-based system.\nParticularly, we filter proof-based and multi-part problems for which it is difficult to verify\ncorrectness.\nFurthermore, we reformulate multiple-choice problems into statement-based problems\nfor more robust verification and increased difficulty.\nDifficulty filtering.\nWe implemented a two-stage filtering pipeline to curate a dataset of problems\nat a \u2018goldilocks\u2019 difficulty level, neither too easy nor too hard for the model to learn from.\nFirst, we\nperformed an initial difficulty assessment using Mistral Large 2 [MistralAI, 2024], by sampling 16\nsolutions for each problem and removing the ones that are either never solved or solved with a high\nsuccess rate.\nThis initial, curated set of problems was then used to train a 24B model via our online\nRL pipeline, resulting in a small but capable checkpoint which we use solely for grading."
+      },
+      "chunk_hash": "926e2105e9ae8303705c2558f301dd2ae43febaae9c362a4e899c0962d516a5a"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p7_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p7_c1",
+        "chunk_index": 1,
+        "page_number": 7,
+        "text": "In the second stage, this stronger, RL-trained model was used to re-grade the entire original dataset.\nWe again sampled 16 responses for each problem, filtering out the easiest and the still-unsolved\nproblems.\nWe then further filter out potentially incorrect problems where a majority of samples have\nthe same final answer but disagree with the \u201cground-truth\u201d answer.\nThis is because when the model\nconsistently reaches a consensus that contradicts the reference solution, the problems themselves are\nmore likely to have wrong ground-truth answers.\nThis two-stage methodology was crucial because a single pass with the initial, weaker Mistral Large 2\nmodel would have been insufficient.\nIts reasoning capabilities would likely have caused it to discard\nmany genuinely difficult problems by incorrectly classifying them as unsolvable.\nBy using a stronger,\nRL-trained model for a second pass, we ensured that these valuable and challenging training examples\nwere accurately assessed and retained.\nTable 1: Number of math training samples after different filtering stages."
+      },
+      "chunk_hash": "c09329629e6d9d6ec73395ed048bcaab5d541e1f368025b98bb3df85ead902f9"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p7_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p7_c2",
+        "chunk_index": 2,
+        "page_number": 7,
+        "text": "Initial data\nw/ Format filtering\nw/ Difficulty filtering\n699k\n501k\n38k\n4.2\nCode\nWe gathered code contest data from various sources.\nEach data point includes a problem statement\nand, when available, correct solutions and related tests.\nFor the training process, we want problem\nstatements and a large number of correct tests per problem.\nIn order to achieve this, we first remove\nany problems without solutions and without enough tests.\nEach solution is then executed on all\navailable tests, and we discard tests with insufficient agreement.\nFor tests with sufficient agreement\nbut where no solution succeeded, we assume that the test is incorrect and update it to reflect the most\ncommon result among the solutions\u2019 outputs.\nIn cases where code problems lack tests, we generate\nadditional tests and subject them to the same evaluation process.\nFinally, where applicable, problem statements are duplicated to require code in Python or C++, two\ncommonly used languages in competitive programming.\nThis process resulted in a dataset of 35k\ncode problems.\n5\nExperiment and results\nIn this section we present the Magistral models."
+      },
+      "chunk_hash": "f9ca71b6689ab69aca116a31fa188ffe997cafbdfc499c8c384646f6aea3cb28"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p7_c3": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Trained on top of Mistral Medium 3 with pure RL"
+        },
+        {
+          "name": "Mistral Medium 3",
+          "type": "Product"
+        },
+        {
+          "name": "Magistral Small",
+          "type": "Product",
+          "description": "Began with SFT traces derived from Magistral Medium"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Magistral Medium",
+          "predicate": "DEVELOPS",
+          "object": "Mistral Medium 3"
+        },
+        {
+          "subject": "Magistral Small",
+          "predicate": "DEVELOPS",
+          "object": "Magistral Medium"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p7_c3",
+        "chunk_index": 3,
+        "page_number": 7,
+        "text": "Our goal is to answer two questions: (i) how far can\none get with pure reinforcement learning on a large base model?\n(ii) given a strong teacher model,\nhow can one achieve the strongest possible lightweight model?\nTo this end, we trained Magistral\nMedium, on top of Mistral Medium 3 [MistralAI, 2025] with pure RL; and Magistral Small, which\nbegan with SFT traces derived from Magistral Medium.\n7"
+      },
+      "chunk_hash": "e6c3799e57fd11222795e18624d4ede0ffa8cb03d27811e2605c7fa18e39cae6"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p8_c0": {
+      "entities": [
+        {
+          "name": "Mistral Medium 3",
+          "type": "Product"
+        },
+        {
+          "name": "Magistral Medium",
+          "type": "Product"
+        },
+        {
+          "name": "Mistral Small 3",
+          "type": "Product"
+        },
+        {
+          "name": "Magistral Small",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Magistral Medium",
+          "predicate": "derived_from",
+          "object": "Mistral Medium 3",
+          "description": "We do RL over Mistral Medium 3 to get Magistral Medium.",
+          "evidence_text": "We do RL over\nMistral Medium 3 to get Magistral Medium."
+        },
+        {
+          "subject": "Magistral Small",
+          "predicate": "derived_from",
+          "object": "Mistral Small 3",
+          "description": "We use generated traces to finetune Mistral Small 3 and then perform RL to get Magistral Small.",
+          "evidence_text": "We use these generated traces to finetune Mistral Small 3 and then perform RL to get Magistral Small."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p8_c0",
+        "chunk_index": 0,
+        "page_number": 8,
+        "text": "RL\nRL\n.\nRL\nRL\n.\n.\n.\nDifficulty filtering\nFormat filtering\nMath\nCode\nTest cases\nsuccess filtering\nPerformance\nplateaus\nLength\nplateaus\nMistral\nMedium 3\nMagistral\nMedium\nMagistral\nSmall\nMistral\nSmall 3\nSFT\nRL\nRL\nRL\nRL\nRL\nRL\nRL\nMore challenging\ndata\nIncrease\ncompletion length\nData Filtering\nTraining overview\nRL stages\nMagistral Medium traces\nFigure 4: Overview of the filtering, training and RL stages discussed in the paper.\nWe do RL over\nMistral Medium 3 to get Magistral Medium.\nWe use this model to generate answers for a large set of diverse\nprompts.\nWe use these generated traces to finetune Mistral Small 3 and then perform RL to get Magistral Small.\n5.1\nEvaluation benchmarks and baselines\nWe report results on benchmarks that assess capabilities in the fields of mathematics, coding,\nand STEM.\nFor math, we provide results on the American Invitational Mathematics Examination\nbenchmarks (AIME\u201924, AIME\u201925), and on the MATH dataset [Hendrycks et al., 2021].\nIn coding, we\ninclude LiveCodeBench (both v5 and v6 versions) [Jain et al., 2024], and Aider Polyglot [Gauthier,\n2024].\nFor STEM, we report results based on the GPQA dataset [Rein et al., 2024]."
+      },
+      "chunk_hash": "60ac812c1e3f149fc1d72a4804125fec565fa3312234e601e3ae396475350b77"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p8_c1": {
+      "entities": [
+        {
+          "name": "Mistral Medium 3 Instruct",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Mistral Medium 3 Instruct",
+          "predicate": "used_as",
+          "object": "starting checkpoint",
+          "description": "Mistral Medium 3 Instruct was used as the starting checkpoint for this run.",
+          "evidence_text": "We used Mistral Medium 3\nInstruct [MistralAI, 2025] as the starting checkpoint for this run."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p8_c1",
+        "chunk_index": 1,
+        "page_number": 8,
+        "text": "Additionally,\nwe also report our results on the text-only questions from Humanity\u2019s Last Exam [Phan et al., 2025]\nwhich comprises of 2,500 questions across dozens of subjects, including mathematics, humanities,\nand natural sciences.\nFor all evaluation tasks, we set the temperature to 0.7 and use a top-p of 1.0\nfor Math evals and GPQA, and 0.95 for coding tasks.\nThe maximum token length is set to 40k for\nAIME and LiveCodeBench, and 32k for all other evaluations.\nFor baselines we include results from [DeepSeek-AI et al., 2025], which reports comparable datapoints\nfor training with RL at scale, both with and without SFT on traces from a reasoning model.\n5.2\nMagistral Medium \u2013 reasoning RL from scratch\nHere our goal is to evaluate the quality of our RL stack by training a model without any \u2018cold\nstart\u2019 (i.e priming for reasoning by distillation of reasoning traces).\nWe used Mistral Medium 3\nInstruct [MistralAI, 2025] as the starting checkpoint for this run.\nTraining was done in multiple stages\nwith distinct hyper-parameters.\nParticularly, the stages were designed to ensure the following criteria\nwere always satisfied:\n1.\nDataset is not too easy."
+      },
+      "chunk_hash": "b5e7a1144bbeb3d983437d7dc1db1dfc76acfece1b41457eb85a0dbae85cb80f"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p8_c2": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "RL pipeline",
+          "predicate": "yields_accuracy_increase",
+          "object": "AIME \u201924 and LiveCodeBench (v5)",
+          "description": "Our RL pipeline alone yields a nearly 50% accuracy increase in AIME \u201924 (pass@1), and 30% on LiveCodeBench (v5).",
+          "evidence_text": "We find our RL pipeline alone yields a nearly 50%\naccuracy increase in AIME \u201924 (pass@1), and 30% on LiveCodeBench (v5)."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p8_c2",
+        "chunk_index": 2,
+        "page_number": 8,
+        "text": "As the model performance increases, we increase the difficulty of\nthe data.\nHarder data splits are constructed by including more complicated data (which were\nfiltered out in earlier stages) or removing completely solved problems from the data.\n2.\nGeneration length does not stop growing.\nTo prevent stagnation in generation length,\nwe increase both maximal allowed completion length and maximal completion length\nlmax \u2212lcache not punished by length penalty (c.f.\nSection 2.2.3).\nWe increased lmax \u2212lcache\ntwice as 16k \u219224k and 24k \u219232k.\n3.\nKV-cache memory burden is not too large.\nAs generation length increases, the memory\nusage associated with the KV cache increases.\nTo address this, we scale down the total\nnumber of concurrent requests running nasync, the batch size nbatch, and the minibatch size\nnminibatch.\nThe impact of batch size is discussed in Section 6.3.\nDuring training we decreased\nbatch size twice as 8k \u21924k and 4k \u21922k.\nTable 2 shows the results of Magistral Medium trained with pure RL, compared against analogous\nexperiments from [DeepSeek-AI et al., 2025].\nWe find our RL pipeline alone yields a nearly 50%\naccuracy increase in AIME \u201924 (pass@1), and 30% on LiveCodeBench (v5)."
+      },
+      "chunk_hash": "8f784f6316484c663a8f82e325c610aca0549df47a4090cbb65b90d9f00b9ff9"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p8_c3": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product"
+        },
+        {
+          "name": "Magistral Small",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Magistral Small",
+          "predicate": "cold_started_with",
+          "object": "SFT traces from Magistral Medium",
+          "description": "Magistral Small is cold-started with SFT traces from Magistral Medium.",
+          "evidence_text": "To do so, we train Magistral Small, which is \u2018cold-started\u2019 with SFT traces\nfrom Magistral Medium."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p8_c3",
+        "chunk_index": 3,
+        "page_number": 8,
+        "text": "5.3\nMagistral Small \u2013 RL on top of reasoning SFT bootstrapping\nGiven a strong \u2018teacher\u2019 model in Magistral Medium, we next explore how one can train the strongest\npossible student model.\nTo do so, we train Magistral Small, which is \u2018cold-started\u2019 with SFT traces\nfrom Magistral Medium.\n8"
+      },
+      "chunk_hash": "d293865c05b539e4b39152a8096c69d7715491a0e059338a23e7ac9a845a16be"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p9_c0": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product"
+        },
+        {
+          "name": "OpenThoughts",
+          "type": "Product"
+        },
+        {
+          "name": "OpenR1",
+          "type": "Product"
+        },
+        {
+          "name": "Hugging Face",
+          "type": "Company"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "prompts",
+          "predicate": "sourced_from",
+          "object": "OpenThoughts and OpenR1",
+          "description": "Diverse prompts are sourced from OpenThoughts and the code subset of OpenR1.",
+          "evidence_text": "sourced from OpenThoughts [Guha et al., 2025] and the code subset\nof OpenR1 [Hugging Face, 2025, Penedo et al., 2025]."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p9_c0",
+        "chunk_index": 0,
+        "page_number": 9,
+        "text": "In contrast with pure RL training (which benefits from a small set of extremely clean and difficult\ntraining points, Section 4), we find diversity of prompts to be important for the reasoning cold-start.\nIn contrast with pure RL training (which benefits from a small set of extremely clean and difficult\ntraining points, Section 4), we find diversity of prompts to be important for the reasoning cold-start.\nWe begin by extracting traces with correct answers from the RL training of Magistral Medium,\nexcluding those from early steps with short CoTs.\nWe also maintain a mixed difficulty level of the\nproblems by limiting number of generations per problem to avoid biasing the collected traces towards\neasier problems and also upsampling problems with lower pass rates.\nWe augment this SFT cold-start data by generating responses from our Magistral Medium on a\nlarge set of diverse prompts, sourced from OpenThoughts [Guha et al., 2025] and the code subset\nof OpenR1 [Hugging Face, 2025, Penedo et al., 2025].\nWe perform additional filtering on top and\nkept a subset of the prompts.\nThis gives us a reasoning dataset with mixed difficulty."
+      },
+      "chunk_hash": "d01eb6e933c73519a27d15290f1f64958164d06dc665586cc10df30335490871"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p9_c1": {
+      "entities": [
+        {
+          "name": "Mistral Small 3 Instruct",
+          "type": "Product",
+          "description": "a 24-billion parameter model"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Mistral Small 3 Instruct",
+          "predicate": "is_a",
+          "object": "24-billion parameter model",
+          "description": "Mistral Small 3 Instruct is a 24-billion parameter model.",
+          "evidence_text": "Mistral Small 3 Instruct (a 24-billion parameter model)"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p9_c1",
+        "chunk_index": 1,
+        "page_number": 9,
+        "text": "We also include\n10% of datapoints for general instruction tuning in order to preserve non-reasoning capabilities.\nWe\nfinetuned Mistral Small 3 Instruct (a 24-billion parameter model) for 4 epochs, and chose the best\ncheckpoint on AIME\u201924 as the initial checkpoint for the following RL stage.\nWe then trained this SFT checkpoint with RL using a batch size of 2048 sequences, and a maximum\nnon-penalized completion length lmax \u2212lcache of 32k.\nWe used a sampling temperature of 1.0 for\nour generations, as it provided the best balance between avoiding the lack of diversity seen at lower\ntemperatures and the incoherent outputs generated at higher temperatures.\nWe use a \u03b5high of 0.3, to\nencourage exploration, as the cold-started model yielded responses with far lower entropy.\nTable 3 shows the performance of the 24B model trained under three different paradigms: with SFT\nalone; with RL alone; and with RL on top of the cold-start checkpoint.\nHere, contrary to findings\nfrom [DeepSeek-AI et al., 2025], we find one can get substantial boosts with RL even on a smaller\nbase model, over and above distillation from the larger teacher."
+      },
+      "chunk_hash": "762917cbd7c6a81900b2900c1a52a9bad24eb9f207612fcebc8bde35c7ec1737"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p9_c2": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product"
+        },
+        {
+          "name": "Magistral",
+          "type": "Product"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Magistral Medium",
+          "predicate": "evaluated_on",
+          "object": "multilingual versions of the AIME 2024 benchmark",
+          "description": "We also tested Magistral Medium on multilingual versions of the AIME 2024 benchmark.",
+          "evidence_text": "We also tested Magistral\nMedium on multilingual (French, Spanish, German, Italian, Russian, and Chinese) versions of the\nAIME 2024 benchmark."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p9_c2",
+        "chunk_index": 2,
+        "page_number": 9,
+        "text": "This underscores the strength of the\nRL stack introduced in this work.\nTable 2: Results of Magistral Medium trained solely with RL.\nTo reduce variance, we compute the average\nover 64 runs for AIME (shown as pass@1/maj@64) and over 16 runs for LiveCodeBench.\nHumanity\u2019s Last\nExam is evaluated only for the text subset.\nTask\nMistral\nMedium 3\nMagistral\nMedium\nDeepSeek-\nv3\nDeepSeek-\nR1-Zero\nDeepSeek-\nR1\nReasoning SFT before RL\n-\n\u2717\n-\n\u2717\n\u2713\nAIME\u201924\n26.8 / 43.4\n73.6 / 90.0\n39.2\n71.0\n79.8\nAIME\u201925\n21.2 / 30.0\n64.9 / 83.3\n28.8\n-\n70.0\nMATH-500\n91.0\n94.3\n90.2\n95.9\n97.3\nGPQA\n59.6\n70.8\n59.1\n73.3\n71.5\nLiveCodeBench (v5)\n29.1\n59.4\n36.2\n50.0\n65.9\nAider Polyglot\n28.9\n47.1\n49.6\n-\n53.3\nLiveCodeBench (v6)\n30.0\n50.3\n-\n-\n-\nHumanity\u2019s Last Exam\n4.4\n9.0\n-\n-\n8.6\n5.4\nMultilingual benchmarks\nTo evaluate Magistral\u2019s multilingual capabilities, we interacted with Magistral Medium in multiple\nlanguages to check that it could reason and answer in the user\u2019s language.\nWe also tested Magistral\nMedium on multilingual (French, Spanish, German, Italian, Russian, and Chinese) versions of the\nAIME 2024 benchmark.\nThese multilingual versions were created by translating the questions from\nEnglish into each of the languages."
+      },
+      "chunk_hash": "5989a567d73cf58d4a7ef178b5d816539be7be4521aef594a86711c26620eb64"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p9_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p9_c3",
+        "chunk_index": 3,
+        "page_number": 9,
+        "text": "The results are presented in Table 4.\nWe see that the model\nperforms 4.3-9.9% lower on multilingual versions compared to English, which corresponds to 1-3\nquestions on the actual AIME test, possibly because we constrained the language of reasoning.\nThis\ndegradation is roughly similar to that of the base model.\nNote that on the multilingual benchmarks,\nall of the reasoning and the final response are conducted in the input language (i.e., not English).\n9"
+      },
+      "chunk_hash": "c835e32662d56efb9ceac1f0609ee8fd568648b0127dfbc84bc5784daff5c2de"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p10_c0": {
+      "entities": [
+        {
+          "name": "Magistral Small",
+          "type": "Product",
+          "description": "Mistral Small 24B fine-tuned on Magistral Medium traces and subsequently enhanced with RL"
+        },
+        {
+          "name": "Mistral Small 24B",
+          "type": "Product",
+          "description": "A 24B model"
+        },
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Model used for reasoning traces"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Magistral Small",
+          "predicate": "AIME\u201924pass@1",
+          "object": "70.7",
+          "description": "Magistral Small achieved an AIME\u201924pass@1 score of 70.7.",
+          "evidence_text": "70.7"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p10_c0",
+        "chunk_index": 0,
+        "page_number": 10,
+        "text": "Table 3: Performance of Magistral Small compared with different training setups across various bench-\nmarks.\nTable 3: Performance of Magistral Small compared with different training setups across various bench-\nmarks.\nWe report the performance of three distinct 24B models: Mistral Small 24B fine-tuned on reasoning\ntraces from Magistral Medium (SFT), Mistral Small 24B trained from scratch with RL (RL only), and Mistral\nSmall 24B fine-tuned on Magistral Medium traces and subsequently enhanced with RL (SFT + RL) which is the\nfinal Magistral Small.\nWe observe that the combination of fine-tuning on reasoning traces with RL leads to the\nbest performance.\nFor the evaluation of Humanity\u2019s Last Exam, only the text subset was considered.\nTask\nSFT\nRL-only\nSFT + RL (Magistral Small)\nAIME\u201924pass@1\n65.4\n65.8\n70.7\nAIME\u201924maj@64\n90.0\n86.7\n83.3\nAIME\u201925pass@1\n55.6\n51.9\n62.8\nAIME\u201925maj@64\n76.7\n66.7\n76.7\nMATH-500\n93.2\n95.4\n95.9\nGPQA\n63.4\n68.8\n68.2\nLiveCodeBench (v5)\n52.2\n46.4\n55.8\nLiveCodeBench (v6)\n44.6\n42.4\n47.4\nHumanity\u2019s Last Exam\n5.3\n6.1\n6.4\nTable 4: Magistral Medium\u2019s pass@1 performance on multilingual versions of the AIME 2024 benchmark."
+      },
+      "chunk_hash": "83e649a20cabe5aca8523d91899f242e6ea3419c01d653b67013c096ebb8dbe7"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p10_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p10_c1",
+        "chunk_index": 1,
+        "page_number": 10,
+        "text": "Language\nEnglish\nFrench\nSpanish\nGerman\nItalian\nRussian\nChinese\nAIME\u201924 (pass@1)\n73.6\n68.5\n69.3\n66.8\n66.7\n65.0\n63.7\n6\nAblations\nIn this section, we tweak parameters of the training process to investigate what happens when RL is\nperformed on only one modality, compare RL to the distillation SFT baseline, and shed light on two\ntraining choices we had to reckon with, batch and minibatch size, and advantage normalization.\n6.1\nCross-domain generalization\nWe investigate the ability of our model to generalize across domains by training on one domain (math\nor code) and evaluating on the other.\nSpecifically, we conduct two experiments on the 24B model:\none where the model is trained exclusively on math data and evaluated on both math and code, and\nanother where it is trained only on code and evaluated similarly.\nAs shown in Table 5, the model\ndemonstrates strong performance to out-of-domain tasks, showcasing the generalization ability of RL.\n6.2\nDistillation vs.\nRL for small models\nPrevious works [DeepSeek-AI et al., 2025] have observed that smaller models relying solely on RL\nmay not be able to achieve performance comparable to those distilled from larger reasoning models."
+      },
+      "chunk_hash": "d988687553faf0b79900e5344e7d87f78a47cfc9fa966b7ba11f8344200c3b64"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p10_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p10_c2",
+        "chunk_index": 2,
+        "page_number": 10,
+        "text": "However, our findings contradict this observation: we achieved strong results even with pure RL on\nTable 5: Cross-domain generalization during math-only and code-only RL for a 24B model\nModel\nAIME\u201924\nLiveCodeBench v5\nStarting Checkpoint\n32.2\n22.7\nRL (Math only)\n62.5\n38.3 (+15.6)\nRL (Code only)\n49.7 (+17.5)\n42.7\n10"
+      },
+      "chunk_hash": "ad5684ca393b64713b77ed081c3065b2f9275d09b8be621dad6e12ed9a1391b4"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p11_c0": {
+      "entities": [
+        {
+          "name": "Mistral Small 3",
+          "type": "Product",
+          "description": "Model with pure RL"
+        },
+        {
+          "name": "Magistral Small",
+          "type": "Product",
+          "description": "Final Magistral Small model"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p11_c0",
+        "chunk_index": 0,
+        "page_number": 11,
+        "text": "top of Mistral Small 3.\ntop of Mistral Small 3.\nAs shown in Figure 5, our Mistral Small 3 with pure RL achieves similar\nperformance on AIME\u201924 as the distilled version.\nIt even outperforms the distilled version on MATH\nand GPQA, but has slightly lower performance on code benchmarks such as LiveCodeBench.\nThese\nresults suggest that the benefits of RL are not exclusive to larger base models and hold equally well\nfor smaller models.\nFurthermore, our findings indicate that the RL on top of the distilled checkpoint\ncan yield even better performance, leading to over 5 points gain across various benchmarks.\nFigure 5: Performance of Magistral Small compared with different training setups on various benchmarks.\nWe report the performance of three distinct 24B models: Mistral Small 24B trained from scratch with RL\n(RL only), Mistral Small 24B fine-tuned on reasoning traces from Magistral Medium, and Mistral Small 24B\nfine-tuned on Magistral Medium traces and subsequently enhanced with RL, which is the final Magistral Small.\nWe observe that the combination of fine-tuning on reasoning traces with RL leads to the best performance."
+      },
+      "chunk_hash": "f9766ea38747538d2e9328071e8f2bb8dee8b005c44b7b3c1a69061b702a28ae"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p11_c1": {
+      "entities": [
+        {
+          "name": "Ministral 3B",
+          "type": "Product",
+          "description": "Starting point for SFT to prepare a 3B model"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p11_c1",
+        "chunk_index": 1,
+        "page_number": 11,
+        "text": "6.3\nBatch and minibatch size\nReinforcement learning (RL) algorithms like PPO or GRPO introduce two distinct batch scales.\nThe batch size, denoted as nbatch, refers to the number of sequences collected before updating the\ngenerator\u2019s weights.\nThe minibatch size, nminibatch, indicates the number of sequences used to compute\nthe gradient and perform a single optimization step.\nIt is important to note that nminibatch must divide\nnbatch.\nAdditionally, in an asynchronous RL pipeline, a third scale is introduced: the number of\nconcurrent sequences, nasync, which represents the number of sequences being generated in parallel.\nIf the number of concurrently generated sequences nasync is much larger than the batch size nbatch, a\ntypical sequence was generated with nasync/nbatch different policies and could be too off-policy.\nThe\neffect becomes worse as we do more than one minibatch update per one batch.\nTo test this hypothesis we prepared a strong 3B model using SFT starting from Ministral 3B, and\nthen trained it using GRPO on math-only data with a constant learning rate, a fixed nasync = 4096,\nand different values of nbatch and nminibatch in {1024, 2048, 4096, 8192}."
+      },
+      "chunk_hash": "ec41fcd5624a714e860fd1ddca9235f06827c8c90b9a3fcebf3bee74251ce2ed"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p11_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p11_c2",
+        "chunk_index": 2,
+        "page_number": 11,
+        "text": "We observe that as long as we keep nbatch = nminibatch and that nbatch is large enough, the performance\nis very similar when plotted depending on the number of processed prompts, as can be seen in\nFigure 6 (a).\nOn the other hand, when nminibatch is decreased while keeping nbatch constant, the\nperformance suddenly degrades, even when compared to nbatch reduced to the same nminibatch, as\nhighlighted in Figure 6 (b).\nWhen nbatch \u22641024, the training becomes less stable, so we opt to keep\nratio nasync/nbatch \u22642 and nbatch = nminibatch during final training and further ablations.\n6.4\nAdvantage normalization\nWe experimented with the following advantage normalization methods:\n\u2022 Minibatch - normalize advantages within a minibatch\n\u2022 Group normalization - normalize advantages within a group over a single prompt\n\u2022 No normalization - do not normalize advantages\nPrevious works [Liu et al., 2025, Andrychowicz et al., 2020] have noted that normalization over a\ngroup of generations for a given question can lead to a bias where easy questions or hard questions are\n11"
+      },
+      "chunk_hash": "629a24ab38863b772a9d81406c799004d4509c1c482a9e92351e4eb3d076585b"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p12_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p12_c0",
+        "chunk_index": 0,
+        "page_number": 12,
+        "text": "Figure 6: Impact of batch and minibatch sizes on RL training rewards.\nFigure 6: Impact of batch and minibatch sizes on RL training rewards.\n(a) Reward during RL training\nof 3B model on math data for different batch sizes, while keeping minibatch size equal to batch size.\nNumber\nof concurrently generated sequences is kept constant at 4096.\n(b) Reward during RL training in the same setup\nfor different minibatch sizes at fixed batch size of 8192 sequences.\nWe observe that performance doesn\u2019t depend\nstrongly on batch size, but degrades when there are more than 2 minibatches in a batch.\nupweighted due to their lower standard deviation values.\nHowever, we did not observe any significant\neffects on evaluation performance or the growth of the length as shown in Figure 7.\nHence, we\ndecided to use minibatch normalization for all our experiments.\nFigure 7: Results for training with different advantage normalizations in GRPO.\nWe observe that different\nnormalization methods do not lead to significant difference either in evaluation performance or the length\ngrowth during training."
+      },
+      "chunk_hash": "6e351497fc5e9700ea338c3d0c3c8644092641bac35183376d58ed3ac250b8a6"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p12_c1": {
+      "entities": [
+        {
+          "name": "Magistral Small",
+          "type": "Product",
+          "description": "Magistral Small RL-only run"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p12_c1",
+        "chunk_index": 1,
+        "page_number": 12,
+        "text": "7\nAnalysis\nIn this section, we investigate the dynamics of RL training and present evidence that increasing\ncompletion length is the main resource that improves the performance of the model.\nThose dynamics\nare not destructive to previous capabilities, and the reasoning capabilities can even generalize:\nmultimodal reasoning gets improved for free, and function calling and instruction following remain\nunchanged or even get a small boost.\nAdditionally, we discuss two ideas that didn\u2019t work for us -\ngiving more fine-grained rewards in code tasks based on test completion rate and controlling entropy\nvia entropy bonus term in the loss.\n7.1\nReinforcement learning moves weights in low-dimensional space\nTo better understand the dynamics of Magistral during RL training, we follow the method of [Li\net al., 2018] to analyze the Magistral Small RL-only run and visualize the loss landscape around the\nfinal checkpoint.\nFirst, we stack the weights of all intermediate checkpoints in a matrix X \u2208RT \u00d7W , where T is\nthe number of checkpoints and W is the number of weights.\nThen, we subtract the mean weights\n12"
+      },
+      "chunk_hash": "c6043685adca7db0e60d81fa11d0321c1dcce198b59038cf3330862bfe69c497"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p13_c0": {
+      "entities": [
+        {
+          "name": "Magistral Small",
+          "type": "Product",
+          "description": "Magistral Small RL-only run"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p13_c0",
+        "chunk_index": 0,
+        "page_number": 13,
+        "text": "across the T checkpoints and perform a PCA analysis to find two principal components of the\nmatrix X in the weight space.\nacross the T checkpoints and perform a PCA analysis to find two principal components of the\nmatrix X in the weight space.\nSince the weight space is very high-dimensional, we use the iterative\nLanczos-Arnoldi algorithm [Saad, 2003] to find the top-2 eigenvectors of XT X.\nAs a result, we\nobtain two components c1 and c2 that we L2-normalize to have a unit norm.\nSecond, we perturb the final checkpoint weights w\u2217\u2208RW by adding two components as\nw(\u03b11, \u03b12) = w\u2217+ \u03b11c1 + \u03b12c2\n(2)\nWe evaluate each perturbed checkpoint on a fixed batch of 512 prompts, generating 16 completions\nper prompt, and using the same reward setting as in Magistral Small RL-only run.\nFinally, we\ncompute mean reward and mean output length for each checkpoint and plot it in (\u03b11, \u03b12) coordinates.\nFigure 8: Reward and length evolution in w(\u03b11, \u03b12) hyperplane.\nBlack arrow trajectory is a projection\nof intermediate checkpoints of Magistral Small RL-only run on the hyperplane.\nBlack points are perturbed\ncheckpoints computed using Equation 2."
+      },
+      "chunk_hash": "80bd441ba3534a2140d7b18eb5708859bffa1b0f9dae78f40753f47562caba41"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p13_c1": {
+      "entities": [
+        {
+          "name": "Mistral Small 3",
+          "type": "Product",
+          "description": "multimodal model with associated vision encoders"
+        },
+        {
+          "name": "Mistral Medium 3",
+          "type": "Product",
+          "description": "multimodal model with associated vision encoders"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Mistral Small 3",
+          "predicate": "PART_OF",
+          "object": "Mistral Small 3"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p13_c1",
+        "chunk_index": 1,
+        "page_number": 13,
+        "text": "Intermediate values are computed with linear interpolation on the\ntriangular grid.\nWe clearly observe that there is a \u201clength\u201d direction - as model goes from right to left in Figure 8,\nmean reward and output length grow up until the point where length starts to hit length penalty and\nmaximally allowed completion length.\nWe additionally plot dependence of raw reward without length\npenalty on output length, observing a ubiquitous log scaling in Figure 9.\nFigure 9: Reward scaling with output length.\nEach point corresponds to a perturbed checkpoint computed\nwith Equation 2.\nWe generate 8192 completions with the checkpoint and evaluate mean output length and raw\nreward (reward without length penalty).\nWe perform linear regression on checkpoints with mean output length\nbetween 1500 and 8000 and observe that reward scales logarithmically with the output length.\n7.2\nEating the multimodal free lunch\nThe initial checkpoints utilized for RL training, Mistral Small 3 and Mistral Medium 3, are multimodal\nmodels and come with associated vision encoders.\nDuring the RL training phase, as the models are\n13"
+      },
+      "chunk_hash": "47134f176e26758b8f360fe5cd7d81c3f3617b0268f88a2ae29ad27d49ddb379"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p14_c0": {
+      "entities": [
+        {
+          "name": "MathVista",
+          "type": "Product"
+        },
+        {
+          "name": "MMMU",
+          "type": "Product"
+        },
+        {
+          "name": "MMMU-Pro",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p14_c0",
+        "chunk_index": 0,
+        "page_number": 14,
+        "text": "Figure 10: Performance on multimodal benchmarks.\nFigure 10: Performance on multimodal benchmarks.\ntrained on text-only data, one might expect the multimodal performance to degrade.\nHowever, on the\ncontrary, we discover that the models not only retain their multimodal capabilities, but unexpectedly\ndevelop enhanced multimodal reasoning abilities.\nThe resulting models also showcase improved\nperformance on multimodal benchmarks.\nWe report results multimodal benchmarks designed to assess reasoning capabilities, specifically\nMathVista [Lu et al., 2024], MMMU [Yue et al., 2024], and MMMU-Pro [Yue et al., 2025].\nOur results\nin Figure 10 show no performance regression across most benchmarks, with notable improvements\nobserved on MMMU (+5%, reaching 70%), MMMU-Pro-Standard (+4.4%, reaching 57.9%) and\nMMMU-Pro-Vision (+12%, reaching 52.1%).\nWhile the most significant improvements are seen in\nscientific questions that require textual reasoning, we observe that the model transfers its extended\nthinking process across all types of questions (see Figures 14 15 16 for qualitative examples)."
+      },
+      "chunk_hash": "4e32c2f623775eb7d4d520d7076781df56d15f1fb40af63c64b8048d1359c81d"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p14_c1": {
+      "entities": [
+        {
+          "name": "Mistral",
+          "type": "Company"
+        },
+        {
+          "name": "Mistral Medium 3",
+          "type": "Product"
+        },
+        {
+          "name": "Magistral Medium",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p14_c1",
+        "chunk_index": 1,
+        "page_number": 14,
+        "text": "7.3\nImpact of RL on other capabilities\nSimilar to the multimodal capabilities mentioned in Section 7.2, our RL checkpoint maintains and\neven improves its tool calling and instruction following capabilities [Zhou et al., 2023] (Table 6).\nThis allows us to integrate the model out-of-the-box with existing tools as shown.\nTable 6: Benchmarks before and after reinforcement learning.\nInternal bench is Mistral\u2019s internal function\ncalling benchmark.\nWe use an internal version of IFEval that fixes some issues with the public version.\nThe\nscores are not comparable with other publicly shared scores.\nCategory\nBenchmark\nMistral Medium 3\nMagistral Medium\nFunction calling\nInternal bench\n87.2\n87.4\nInstruction following\nIFEval\n86.8\n87.4\n7.4\nUnsuccessful approaches\nIn this section, we present various approaches that we tried but ultimately did not adopt, as they did\nnot yield any performance improvements.\n7.4.1\nPartial reward for code data\nThe strict requirements of competitive programming, in terms of correctness and adherence to\ncomplexity constraints, result in sparse rewards, often causing many code generations to be discarded\ndue to limited reward diversity."
+      },
+      "chunk_hash": "87d87ad476096b2dc2b4af6a714b8955ceef40c8c71d6716f97d3d54282a7016"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p14_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p14_c2",
+        "chunk_index": 2,
+        "page_number": 14,
+        "text": "To address this, we experimented with a proportional reward: based on the fraction of tests passed, as\nopposed to the binary reward discussed in Section 2.2.2.\nIn an ablation with a 24B model over 250\n14"
+      },
+      "chunk_hash": "3922bbd05e47d7aaa9b2c21ff5c6baa01c10a62b44b8c8833c47faea3f4de342"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p15_c0": {
+      "entities": [
+        {
+          "name": "LiveCodeBench",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p15_c0",
+        "chunk_index": 0,
+        "page_number": 15,
+        "text": "steps, we found that training with proportional rewards was faster, discarding three times less data.\nsteps, we found that training with proportional rewards was faster, discarding three times less data.\nHowever, this approach led to slightly lower final performance on benchmarks, with a 2% decrease\non LiveCodeBench (Figure 11a), and slower growth in generation length (Figure 11b).\nThe hope was that a reward based on the fraction of tests passed should provide a richer signal than\na simple pass/fail for RL training.\nHowever, the potential issue is that partial rewards could also\nprovide false signal to incorrect solutions and be more sensitive to minor inconsistencies between\nimplementations, potentially leading to less meaningful training batches.\nFigure 11: Binary vs proportional reward for code problems.\n(a) Accuracy on AIME and LiveCodeBench af-\nter 250 steps of training with binary reward and proportional reward.\nPerformance on LiveCodeBench is 2% lower\nwith proportional rewards.\n(b) Length evolution throughout training.\nLength increases more with binary rewards.\n7.4.2\nEntropy targeting\nFigure 12:\nImpact of \u03b5high on the entropy distribution throughout training."
+      },
+      "chunk_hash": "e7893a9ff96559262169a52a9ed0aa7146c550dccd43dcd6f7516a4c040ea45e"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p15_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p15_c1",
+        "chunk_index": 1,
+        "page_number": 15,
+        "text": "(a) Entropy evolution\nthroughout training of a 3B model on a math only dataset.\nEntropy drops with entropy bonus, while higher\n\u03b5high maintains entropy, allowing for better exploration.\n(b) Entropy evolution throughout training of a 3B model\non a math and code dataset.\nEntropy explodes with entropy bonus, even though the coefficient is the same\nas the math only version.\nHigher \u03b5high behaves better, allowing entropy to decrease.\nTo encourage exploration and prevent entropy collapse during RL training, a common strategy in\nthe literature [Schulman et al., 2017] is to add an entropy bonus loss term.\nHowever, we found this\nstrategy to be unstable as the effect of the entropy bonus varies significantly depending on the dataset.\nFor a math-only dataset, entropy drops with the entropy bonus, while a higher \u03b5high maintains entropy,\nenhancing exploration (Figure 12a).\nOn a math and code dataset, entropy increases excessively with\nthe entropy bonus (even with the same coefficient as in the math-only run), while a higher \u03b5high allows\nentropy to decrease, improving exploitation (Figure 12b).\n15"
+      },
+      "chunk_hash": "0259864ebba2e06daecb64fc783de915c1c29e29b10f7a9d58c040c34f5f9d46"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p16_c0": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Fine-tuned on open-source traces"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Magistral Medium",
+          "predicate": "accuracy",
+          "object": "more than 12%",
+          "description": "The accuracy on AIME\u201925 increases by more than 12%.",
+          "evidence_text": "In particular, the accuracy on AIME\u201925 increases by more than 12%."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p16_c0",
+        "chunk_index": 0,
+        "page_number": 16,
+        "text": "Instead, we found it more effective to depend on \u03b5high, as also noted in literature [Yu et al., 2025,\nWang et al., 2025].\nInstead, we found it more effective to depend on \u03b5high, as also noted in literature [Yu et al., 2025,\nWang et al., 2025].\nThis method avoids the instability issues associated with entropy bonuses.\nAnother approach for controlling entropy is adding a KL term to the PPO loss.\nHowever, as the\ngeneration distribution is expected to deviate significantly from the original model, we found that\nusing a KL penalty primarily hinders training, consistent with previous findings [Yu et al., 2025].\nWe\nattempted using an exponential moving average of the weights during training as a reference for KL,\nbut found it simpler to manually adjust \u03b5high.\nFigure 13: Benchmark performance of Magistral Medium fine-tuned on open-source traces.\nAll results are\nreported using pass@1.\nThe shaded region highlights the additional improvement achieved through RL on top of\nsupervised fine-tuning.\nWe find that while fine-tuning on open-source traces yields strong results, applying RL\nfurther enhances performance significantly.\nIn particular, the accuracy on AIME\u201925 increases by more than 12%."
+      },
+      "chunk_hash": "5ac927767fab3636b604c21a23bb23ad8b9f804f97e59078792b77f3b50a33a2"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p16_c1": {
+      "entities": [
+        {
+          "name": "Mistral Medium 3",
+          "type": "Product",
+          "description": "Model finetuned using OSS reasoning traces"
+        },
+        {
+          "name": "OpenThoughts",
+          "type": "Product",
+          "description": "Open source reasoning datasets"
+        },
+        {
+          "name": "OpenR1",
+          "type": "Product",
+          "description": "Open source reasoning datasets"
+        },
+        {
+          "name": "Deepseek-R1",
+          "type": "Product",
+          "description": "Model on code and math benchmarks"
+        },
+        {
+          "name": "Magistral",
+          "type": "Product",
+          "description": "First step towards generally capable systems with reinforcement learning"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "GPQA Diamond",
+          "predicate": "performance",
+          "object": "71.0%",
+          "description": "The performance on GPQA Diamond drops after RL from 72.9% to 71.0%.",
+          "evidence_text": "Please note that the performance on GPQA Diamond drops after RL from 72.9% to 71.0%."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p16_c1",
+        "chunk_index": 1,
+        "page_number": 16,
+        "text": "Please note that the performance on GPQA Diamond drops after RL from 72.9% to 71.0%.\n8\nRL on model finetuned using OSS reasoning traces\nAs an experiment, we also tried to first finetune Mistral Medium 3 using open source reasoning\ndatasets OpenThoughts [Guha et al., 2025] and the code subset of OpenR1 [Hugging Face, 2025,\nPenedo et al., 2025] including both the prompts and the generations from these datasets i.e.\nDeepseek\nR1 generated traces.\nThis included a total of about 1.3M generations.\nWe then run RL on top of this\nfinetuned checkpoint using our most difficult subset of the data.\nAs shown in Figure 13, applying RL\nyields substantial performance gains over the SFT checkpoint.\nNotably, the RL model improves by\nover 10 points on AIME\u201925 and 5 points on LiveCodeBench, achieving a final performance level on\npar with Deepseek-R1 on code and math benchmarks.\n9\nConclusion\nMagistral is our first step towards generally capable systems with reinforcement learning."
+      },
+      "chunk_hash": "e821c020ed6c8cb7af9ad0b057438e43b97c05d7d9e408c24cb920e71d8b1381"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p16_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p16_c2",
+        "chunk_index": 2,
+        "page_number": 16,
+        "text": "We look\nforward to the next research problems ahead of us: what loss and optimization algorithms are the\nmost appropriate, how much gain can be unlocked by bootstrapping a model on its own reasoning\ntraces, or how to scale to the next order of magnitude of compute.\nLooking ahead, we are also\nexcited to push the boundaries of RL across a whole range of applications, with tool-use, integrated\nmultimodality, and agents.\nAs we explore this frontier, we remain committed to contributing to\nscience in a transparent and optimistic manner.\n16"
+      },
+      "chunk_hash": "e52b7257ada0604680e6702ddb2bed8e8b84467dafc29e2b76b1ee5380710d0b"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p17_c0": {
+      "entities": [
+        {
+          "name": "Abhinav Rastogi",
+          "type": "Person"
+        },
+        {
+          "name": "Albert Q. Jiang",
+          "type": "Person"
+        },
+        {
+          "name": "Andy Lo",
+          "type": "Person"
+        },
+        {
+          "name": "Gabrielle Berrada",
+          "type": "Person"
+        },
+        {
+          "name": "Guillaume Lample",
+          "type": "Person"
+        },
+        {
+          "name": "Jason Rute",
+          "type": "Person"
+        },
+        {
+          "name": "Joep Barmentlo",
+          "type": "Person"
+        },
+        {
+          "name": "Karmesh Yadav",
+          "type": "Person"
+        },
+        {
+          "name": "Kartik Khandelwal",
+          "type": "Person"
+        },
+        {
+          "name": "Khyathi Raghavi Chandu",
+          "type": "Person"
+        },
+        {
+          "name": "L\u00e9onard Blier",
+          "type": "Person"
+        },
+        {
+          "name": "Lucile Saulnier",
+          "type": "Person"
+        },
+        {
+          "name": "Matthieu Dinot",
+          "type": "Person"
+        },
+        {
+          "name": "Maxime Darrin",
+          "type": "Person"
+        },
+        {
+          "name": "Neha Gupta",
+          "type": "Person"
+        },
+        {
+          "name": "Roman Soletskyi",
+          "type": "Person"
+        },
+        {
+          "name": "Sagar Vaze",
+          "type": "Person"
+        },
+        {
+          "name": "Teven Le Scao",
+          "type": "Person"
+        },
+        {
+          "name": "Yihan Wang",
+          "type": "Person"
+        },
+        {
+          "name": "Adam Yang",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p17_c0",
+        "chunk_index": 0,
+        "page_number": 17,
+        "text": "Core contributors\nAbhinav Rastogi, Albert Q.\nCore contributors\nAbhinav Rastogi, Albert Q.\nJiang, Andy Lo, Gabrielle Berrada, Guillaume Lample, Jason Rute, Joep\nBarmentlo, Karmesh Yadav, Kartik Khandelwal, Khyathi Raghavi Chandu, L\u00e9onard Blier, Lucile\nSaulnier, Matthieu Dinot, Maxime Darrin, Neha Gupta, Roman Soletskyi, Sagar Vaze, Teven Le\nScao, Yihan Wang\nContributors\nAdam Yang, Alexander H."
+      },
+      "chunk_hash": "ea0699b12733c154601836a7ffe2e224d0dc90cbb81dd880217bfc732d7f9d7a"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p17_c1": {
+      "entities": [
+        {
+          "name": "Alexander H. Liu",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p17_c1",
+        "chunk_index": 1,
+        "page_number": 17,
+        "text": "Liu, Alexandre Sablayrolles, Am\u00e9lie H\u00e9liou, Am\u00e9lie Martin, Andy\nEhrenberg, Anmol Agarwal, Antoine Roux, Arthur Darcet, Arthur Mensch, Baptiste Bout, Baptiste\nRozi\u00e8re, Baudouin De Monicault, Chris Bamford, Christian Wallenwein, Christophe Renaudin,\nCl\u00e9mence Lanfranchi, Darius Dabert, Devon Mizelle, Diego de las Casas, Elliot Chane-Sane, Emilien\nFugier, Emma Bou Hanna, Gauthier Delerce, Gauthier Guinet, Georgii Novikov, Guillaume Martin,\nHimanshu Jaju, Jan Ludziejewski, Jean-Hadrien Chabran, Jean-Malo Delignon, Joachim Studnia,\nJonas Amar, Josselin Somerville Roberts, Julien Denize, Karan Saxena, Kush Jain, Lingxiao Zhao,\nLouis Martin, Luyu Gao, L\u00e9lio Renard Lavaud, Marie Pellat, Mathilde Guillaumin, Mathis Felardos,\nMaximilian Augustin, Micka\u00ebl Seznec, Nikhil Raghuraman, Olivier Duchenne, Patricia Wang,\nPatrick von Platen, Patryk Saffer, Paul Jacob, Paul Wambergue, Paula Kurylowicz, Pavankumar\nReddy Muddireddy, Philom\u00e8ne Chagniot, Pierre Stock, Pravesh Agrawal, Romain Sauvestre, R\u00e9mi\nDelacourt, Sanchit Gandhi, Sandeep Subramanian, Shashwat Dalal, Siddharth Gandhi, Soham Ghosh,\nSrijan Mishra, Sumukh Aithal, Szymon Antoniak, Thibault Schueller, Thibaut Lavril, Thomas Robert,\nThomas Wang, Timoth\u00e9e Lacroix, Valeriia Nemychnikova, Victor Paltz, Virgile Richard, Wen-Ding\nLi, William Marshall, Xuanyu Zhang, Yunhao Tang\n17"
+      },
+      "chunk_hash": "96f399fb05c2fa585aa8953be57856bf4d67f8180bacdb96c67daf016debb7dc"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c0": {
+      "entities": [
+        {
+          "name": "Marcin Andrychowicz",
+          "type": "Person"
+        },
+        {
+          "name": "Anton Raichuk",
+          "type": "Person"
+        },
+        {
+          "name": "Piotr Sta\u00b4nczyk",
+          "type": "Person"
+        },
+        {
+          "name": "Manu Orsini",
+          "type": "Person"
+        },
+        {
+          "name": "Sertan Girgin",
+          "type": "Person"
+        },
+        {
+          "name": "Raphael Marinier",
+          "type": "Person"
+        },
+        {
+          "name": "L\u00e9onard Hussenot",
+          "type": "Person"
+        },
+        {
+          "name": "Matthieu Geist",
+          "type": "Person"
+        },
+        {
+          "name": "Olivier Pietquin",
+          "type": "Person"
+        },
+        {
+          "name": "Marcin Michalski",
+          "type": "Person"
+        },
+        {
+          "name": "Sylvain Gelly",
+          "type": "Person"
+        },
+        {
+          "name": "Olivier Bachem",
+          "type": "Person"
+        },
+        {
+          "name": "DeepSeek-AI",
+          "type": "Company"
+        },
+        {
+          "name": "Daya Guo",
+          "type": "Person"
+        },
+        {
+          "name": "Dejian Yang",
+          "type": "Person"
+        },
+        {
+          "name": "Haowei Zhang",
+          "type": "Person"
+        },
+        {
+          "name": "Junxiao Song",
+          "type": "Person"
+        },
+        {
+          "name": "Ruoyu Zhang",
+          "type": "Person"
+        },
+        {
+          "name": "Runxin Xu",
+          "type": "Person"
+        },
+        {
+          "name": "Qihao Zhu",
+          "type": "Person"
+        },
+        {
+          "name": "Shirong Ma",
+          "type": "Person"
+        },
+        {
+          "name": "Peiyi Wang",
+          "type": "Person"
+        },
+        {
+          "name": "Xiao Bi",
+          "type": "Person"
+        },
+        {
+          "name": "Xiaokang Zhang",
+          "type": "Person"
+        },
+        {
+          "name": "Xingkai Yu",
+          "type": "Person"
+        },
+        {
+          "name": "Yu Wu",
+          "type": "Person"
+        },
+        {
+          "name": "Z. F. Wu",
+          "type": "Person"
+        },
+        {
+          "name": "Zhibin Gou",
+          "type": "Person"
+        },
+        {
+          "name": "Zhihong Shao",
+          "type": "Person"
+        },
+        {
+          "name": "Zhuoshu Li",
+          "type": "Person"
+        },
+        {
+          "name": "Ziyi Gao",
+          "type": "Person"
+        },
+        {
+          "name": "Aixin Liu",
+          "type": "Person"
+        },
+        {
+          "name": "Bing Xue",
+          "type": "Person"
+        },
+        {
+          "name": "Bingxuan Wang",
+          "type": "Person"
+        },
+        {
+          "name": "Bochao Wu",
+          "type": "Person"
+        },
+        {
+          "name": "Bei Feng",
+          "type": "Person"
+        },
+        {
+          "name": "Chengda Lu",
+          "type": "Person"
+        },
+        {
+          "name": "Chenggang Zhao",
+          "type": "Person"
+        },
+        {
+          "name": "Chengqi Deng",
+          "type": "Person"
+        },
+        {
+          "name": "Chenyu Zhang",
+          "type": "Person"
+        },
+        {
+          "name": "Chong Ruan",
+          "type": "Person"
+        },
+        {
+          "name": "Damai Dai",
+          "type": "Person"
+        },
+        {
+          "name": "Deli Chen",
+          "type": "Person"
+        },
+        {
+          "name": "Dongjie Ji",
+          "type": "Person"
+        },
+        {
+          "name": "Erhang Li",
+          "type": "Person"
+        },
+        {
+          "name": "Fangyun Lin",
+          "type": "Person"
+        },
+        {
+          "name": "Fucong Dai",
+          "type": "Person"
+        },
+        {
+          "name": "Fuli Luo",
+          "type": "Person"
+        },
+        {
+          "name": "Guangbo Hao",
+          "type": "Person"
+        },
+        {
+          "name": "Guanting Chen",
+          "type": "Person"
+        },
+        {
+          "name": "Guowei Li",
+          "type": "Person"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c0",
+        "chunk_index": 0,
+        "page_number": 18,
+        "text": "References\nMarcin Andrychowicz, Anton Raichuk, Piotr Sta\u00b4nczyk, Manu Orsini, Sertan Girgin, Raphael Marinier,\nL\u00e9onard Hussenot, Matthieu Geist, Olivier Pietquin, Marcin Michalski, Sylvain Gelly, and Olivier\nBachem.\nReferences\nMarcin Andrychowicz, Anton Raichuk, Piotr Sta\u00b4nczyk, Manu Orsini, Sertan Girgin, Raphael Marinier,\nL\u00e9onard Hussenot, Matthieu Geist, Olivier Pietquin, Marcin Michalski, Sylvain Gelly, and Olivier\nBachem.\nWhat matters in on-policy reinforcement learning?\na large-scale empirical study, 2020.\nURL https://arxiv.org/abs/2006.05990.\nDeepSeek-AI, Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu,\nQihao Zhu, Shirong Ma, Peiyi Wang, Xiao Bi, Xiaokang Zhang, Xingkai Yu, Yu Wu, Z.\nF.\nWu,\nZhibin Gou, Zhihong Shao, Zhuoshu Li, Ziyi Gao, Aixin Liu, Bing Xue, Bingxuan Wang, Bochao\nWu, Bei Feng, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan,\nDamai Dai, Deli Chen, Dongjie Ji, Erhang Li, Fangyun Lin, Fucong Dai, Fuli Luo, Guangbo Hao,\nGuanting Chen, Guowei Li, H."
+      },
+      "chunk_hash": "ed043d9236e6637f8512decacb2546487138162ba7d66572f89c34f9607aabe0"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c1",
+        "chunk_index": 1,
+        "page_number": 18,
+        "text": "Zhang, Han Bao, Hanwei Xu, Haocheng Wang, Honghui Ding,\nHuajian Xin, Huazuo Gao, Hui Qu, Hui Li, Jianzhong Guo, Jiashi Li, Jiawei Wang, Jingchang\nChen, Jingyang Yuan, Junjie Qiu, Junlong Li, J.\nL.\nCai, Jiaqi Ni, Jian Liang, Jin Chen, Kai Dong,\nKai Hu, Kaige Gao, Kang Guan, Kexin Huang, Kuai Yu, Lean Wang, Lecong Zhang, Liang Zhao,\nLitong Wang, Liyue Zhang, Lei Xu, Leyi Xia, Mingchuan Zhang, Minghua Zhang, Minghui Tang,\nMeng Li, Miaojun Wang, Mingming Li, Ning Tian, Panpan Huang, Peng Zhang, Qiancheng Wang,\nQinyu Chen, Qiushi Du, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan, Runji Wang, R.\nJ.\nChen, R.\nL.\nJin, Ruyi Chen, Shanghao Lu, Shangyan Zhou, Shanhuang Chen, Shengfeng Ye, Shiyu Wang,\nShuiping Yu, Shunfeng Zhou, Shuting Pan, S.\nS.\nLi, Shuang Zhou, Shaoqing Wu, Shengfeng\nYe, Tao Yun, Tian Pei, Tianyu Sun, T.\nWang, Wangding Zeng, Wanjia Zhao, Wen Liu, Wenfeng\nLiang, Wenjun Gao, Wenqin Yu, Wentao Zhang, W.\nL.\nXiao, Wei An, Xiaodong Liu, Xiaohan\nWang, Xiaokang Chen, Xiaotao Nie, Xin Cheng, Xin Liu, Xin Xie, Xingchao Liu, Xinyu Yang,\nXinyuan Li, Xuecheng Su, Xuheng Lin, X.\nQ."
+      },
+      "chunk_hash": "5cfc0b2652abcf04b9427b55dfb89a356cd450472f1f4c6b15676bc6a47c738d"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c2",
+        "chunk_index": 2,
+        "page_number": 18,
+        "text": "Li, Xiangyue Jin, Xiaojin Shen, Xiaosha Chen,\nXiaowen Sun, Xiaoxiang Wang, Xinnan Song, Xinyi Zhou, Xianzu Wang, Xinxia Shan, Y.\nK.\nLi,\nY.\nQ.\nWang, Y.\nX.\nWei, Yang Zhang, Yanhong Xu, Yao Li, Yao Zhao, Yaofeng Sun, Yaohui Wang,\nYi Yu, Yichao Zhang, Yifan Shi, Yiliang Xiong, Ying He, Yishi Piao, Yisong Wang, Yixuan Tan,\nYiyang Ma, Yiyuan Liu, Yongqiang Guo, Yuan Ou, Yuduan Wang, Yue Gong, Yuheng Zou, Yujia\nHe, Yunfan Xiong, Yuxiang Luo, Yuxiang You, Yuxuan Liu, Yuyang Zhou, Y.\nX.\nZhu, Yanhong\nXu, Yanping Huang, Yaohui Li, Yi Zheng, Yuchen Zhu, Yunxian Ma, Ying Tang, Yukun Zha,\nYuting Yan, Z.\nZ.\nRen, Zehui Ren, Zhangli Sha, Zhe Fu, Zhean Xu, Zhenda Xie, Zhengyan Zhang,\nZhewen Hao, Zhicheng Ma, Zhigang Yan, Zhiyu Wu, Zihui Gu, Zijia Zhu, Zijun Liu, Zilin Li,\nZiwei Xie, Ziyang Song, Zizheng Pan, Zhen Huang, Zhipeng Xu, Zhongyu Zhang, and Zhen\nZhang.\nDeepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning, 2025.\nURL https://arxiv.org/abs/2501.12948.\nLasse Espeholt, Hubert Soyer, Remi Munos, Karen Simonyan, Vlad Mnih, Tom Ward, Yotam Doron,\nVlad Firoiu, Tim Harley, Iain Dunning, et al."
+      },
+      "chunk_hash": "571f8d8f33bf66a38b909bbcf8eaee9fa65af0e55d9b8dba03e26b6a5320643c"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c3": {
+      "entities": [
+        {
+          "name": "Paul Gauthier",
+          "type": "Person"
+        },
+        {
+          "name": "Polyglot Benchmark",
+          "type": "Product",
+          "description": "GitHub repository for coding problems sourced from Exercism language tracks"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Paul Gauthier",
+          "predicate": "DEVELOPS",
+          "object": "Polyglot Benchmark"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c3",
+        "chunk_index": 3,
+        "page_number": 18,
+        "text": "Impala: Scalable distributed deep-rl with importance\nweighted actor-learner architectures.\nIn International conference on machine learning, pages\n1407\u20131416.\nPMLR, 2018.\nPaul Gauthier.\nPolyglot Benchmark.\nhttps://github.com/Aider-AI/polyglot-benchmark,\n2024.\nURL https://github.com/Aider-AI/polyglot-benchmark.\nGitHub repository.\nCod-\ning problems sourced from Exercism language tracks.\nEtash Guha, Ryan Marten, Sedrick Keh, Negin Raoof, Georgios Smyrnis, Hritik Bansal, Marianna\nNezhurina, Jean Mercat, Trung Vu, Zayne Sprague, Ashima Suvarna, Benjamin Feuer, Liangyu\nChen, Zaid Khan, Eric Frankel, Sachin Grover, Caroline Choi, Niklas Muennighoff, Shiye Su,\nWanjia Zhao, John Yang, Shreyas Pimpalgaonkar, Kartik Sharma, Charlie Cheng-Jie Ji, Yichuan\nDeng, Sarah Pratt, Vivek Ramanujan, Jon Saad-Falcon, Jeffrey Li, Achal Dave, Alon Albalak,\nKushal Arora, Blake Wulfe, Chinmay Hegde, Greg Durrett, Sewoong Oh, Mohit Bansal, Saadia\nGabriel, Aditya Grover, Kai-Wei Chang, Vaishaal Shankar, Aaron Gokaslan, Mike A.\nMerrill,\nTatsunori Hashimoto, Yejin Choi, Jenia Jitsev, Reinhard Heckel, Maheswaran Sathiamoorthy,\nAlexandros G.\nDimakis, and Ludwig Schmidt."
+      },
+      "chunk_hash": "9c99d20d9d618261a46aa5478517407d711e456e2acbb060b5f28151cdb129f4"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c4": {
+      "entities": [
+        {
+          "name": "Openthoughts",
+          "type": "Product",
+          "description": "Data recipes for reasoning models"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p18_c4",
+        "chunk_index": 4,
+        "page_number": 18,
+        "text": "Openthoughts: Data recipes for reasoning models,\n2025.\nURL https://arxiv.org/abs/2506.04178.\nDan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song,\nand Jacob Steinhardt.\nMeasuring mathematical problem solving with the math dataset.\narXiv\npreprint arXiv:2103.03874, 2021.\n18"
+      },
+      "chunk_hash": "b257aae825956015c14fe95593b7e4baebf93e95c22c202ef4c273c117f989a2"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p19_c0": {
+      "entities": [
+        {
+          "name": "Openrlhf",
+          "type": "Product",
+          "description": "An easy-to-use, scalable and high-performance rlhf framework"
+        },
+        {
+          "name": "Hugging Face",
+          "type": "Company"
+        },
+        {
+          "name": "Open r1",
+          "type": "Product",
+          "description": "A fully open reproduction of deepseek-r1"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Hugging Face",
+          "predicate": "DEVELOPS",
+          "object": "Open r1"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p19_c0",
+        "chunk_index": 0,
+        "page_number": 19,
+        "text": "Jian Hu, Xibin Wu, Zilin Zhu, Weixun Wang, Dehao Zhang, Yu Cao, et al.\nJian Hu, Xibin Wu, Zilin Zhu, Weixun Wang, Dehao Zhang, Yu Cao, et al.\nOpenrlhf: An easy-to-use,\nscalable and high-performance rlhf framework.\narXiv preprint arXiv:2405.11143, 2024.\nJingcheng Hu, Yinmin Zhang, Qi Han, Daxin Jiang, Xiangyu Zhang, and Heung-Yeung Shum.\nOpen-reasoner-zero: An open source approach to scaling up reinforcement learning on the base\nmodel, 2025.\nURL https://arxiv.org/abs/2503.24290.\nHugging Face.\nOpen r1: A fully open reproduction of deepseek-r1, January 2025.\nURL https:\n//github.com/huggingface/open-r1.\nAaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low, Alec\nHelyar, Aleksander Madry, Alex Beutel, Alex Carney, et al.\nOpenai o1 system card.\narXiv preprint\narXiv:2412.16720, 2024.\nNaman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando\nSolar-Lezama, Koushik Sen, and Ion Stoica.\nLivecodebench: Holistic and contamination free\nevaluation of large language models for code.\narXiv preprint arXiv:2403.07974, 2024.\nArmand Joulin, Edouard Grave, Piotr Bojanowski, Matthijs Douze, H\u00e9rve J\u00e9gou, and Tomas Mikolov."
+      },
+      "chunk_hash": "7fed45eff03c237a72e9c3fcfac1cdf6c8169225907e74bde71982334cf5ba97"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p19_c1": {
+      "entities": [
+        {
+          "name": "MistralAI",
+          "type": "Company"
+        },
+        {
+          "name": "Mistral large 2",
+          "type": "Product"
+        },
+        {
+          "name": "Mistral medium 3",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "MistralAI",
+          "predicate": "DEVELOPS",
+          "object": "Mistral large 2"
+        },
+        {
+          "subject": "MistralAI",
+          "predicate": "DEVELOPS",
+          "object": "Mistral medium 3"
+        }
+      ],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p19_c1",
+        "chunk_index": 1,
+        "page_number": 19,
+        "text": "Fasttext.zip: Compressing text classification models.\narXiv preprint arXiv:1612.03651, 2016.\nHao Li, Zheng Xu, Gavin Taylor, Christoph Studer, and Tom Goldstein.\nVisualizing the loss landscape\nof neural nets, 2018.\nURL https://arxiv.org/abs/1712.09913.\nZichen Liu, Changyu Chen, Wenjun Li, Penghui Qi, Tianyu Pang, Chao Du, Wee Sun Lee, and Min\nLin.\nUnderstanding r1-zero-like training: A critical perspective.\narXiv preprint arXiv:2503.20783,\n2025.\nPan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chunyuan Li, Hannaneh Hajishirzi, Hao Cheng,\nKai-Wei Chang, Michel Galley, and Jianfeng Gao.\nMathvista: Evaluating mathematical reasoning\nof foundation models in visual contexts.\nIn International Conference on Learning Representations\n(ICLR), 2024.\nMistralAI.\nMistral large 2.\nhttps://mistral.ai/news/mistral-large-2407, 2024.\nMistralAI.\nMistral medium 3.\nhttps://mistral.ai/fr/news/mistral-medium-3, 2025.\nMichael Noukhovitch, Shengyi Huang, Sophie Xhonneux, Arian Hosseini, Rishabh Agarwal, and\nAaron Courville.\nAsynchronous rlhf: Faster and more efficient off-policy rl for language models.\narXiv preprint arXiv:2410.18252, 2024."
+      },
+      "chunk_hash": "dad50b3ab3f99f564eeb346bee88d284f582a3d7f1e912e55c8f06f40ec6f4b3"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p19_c2": {
+      "entities": [
+        {
+          "name": "Codeforces cots",
+          "type": "Product"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p19_c2",
+        "chunk_index": 2,
+        "page_number": 19,
+        "text": "Guilherme Penedo, Anton Lozhkov, Hynek Kydl\u00ed\u02c7cek, Loubna Ben Allal, Edward Beeching,\nAgust\u00edn Piqueres Lajar\u00edn, Quentin Gallou\u00e9dec, Nathan Habib, Lewis Tunstall, and Leandro von\nWerra.\nCodeforces cots.\nhttps://huggingface.co/datasets/open-r1/codeforces-cots,\n2025.\nLong Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, Hugh Zhang, Chen Bo Calvin\nZhang, Mohamed Shaaban, John Ling, Sean Shi, et al.\nHumanity\u2019s last exam.\narXiv preprint\narXiv:2501.14249, 2025.\nDavid Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani,\nJulian Michael, and Samuel R Bowman.\nGpqa: A graduate-level google-proof q&a benchmark.\nIn\nFirst Conference on Language Modeling, 2024.\nYoucef Saad.\nIterative methods for sparse linear systems.\nSIAM, 2003.\nJohn Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.\nProximal policy\noptimization algorithms.\narXiv preprint arXiv:1707.06347, 2017.\nZhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang,\nMingchuan Zhang, Y.\nK.\nLi, Y.\nWu, and Daya Guo.\nDeepseekmath: Pushing the limits of mathemat-\nical reasoning in open language models, 2024.\nURL https://arxiv.org/abs/2402.03300.\n19"
+      },
+      "chunk_hash": "938c9c0a3e1d2cf0953e86af0ef236673eaa27827354b49860064b694ee31dc3"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p20_c0": {
+      "entities": [
+        {
+          "name": "Hybridflow",
+          "type": "Product",
+          "description": "A flexible and efficient rlhf framework"
+        },
+        {
+          "name": "Llamarl",
+          "type": "Product",
+          "description": "A distributed asynchronous reinforcement learning framework for efficient large-scale llm trainin"
+        },
+        {
+          "name": "Dapo",
+          "type": "Product",
+          "description": "An open-source llm reinforcement learning system at scale"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p20_c0",
+        "chunk_index": 0,
+        "page_number": 20,
+        "text": "Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng,\nHaibin Lin, and Chuan Wu.\nGuangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng,\nHaibin Lin, and Chuan Wu.\nHybridflow: A flexible and efficient rlhf framework.\narXiv preprint\narXiv:2409.19256, 2024.\nShenzhi Wang, Le Yu, Chang Gao, Chujie Zheng, Shixuan Liu, Rui Lu, Kai Dang, Xionghui Chen,\nJianxin Yang, Zhenru Zhang, et al.\nBeyond the 80/20 rule: High-entropy minority tokens drive\neffective reinforcement learning for llm reasoning.\narXiv preprint arXiv:2506.01939, 2025.\nBo Wu, Sid Wang, Yunhao Tang, Jia Ding, Eryk Helenowski, Liang Tan, Tengyu Xu, Tushar Gowda,\nZhengxing Chen, Chen Zhu, et al.\nLlamarl: A distributed asynchronous reinforcement learning\nframework for efficient large-scale llm trainin.\narXiv preprint arXiv:2505.24034, 2025.\nQiying Yu, Zheng Zhang, Ruofei Zhu, Yufeng Yuan, Xiaochen Zuo, Yu Yue, Tiantian Fan, Gaohong\nLiu, Lingjun Liu, Xin Liu, et al.\nDapo: An open-source llm reinforcement learning system at scale.\narXiv preprint arXiv:2503.14476, 2025."
+      },
+      "chunk_hash": "2e2b6b969baabb9514e8a3c86b2497fa9c196755d0655af8ce22dff95aed7ee9"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p20_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p20_c1",
+        "chunk_index": 1,
+        "page_number": 20,
+        "text": "Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng, Ruoqi Liu, Ge Zhang, Samuel Stevens, Dongfu\nJiang, Weiming Ren, Yuxuan Sun, Cong Wei, Botao Yu, Ruibin Yuan, Renliang Sun, Ming Yin,\nBoyuan Zheng, Zhenzhu Yang, Yibo Liu, Wenhao Huang, Huan Sun, Yu Su, and Wenhu Chen.\nMmmu: A massive multi-discipline multimodal understanding and reasoning benchmark for expert\nagi.\nIn Proceedings of CVPR, 2024.\nXiang Yue, Tianyu Zheng, Yuansheng Ni, Yubo Wang, Kai Zhang, Shengbang Tong, Yuxuan Sun,\nBotao Yu, Ge Zhang, Huan Sun, Yu Su, Wenhu Chen, and Graham Neubig.\nMmmu-pro: A more\nrobust multi-discipline multimodal understanding benchmark.\nIn Proceedings of ACL, 2025.\nJeffrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu, Yi Luan, Denny\nZhou, and Le Hou.\nInstruction-following evaluation for large language models, 2023.\nURL\nhttps://arxiv.org/abs/2311.07911.\n20"
+      },
+      "chunk_hash": "9e04a7a305d35df2a50f22d9e1606f83e9142f5e4d151a4a90e0d8c3cdb2124a"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p21_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p21_c0",
+        "chunk_index": 0,
+        "page_number": 21,
+        "text": "Problem:\nA beam of light passes from medium 1 to medium 2 to medium 3 as shown in the diagram.\nProblem:\nA beam of light passes from medium 1 to medium 2 to medium 3 as shown in the diagram.\nWhat may be concluded about the speed of light in each medium?\nA.\nv3 > v1 > v2\nB.\nv1 > v2 > v3\nC.\nv1 > v3 < v2\nD.\nv2 > v3 > v1\nModel Generation:\n<think> First, I need to understand the behavior of light as it passes through different mediums.\nAccording to Snell\u2019s Law, the speed of light changes when it enters a medium with a different\nrefractive index.\nThe refractive index (n) of a medium is inversely related to the speed of light\n(v) in that medium, meaning that as the refractive index increases, the speed of light decreases.\nLooking at the diagram:\nThe light beam starts from medium 1 to medium 2, bending towards the\nnormal line.\nThis indicates that medium 2 has a higher refractive index than medium 1 because\nlight bends towards the normal when it slows down (entering a denser medium).\nThe light beam that\npasses from medium 2 to medium 3, bending away from the normal line."
+      },
+      "chunk_hash": "b32a3e87adc29aea8837adfdc9419c40c437661ac35e0710a3ec12a001ee65f4"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p21_c1": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Generates physics multimodal problem and its solution"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p21_c1",
+        "chunk_index": 1,
+        "page_number": 21,
+        "text": "This indicates that medium 3\nhas a lower refractive index than medium 2 because light bends away from the normal when it speeds\nup (entering a less dense medium).\nNow, let\u2019s analyze the speed of light in each medium:\nIn medium 1, the speed of light is v1.\nIn\nmedium 2, since the light bends towards the normal when entering from medium 1, medium 2 has a\nhigher refractive index than medium 1.\nTherefore, the speed of light in medium 2 is v2, is less\nthan in medium 1, so v1\n>\nv2.\nIn medium 3, since the light bends away from the normal when\nentering from medium 2, medium 3 has a lower refractive index than medium 2.\nTherefore, the speed\nof light in medium 3, v3, is greater than in medium 2, so v3 > v2.\nNow, we need to compare the speeds v1, v2, and v3.\nFrom the above analysis, v1\n>\nv2 v3\n>\nv2\nBut we also need to determine the relationship between v1 and v3.\nSince medium 3 has a lower\nrefractive index than medium 1(because light bends away from the normal when transitioning from\nmedium 2 to medium 3, and we already know medium 2 has a higher refractive index than medium 1),\nit implies that medium 3 is less dense than medium 1."
+      },
+      "chunk_hash": "179aef35e7a433c7ef577a9a633934892aacafe4e8d8ca24569d6209c53d3e17"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p21_c2": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Generates physics multimodal problem and its solution"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p21_c2",
+        "chunk_index": 2,
+        "page_number": 21,
+        "text": "Therefore, the speed of light in medium 3\nwill be greater than in medium 1.\nSo, in sum:\nv3 > v1 > v2\nLooking at the options provided:\nA.\nv3 > v1 > v2 B.\nv1 > v2 > v3 C.\nv1 > v3 < v2 D.\nv2 >\nv3 > v1 The correct option that matches our conclusion is A.\n</think>\nFinal Answer: A\nFigure 14: A physics multimodal problem and its solution generated by Magistral Medium.\n21"
+      },
+      "chunk_hash": "9ec113fe9c20dbec6ac925218e31ea0eb34e9a388dc5175e4380367323e0c351"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p22_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p22_c0",
+        "chunk_index": 0,
+        "page_number": 22,
+        "text": "Problem:\nWhich arrow points to a hydrogen bond?\nProblem:\nWhich arrow points to a hydrogen bond?\nModel Generation:\n<think> Alright, I have this image showing a molecular structure with arrows labeled a, b, c, and\nd.\nThe question is asking which arrow points to a hydrogen bond.\nLet\u2019s break this down.\nFirst, I need to understand what a hydrogen bond is.\nA hydrogen bond is a type of attractive\ninteraction between a hydrogen atom and an electronegative atom like oxygen, nitrogen, or fluorine.\nIn this case, since we have water molecules (H2O), the hydrogen bonds would be between the\nhydrogen atoms and the oxygen atoms of different water molecules.\nLooking at the image:\n\u2022 Arrow a points to a bond between a hydrogen atom and an oxygen atom within the same water\nmolecule.\nThat\u2019s a covalent bond, not a hydrogen bond.\n\u2022 Arrow b points to another bond within a single water molecule, which is again a covalent bond.\n\u2022 Arrow c points to a bond between a hydrogen atom of one water molecule and an oxygen atom of\nanother water molecule.\nThis looks like a hydrogen bond because it\u2019s between different water\nmolecules."
+      },
+      "chunk_hash": "ea02e40a9dd1e86548bf829b7d2b9bdcb8316e32b20823070cc519c1cb9e952b"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p22_c1": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Generates chemistry multimodal problem and its solution"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p22_c1",
+        "chunk_index": 1,
+        "page_number": 22,
+        "text": "\u2022 Arrow d points to a bond between hydrogen and oxygen within a single water molecule, so that\u2019s\nanother covalent bond.\nFrom this, it seems that arrow c is pointing to the hydrogen bond between the hydrogen of one\nwater molecule and the oxygen of another water molecule.\nBut just to be sure, I should double check.\nHydrogen bonds typically occur between molecules,\nnot within the same molecule, and they involve a hydrogen atom being attracted to a highly\nelectronegative atom like oxygen.\nArrow c is indeed showing this intermolecular interaction\nbetween an H of one molecule and O of another molecule.\n</think>\nThe image shows four arrows labeled a, b, c, and d.\nArrow c points to a bond between a\nhydrogen atom in one water molecule and an oxygen atom in another water molecule.\nThis is\ncharacteristic of a hydrogen bond, which occurs between different molecules, not within the\nsame molecule.\nFinal Answer: c\nFigure 15: A chemistry multimodal problem and its solution generated by Magistral Medium.\n22"
+      },
+      "chunk_hash": "6a3afd4584bb3da9a1b43cb312f0a851a39b6d73cac6de74aabe9f60e857f6f8"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p23_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p23_c0",
+        "chunk_index": 0,
+        "page_number": 23,
+        "text": "Problem:\nWhat is leading to the crinkling of this leaf\u2019s veins?\nProblem:\nWhat is leading to the crinkling of this leaf\u2019s veins?\nA.\nBacterial pathogen\nB.\nI don\u2019t know and I don\u2019t want to guess\nC.\nFungal pathogen\nD.\nOomycete (watermould) pathogen\nE.\nPhysiological condition; no pathogen involved\nModel Generation:\n<think> The image shows a close-up of a leaf with some crinkling and discoloration along the veins.\nTo determine the cause of the crinkling, we need to consider the different possibilities given in\nthe options.\nFirstly, let\u2019s rule out some options:\nBacterial pathogens (Option A) usually cause symptoms\nsuch as water-soaked lesions, wilting, and bacterial ooze, not typically the crinkling seen here.\nFungal pathogens (Option C) often cause spots, mildews, or powdery substances on leaves, which\ndoesn\u2019t match the appearance here.\nOomycete (watermould) pathogens (Option D) often lead to\nwater-soaked lesions and a more generalized blight rather than vein-specific crinkling.\nNow, let\u2019s consider the remaining options:\nOption B (\"I don\u2019t know and I don\u2019t want to guess\")\nis not a valid answer as we are tasked to determine the cause of the crinkling."
+      },
+      "chunk_hash": "d2d05631cefd1cdefed6df03ce20875498e4ed1f47a314d0ef1b26c0b7f4593b"
+    },
+    "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p23_c1": {
+      "entities": [
+        {
+          "name": "Magistral Medium",
+          "type": "Product",
+          "description": "Generates biology multimodal problem and its solution"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+        "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p23_c1",
+        "chunk_index": 1,
+        "page_number": 23,
+        "text": "Option E\n(physiological condition) could be a possibility as it involves conditions like nutrient\ndeficiencies or environmental stress that can lead to crinkling without pathogen involvement.\nThe appearance of the leaf shows crinkling and some discoloration along the veins, which can\noften be attributed to physiological conditions.\nThese might include nutrient deficiencies, water\nstress, or other environmental factors that do not involve pathogens.\nGiven the visual clues and the typical symptoms associated with different causes, the most likely\ncause of the crinkling in this leaf\u2019s veins is a physiological condition rather than a pathogen.\n</think>\nSummary: The image shows a leaf with crinkled veins and some discoloration.\nAfter\nconsidering the typical symptoms associated with various causes, it\u2019s most likely that the\ncrinkling is due to a physiological condition rather than a bacterial, fungal, or oomycete\npathogen.\nTherefore, the correct answer is:\nFinal Answer: E\nFigure 16: A biology multimodal problem and its solution generated by Magistral Medium.\n23"
+      },
+      "chunk_hash": "f86e90e8c3d6c1fa5010326fd4013cbd6dc9b12750b4b8016366bb0bc348ee0c"
+    }
+  },
+  "skipped_chunks": [
+    {
+      "chunk_id": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485_p5_c3",
+      "chunk_index": 3,
+      "reason": "very_short_chunk"
+    }
+  ],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 71,
+    "selected_count": 70,
+    "skipped_count": 1
+  }
+}

@@ -1,0 +1,1479 @@
+{
+  "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+  "completed_chunks": {
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p1_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p1_c0",
+        "chunk_index": 0,
+        "page_number": 1,
+        "text": "\u202dResponsible\u202c\n\u202dScaling Policy\u202c\n\u202dVersion 2.2\u202c\n\u202dEffective May 14, 2025\u202c\n\u202dSupplementary info available at\u202c\u202dwww.anthropic.com/rsp-updates\u202c"
+      },
+      "chunk_hash": "4e30bc76af49c22d650fb8673c85999f51ca03f17d221adcaffe402c4ee2eac8"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p2_c0": {
+      "entities": [],
+      "claims": [
+        {
+          "subject": "Responsible Scaling Policy (RSP)",
+          "predicate": "released_in",
+          "object": "September 2023",
+          "description": "The Responsible Scaling Policy (RSP) was released in September 2023.",
+          "evidence_text": "In September 2023, we released our Responsible Scaling Policy (RSP)"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p2_c0",
+        "chunk_index": 0,
+        "page_number": 2,
+        "text": "\u202dExecutive Summary\u202c\n\u202dIn September 2023, we released our Responsible Scaling Policy (RSP), a public commitment not to train or\u202c\n\u202ddeploy models capable of causing catastrophic harm unless we have implemented safety and security\u202c\n\u202dmeasures that will keep risks below acceptable levels.\n\u202dExecutive Summary\u202c\n\u202dIn September 2023, we released our Responsible Scaling Policy (RSP), a public commitment not to train or\u202c\n\u202ddeploy models capable of causing catastrophic harm unless we have implemented safety and security\u202c\n\u202dmeasures that will keep risks below acceptable levels.\nWe are now updating our RSP to account for the lessons\u202c\n\u202dwe\u2019ve learned over the last year.\nThis updated policy reflects our view that risk governance in this rapidly\u202c\n\u202devolving domain should be proportional, iterative, and exportable.\u202c\n\u202dBackground.\u202c\u202dAI Safety Level Standards (ASL Standards)\u202c\u202dare a set of technical and operational measures for\u202c\n\u202dsafely training and deploying frontier AI models.\nThese currently fall into two categories: Deployment\u202c\n\u202dStandards and Security Standards.\nAs model capabilities increase, so will the need for stronger safeguards,\u202c\n\u202dwhich are captured in successively higher ASL Standards."
+      },
+      "chunk_hash": "517a27e473f05123b201ca7a4dbfa9d841979239393ec2a27b071d23408bb820"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p2_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p2_c1",
+        "chunk_index": 1,
+        "page_number": 2,
+        "text": "At present, all of our models must meet the ASL-2\u202c\n\u202dDeployment and Security Standards.\nTo determine when a model has become sufficiently advanced such that\u202c\n\u202dits deployment and security measures should be strengthened, we use the concepts of Capability Thresholds\u202c\n\u202dand Required Safeguards.\nA Capability Threshold tells us\u202c\u202dwhen\u202c\u202dwe need to upgrade our protections, and the\u202c\n\u202dcorresponding Required Safeguards tell us\u202c\u202dwhat standard\u202c\u202dshould apply.\u202c\n\u202dCapability Thresholds and Required Safeguards.\u202c\u202dThe\u202c\u202dRequired Safeguards for each Capability Threshold are\u202c\n\u202dintended to mitigate risk to acceptable levels.\nThis update to our RSP provides specifications for Capabilities\u202c\n\u202dThresholds related to Chemical, Biological, Radiological, and Nuclear (CBRN) weapons and Autonomous AI\u202c\n\u202dResearch and Development (AI R&D) and identifies the corresponding Required Safeguards.\u202c\n\u202dCapability assessment.\u202c\u202dWe will routinely test models\u202c\u202dto determine whether their capabilities fall sufficiently\u202c\n\u202dfar below the Capability Thresholds such that the ASL-2 Standard remains appropriate.\nWe will first conduct\u202c\n\u202dpreliminary assessments to determine whether a more comprehensive evaluation is needed."
+      },
+      "chunk_hash": "9fa813430ed40d6c92c7f6faaaf2afbd650d343956a2d450db7552a8122f9a43"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p2_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p2_c2",
+        "chunk_index": 2,
+        "page_number": 2,
+        "text": "For models\u202c\n\u202drequiring comprehensive testing, we will assess whether the model is unlikely to reach any relevant Capability\u202c\n\u202dThresholds absent surprising advances in widely accessible post-training enhancements.\nIf, after the\u202c\n\u202dcomprehensive testing, we determine that the model is sufficiently below the relevant Capability Thresholds,\u202c\n\u202dthen we will continue to apply the ASL-2 Standard.\nIf, however, we are unable to make the required showing,\u202c\n\u202dwe will act as though the model has surpassed the Capability Threshold.\nThis means that we will both upgrade\u202c\n\u202dto the ASL-3 Required Safeguards and conduct a follow-up capability assessment to confirm that the ASL-4\u202c\n\u202dStandard is not necessary.\u202c\n\u202dSafeguards assessment.\u202c\u202dTo determine whether the measures\u202c\u202dwe have adopted satisfy the ASL-3 Required\u202c\n\u202dSafeguards, we will conduct a safeguards assessment.\nFor the ASL-3 Deployment Standard, we will evaluate\u202c\n\u202dwhether it is robust to persistent attempts to misuse the capability in question.\nFor the ASL-3 Security\u202c\n\u202dStandard, we will evaluate whether it is highly protected against non-state attackers attempting to steal model\u202c\n\u202dweights."
+      },
+      "chunk_hash": "461c76435c05a9644add83559744645b2775c51c1ef2d51f55da91581ff86030"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p2_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p2_c3",
+        "chunk_index": 3,
+        "page_number": 2,
+        "text": "If we determine that we have met the ASL-3 Required Safeguards, then we will proceed to\u202c\n\u202ddeployment, provided we have also conducted a follow-up capability assessment.\u202c\n\u202dFollow-up capability assessment.\u202c\u202dIn parallel with\u202c\u202dupgrading a model to the ASL-3 Required Safeguards, we\u202c\n\u202dwill conduct a follow-up capability assessment to confirm that further safeguards are not necessary.\u202c\n\u202dDeployment and scaling outcomes.\u202c\u202dWe may deploy or\u202c\u202dstore a model if either of the following criteria are met:\u202c\n\u202d(1) the model\u2019s capabilities are sufficiently far away from the existing Capability Thresholds, making the\u202c\n\u202dcurrent ASL-2 Standard appropriate; or (2) the model\u2019s capabilities have surpassed the existing Capabilities\u202c\n\u202dThreshold, but we have implemented the ASL-3 Required Safeguards and conducted the follow-up capability\u202c\n\u202dassessment.\nIn any scenario where we determine that a model requires ASL-3 Required Safeguards but we are\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c"
+      },
+      "chunk_hash": "21f2c182b709b7d61caf09893cbb3f90dd8558fc6bccfca26a88af334961592f"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p3_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p3_c0",
+        "chunk_index": 0,
+        "page_number": 3,
+        "text": "\u202dunable to implement them immediately, we will act promptly to reduce interim risk to acceptable levels until\u202c\n\u202dthe ASL-3 Required Safeguards are in place.\u202c\n\u202dGovernance and transparency.\u202c\u202dTo facilitate the effective implementation of this policy across the company,\u202c\n\u202dwe commit to several internal governance measures, including maintaining the position of Responsible\u202c\n\u202dScaling Officer, establishing a process through which Anthropic staff may anonymously notify the\u202c\n\u202dResponsible Scaling Officer of any potential instances of noncompliance, and developing internal safety\u202c\n\u202dprocedures for incident scenarios. To advance the public dialogue on the regulation of frontier AI model risks\u202c\n\u202dand to enable examination of our actions, we will also publicly release key materials related to the evaluation\u202c\n\u202dand deployment of our models with sensitive information removed and solicit input from external experts in\u202c\n\u202drelevant domains.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c"
+      },
+      "chunk_hash": "d06e06ce1e7098f15f9797d14f792fc906184a8ce8721f113307a7c40dbfc501"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p4_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p4_c0",
+        "chunk_index": 0,
+        "page_number": 4,
+        "text": "\u202dContents\u202c\n\u202dIntroduction\u202c\n\u202d1\u202c\n\u202d1. Background\u202c\n\u202d2\u202c\n\u202d2. Capability Thresholds and Required Safeguards\u202c\n\u202d3\u202c\n\u202d3. Capability Assessment\u202c\n\u202d5\u202c\n\u202d3.1. Preliminary Assessment\u202c\n\u202d5\u202c\n\u202d3.2. Comprehensive Assessment\u202c\n\u202d6\u202c\n\u202d3.3. Capability Decision\u202c\n\u202d7\u202c\n\u202d4. Safeguards Assessment\u202c\n\u202d7\u202c\n\u202d4.1. ASL-3 Deployment Standard\u202c\n\u202d8\u202c\n\u202d4.2. ASL-3 Security Standard\u202c\n\u202d8\u202c\n\u202d4.3. Safeguards Decision\u202c\n\u202d10\u202c\n\u202d5. Follow-Up Capability Assessment\u202c\n\u202d10\u202c\n\u202d6. Deployment and Scaling Outcomes\u202c\n\u202d11\u202c\n\u202d6.1. Continue Deployment and Further Scaling\u202c\n\u202d11\u202c\n\u202d6.2. Restrict Deployment and Further Scaling\u202c\n\u202d11\u202c\n\u202d7. Governance and Transparency\u202c\n\u202d12\u202c\n\u202d7.1. Internal Governance\u202c\n\u202d12\u202c\n\u202d7.2. Transparency and External Input\u202c\n\u202d13\u202c\n\u202dAppendices\u202c\n\u202d14\u202c\n\u202dAppendix A: Glossary\u202c\n\u202d14\u202c\n\u202dAppendix B: ASL-2 Standard\u202c\n\u202d15\u202c\n\u202dAppendix C: Detailed Capability Thresholds\u202c\n\u202d16\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c"
+      },
+      "chunk_hash": "e1acf7e7a28e81536282dbdcfbf7905956c9986388b2d3a7038925407c69357a"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c0",
+        "chunk_index": 0,
+        "page_number": 5,
+        "text": "\u202dIntroduction\u202c\n\u202dAs frontier AI models advance, we believe they will bring about transformative benefits for our society and\u202c\n\u202deconomy.\n\u202dIntroduction\u202c\n\u202dAs frontier AI models advance, we believe they will bring about transformative benefits for our society and\u202c\n\u202deconomy.\nAI could accelerate scientific discoveries, revolutionize healthcare, enhance our education system,\u202c\n\u202dand create entirely new domains for human creativity and innovation.\nFrontier AI models also, however,\u202c\n\u202dpresent new challenges and risks that warrant careful study and effective safeguards.\nIn September 2023, we\u202c\n\u202dreleased our Responsible Scaling Policy (RSP), a first-of-its-kind public commitment not to train or deploy\u202c\n\u202dmodels capable of causing catastrophic harm unless we have implemented safety and security measures that\u202c\n\u202dwill keep risks below acceptable levels.\nOur RSP serves several purposes: it is an internal operating procedure\u202c\n\u202dfor investigating and mitigating these risks and helps inform the public of our plans and commitments."
+      },
+      "chunk_hash": "36d9ac55f661a9e7d2c53ce88cdbc70159ab5a03935f1bd5a90b2a022a5a8a8d"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c4": {
+      "entities": [
+        {
+          "name": "Responsible Scaling Policy",
+          "type": "Product",
+          "description": "Responsible Scaling Policy, Anthropic"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Organization publishing the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Responsible Scaling Policy",
+          "predicate": "MADE",
+          "object": "Anthropic"
+        }
+      ],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c4",
+        "chunk_index": 4,
+        "page_number": 6,
+        "text": "To determine when a model has become sufficiently advanced such that\u202c\n\u202dits deployment and security measures should be strengthened, we use the concepts of Capability Thresholds\u202c\n\u202dand Required Safeguards.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d2\u202c"
+      },
+      "chunk_hash": "aee39d5114236330a6a5480c2dc3189d1e0099aaf5ec3db20baf4963dbc68e4e"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p7_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p7_c0",
+        "chunk_index": 0,
+        "page_number": 7,
+        "text": "\u202dA Capability Threshold tells us\u202c\u202dwhen\u202c\u202dwe need to upgrade our protections, and the corresponding Required\u202c\n\u202dSafeguards tell us\u202c\u202dwhat standard\u202c\u202dshould apply.\u202c\u202dA Capability Threshold is a prespecified level of AI capability\u202c\n\u202dthat, if reached, signals (1) a meaningful increase in the level of risk if the model remains under the existing\u202c\n\u202dset of safeguards and (2) a corresponding need to upgrade the safeguards to a higher ASL Standard.\n\u202dA Capability Threshold tells us\u202c\u202dwhen\u202c\u202dwe need to upgrade our protections, and the corresponding Required\u202c\n\u202dSafeguards tell us\u202c\u202dwhat standard\u202c\u202dshould apply.\u202c\u202dA Capability Threshold is a prespecified level of AI capability\u202c\n\u202dthat, if reached, signals (1) a meaningful increase in the level of risk if the model remains under the existing\u202c\n\u202dset of safeguards and (2) a corresponding need to upgrade the safeguards to a higher ASL Standard.\nIn other\u202c\n\u202dwords, a Capability Threshold serves as a trigger for shifting from an ASL-N Standard to an ASL-N+1 Standard\u202c\n\u202d(or, in some cases, moving straight to ASL N+2 or higher)."
+      },
+      "chunk_hash": "0b473f25587a46d1fd85829f050b3ad0dbc78cf1ddc8803c6d5531936c2e59fd"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p7_c1": {
+      "entities": [
+        {
+          "name": "Responsible Scaling Policy",
+          "type": "Product",
+          "description": "Responsible Scaling Policy, Anthropic"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Organization publishing the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Responsible Scaling Policy",
+          "predicate": "MADE",
+          "object": "Anthropic"
+        }
+      ],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p7_c1",
+        "chunk_index": 1,
+        "page_number": 7,
+        "text": "Depending on the Capability Threshold, it may not\u202c\n\u202dbe necessary to upgrade both the Deployment and Security Standards; each Capability Threshold corresponds\u202c\n\u202dto specific Required Safeguards that identify which of the ASL Standards must be met.\u202c\n\u202d2.\u202c \u202dCapability Thresholds and Required Safeguards\u202c\n\u202dBelow, we specify the Capability Thresholds and their corresponding Required Safeguards.\u202c\u202dThe Required\u202c\n\u202dSafeguards for each Capability Threshold are intended to mitigate risk from a model with such capabilities to\u202c\n\u202dacceptable levels.\nIn developing these standards, we have weighed the risks and benefits of frontier model\u202c\n\u202ddevelopment.\nWe believe these safeguards are achievable with sufficient investment and advance planning\u202c\n\u202dinto research and development and would advocate for the industry as a whole to adopt them.\nWe will conduct\u202c\n\u202dassessments to inform when to implement the Required Safeguards (see\u202c\u202dSection 4\u202c\u202d).\nThe Capability Thresholds\u202c\n\u202dsummarized below are available in full in\u202c\u202dAppendix\u202c\u202dC\u202c\u202d.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d3\u202c"
+      },
+      "chunk_hash": "1bf85db7a927e86729ad054abe26d254927e87d1e51c26c0467f35a48ea998ed"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p8_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p8_c0",
+        "chunk_index": 0,
+        "page_number": 8,
+        "text": "\u202dCapability\u202c\n\u202dCapability Thresholds\u202c\n\u202dRequired Safeguards\u202c\n\u202dChemical,\u202c\n\u202dBiological,\u202c\n\u202dRadiological,\u202c\n\u202dand Nuclear\u202c\n\u202d(CBRN)\u202c\n\u202dweapons\u202c\n\u202dCBRN-3:\u202c \u202dThe ability to significantly\u202c\n\u202dhelp individuals or groups with basic\u202c\n\u202dtechnical backgrounds (e.g.,\u202c\n\u202dundergraduate STEM degrees)\u202c\n\u202dcreate/obtain and deploy CBRN\u202c\n\u202dweapons.\u202c\n\u202dThis capability could greatly increase the\u202c\n\u202dnumber of actors who could cause this sort of\u202c\n\u202ddamage, and there is no clear reason to expect\u202c\n\u202dan offsetting improvement in defensive\u202c\n\u202dcapabilities.\n\u202dCapability\u202c\n\u202dCapability Thresholds\u202c\n\u202dRequired Safeguards\u202c\n\u202dChemical,\u202c\n\u202dBiological,\u202c\n\u202dRadiological,\u202c\n\u202dand Nuclear\u202c\n\u202d(CBRN)\u202c\n\u202dweapons\u202c\n\u202dCBRN-3:\u202c \u202dThe ability to significantly\u202c\n\u202dhelp individuals or groups with basic\u202c\n\u202dtechnical backgrounds (e.g.,\u202c\n\u202dundergraduate STEM degrees)\u202c\n\u202dcreate/obtain and deploy CBRN\u202c\n\u202dweapons.\u202c\n\u202dThis capability could greatly increase the\u202c\n\u202dnumber of actors who could cause this sort of\u202c\n\u202ddamage, and there is no clear reason to expect\u202c\n\u202dan offsetting improvement in defensive\u202c\n\u202dcapabilities."
+      },
+      "chunk_hash": "b5a6a4bf39b3c38db8feec356b6a99f2958aebdfa9ce9fd15a45db819a8059dc"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p8_c1": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Company referenced in the context of an entry-level, remote-only Researcher"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p8_c1",
+        "chunk_index": 1,
+        "page_number": 8,
+        "text": "The\u202c\u202dASL-3 Deployment Standard\u202c\n\u202dand the\u202c\u202dASL-3 Security Standard\u202c\u202d, which protect\u202c\n\u202dagainst misuse and model-weight theft by\u202c\n\u202dnon-state adversaries, are required.\u202c\n\u202dCBRN-4:\u202c\u202dThe ability to substantially\u202c\n\u202duplift CBRN development capabilities\u202c\n\u202dof moderately resourced state\u202c\n\u202dprograms (with relevant expert teams),\u202c\n\u202dsuch as by novel weapons design,\u202c\n\u202dsubstantially accelerating existing\u202c\n\u202dprocesses, or dramatic reduction in\u202c\n\u202dtechnical barriers.\u202c\n\u202dWe expect this threshold will require the ASL-4\u202c\n\u202dDeployment and Security Standards.\nWe plan to\u202c\n\u202dadd more information about what those entail in\u202c\n\u202da future update.\u202c\n\u202dAutonomous\u202c\n\u202dAI Research\u202c\n\u202dand\u202c\n\u202dDevelopment\u202c\n\u202d(AI R&D)\u202c\n\u202dAI R&D-4:\u202c \u202dThe ability to fully\u202c\n\u202dautomate the work of an entry-level,\u202c\n\u202dremote-only Researcher at Anthropic.\u202c\n\u202dThe\u202c\u202dASL-3 Security Standard\u202c\u202dis required.\nIn\u202c\n\u202daddition, we will develop an affirmative case\u202c\n\u202dthat (1) identifies the most immediate and\u202c\n\u202drelevant risks from models pursuing\u202c\n\u202dmisaligned goals and (2) explains how we have\u202c\n\u202dmitigated these risks to acceptable levels."
+      },
+      "chunk_hash": "78fc5e54a1279672dda4de64051456d50cd79fd40bcb7ce30753239664c99478"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p8_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p8_c2",
+        "chunk_index": 2,
+        "page_number": 8,
+        "text": "The\u202c\n\u202daffirmative case will describe, as relevant,\u202c\n\u202devidence on model capabilities; evidence on AI\u202c\n\u202dalignment; mitigations (such as monitoring\u202c\n\u202dand other safeguards); and our overall\u202c\n\u202dreasoning.\u202c\n\u202dAI R&D-5:\u202c\u202dThe ability to cause\u202c\n\u202ddramatic acceleration in the rate of\u202c\n\u202deffective scaling\u202c\n\u202dAt minimum, the ASL-4 Security Standard\u202c\n\u202d(which would protect against model-weight\u202c\n\u202dtheft by state-level adversaries) is required,\u202c\n\u202dalthough we expect a higher security standard\u202c\n\u202dmay be required.\nAs with AI R&D-4, we also\u202c\n\u202dexpect an affirmative case will be required.\u202c\n\u202dThese Capability Thresholds represent our current understanding of the most pressing catastrophic risks.\nAs\u202c\n\u202dour understanding evolves, we may identify additional thresholds."
+      },
+      "chunk_hash": "f0fb97b2ff0cf117d59472ee286b46799b926e7a2a45228ac65d839294daeeb9"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p8_c3": {
+      "entities": [
+        {
+          "name": "Responsible Scaling Policy",
+          "type": "Product",
+          "description": "Responsible Scaling Policy, Anthropic"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Organization publishing the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Responsible Scaling Policy",
+          "predicate": "MADE",
+          "object": "Anthropic"
+        }
+      ],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p8_c3",
+        "chunk_index": 3,
+        "page_number": 8,
+        "text": "For each threshold, we will identify and\u202c\n\u202ddescribe the corresponding Required Safeguards as soon as feasible, and at minimum before training or\u202c\n\u202ddeploying any model that reaches that threshold.\u202c\n\u202dWe will consider it sufficient to rule out the possibility that a model has surpassed the two Autonomous AI\u202c\n\u202dR&D Capability Thresholds by considering an earlier (i.e., less capable) checkpoint: the ability to autonomously\u202c\n\u202dperform a wide range of 2-8 hour software engineering tasks.\nWe would view this level of capability as an\u202c\n\u202dimportant checkpoint towards both Autonomous AI R&D as well as other capabilities that may warrant similar\u202c\n\u202dattention (for example, autonomous replication).\nWe will test for this checkpoint and, by the time we reach it,\u202c\n\u202dwe will (1) aim to have met (or be close to meeting) the ASL-3 Security Standard as an intermediate goal; (2)\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d4\u202c"
+      },
+      "chunk_hash": "659a0141a6c3c3a16a0fc52ce5d25b210586002c2e536954642933933ac9cbfd"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c0",
+        "chunk_index": 0,
+        "page_number": 9,
+        "text": "\u202dshare an update on our progress around that time; and (3) begin testing for the full Autonomous AI R&D\u202c\n\u202dCapability Threshold and any additional risks.\u202c\n\u202dWe will also maintain a list of capabilities that we think require significant investigation and may require\u202c\n\u202dstronger safeguards than ASL-2 provides.\u202c\u202dThis group\u202c\u202dof capabilities could pose serious risks, but the exact\u202c\n\u202dCapability Threshold and the Required Safeguards are not clear at present.\n\u202dshare an update on our progress around that time; and (3) begin testing for the full Autonomous AI R&D\u202c\n\u202dCapability Threshold and any additional risks.\u202c\n\u202dWe will also maintain a list of capabilities that we think require significant investigation and may require\u202c\n\u202dstronger safeguards than ASL-2 provides.\u202c\u202dThis group\u202c\u202dof capabilities could pose serious risks, but the exact\u202c\n\u202dCapability Threshold and the Required Safeguards are not clear at present.\nThese capabilities may warrant a\u202c\n\u202dhigher standard of safeguards, such as the ASL-3 Security or Deployment Standard."
+      },
+      "chunk_hash": "7841e90da0d71bcb5c7753da2f60e0b379a5dfac9d4f25e373d8ece6030f2c86"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p11_c0": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Mentioned in the document footer."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p11_c0",
+        "chunk_index": 0,
+        "page_number": 11,
+        "text": "\u202d4.\u202c\n\u202dForecasting:\u202c\u202dMake informal forecasts about the likelihood that further training and elicitation will\u202c\n\u202dimprove test results between the time of testing and the next expected round of comprehensive\u202c\n\u202dtesting.\u202c\u202d7\u202c\n\u202dThis testing and the subsequent capability decision should ideally be concluded within about a month of\u202c\n\u202dreaching the \u201cnotably more capable\u201d threshold.\u202c\n\u202d3.3.\u202c\n\u202dCapability Decision\u202c\n\u202dIf, after the comprehensive testing, we determine that the model is sufficiently below the relevant\u202c\n\u202dCapability Thresholds, then we will continue to apply the ASL-2 Standard.\u202c\u202d8\u202c\u202dThe process for making such\u202c\u202da\u202c\n\u202ddetermination is as follows:\u202c\n\u202d1.\u202c\n\u202dFirst, we will\u202c\u202dcompile a Capability Report\u202c\u202dthat documents the findings from the comprehensive\u202c\n\u202dassessment, makes an affirmative case for why the Capability Threshold is sufficiently far away, and\u202c\n\u202dadvances recommendations on deployment decisions.\u202c\n\u202d2.\u202c\n\u202dThe report will be\u202c\u202descalated to the CEO and the Responsible\u202c\u202dScaling Officer\u202c\u202d, who will (1) make the\u202c\n\u202dultimate determination as to whether we have sufficiently established that we are unlikely to reach\u202c\n\u202dthe Capability Threshold and (2) decide any deployment-related issues.\u202c\n\u202d3.\u202c\n\u202dIn general, as noted in\u202c\u202dSections 7.1.4\u202c\u202dand\u202c\u202d7.2.2\u202c\u202d,\u202c\u202dwe will\u202c\u202dsolicit both internal and external expert\u202c\n\u202dfeedback\u202c\u202don the report as well as the CEO and RSO\u2019s\u202c\u202dconclusions to inform future refinements to our\u202c\n\u202dmethodology."
+      },
+      "chunk_hash": "c7ee701ab1333108a6045643f8c54f4a07c5fb4e4b6bea356a86b6401b8a9941"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p11_c2": {
+      "entities": [
+        {
+          "name": "Long-Term Benefit Trust",
+          "type": "Company",
+          "description": "An organization that receives decisions and reports."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p11_c2",
+        "chunk_index": 2,
+        "page_number": 11,
+        "text": "For high-stakes issues, however, the CEO and RSO will likely solicit internal and\u202c\n\u202dexternal feedback on the report prior to making any decisions.\u202c\n\u202d4.\u202c\n\u202dIf the CEO and RSO decide to proceed with deployment, they will\u202c\u202dshare their decision\u202c\u202d\u2013as well as the\u202c\n\u202dunderlying Capability Report, internal feedback, and any external feedback\u2013with the Board of\u202c\n\u202dDirectors and the\u202c\u202dLong-Term Benefit Trust\u202c\u202dbefore moving\u202c\u202dforward.\u202c\n\u202dIf, however, we determine we are unable to make the required showing, we will act as though the model\u202c\n\u202dhas surpassed the Capability Threshold.\u202c\u202d9\u202c\u202dThis means\u202c\u202dthat we will (1) upgrade to the ASL-3 Required\u202c\n\u202dSafeguards (see\u202c\u202dSection 4\u202c\u202d) and (2) conduct follow-up\u202c\u202da capability assessment to confirm that the ASL-4\u202c\n\u202dStandard is not necessary (see\u202c\u202dSection 5\u202c\u202d).\u202c\n\u202d4.\u202c \u202dSafeguards Assessment\u202c\n\u202dTo determine whether the measures we have adopted satisfy the ASL-3 Required Safeguards, we will\u202c\n\u202dconduct a safeguards assessment.\u202c\u202dAs noted, the Required\u202c\u202dSafeguards for each Capability Threshold are\u202c\n\u202dspecified in\u202c\u202dSection 2\u202c\u202d."
+      },
+      "chunk_hash": "5213abe9f15c766bbfe530b1300ec8f8d4692191a339cb2da6ac060450c146ed"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p11_c3": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Mentioned as author of the Responsible Scaling Policy."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p11_c3",
+        "chunk_index": 3,
+        "page_number": 11,
+        "text": "We will document our implementation\u202c\u202dof the Required Safeguards in a Safeguards\u202c\n\u202dReport.\u202c\n\u202d9\u202c\u202dThere may be a substantial period during which models are not demonstrably close to the Capability Threshold, but we\u202c\n\u202dnevertheless are unable to rule out the risk to our satisfaction, and thus choose to implement the Required Safeguards.\u202c\n\u202d8\u202c\u202dIn the case where the capability assessment shows a model is just barely below the threshold, the Responsible Scaling Officer may\u202c\n\u202dchoose to limit further training to some amount less than the default 4x Effective Compute increase until ASL-3 measures are in\u202c\n\u202dplace, in order to limit risk.\u202c\n\u202d7\u202c\u202dCurrently, these will be informal estimates of (1) the extent to which widely available elicitation techniques may improve and (2)\u202c\n\u202dhow the model will perform on the same tasks when the next round of testing begins.\nAs these are open research questions, we will\u202c\n\u202daim to improve these forecasts over time so that they can be relied upon for risk judgments.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d7\u202c"
+      },
+      "chunk_hash": "bd0ca6c1b60993aa66f29f7f19ebd7cf001008d879a00872a69f0f1ca5994d86"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c0",
+        "chunk_index": 0,
+        "page_number": 12,
+        "text": "\u202d4.1.\u202c\n\u202dASL-3 Deployment Standard\u202c\n\u202dWhen a model must meet the ASL-3 Deployment Standard, we will evaluate whether the measures we\u202c\n\u202dhave implemented make us robust to persistent attempts to misuse the capability in question.\u202c\u202dTo make\u202c\n\u202dthe required showing, we will need to satisfy the following criteria:\u202c\n\u202d1.\u202c\n\u202dThreat modeling:\u202c\u202dMake a compelling case that the set\u202c\u202dof threats and the vectors through which an\u202c\n\u202dadversary could catastrophically misuse the deployed system have been sufficiently mapped out, and\u202c\n\u202dwill commit to revising as necessary over time.\u202c\n\u202d2.\u202c\n\u202dDefense in depth:\u202c\u202dUse a \u201cdefense in depth\u201d approach\u202c\u202dby building a series of defensive layers, each\u202c\n\u202ddesigned to catch misuse attempts that might pass through previous barriers."
+      },
+      "chunk_hash": "2a2a2789d2dcdf4d9e50d04805f8e0afe29cf0df7af5c19846c0fab68667cbb8"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c1",
+        "chunk_index": 1,
+        "page_number": 12,
+        "text": "\u202d4.1.\u202c\n\u202dASL-3 Deployment Standard\u202c\n\u202dWhen a model must meet the ASL-3 Deployment Standard, we will evaluate whether the measures we\u202c\n\u202dhave implemented make us robust to persistent attempts to misuse the capability in question.\u202c\u202dTo make\u202c\n\u202dthe required showing, we will need to satisfy the following criteria:\u202c\n\u202d1.\u202c\n\u202dThreat modeling:\u202c\u202dMake a compelling case that the set\u202c\u202dof threats and the vectors through which an\u202c\n\u202dadversary could catastrophically misuse the deployed system have been sufficiently mapped out, and\u202c\n\u202dwill commit to revising as necessary over time.\u202c\n\u202d2.\u202c\n\u202dDefense in depth:\u202c\u202dUse a \u201cdefense in depth\u201d approach\u202c\u202dby building a series of defensive layers, each\u202c\n\u202ddesigned to catch misuse attempts that might pass through previous barriers.\nAs an example, this\u202c\n\u202dmight entail achieving a high overall recall rate using harm refusal techniques."
+      },
+      "chunk_hash": "fff48909192fa74bbfee57278f77d59a9f1b5ddf04267e39667a43ccd76536fd"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c2",
+        "chunk_index": 2,
+        "page_number": 12,
+        "text": "This is an area of\u202c\n\u202dactive research, and new technologies may be added when ready.\u202c\n\u202d3.\u202c\n\u202dRed-teaming:\u202c\u202dConduct red-teaming that demonstrates\u202c\u202dthat threat actors with realistic access levels\u202c\n\u202dand resources are highly unlikely to be able to consistently elicit information from any generally\u202c\n\u202daccessible systems that greatly increases their ability to cause catastrophic harm relative to other\u202c\n\u202davailable tools.\u202c\u202d10\u202c\n\u202d4.\u202c\n\u202dRapid remediation:\u202c\u202dShow that any compromises of the\u202c\u202ddeployed system, such as jailbreaks or other\u202c\n\u202dattack pathways, will be identified and remediated promptly enough to prevent the overall system\u202c\n\u202dfrom meaningfully increasing an adversary\u2019s ability to cause catastrophic harm.\nExample techniques\u202c\n\u202dcould include rapid vulnerability patching, the ability to escalate to law enforcement when\u202c\n\u202dappropriate, and any necessary retention of logs for these activities.\u202c\n\u202d5.\u202c\n\u202dMonitoring:\u202c\u202dPrespecify empirical evidence that would\u202c\u202dshow the system is operating within the\u202c\n\u202daccepted risk range and define a process for reviewing the system\u2019s performance on a reasonable\u202c\n\u202dcadence."
+      },
+      "chunk_hash": "09785fb0f24dbd3f9dd625fb879bbb4560461745a98bc0a84fa1fbd4c03d6a0c"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c3",
+        "chunk_index": 3,
+        "page_number": 12,
+        "text": "Process examples include monitoring responses to jailbreak bounties, doing historical\u202c\n\u202danalysis or background monitoring, and any necessary retention of logs for these activities.\u202c\n\u202d6.\u202c\n\u202dTrusted users:\u202c\u202dEstablish criteria for determining\u202c\u202dwhen it may be appropriate to share a version of the\u202c\n\u202dmodel with reduced safeguards with trusted users.\nIn addition, demonstrate that an alternative set of\u202c\n\u202dcontrols will provide equivalent levels of assurance."
+      },
+      "chunk_hash": "4c240714d5fac6ebad23600babfe57f831a1781710a35b72b8441d9c6f8990ba"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c4": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Mentioned in the footer."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p12_c4",
+        "chunk_index": 4,
+        "page_number": 12,
+        "text": "This could include a sufficient combination of\u202c\n\u202duser vetting, secure access controls, monitoring, log retention, and incident response protocols.\u202c\n\u202d7.\u202c\n\u202dThird-party environments:\u202c\u202dDocument how all relevant\u202c\u202dmodels will meet the criteria above, even if\u202c\n\u202dthey are deployed in a third-party partner\u2019s environment that may have a different set of safeguards.\u202c\n\u202d4.2.\u202c\n\u202dASL-3 Security Standard\u202c\n\u202dWhen a model must meet the ASL-3 Security Standard, we will evaluate whether the measures we have\u202c\n\u202dimplemented make us highly protected against most attackers\u2019 attempts at stealing model weights.\u202c\n\u202d10\u202c\u202dThis criterion does not attempt to specify the exact red-teaming protocol (e.g., number of hours, level of access, or pass-fail criteria).\u202c\n\u202dSetting a principled pass-fail threshold will depend on other factors, such as the quality of our monitoring and ability to respond to\u202c\n\u202djailbreaks rapidly.\nDue to the likely ease of bypassing or removing safeguards via fine-tuning, it may be difficult or impossible for\u202c\n\u202dthese red-teaming tests to pass if weights are released or if unmoderated fine-tuning access is provided to untrusted users.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d8\u202c"
+      },
+      "chunk_hash": "86f8565f92ecb837e2d0154ba4497aef7af999884c96cc4a7c7684f1b34c78c6"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c1",
+        "chunk_index": 1,
+        "page_number": 5,
+        "text": "We\u202c\n\u202dalso hope it will serve as a prototype for other companies looking to adopt similar frameworks and,\u202c\n\u202dpotentially, inform regulators about possible best practices.\u202c\n\u202dWe are now updating our RSP to account for the lessons we\u2019ve learned over the last year.\nThis policy reflects\u202c\n\u202dour view that risk governance in this rapidly evolving domain should be\u202c\u202dproportional, iterative, and\u202c\n\u202dexportable.\u202c\n\u202dFirst, our approach to risk should be proportional.\u202c\u202dCentral to our policy is the concept of AI Safety Level\u202c\n\u202dStandards: technical and operational standards for safely training and deploying frontier models that\u202c\n\u202dcorrespond with a particular level of risk.\nBy implementing safeguards that are proportional to the nature and\u202c\n\u202dextent of an AI model\u2019s risks, we can balance innovation with safety, maintaining rigorous protections without\u202c\n\u202dunnecessarily hindering progress."
+      },
+      "chunk_hash": "6cc7796c9b9356938cb73d112ae621479399cecc8c3ec35910bd5e79c8468cf8"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c2",
+        "chunk_index": 2,
+        "page_number": 5,
+        "text": "This approach also enables us to allocate resources efficiently, focusing our\u202c\n\u202dmost stringent safeguards on the models that pose the greater risk, while affording more flexibility for\u202c\n\u202dlower-risk systems.\u202c\n\u202dSecond, our approach to risk should be iterative.\u202c\u202dSince the frontier of AI is rapidly evolving, we cannot\u202c\n\u202danticipate what safety and security measures will be appropriate for models far beyond the current frontier.\u202c\n\u202dWe will thus regularly measure the capability of our models and adjust our safeguards accordingly.\nFurther, we\u202c\n\u202dwill continue to research potential risks and next-generation mitigation techniques.\nAnd, at the highest level\u202c\n\u202dof generality, we will look for opportunities to improve and strengthen our overarching risk management\u202c\n\u202dframework.\u202c\n\u202dThird, our approach to risk should be exportable.\u202c\u202dTo demonstrate that it is possible to balance innovation\u202c\n\u202dwith safety, we must put forward our proof of concept: a pragmatic, flexible, and scalable approach to risk\u202c\n\u202dgovernance.\nBy sharing our approach externally, we aim to set a new industry standard that encourages\u202c\n\u202dwidespread adoption of similar frameworks."
+      },
+      "chunk_hash": "201c91a1b6c5a8d2fe4a7b1e122c1da1730800f1e99c6532ff42aff955319831"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c3": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Committed to developing AI responsibly and transparently"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Anthropic",
+          "predicate": "IS_COMMITTED_TO",
+          "object": "developing AI responsibly and transparently",
+          "description": "Anthropic is committed to developing AI responsibly and transparently.",
+          "evidence_text": "At Anthropic, we are committed to developing AI responsibly and transparently."
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c3",
+        "chunk_index": 3,
+        "page_number": 5,
+        "text": "In the long term, we hope that our policy may offer relevant\u202c\n\u202dinsights for regulation.\nIn the meantime, we will continue to share our findings with policymakers.\u202c\n\u202dAlthough this policy focuses on catastrophic risks, they are not the only risks that we consider important.\nOur\u202c\n\u202dUsage Policy\u202c\u202dsets forth our standards for the use\u202c\u202dof our products, including prohibitions on using our models\u202c\n\u202dto spread misinformation, incite violence or hateful behavior, or engage in fraudulent or abusive practices, and\u202c\n\u202dwe continually refine our technical measures for enforcing our trust and safety standards at scale.\nFurther, we\u202c\n\u202dconduct research to understand the broader\u202c\u202dsocietal\u202c\u202dimpacts\u202c\u202dof our models.\nOur Responsible Scaling Policy\u202c\n\u202dcomplements our work in these areas, contributing to our understanding of current and potential risks.\u202c\n\u202dAt Anthropic, we are committed to developing AI responsibly and transparently.\nSince our founding, we have\u202c\n\u202drecognized the importance of proactively addressing potential risks as we push the boundaries of AI capability\u202c\n\u202dand of clearly communicating about the nature and extent of those risks."
+      },
+      "chunk_hash": "67a4794454e30ee360f9cc81a81f730d0afbc625e0b45a244c49a85908e6f940"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c4": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Entity associated with the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p5_c4",
+        "chunk_index": 4,
+        "page_number": 5,
+        "text": "We look forward to continuing to\u202c\n\u202drefine our approach to risk governance and to collaborating with stakeholders across the AI ecosystem.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d1\u202c"
+      },
+      "chunk_hash": "3f9034cb98bc931f053beb7618c81407cff3fa7a9b2085dd53fc153d61757bad"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c0": {
+      "entities": [
+        {
+          "name": "METR",
+          "type": "Company",
+          "description": "Non-profit AI safety organization"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c0",
+        "chunk_index": 0,
+        "page_number": 6,
+        "text": "\u202dThis policy is designed in the spirit of the\u202c\u202dResponsible Scaling Policy (RSP) framework\u202c\u202dintroduced by the non-profit AI\u202c\n\u202dsafety organization\u202c\u202dMETR\u202c\u202d, as well as emerging government\u202c\u202dpolicy proposals in the UK, EU, and US.\n\u202dThis policy is designed in the spirit of the\u202c\u202dResponsible Scaling Policy (RSP) framework\u202c\u202dintroduced by the non-profit AI\u202c\n\u202dsafety organization\u202c\u202dMETR\u202c\u202d, as well as emerging government\u202c\u202dpolicy proposals in the UK, EU, and US.\nThis policy also\u202c\n\u202dhelps satisfy our\u202c\u202dVoluntary White House Commitments\u202c\u202d(2023) and\u202c\u202dFrontier AI Safety Commitments\u202c\u202d(2024).\u202c\u202dWe extend\u202c\n\u202dour sincere gratitude to the many external groups that provided invaluable guidance on the development and\u202c\n\u202drefinement of our Responsible Scaling Policy.\nWe actively welcome feedback on our policy and suggestions for\u202c\n\u202dimprovement from other entities engaged in frontier AI risk evaluations or safety and security standards."
+      },
+      "chunk_hash": "70fa2331d7f14d626a3f5b612a9577bc6aa5773574db452ecf346e0e9a312959"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c1",
+        "chunk_index": 1,
+        "page_number": 6,
+        "text": "To submit\u202c\n\u202dyour feedback or suggestions, please contact us at\u202c\u202drsp@anthropic.com\u202c\u202d.\u202c\n\u202d1.\u202c \u202dBackground\u202c\n\u202dAI Safety Level Standards (ASL Standards) are core to our risk mitigation strategy.\u202c\u202dAn ASL Standard\u202c\u202dis a set\u202c\n\u202dof technical and operational measures for safely training and deploying frontier AI models.\nAs model\u202c\n\u202dcapabilities increase, so will the need for stronger safeguards, which are captured in successively higher ASL\u202c\n\u202dStandards.\nDefinitions of ASL Standards and other key terms are available in\u202c\u202dAppendix A\u202c\u202d.\u202c\n\u202dThe types of measures that compose an ASL Standard currently fall into two categories\u2013Deployment\u202c\n\u202dStandards and Security Standards\u2013which map onto the types of risks that frontier AI models may pose.\u202c\n\u202d\u25cf\u202c\n\u202dDeployment Standards:\u202c\u202dDeployment Standards are technical,\u202c\u202doperational, and policy measures to\u202c\n\u202densure the safe usage of AI models by external users (i.e., our users and customers) as well as internal\u202c\n\u202dusers (i.e., our employees)."
+      },
+      "chunk_hash": "8d45d88a22e135862032e7372f44f3d46a54dd3a9ae37fdd2273190d271ceb11"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c2",
+        "chunk_index": 2,
+        "page_number": 6,
+        "text": "Deployment Standards aim to strike a balance between enabling beneficial\u202c\n\u202duse of AI technologies and mitigating the risks of potentially catastrophic cases of misuse.\u202c\n\u202d\u25cf\u202c\n\u202dSecurity Standards:\u202c\u202dSecurity Standards are technical,\u202c\u202doperational, and policy measures to protect AI\u202c\n\u202dmodels\u2013particularly their weights and associated systems\u2013from unauthorized access, theft, or\u202c\n\u202dcompromise by malicious actors."
+      },
+      "chunk_hash": "afd6a13e8e002ead42a000f0db4fce931ccd1eacf23978e8ad0850594c064514"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p6_c3",
+        "chunk_index": 3,
+        "page_number": 6,
+        "text": "Security Standards are intended to maintain the integrity and\u202c\n\u202dcontrolled use of AI models throughout their lifecycle, from development to deployment.\u202c\n\u202dWe expect to continue refining our framework in response to future risks (for example, the risk that an AI\u202c\n\u202dsystem attempts to subvert the goals of its operators).\u202c\n\u202dAt present, all of our models must meet the ASL-2 Deployment and Security Standards.\u202c\u202dThe ASL-2 Security\u202c\n\u202dand Deployment Standards provide a baseline level of safe deployment and model security for AI models.\u202c\n\u202dThese standards, which are summarized below, are available in full in\u202c\u202dAppendix B\u202c\u202d.\u202c\n\u202d\u25cf\u202c\n\u202dThe ASL-2 Deployment Standard reduces the prevalence of misuse, and includes the publication of\u202c\n\u202dmodel cards and enforcement of\u202c\u202dUsage Policy\u202c\u202d; harmlessness\u202c\u202dtraining such as\u202c\u202dConstitutional AI\u202c\u202dand\u202c\n\u202dautomated detection mechanisms; and establishing vulnerability reporting channels as well as a\u202c\u202dbug\u202c\n\u202dbounty for universal jailbreaks\u202c\u202d.\u202c\n\u202d\u25cf\u202c\n\u202dThe ASL-2 Security Standard requires a security system that can likely thwart most opportunistic\u202c\n\u202dattackers and includes vendor and supplier security reviews, physical security measures, and the use\u202c\n\u202dof secure-by-design principles.\u202c\n\u202dAlthough the ASL-2 Standard is appropriate for all of our current models, that may not hold true in the future\u202c\n\u202das our models become more capable."
+      },
+      "chunk_hash": "473796fbf75a970ff99dc187ad22742684138390f613b1eec808ff961e470907"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c0",
+        "chunk_index": 0,
+        "page_number": 13,
+        "text": "\u202dWe consider the following groups in scope: hacktivists, criminal hacker groups, organized cybercrime groups,\u202c\n\u202dterrorist organizations, corporate espionage teams, internal employees,\u202c\u202d11\u202c\u202dand state-sponsored programs\u202c\u202dthat\u202c\n\u202duse broad-based and non-targeted techniques (i.e., not novel attack chains).\u202c\n\u202dThe following groups are out of scope for the ASL-3 Security Standard because further testing (as discussed\u202c\n\u202dbelow) should confirm that the model would not meaningfully increase their ability to do harm:\u202c\n\u202dstate-sponsored programs that specifically target us (e.g., through novel attack chains or insider compromise)\u202c\n\u202dand a small number (~10) of non-state actors with state-level resourcing or backing that are capable of\u202c\n\u202ddeveloping novel attack chains that utilize 0-day attacks.\u202c\n\u202dTo make the required showing, we will need to satisfy the following criteria:\u202c\n\u202d1.\u202c\n\u202dThreat modeling:\u202c\u202dFollow risk governance best practices,\u202c\u202dsuch as use of the MITRE ATT&CK\u202c\n\u202dFramework to establish the relationship between the identified threats, sensitive assets, attack\u202c\n\u202dvectors and, in doing so, sufficiently capture the resulting risks that must be addressed to protect\u202c\n\u202dmodel weights from theft attempts."
+      },
+      "chunk_hash": "8dc537a7fb2bb7c51bc66872e414059890d03e6b6adfeddf755a661cdb38dd44"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c2",
+        "chunk_index": 2,
+        "page_number": 13,
+        "text": "As part of this requirement, we should specify our plans for\u202c\n\u202drevising the resulting threat model over time.\u202c\n\u202d2.\u202c\n\u202dSecurity frameworks:\u202c\u202dAlign to and, as needed, extend\u202c\u202dindustry-standard security frameworks for\u202c\n\u202daddressing identified risks, such as disclosure of sensitive information, tampering with accounts and\u202c\n\u202dassets, and unauthorized elevation of privileges with the appropriate controls.\nThis includes:\u202c\n\u202da.\u202c\n\u202dPerimeters and access controls:\u202c\u202dBuilding strong perimeters\u202c\u202dand access controls around\u202c\n\u202dsensitive assets to ensure AI models and critical systems are protected from unauthorized\u202c\n\u202daccess.\nWe expect this will include a combination of physical security, encryption, cloud\u202c\n\u202dsecurity, infrastructure policy, access management, and weight access minimization and\u202c\n\u202dmonitoring.\u202c\n\u202db.\u202c\n\u202dLifecycle security:\u202c\u202dSecuring links in the chain of\u202c\u202dsystems and software used to develop\u202c\n\u202dmodels, to prevent compromised components from being introduced and to ensure only\u202c\n\u202dtrusted code and hardware is used."
+      },
+      "chunk_hash": "3b8f4ab07873f830996737d78dd8ed68e26c410c6397854de80bfed0a11bbcff"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c3",
+        "chunk_index": 3,
+        "page_number": 13,
+        "text": "We expect this will include a combination of software\u202c\n\u202dinventory, supply chain security, artifact integrity, binary authorization, hardware\u202c\n\u202dprocurement, and secure research development lifecycle.\u202c\n\u202dc.\u202c\n\u202dMonitoring:\u202c\u202dProactively identifying and mitigating\u202c\u202dthreats through ongoing and effective\u202c\n\u202dmonitoring, testing for vulnerabilities, and laying traps for potential attackers."
+      },
+      "chunk_hash": "8d7a34b083bc41a54be6e0bfce2c15ebd580ea05155fa4844fff9baa98b4bca0"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c4",
+        "chunk_index": 4,
+        "page_number": 13,
+        "text": "We expect this\u202c\n\u202dwill include a combination of endpoint patching, product security testing, log management,\u202c\n\u202dasset monitoring, and intruder deception techniques.\u202c\n\u202dd.\u202c\n\u202dResourcing:\u202c\u202dInvesting sufficient resources in security.\u202c\u202dWe expect meeting this standard of\u202c\n\u202dsecurity to require roughly 5-10% of employees being dedicated to security and\u202c\n\u202dsecurity-adjacent work.\u202c\n\u202de.\u202c\n\u202dExisting guidance:\u202c\u202dAligning where appropriate with\u202c\u202dexisting guidance on securing model\u202c\n\u202dweights, including\u202c\u202dSecuring AI Model Weights, Preventing\u202c\u202dTheft and Misuse of Frontier\u202c\n\u202dModels (2024)\u202c\u202d; security recommendations like\u202c\u202dDeploying\u202c\u202dAI Systems Securely\u202c\n\u202d11\u202c\u202dWe will implement robust controls to mitigate basic insider risk, but consider mitigating risks from sophisticated or\u202c\n\u202dstate-compromised insiders to be out of scope for ASL-3.\nWe define \u201cbasic insider risk\u201d as risk from an insider who does not have\u202c\n\u202dpersistent or time-limited access to systems that process model weights.\nWe define \u201csophisticated insider risk\u201d as risk from an insider\u202c\n\u202dwho has persistent access or can request time-limited access to systems that process model weights."
+      },
+      "chunk_hash": "9b1da02abad24bd3129b5805190b41de9326788f4c701eef6468cb7923c01938"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c5": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Responsible Scaling Policy publisher"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c5",
+        "chunk_index": 5,
+        "page_number": 13,
+        "text": "We are committed to further\u202c\n\u202denhancing these protections as a part of our ongoing preparations for higher security levels.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d9\u202c"
+      },
+      "chunk_hash": "ec22f0b5bf3121b42f43a3ba761b53a0068d497218e2c86af65c7d6705f643fe"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p14_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p14_c0",
+        "chunk_index": 0,
+        "page_number": 14,
+        "text": "\u202d(CISA/NSA/FBI/ASD/CCCS/GCSB /GCHQ),\u202c\u202dISO 42001\u202c\u202d, CSA\u2019s\u202c\u202dAI Safety Initiative\u202c\u202d, and\u202c\u202dCoSAI\u202c\u202d; and\u202c\n\u202dstandards frameworks like\u202c\u202dSSDF\u202c\u202d,\u202c\u202dSOC 2\u202c\u202d,\u202c\u202dNIST 800-53\u202c\u202d.\u202c\n\u202d3.\u202c\n\u202dAudits:\u202c\u202dDevelop plans to (1) audit and assess the\u202c\u202ddesign and implementation of the security program\u202c\n\u202dand (2) share these findings (and updates on any remediation efforts) with management on an\u202c\n\u202dappropriate cadence.\n\u202d(CISA/NSA/FBI/ASD/CCCS/GCSB /GCHQ),\u202c\u202dISO 42001\u202c\u202d, CSA\u2019s\u202c\u202dAI Safety Initiative\u202c\u202d, and\u202c\u202dCoSAI\u202c\u202d; and\u202c\n\u202dstandards frameworks like\u202c\u202dSSDF\u202c\u202d,\u202c\u202dSOC 2\u202c\u202d,\u202c\u202dNIST 800-53\u202c\u202d.\u202c\n\u202d3.\u202c\n\u202dAudits:\u202c\u202dDevelop plans to (1) audit and assess the\u202c\u202ddesign and implementation of the security program\u202c\n\u202dand (2) share these findings (and updates on any remediation efforts) with management on an\u202c\n\u202dappropriate cadence."
+      },
+      "chunk_hash": "9f7337b32f2c3cfad6adc0155a70df5817ff7f4461d81af2f3d9c4eee7bff0cc"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p14_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p14_c1",
+        "chunk_index": 1,
+        "page_number": 14,
+        "text": "We expect this to include independent validation of threat modeling and risk\u202c\n\u202dassessment results; a sampling-based audit of the operating effectiveness of the defined controls;\u202c\n\u202dperiodic, broadly scoped, and independent testing with expert red-teamers who are\u202c\n\u202dindustry-renowned and have been recognized in competitive challenges.\u202c\n\u202d4.\u202c\n\u202dThird-party environments:\u202c\u202dDocument how all relevant\u202c\u202dmodels will meet the criteria above, even if\u202c\n\u202dthey are deployed in a third-party partner\u2019s environment that may have a different set of safeguards.\u202c\n\u202d4.3.\u202c\n\u202dSafeguards Decision\u202c\n\u202dIf, after the evaluations above, we determine that we have met the ASL-3 Required Safeguards, then we\u202c\n\u202dmay proceed with deploying and training models above the Capability Threshold, provided we have also\u202c\n\u202dconducted a follow-up capability assessment.\u202c\u202dThe process\u202c\u202dfor determining whether we have met the ASL-3\u202c\n\u202dRequired Safeguards is as follows:\u202c\n\u202d1.\u202c\n\u202dFirst, we will\u202c\u202dcompile a Safeguards Report\u202c\u202dfor each\u202c\u202dRequired Safeguard that documents our\u202c\n\u202dimplementation of the measures above, makes an affirmative case for why we have satisfied them,\u202c\n\u202dand advances recommendations on deployment decisions.\u202c\n\u202d2.\u202c\n\u202dThe Safeguards Report(s) will be\u202c\u202descalated to the\u202c\u202dCEO and the Responsible Scaling Officer\u202c\u202d, who will\u202c\n\u202d(1) make the ultimate determination as to whether we have satisfied the Required Safeguards and (2)\u202c\n\u202ddecide any deployment-related issues.\u202c\n\u202d3.\u202c\n\u202dIn general, as noted in\u202c\u202dSections 7.1.4\u202c\u202dand\u202c\u202d7.2.2\u202c\u202d,\u202c\u202dwe will\u202c\u202dsolicit both internal and external expert\u202c\n\u202dfeedback\u202c\u202don the report as well as the CEO and RSO\u2019s\u202c\u202dconclusions to inform future refinements to our\u202c\n\u202dmethodology."
+      },
+      "chunk_hash": "c9c70fd4570d99dc38db6f0127803abc56e4a0439e75cdbf9880c78e58a9ecfc"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p14_c2": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Responsible Scaling Policy publisher"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p14_c2",
+        "chunk_index": 2,
+        "page_number": 14,
+        "text": "For high-stakes issues, however, the CEO and RSO will likely solicit internal and\u202c\n\u202dexternal feedback on the report prior to making any decisions.\u202c\n\u202d4.\u202c\n\u202dIf the CEO and RSO decide to proceed with deployment and training, they will\u202c\u202dshare their\u202c\n\u202ddecision\u202c\u202d\u2013as well as the underlying Safeguards Report,\u202c\u202dinternal feedback, and any external\u202c\n\u202dfeedback\u2013with the Board of Directors and the\u202c\u202dLong-Term\u202c\u202dBenefit Trust\u202c\u202dbefore moving forward.\u202c\n\u202d5.\u202c\n\u202dAfter the ASL-3 Required Safeguards are approved, they will be\u202c\u202drevisited and re-approved at least\u202c\n\u202dannually\u202c\u202dto re-affirm their suitability and sound\u202c\u202dimplementation.\u202c\n\u202dIf, however, we are unable to make the showing required above, we will restrict model deployment and\u202c\n\u202dfurther scaling.\u202c\n\u202d5.\u202c \u202dFollow-Up Capability Assessment\u202c\n\u202dIn parallel with upgrading a model to the Required Safeguards, we will (1) update this policy to include any\u202c\n\u202dadditional Capability Thresholds for which the Required Safeguards would be insufficient; and (2) conduct a\u202c\n\u202dfollow-up capability assessment to determine that the model\u2019s capabilities fall sufficiently far away from those\u202c\n\u202dCapability Thresholds, following the procedures outlined in\u202c\u202dSection 3\u202c\u202d.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d10\u202c"
+      },
+      "chunk_hash": "0961cf6f9566744336717f9fa73b9195f3ccfbe89cfb101a9052d9f6dcf0de19"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c1",
+        "chunk_index": 1,
+        "page_number": 9,
+        "text": "However, it is also possible\u202c\n\u202dthat by the time these capabilities are reached, there will be evidence that such a standard is not necessary (for\u202c\n\u202dexample, because of the potential use of similar capabilities for defensive purposes)."
+      },
+      "chunk_hash": "d16b24421c54543c6657be9acb3ede80398646ea9ba4380ef8efc12862897217"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c2",
+        "chunk_index": 2,
+        "page_number": 9,
+        "text": "Instead of prespecifying\u202c\n\u202dparticular thresholds and safeguards today, we will conduct ongoing assessments of the risks with the goal of\u202c\n\u202ddetermining in a future iteration of this policy what the Capability Thresholds and Required Safeguards would\u202c\n\u202dbe.\u202c\n\u202dAt present, we have identified one such capability:\u202c\n\u202dCapabilities\u202c\n\u202dOngoing Assessment\u202c\n\u202dCyber Operations\u202c\u202d: The ability to\u202c\n\u202dsignificantly enhance or automate\u202c\n\u202dsophisticated destructive cyber attacks,\u202c\n\u202dincluding but not limited to discovering\u202c\n\u202dnovel zero-day exploit chains, developing\u202c\n\u202dcomplex malware, or orchestrating extensive\u202c\n\u202dhard-to-detect network intrusions.\u202c\n\u202dThis will involve engaging with experts in cyber operations\u202c\n\u202dto assess the potential for frontier models to both enhance\u202c\n\u202dand mitigate cyber threats, and considering the\u202c\n\u202dimplementation of tiered access controls or phased\u202c\n\u202ddeployments for models with advanced cyber capabilities.\u202c\n\u202dWe will conduct either pre- or post-deployment testing,\u202c\n\u202dincluding specialized evaluations."
+      },
+      "chunk_hash": "ad4442be6f67b530835678ef6bca44840ed71e945512cf95fc44995ff15aad8c"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c3": {
+      "entities": [
+        {
+          "name": "Frontier Model Forum",
+          "type": "Company",
+          "description": "Industry actors forum"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c3",
+        "chunk_index": 3,
+        "page_number": 9,
+        "text": "We will document any\u202c\n\u202dsalient results alongside our Capability Reports (see\u202c\u202dSection\u202c\n\u202d3\u202c\u202d).\u202c\u202d1\u202c\n\u202dOverall, our decision to prioritize the capabilities in the two tables above is based on commissioned research\u202c\n\u202dreports, discussions with domain experts, input from expert forecasters, public research, conversations with\u202c\n\u202dother industry actors through the\u202c\u202dFrontier Model Forum\u202c\u202d,\u202c\u202dand internal discussions.\nAs the field evolves and our\u202c\n\u202dunderstanding deepens, we remain committed to refining our approach.\u202c\u202d2\u202c\n\u202d3.\u202c \u202dCapability Assessment\u202c\n\u202d3.1.\u202c\n\u202dPreliminary Assessment\u202c\n\u202dWe will routinely test models to determine whether their capabilities fall sufficiently far below the\u202c\n\u202dCapability Thresholds such that we are confident that the ASL-2 Standard remains appropriate."
+      },
+      "chunk_hash": "3fff84939f9b786c9ddde529096e2ad72650e6e79c4b898a8b97ca40bd63d003"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c4": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Organization publishing the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p9_c4",
+        "chunk_index": 4,
+        "page_number": 9,
+        "text": "We will\u202c\n\u202dfirst conduct preliminary assessments (on both new and existing models, as needed) to determine\u202c\n\u202dwhether a more comprehensive evaluation is needed.\u202c\u202dThe purpose of this preliminary assessment is to\u202c\n\u202didentify whether the model is notably more capable than the last model that underwent a comprehensive\u202c\n\u202dassessment.\u202c\n\u202dThe term \u201cnotably more capable\u201d is operationalized as at least one of the following:\u202c\n\u202d2\u202c\u202dWe recognize the potential risks of highly\u202c\u202dpersuasive\u202c\u202dAI models\u202c\u202d.\nWhile we are actively consulting experts,\u202c\u202dwe believe this capability\u202c\n\u202dis not yet sufficiently understood to include in our current commitments.\u202c\n\u202d1\u202c\u202dWe hope to publish updates approximately every 6 months.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d5\u202c"
+      },
+      "chunk_hash": "a2daaa293f0898ca469459f621c09a5c04977c3a97b31d8e9914f1d699a0b05d"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c0",
+        "chunk_index": 0,
+        "page_number": 10,
+        "text": "\u202d1.\u202c\n\u202dThe model is notably more performant on automated tests in risk-relevant domains (defined as 4x or\u202c\n\u202dmore in Effective Compute\u202c\u202d3\u202c\u202d).\u202c\n\u202d2.\u202c\n\u202dSix months\u2019 worth of finetuning and other capability elicitation methods have accumulated.\u202c\u202d4\u202c\u202dThis is\u202c\n\u202dmeasured in calendar time, since we do not yet have a metric to estimate the impact of these\u202c\n\u202dimprovements more precisely.\u202c\u202d5\u202c\n\u202dIn addition, the Responsible Scaling Officer may in their discretion determine that a comprehensive\u202c\n\u202dassessment is warranted.\u202c\n\u202dIf a new or existing model is below the \u201cnotably more capable\u201d standard, no further testing is necessary.\u202c\n\u202d3.2.\u202c\n\u202dComprehensive Assessment\u202c\n\u202dFor models requiring comprehensive testing, we will assess whether the model is unlikely to reach any\u202c\n\u202drelevant Capability Thresholds absent surprising advances in widely accessible post-training\u202c\n\u202denhancements.\u202c\u202d6\u202c\u202dTo make the required showing, we will\u202c\u202dneed to satisfy the following criteria:\u202c\n\u202d1.\u202c\n\u202dThreat model mapping:\u202c\u202dFor each capability threshold,\u202c\u202dmake a compelling case that we have mapped\u202c\n\u202dout the most likely and consequential threat models: combinations of actors (if relevant), attack\u202c\n\u202dpathways, model capability bottlenecks, and types of harms."
+      },
+      "chunk_hash": "f9fb94133c27e9b662a4a383eaec7ecadf8a85043734ea042d30889eec73dc15"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c2",
+        "chunk_index": 2,
+        "page_number": 10,
+        "text": "We also make a compelling case that\u202c\n\u202dthere does not exist a threat model that we are not evaluating that represents a substantial amount of\u202c\n\u202drisk.\u202c\n\u202d2.\u202c\n\u202dEvaluations:\u202c\u202dDesign and run empirical tests that provide\u202c\u202dstrong evidence that the model does not\u202c\n\u202dhave the requisite skills; explain why the tests yielded such results; and check at test time that the\u202c\n\u202dresults are attributable to the model\u2019s capabilities rather than issues with the test design.\nFindings\u202c\n\u202dfrom partner organizations and external evaluations of our models (or similar models) should also be\u202c\n\u202dincorporated into the final assessment, when available.\u202c\n\u202d3.\u202c\n\u202dElicitation:\u202c\u202dDemonstrate that, when given enough resources\u202c\u202dto extrapolate to realistic attackers,\u202c\n\u202dresearchers cannot elicit sufficiently useful results from the model on the relevant tasks.\nWe should\u202c\n\u202dassume that jailbreaks and model weight theft are possibilities, and therefore perform testing on\u202c\n\u202dmodels without safety mechanisms (such as harmlessness training) that could obscure these\u202c\n\u202dcapabilities."
+      },
+      "chunk_hash": "dbc8e36fc3ec03930b3e69a5a7e3213a22e3f3375d5d2424c8b6184ca7b9b364"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c3",
+        "chunk_index": 3,
+        "page_number": 10,
+        "text": "We will also consider the possible performance increase from using resources that a\u202c\n\u202drealistic attacker would have access to, such as scaffolding, finetuning, and expert prompting.\nAt\u202c\n\u202dminimum, we will perform basic finetuning for instruction following, tool use, minimizing refusal\u202c\n\u202drates.\u202c\n\u202d6\u202c\u202dBy \u201cwidely accessible,\u201d we mean techniques that are available to a moderately resourced group (i.e., do not involve setting up large\u202c\n\u202damounts of custom infrastructure or using confidential information).\nWe include headroom to account for the possibility that the\u202c\n\u202dmodel is either modified via one of our own finetuning products or stolen in the months following testing, and used to create a model\u202c\n\u202dthat has reached a Capability Threshold."
+      },
+      "chunk_hash": "fb958c67fe9a3e567cec8183e9ef06606ffc4e79532d1bbcbd67210993c2be35"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c4": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Publisher of the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c4",
+        "chunk_index": 4,
+        "page_number": 10,
+        "text": "That said, estimating these future effects is very difficult given the state of research today.\u202c\n\u202d5\u202c\u202dExploring ways to integrate these types of improvements into an overall metric is an ongoing area of research.\u202c\n\u202d4\u202c\u202dThis is a\u202c\u202dbroad category\u202c\u202d, including techniques like\u202c\u202dimproved prompting and agent scaffolding.\u202c\n\u202d3\u202c \u202d\u201cEffective\u202c \u202dCompute\u201d\u202c \u202dis\u202c \u202da\u202c \u202dscaling-trend-based\u202c \u202dmetric\u202c \u202dthat\u202c \u202daccounts\u202c \u202dfor\u202c \u202dboth\u202c \u202dFLOPs\u202c\u202dand\u202c\u202dalgorithmic\u202c\u202dimprovements.\u202c\u202dAn\u202c\u202dEffective\u202c\n\u202dCompute\u202c\u202dincrease\u202c\u202dof\u202c\u202dK\u202c\u202drepresents\u202c\u202da\u202c\u202dperformance\u202c\u202dimprovement\u202c\u202dfrom\u202c\u202da\u202c\u202dpretrained\u202c\u202dmodel\u202c\u202don\u202c\u202drelevant\u202c\u202dtask(s)\u202c\u202dequivalent\u202c\u202dto\u202c\u202dscaling\u202c\u202dup\u202c\n\u202dthe\u202c \u202dbaseline\u202c \u202dmodel\u2019s\u202c \u202dtraining\u202c \u202dcompute\u202c \u202dby\u202c \u202da\u202c \u202dfactor\u202c \u202dof\u202c \u202dK.\u202c \u202dWe\u202c \u202dplan\u202c \u202dto\u202c \u202dtrack\u202c \u202dEffective\u202c \u202dCompute\u202c \u202dduring\u202c \u202dpretraining\u202c \u202don\u202c \u202da\u202c \u202dweighted\u202c\n\u202daggregation\u202c\u202dof\u202c\u202ddatasets\u202c\u202drelevant\u202c\u202dto\u202c\u202dour\u202c\u202dCapability\u202c\u202dThresholds\u202c\u202d(e.g.,\u202c\u202dcoding\u202c\u202dand\u202c\u202dscience).\u202c\u202dThis\u202c\u202dis,\u202c\u202dhowever,\u202c\u202dan\u202c\u202dopen\u202c\u202dresearch\u202c\u202dquestion,\u202c\n\u202dand\u202c\u202dwe\u202c\u202dwill\u202c\u202dexplore\u202c\u202ddifferent\u202c\u202dpossible\u202c\u202dmethods.\u202c\u202dMore\u202c\u202dgenerally,\u202c\u202dthe\u202c\u202dEffective\u202c\u202dCompute\u202c\u202dconcept\u202c\u202dis\u202c\u202dfairly\u202c\u202dnew,\u202c\u202dand\u202c\u202dwe\u202c\u202dmay\u202c\u202dreplace\u202c\u202dit\u202c\n\u202dwith another metric in a similar spirit in the future.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d6\u202c"
+      },
+      "chunk_hash": "d996aaa8fd74d607119360914a84c9f93f25cfa0a02df9f2d900435888ceb326"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c4": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Creator of the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c4",
+        "chunk_index": 4,
+        "page_number": 16,
+        "text": "The Responsible Scaling Officer will regularly update the Board of\u202c\n\u202dDirectors on substantial cases of noncompliance and overall trends.\u202c\n\u202d16\u202c\u202dIn cases where this policy is unintentionally ambiguous, we will act in accordance with the Responsible Scaling Officer or\u202c\n\u202dCEO\u2019s judgment, and aim to clarify the ambiguity in the next policy update.\u202c\n\u202d15\u202c\u202dCases deemed to present minimal additional risk may be reported to the Board in quarterly summary reports.\u202c\n\u202d14\u202c\u202dIn addition to noncompliance processes, we will (1) establish pathways for Anthropic staff to raise any issues related to this\u202c\n\u202dpolicy, including the overall risk levels of our models and implementation challenges; and (2) regularly review our compliance\u202c\n\u202dwith this policy\u2019s procedural requirements.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d12\u202c"
+      },
+      "chunk_hash": "0b3f51f03e57ffd16a5a2a60070ad3e4cf598b3cb50c498051e8501e8c3eb9d2"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c0": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Company referenced in employee agreements regarding safety concerns"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c0",
+        "chunk_index": 0,
+        "page_number": 17,
+        "text": "\u202d6.\u202c\n\u202dEmployee agreements:\u202c\u202dWe will not impose contractual non-disparagement obligations on\u202c\n\u202demployees, candidates, or former employees in a way that could impede or discourage them from\u202c\n\u202dpublicly raising safety concerns about Anthropic.\n\u202d6.\u202c\n\u202dEmployee agreements:\u202c\u202dWe will not impose contractual non-disparagement obligations on\u202c\n\u202demployees, candidates, or former employees in a way that could impede or discourage them from\u202c\n\u202dpublicly raising safety concerns about Anthropic."
+      },
+      "chunk_hash": "05196848fd0433bd516160e78e6c5602bd4cfc8c9bb5e9b210719934ce259f63"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c1": {
+      "entities": [
+        {
+          "name": "www.anthropic.com/rsp",
+          "type": "Location",
+          "description": "Website where the current version of the RSP is accessible"
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Company behind the RSP"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c1",
+        "chunk_index": 1,
+        "page_number": 17,
+        "text": "If we offer agreements with a non-disparagement\u202c\n\u202dclause, that clause will not preclude raising safety concerns, nor will it preclude disclosure of the\u202c\n\u202dexistence of that clause.\u202c\n\u202d7.\u202c\n\u202dPolicy changes:\u202c\u202dChanges to this policy will be proposed\u202c\u202dby the CEO and the Responsible Scaling\u202c\n\u202dOfficer and approved by the Board of Directors, in consultation with the Long-Term Benefit Trust.\u202c\u202d17\u202c\n\u202dThe current version of the RSP is accessible at\u202c\u202dwww.anthropic.com/rsp\u202c\u202d.\u202c\u202dWe will update the public\u202c\n\u202dversion of the RSP before any changes take effect and record any differences from the prior draft in a\u202c\n\u202dchange log.\u202c\n\u202d7.2.\u202c\n\u202dTransparency and External Input\u202c\n\u202dTo advance the public dialogue on the regulation of frontier AI model risks and to enable examination of\u202c\n\u202dour actions, we commit to the following:\u202c\n\u202d1.\u202c\n\u202dPublic disclosures:\u202c\u202dWe will publicly release key information\u202c\u202drelated to the evaluation and deployment\u202c\n\u202dof our models (not including sensitive details)."
+      },
+      "chunk_hash": "e7548e9bcfefcde754a773a54f72bca28892e98215e1b1ef7b5ca064190badc2"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c2",
+        "chunk_index": 2,
+        "page_number": 17,
+        "text": "These include summaries of related Capability and\u202c\n\u202dSafeguards reports when we deploy a model\u202c\u202d18\u202c\u202das well\u202c\u202das plans for current and future comprehensive\u202c\n\u202dcapability assessments and deployment and security safeguards.\u202c\u202d19\u202c\u202dWe will also periodically release\u202c\n\u202dinformation on internal reports of potential instances of non-compliance and other implementation\u202c\n\u202dchallenges we encounter.\u202c\n\u202d2.\u202c\n\u202dExpert input:\u202c\u202dWe will solicit input from external\u202c\u202dexperts in relevant domains in the process of\u202c\n\u202ddeveloping and conducting capability and safeguards assessments.\nWe may also solicit external\u202c\n\u202dexpert input prior to making final decisions on the capability and safeguards assessments.\u202c\n\u202d3.\u202c\n\u202dU.S.\nGovernment notice:\u202c\u202dWe will notify a relevant\u202c\u202dU.S.\nGovernment entity if a model requires stronger\u202c\n\u202dprotections than the ASL-2 Standard.\u202c\n\u202d4.\u202c\n\u202dProcedural compliance review:\u202c\u202dOn approximately an\u202c\u202dannual basis, we will commission a third-party\u202c\n\u202dreview that assesses whether we adhered to this policy\u2019s main procedural commitments (we expect to\u202c\n\u202diterate on the exact list since this has not been done before for RSPs).\nThis review will focus on\u202c\n\u202dprocedural compliance, not substantive outcomes."
+      },
+      "chunk_hash": "364cfa2c4c678032f45978e9cbb5aeb4632e87b40e25fa3c7256e85abb5b41f8"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c3": {
+      "entities": [
+        {
+          "name": "www.anthropic.com/rsp-updates",
+          "type": "Location",
+          "description": "Website where updates will be posted"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c3",
+        "chunk_index": 3,
+        "page_number": 17,
+        "text": "We will also do such reviews internally on a more\u202c\n\u202dregular cadence.\u202c\n\u202d19\u202c\u202dThese will be posted to\u202c\u202dwww.anthropic.com/rsp-updates\u202c\u202d.\u202c\u202dWe anticipate providing updates at least every 6-12 months.\nWhere\u202c\n\u202dpossible, we will include descriptions of the empirical evaluation results we believe would indicate that a model is no longer safe\u202c\n\u202dto store under the ASL-2 Standard.\nOur purpose in these updates is to provide sufficient detail to facilitate conversations about\u202c\n\u202dbest practices for safeguards, capability evaluations, and elicitation.\u202c\n\u202d18\u202c\u202dWe currently expect that if we do not deploy the model publicly and instead proceed with training or limited deployments, we\u202c\n\u202dwill likely instead share evaluation details with a relevant U.S.\nGovernment entity.\u202c\n\u202d17\u202c\u202dIt is possible at some point in the future that another actor in the frontier AI ecosystem will pass, or be on track to imminently\u202c\n\u202dpass, a Capability Threshold without implementing measures equivalent to the Required Safeguards such that their actions\u202c\n\u202dpose a serious risk for the world."
+      },
+      "chunk_hash": "b4e775990aba09ae8e55d0793f0d222fdd32c273f57f1c9f98a0f8360abf19f0"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c4": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Entity publishing the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p17_c4",
+        "chunk_index": 4,
+        "page_number": 17,
+        "text": "In such a scenario, because the incremental increase in risk attributable to us would be small,\u202c\n\u202dwe might decide to lower the Required Safeguards.\nIf we take this measure, however, we will also acknowledge the overall level\u202c\n\u202dof risk posed by AI systems (including ours), and will invest significantly in making a case to the U.S.\ngovernment for taking\u202c\n\u202dregulatory action to mitigate such risk to acceptable levels.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d13\u202c"
+      },
+      "chunk_hash": "78bd0c7c3627e1a424c0f3048cbc69d1a1d51d80ef9753295ff473036b8cc95b"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p18_c0": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Company with models under the ASL-2 Standard"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p18_c0",
+        "chunk_index": 0,
+        "page_number": 18,
+        "text": "\u202dAppendices\u202c\n\u202dAppendix A: Glossary\u202c\n\u202dAI Safety\u202c\n\u202dLevels (ASLs)\u202c\n\u202dTechnical and operational standards for safely training and deploying frontier AI models.\u202c\n\u202dHigher ASLs correspond to stronger safety and security measures required for more\u202c\n\u202dcapable models.\u202c\n\u202dASL-2\u202c\n\u202dStandard\u202c\n\u202dThe current default standard for all Anthropic models, including security measures, safety\u202c\n\u202dtesting, and automated misuse detection.\u202c\n\u202dASL-3\u202c\n\u202dStandard\u202c\n\u202dA higher level of safeguards required when a model cannot be certified as ASL-2\u202c\n\u202dappropriate.\n\u202dAppendices\u202c\n\u202dAppendix A: Glossary\u202c\n\u202dAI Safety\u202c\n\u202dLevels (ASLs)\u202c\n\u202dTechnical and operational standards for safely training and deploying frontier AI models.\u202c\n\u202dHigher ASLs correspond to stronger safety and security measures required for more\u202c\n\u202dcapable models.\u202c\n\u202dASL-2\u202c\n\u202dStandard\u202c\n\u202dThe current default standard for all Anthropic models, including security measures, safety\u202c\n\u202dtesting, and automated misuse detection.\u202c\n\u202dASL-3\u202c\n\u202dStandard\u202c\n\u202dA higher level of safeguards required when a model cannot be certified as ASL-2\u202c\n\u202dappropriate."
+      },
+      "chunk_hash": "57f40b3ca92c62a64b9dde0e4e7c3c41f15dd6659d5eb16e0602125399ae17b4"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p18_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p18_c1",
+        "chunk_index": 1,
+        "page_number": 18,
+        "text": "It includes more stringent security and deployment measures designed to\u202c\n\u202dmitigate risks from more capable models.\u202c\n\u202dCapability\u202c\n\u202dReport\u202c\n\u202dA document attesting that a model is sufficiently far from each of the relevant Capability\u202c\n\u202dThresholds, and therefore (still) appropriate for storing under an ASL-N Standard.\nIt\u202c\n\u202dincludes evaluation procedures, results, and other relevant evidence gathered around the\u202c\n\u202dtime of testing.\u202c\n\u202dCapability\u202c\n\u202dThresholds\u202c\n\u202dSpecific AI capabilities that, if reached, would require stronger safeguards than the current\u202c\n\u202dbaseline ASL-N standard provides.\u202c\n\u202dEffective\u202c\n\u202dCompute\u202c\n\u202dA scaling trend-based metric that accounts for both FLOPs and algorithmic improvements.\u202c\n\u202dEvaluations\u202c\n\u202dEmpirical tests designed to provide early warning when a model is approaching a\u202c\n\u202dCapability Threshold.\nThese tests are intended to trigger before a model actually reaches a\u202c\n\u202ddangerous capability.\u202c\n\u202dFLOP(s)\u202c\n\u202dFloating-Point Operation(s)."
+      },
+      "chunk_hash": "cfd3c5b11778174606cdd8333d0fd4fb8d382c9a81aa9725fdd39a493d342e1f"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c3",
+        "chunk_index": 3,
+        "page_number": 20,
+        "text": "We primarily view this level of model autonomy as a\u202c\n\u202dcheckpoint on the way to managing the risks of robust, fully autonomous systems with capabilities that might\u202c\n\u202dinclude (a) automating and greatly accelerating research and development in AI development (b) generating\u202c\n\u202dtheir own revenue and using it to run copies of themselves in large-scale, hard-to-shut-down operations.\u202c\n\u202d22\u202c\u202dThe 35x/year scaleup estimate is based on assuming the rate of increase in compute being used to train frontier models from\u202c\n\u202d~2018 to May 2024 is 4.2 x/year (\u202c\u202dreference\u202c\u202d), the impact\u202c\u202dof increased (LLM) algorithmic efficiency is roughly equivalent to a\u202c\n\u202dfurther 2.8 x/year (\u202c\u202dreference\u202c\u202d), and the impact of\u202c\u202dpost training enhancements is a further 3 x/year (informal estimate).\u202c\n\u202dCombined, these have an effective rate of scaling of 35 x/year.\u202c\n\u202d21\u202c\u202dThis comparison is hard to make in practice; this note is to clarify the meaning of the conceptual threshold and the fact that\u202c\n\u202dthis policy aims to measure risk relative to the world in 2023, so that we can understand how much risk the current generations\u202c\n\u202dof frontier models are creating.\u202c\n\u202d20\u202c\u202dWe are uncertain how to choose a specific threshold, but we maintain a current list of specific CBRN capabilities of concern for\u202c\n\u202dwhich we would implement stronger mitigations."
+      },
+      "chunk_hash": "bd2d4c092356db6c2e1f177122023eb6ef6869b9cc76c7f7e74e1133d5ec9440"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c4": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Creator of the Responsible Scaling Policy"
+        },
+        {
+          "name": "Frontier Model Forum",
+          "type": "Company",
+          "description": "Organization to share sensitive lists with"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Anthropic",
+          "predicate": "PUBLISHED",
+          "object": "Responsible Scaling Policy",
+          "description": "Anthropic published the Responsible Scaling Policy.",
+          "evidence_text": "Responsible Scaling Policy, Anthropic"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c4",
+        "chunk_index": 4,
+        "page_number": 20,
+        "text": "We treat these lists as sensitive, but we plan to share them with organizations\u202c\n\u202dsuch as AI Safety Institutes and the Frontier Model Forum, and keep these lists updated.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d16\u202c"
+      },
+      "chunk_hash": "cc4c8c5e57b35b027dba57b28c3d9d5c4140f352ac2e7f665193c622cb88dd09"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p21_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p21_c0",
+        "chunk_index": 0,
+        "page_number": 21,
+        "text": "\u202dChangelog\u202c\n\u202dSeptember 19, 2023 (RSP v1.0)\u202c\n\u202dRSP-2023 (aka RSP v1.0):\u202c\u202dInitial version.\u202c\n\u202dOctober 15, 2024 (RSP v2.0)\u202c\n\u202dRSP-2024:\u202c\u202dThis update introduces a more flexible and\u202c\u202dnuanced approach to assessing and managing AI risks\u202c\n\u202dwhile maintaining our commitment not to train or deploy models unless we have implemented adequate\u202c\n\u202dsafeguards.\n\u202dChangelog\u202c\n\u202dSeptember 19, 2023 (RSP v1.0)\u202c\n\u202dRSP-2023 (aka RSP v1.0):\u202c\u202dInitial version.\u202c\n\u202dOctober 15, 2024 (RSP v2.0)\u202c\n\u202dRSP-2024:\u202c\u202dThis update introduces a more flexible and\u202c\u202dnuanced approach to assessing and managing AI risks\u202c\n\u202dwhile maintaining our commitment not to train or deploy models unless we have implemented adequate\u202c\n\u202dsafeguards.\nKey improvements include new capability thresholds to indicate when we should upgrade our\u202c\n\u202dsafeguards, refined processes for evaluating model capabilities and the adequacy of our safeguards (inspired\u202c\n\u202dby safety case methodologies), and new measures for internal governance and external input.\nWe describe the\u202c\n\u202dmost notable changes below.\u202c\n\u202dASL definition changed:\u202c\u202dThe term \u201cASL\u201d now refers\u202c\u202dto groups of technical and operational safeguards (it\u202c\n\u202dpreviously also referred to models)."
+      },
+      "chunk_hash": "fb5967bbd39befed91c15e8af45cdff23854b8476e30c950ca750c03378e9b27"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p21_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p21_c1",
+        "chunk_index": 1,
+        "page_number": 21,
+        "text": "We also introduced the new concepts of Capability Thresholds and\u202c\n\u202dRequired Safeguards.\nThis change allows for more targeted application of safeguards based on specific\u202c\n\u202dcapabilities, rather than broad model categories.\u202c\n\u202dARA threshold now a checkpoint:\u202c\u202dWe replaced our previous\u202c\u202dautonomous replication and adaption (ARA)\u202c\n\u202dthreshold with a \u201ccheckpoint\u201d for autonomous AI capabilities.\nRather than triggering higher safety\u202c\n\u202dstandards automatically, reaching this checkpoint will prompt additional evaluation of the model\u2019s\u202c\n\u202dcapabilities and accelerate our preparation of stronger safeguards.\nWe previously considered these\u202c\n\u202dcapabilities as a trigger for increased safeguards, motivated by an attempt to establish some threshold\u202c\n\u202dwhile we developed a better sense of potential threats.\nWe now believe that these capabilities - at the\u202c\n\u202dlevels we initially considered - would not necessitate the ASL-3 standard.\u202c\n\u202dAI R&D threshold added:\u202c\u202dWe added a new threshold for\u202c\u202dAI systems that can significantly advance AI\u202c\n\u202ddevelopment."
+      },
+      "chunk_hash": "faba622c09548b3abee749b42b8c1eb076942cdd30f325869be97e0ebb1bc6e8"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p21_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p21_c2",
+        "chunk_index": 2,
+        "page_number": 21,
+        "text": "Such capabilities could lead to rapid, unpredictable advances in AI, potentially outpacing\u202c\n\u202dour ability to evaluate and address emerging risks, and may also serve as an early warning sign for the\u202c\n\u202dability to automate R&D in other domains.\u202c\n\u202dTesting for Capability Thresholds:\u202c\u202dRather than using\u202c\u202dprespecified evaluations, we now require an\u202c\n\u202daffirmative case that models are sufficiently far from Capability Thresholds.\nPredefined tests may\u202c\n\u202dmiss emerging risks or be overly conservative relative to the actual threshold of concern.\nOur most\u202c\n\u202daccurate tests change frequently enough that it is more practical to use this new approach than to\u202c\n\u202dhave our Board of Directors pre-approve evaluations.\u202c\n\u202dAdjusted evaluation cadence:\u202c\u202dWe adjusted the comprehensive\u202c\u202dassessment cadence to 4x Effective Compute\u202c\n\u202dor six months of accumulated post-training enhancements (this was previously three months)."
+      },
+      "chunk_hash": "16c423319e8c66ee91ca2a3abe8699c2104c9e8cf3c5b287588f5fd20879ad2e"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p21_c3": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Publisher of the Responsible Scaling Policy"
+        }
+      ],
+      "claims": [
+        {
+          "subject": "Anthropic",
+          "predicate": "PUBLISHED",
+          "object": "Responsible Scaling Policy",
+          "description": "Anthropic published the Responsible Scaling Policy.",
+          "evidence_text": "Responsible Scaling Policy, Anthropic"
+        }
+      ],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p21_c3",
+        "chunk_index": 3,
+        "page_number": 21,
+        "text": "We\u202c\n\u202dfound that a three-month cadence forced teams to prioritize conducting frequent evaluations over\u202c\n\u202dmore comprehensive testing and improving methodologies.\u202c\n\u202dLess prescriptive evaluation methodology:\u202c\u202dWe have\u202c\u202dreplaced some specifics in our previous testing\u202c\n\u202dmethodology (e.g., using 1% of compute for elicitation or creating a 6x buffer), with more general\u202c\n\u202drequirements to (a) match expected efforts of potential adversaries and (b) provide informal estimates\u202c\n\u202dof how further scaling and research developments will impact model capabilities and performance on\u202c\n\u202dthe same tasks.\nWe have found that specific methodologies may become outdated when new research\u202c\n\u202ddevelopments are introduced.\nAlthough still an aspirational goal, the science of evaluations is not\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d17\u202c"
+      },
+      "chunk_hash": "844ba9c58a2b4cc6b19da03781a2d5a3f9497ec845602fc06e50a720b43df7ff"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c0",
+        "chunk_index": 0,
+        "page_number": 22,
+        "text": "\u202dcurrently mature enough to make confident predictions about the precise buffer we should require\u202c\n\u202dbetween current models and a Capability Threshold.\u202c\n\u202dMore outcome-focused safeguard requirements:\u202c\u202dWe have\u202c\u202dupdated our ASL-3 safeguards requirements to\u202c\n\u202dbe less prescriptive and more outcome-focused.\n\u202dcurrently mature enough to make confident predictions about the precise buffer we should require\u202c\n\u202dbetween current models and a Capability Threshold.\u202c\n\u202dMore outcome-focused safeguard requirements:\u202c\u202dWe have\u202c\u202dupdated our ASL-3 safeguards requirements to\u202c\n\u202dbe less prescriptive and more outcome-focused.\nRather than detailing specific operational and\u202c\n\u202dtechnical safeguards, we now specify the overall security or deployment standards and requirements\u202c\n\u202dfor meeting them.\nThis is to allow us to adapt our safeguards more flexibly as our understanding of\u202c\n\u202drisks and possible safeguards improves.\u202c\n\u202dClarified ASL-3 and ASL-2 security threat models:\u202c\u202dWe have clarified which actors are in and out of scope\u202c\n\u202dfor the ASL-3 Security Standard.\nWe also removed the commitment to protect against scaled attacks\u202c\n\u202dand distillation attacks from the ASL-2 Security standard."
+      },
+      "chunk_hash": "cbdd2721b5a744ce48b9e5deea3249d87191f2c4d18c21c2d1283a88a116ed5f"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c1",
+        "chunk_index": 1,
+        "page_number": 22,
+        "text": "While distillation remains a concern for\u202c\n\u202dmore capable models, models stored under ASL-2 safeguards have not yet reached potentially harmful\u202c\n\u202dCapability Thresholds.\u202c\n\u202dClarified requirements for deployments with trusted users:\u202c\u202dWe have updated the ASL-3 Deployment\u202c\n\u202dStandard to allow for different levels of safeguards based on deployment context.\nFor any general\u202c\n\u202daccess systems, we still require passing intensive red-teaming."
+      },
+      "chunk_hash": "fb77f1b0428c2baf8669f05c3be774282b35ee625b7d75242ffed8618f9389a9"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c0",
+        "chunk_index": 0,
+        "page_number": 15,
+        "text": "\u202d6.\u202c \u202dDeployment and Scaling Outcomes\u202c\n\u202d6.1.\u202c\n\u202dContinue Deployment and Further Scaling\u202c\n\u202dTo summarize the commitments and procedures outlined above, we may deploy or store a model if either of\u202c\n\u202dthe following criteria are met: (1) the model\u2019s capabilities are sufficiently far away from the existing Capability\u202c\n\u202dThresholds, making the current ASL-2 Standard appropriate; or (2) the model\u2019s capabilities have surpassed the\u202c\n\u202dexisting Capabilities Threshold, but we have implemented the ASL-3 Required Safeguards and confirmed that\u202c\n\u202dthe model is sufficiently far away from the next set of Capability Thresholds as to make the model ASL-3\u202c\n\u202dStandard appropriate."
+      },
+      "chunk_hash": "9ff2283c63592292671902b203eaaafbef146915981f1745696415e3bef10448"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c2": {
+      "entities": [
+        {
+          "name": "CEO",
+          "type": "Person",
+          "description": "Chief Executive Officer"
+        },
+        {
+          "name": "Responsible Scaling Officer",
+          "type": "Person",
+          "description": "Responsible Scaling Officer"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c2",
+        "chunk_index": 2,
+        "page_number": 15,
+        "text": "We may also continue to train more capable models, conducting preliminary and\u202c\n\u202dcomprehensive assessments as before.\u202c\n\u202d6.2.\u202c\n\u202dRestrict Deployment and Further Scaling\u202c\n\u202dIn any scenario where we determine that a model requires ASL-3 Required Safeguards but we are unable\u202c\n\u202dto implement them immediately, we will act promptly to reduce interim risk to acceptable levels until the\u202c\n\u202dASL-3 Required Safeguards are in place:\u202c\n\u202d\u25cf\u202c\n\u202dInterim measures:\u202c\u202dThe CEO and Responsible Scaling\u202c\u202dOfficer may approve the use of interim\u202c\n\u202dmeasures that provide the same level of assurance as the relevant ASL-3 Standard but are faster or\u202c\n\u202dsimpler to implement.\nIn the deployment context, such measures might include blocking model\u202c\n\u202dresponses, downgrading to a less-capable model in a particular domain, or increasing the sensitivity\u202c\n\u202dof automated monitoring.\u202c\u202d12\u202c\u202dIn the security context,\u202c\u202dan example of such a measure would be storing the\u202c\n\u202dmodel weights in a single-purpose, isolated network that meets the ASL-3 Standard."
+      },
+      "chunk_hash": "2627f0ff1bdf6e3213af833e90bb0ec920c902c62bccb4726b7fcc01c1f93faa"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c3": {
+      "entities": [
+        {
+          "name": "CEO",
+          "type": "Person",
+          "description": "Chief Executive Officer"
+        },
+        {
+          "name": "Responsible Scaling Officer",
+          "type": "Person",
+          "description": "Responsible Scaling Officer"
+        },
+        {
+          "name": "Board of Directors",
+          "type": "Person",
+          "description": "Board of Directors"
+        },
+        {
+          "name": "Long-Term Benefit Trust",
+          "type": "Company",
+          "description": "Long-Term Benefit Trust"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c3",
+        "chunk_index": 3,
+        "page_number": 15,
+        "text": "In either case,\u202c\n\u202dthe CEO and Responsible Scaling Officer will share their plan with the Board of Directors and the\u202c\n\u202dLong-Term Benefit Trust.\u202c\n\u202d\u25cf\u202c\n\u202dStronger restrictions:\u202c\u202dIn the unlikely event that\u202c\u202dwe cannot implement interim measures to\u202c\n\u202dadequately mitigate risk, we will impose stronger restrictions.\nIn the deployment context, we will\u202c\n\u202dde-deploy the model and replace it with a model that falls below the Capability Threshold.\nOnce the\u202c\n\u202dASL-3 Deployment Standard can be met, the model may be re-deployed.\nIn the security context, we\u202c\n\u202dwill delete model weights.\nGiven the availability of interim deployment and security protections,\u202c\n\u202dhowever, stronger restrictions should rarely be necessary.\u202c\n\u202d\u25cf\u202c\n\u202dMonitoring pretraining:\u202c\u202dWe will not train models with\u202c\u202dcomparable or greater capabilities to the one\u202c\n\u202dthat requires the ASL-3 Security Standard.\u202c\u202d13\u202c\u202dThis is\u202c\u202dachieved by monitoring the capabilities of the\u202c\n\u202dmodel in pretraining and comparing them against the given model.\nIf the pretraining model\u2019s\u202c\n\u202dcapabilities are comparable or greater, we will pause training until we have implemented the ASL-3\u202c\n\u202dSecurity Standard and established it is sufficient for the model."
+      },
+      "chunk_hash": "1bf5ccd300896618fea38adacbc76432179dca93f8f0b11e3ae5c94d61bff753"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c4": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c4",
+        "chunk_index": 4,
+        "page_number": 15,
+        "text": "We will set expectations with internal\u202c\n\u202dstakeholders about the potential for such pauses.\u202c\n\u202d13\u202c\u202dWe consider implementation of the ASL-3 Security Standard alone sufficient to continue training, regardless of whether the\u202c\n\u202dASL-3 Deployment Standard is satisfied.\n\u201cComparable or greater capabilities\u201d is operationalized as 1x or more in Effective\u202c\n\u202dCompute.\u202c\n\u202d12\u202c\u202dWhen choosing amongst options that satisfy the safety criteria, we will implement whichever interim safeguards minimize\u202c\n\u202dchanges to customer experience.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d11\u202c"
+      },
+      "chunk_hash": "c58702b783420c71f52895ac6c87e04e8b4f7a2474febe82194f86d392945b2b"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c0": {
+      "entities": [
+        {
+          "name": "Responsible Scaling Officer",
+          "type": "Person",
+          "description": "designated member of staff who is responsible for reducing catastrophic risk"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c0",
+        "chunk_index": 0,
+        "page_number": 16,
+        "text": "\u202d7.\u202c \u202dGovernance and Transparency\u202c\n\u202d7.1.\u202c\n\u202dInternal Governance\u202c\n\u202dTo facilitate the effective implementation of this policy across the company, we commit to the following:\u202c\n\u202d1.\u202c\n\u202dResponsible Scaling Officer:\u202c\u202dWe will maintain the\u202c\u202dposition of Responsible Scaling Officer, a\u202c\n\u202ddesignated member of staff who is responsible for reducing catastrophic risk, primarily by ensuring\u202c\n\u202dthis policy is designed and implemented effectively.\n\u202d7.\u202c \u202dGovernance and Transparency\u202c\n\u202d7.1.\u202c\n\u202dInternal Governance\u202c\n\u202dTo facilitate the effective implementation of this policy across the company, we commit to the following:\u202c\n\u202d1.\u202c\n\u202dResponsible Scaling Officer:\u202c\u202dWe will maintain the\u202c\u202dposition of Responsible Scaling Officer, a\u202c\n\u202ddesignated member of staff who is responsible for reducing catastrophic risk, primarily by ensuring\u202c\n\u202dthis policy is designed and implemented effectively."
+      },
+      "chunk_hash": "bfc671d4628d5e89a11f630ef0352b7c20f5488b90ff6e0ac60828f1b8f01a41"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c1": {
+      "entities": [
+        {
+          "name": "Responsible Scaling Officer",
+          "type": "Person",
+          "description": "Responsible Scaling Officer"
+        },
+        {
+          "name": "Board of Directors",
+          "type": "Person",
+          "description": "Board of Directors"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c1",
+        "chunk_index": 1,
+        "page_number": 16,
+        "text": "The Responsible Scaling Officer\u2019s duties will\u202c\n\u202dinclude (but are not limited to): (1) as needed, proposing updates to this policy to the Board of\u202c\n\u202dDirectors; (2) approving relevant model training or deployment decisions based on capability and\u202c\n\u202dsafeguard assessments; (3) reviewing major contracts (i.e., deployment partnerships) for consistency\u202c\n\u202dwith this policy; (4) overseeing implementation of this policy, including the allocation of sufficient\u202c\n\u202dresources; (5) receiving and addressing reports of potential instances of noncompliance\u202c\u202d14\u202c\u202d; (6) promptly\u202c\n\u202dnotifying the Board of Directors of any cases of noncompliance that pose material risk\u202c\u202d15\u202c\u202d; and (7)\u202c\n\u202dmaking judgment calls on policy interpretation\u202c\u202d16\u202c\u202dand\u202c\u202dapplication.\u202c\n\u202d2.\u202c\n\u202dReadiness:\u202c\u202dWe will develop internal safety procedures\u202c\u202dfor incident scenarios.\nSuch scenarios include\u202c\n\u202d(1) pausing training in response to reaching Capability Thresholds; (2) responding to a security\u202c\n\u202dincident involving model weights; and (3) responding to severe jailbreaks or vulnerabilities in\u202c\n\u202ddeployed models, including restricting access in safety emergencies that cannot otherwise be\u202c\n\u202dmitigated."
+      },
+      "chunk_hash": "44926720a3dd0ca19c4499e01a39ee8981cb26fc60d5eed4695cc2574f820005"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c2": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Anthropic"
+        },
+        {
+          "name": "Responsible Scaling Officer",
+          "type": "Person",
+          "description": "Responsible Scaling Officer"
+        }
+      ],
+      "claims": [],
+      "relationships": [
+        {
+          "subject": "Anthropic",
+          "predicate": "HEADQUARTERED_IN",
+          "object": "Anthropic"
+        }
+      ],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c2",
+        "chunk_index": 2,
+        "page_number": 16,
+        "text": "We will run exercises to ensure our readiness for incident scenarios.\u202c\n\u202d3.\u202c\n\u202dTransparency:\u202c\u202dWe will share summaries of Capability\u202c\u202dReports and Safeguards Reports with\u202c\n\u202dAnthropic\u2019s regular-clearance staff, redacting any highly-sensitive information.\nWe will share a\u202c\n\u202dminimally redacted version of these reports with a subset of staff, to help us surface relevant technical\u202c\n\u202dsafety considerations.\u202c\n\u202d4.\u202c\n\u202dInternal review:\u202c\u202dFor each Capabilities or Safeguards\u202c\u202dReport, we will solicit feedback from internal\u202c\n\u202dteams with visibility into the relevant activities, with the aims of informing future refinements to our\u202c\n\u202dmethodology and, in some circumstances, identifying weaknesses and informing the CEO and RSO\u2019s\u202c\n\u202ddecisions.\u202c\n\u202d5.\u202c\n\u202dNoncompliance:\u202c\u202dWe will maintain a process through\u202c\u202dwhich Anthropic staff may anonymously notify\u202c\n\u202dthe Responsible Scaling Officer of any potential instances of noncompliance with this policy."
+      },
+      "chunk_hash": "8d3df72b5628f02dc9d0a4c0a54224fc32976e30fee988e9ffa0cc6fac0f61cc"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c3": {
+      "entities": [
+        {
+          "name": "Responsible Scaling Officer",
+          "type": "Person",
+          "description": "Responsible Scaling Officer"
+        },
+        {
+          "name": "Board of Directors",
+          "type": "Person",
+          "description": "Board of Directors"
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p16_c3",
+        "chunk_index": 3,
+        "page_number": 16,
+        "text": "We will\u202c\n\u202dalso establish a policy governing noncompliance reporting, which will (1) protect reporters from\u202c\n\u202dretaliation and (2) set forth a mechanism for escalating reports to one or more members of the Board\u202c\n\u202dof Directors in cases where the report relates to conduct of the Responsible Scaling Officer.\nFurther, we\u202c\n\u202dwill track and investigate any reported or otherwise identified potential instances of noncompliance\u202c\n\u202dwith this policy.\nWhere reports are substantiated, we will take appropriate and proportional corrective\u202c\n\u202daction and document the same."
+      },
+      "chunk_hash": "e00880a3c500f70c9d7139b96981157d9667e7ad32932fd721fe7a3b68046742"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p18_c2": {
+      "entities": [
+        {
+          "name": "Long-Term Benefit Trust (LTBT)",
+          "type": "Company",
+          "description": "An external body that is consulted on policy changes and also provided with Capability Reports and Safeguards Reports."
+        },
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Company with a Board of Directors that approves the RSP and receives Capability Reports and Safeguards Reports."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p18_c2",
+        "chunk_index": 2,
+        "page_number": 18,
+        "text": "The amount of computation required to train or run a model.\u202c\n\u202dThe number of FLOPs can be used as one indicator of a model\u2019s computational complexity\u202c\n\u202dand, indirectly, its potential capabilities.\u202c\n\u202dLong-Term\u202c\n\u202dBenefit Trust\u202c\n\u202d(LTBT)\u202c\n\u202dAnthropic\u2019s Board of Directors approves the RSP and receives Capability Reports and\u202c\n\u202dSafeguards Reports.\nThe LTBT is an external body that is consulted on policy changes and\u202c\n\u202dalso provided with Capability Reports and Safeguards Reports.\nMore details about the LTBT\u202c\n\u202dare available\u202c\u202dhere\u202c\u202d.\u202c\n\u202dRequired\u202c\n\u202dSafeguards\u202c\n\u202dThe standard of safety and security measures that must be implemented when a model\u202c\n\u202dreaches a Capability Threshold.\u202c\n\u202dResponsible\u202c\n\u202dScaling\u202c\n\u202dOfficer (RSO)\u202c\n\u202dA designated staff member responsible for reducing catastrophic risk, primarily by\u202c\n\u202densuring this policy is designed and implemented effectively.\nTheir duties include\u202c\n\u202dreviewing policy updates, approving reports, overseeing implementation, and approving\u202c\n\u202ddeployments.\u202c\n\u202dSafeguards\u202c\n\u202dReport\u202c\n\u202dA document attesting that the implemented safeguards meet an ASL-N Standard."
+      },
+      "chunk_hash": "69aa80fa0d250b2f0d57ed72955c4f4cf2a6e530e8a1160cd051aa7d12fe6c32"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p18_c3": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Organization associated with the Responsible Scaling Policy."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p18_c3",
+        "chunk_index": 3,
+        "page_number": 18,
+        "text": "It details\u202c\n\u202dthe design and planned implementation of safeguards, and evidence to demonstrate their\u202c\n\u202dexpected effectiveness.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d14\u202c"
+      },
+      "chunk_hash": "e88af8844a18fab15a3fc299170c8d34906f89cbbf3f28b7fcd5a48376c374f2"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p19_c0": {
+      "entities": [
+        {
+          "name": "Constitutional AI",
+          "type": "Product",
+          "description": "An improved technique used in training models to refuse requests to aid in causing harm."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p19_c0",
+        "chunk_index": 0,
+        "page_number": 19,
+        "text": "\u202dAppendix B: ASL-2 Standard\u202c\n\u202dASL-2 Deployment Standard\u202c\u202d:\u202c\n\u202d1.\u202c\n\u202dAcceptable use policies and model cards\u202c\u202d: Publication\u202c\u202dof model cards for significant new models\u202c\n\u202ddescribing capabilities, limitations, evaluations, and intended use cases.\n\u202dAppendix B: ASL-2 Standard\u202c\n\u202dASL-2 Deployment Standard\u202c\u202d:\u202c\n\u202d1.\u202c\n\u202dAcceptable use policies and model cards\u202c\u202d: Publication\u202c\u202dof model cards for significant new models\u202c\n\u202ddescribing capabilities, limitations, evaluations, and intended use cases.\nEnforcement of a\u202c\u202dUsage\u202c\n\u202dPolicy\u202c\u202dthat restricts, at a minimum, catastrophic\u202c\u202dand high harm use cases, including using the model\u202c\n\u202dto generate content that could cause severe risks to the continued existence of humankind, or direct\u202c\n\u202dand severe harm to individuals.\u202c\n\u202d2.\u202c\n\u202dHarmlessness training and automated detection\u202c\u202d: Training\u202c\u202dmodels to refuse requests to aid in\u202c\n\u202dcausing harm, such as with\u202c\u202dConstitutional AI\u202c\u202dor other\u202c\u202dimproved techniques, and the use of model\u202c\n\u202denhanced trust and safety detection and enforcement.\u202c\n\u202d3.\u202c\n\u202dFine-tuning protections:\u202c\u202dIn finetuning products, data\u202c\u202dis filtered for harmfulness, and models are\u202c\n\u202dsubject to automated evaluation to check harmlessness features are not degraded."
+      },
+      "chunk_hash": "2afd3e0edc29efa7d2dc533455a1d4bc48a42ae76cd11128205811c6c29af843"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p19_c1": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p19_c1",
+        "chunk_index": 1,
+        "page_number": 19,
+        "text": "There are a very\u202c\n\u202dlimited number of use cases where this tooling is disabled.\nThese are negotiated on a case by case\u202c\n\u202dbasis and considered only for extremely low risk use cases that involve company personnel.\u202c\n\u202d4.\u202c\n\u202dVulnerability reporting channels\u202c\u202d: Clearly indicated\u202c\u202dpaths within the product for users to report\u202c\n\u202dharmful or dangerous model outputs, as well as a\u202c\u202dbug\u202c\u202dbounty for universal jailbreaks\u202c\u202d.\u202c\n\u202dASL-2 Security Standard\u202c\u202d: A security system that can\u202c\u202dlikely thwart most opportunistic attackers.\u202c\n\u202d1.\u202c\n\u202dSupply chain:\u202c\u202dVendor and supplier security must be\u202c\u202dregularly reviewed to ensure that they meet\u202c\n\u202dsecurity standards.\nSoftware updates should be frequently managed and compliance monitoring\u202c\n\u202dautomated where possible.\u202c\n\u202d2.\u202c\n\u202dOffices:\u202c\u202dPhysical security should entail visitor access\u202c\u202dlogs and restrictions protect on-site assets.\u202c\n\u202dHighly sensitive interactions should utilize advanced authentication like security keys.\nNetwork\u202c\n\u202dvisibility should be maintained and office access controls and communications should maximize\u202c\n\u202don-site protections.\u202c\n\u202d3.\u202c\n\u202dWorkforce:\u202c\u202dPeople-critical processes must represent\u202c\u202da key aspect of cybersecurity."
+      },
+      "chunk_hash": "e0eb2ad32c58a6f4297237bc4b80c22a21d5cf68bdee842dd3360668b4d31fd7"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p19_c2": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p19_c2",
+        "chunk_index": 2,
+        "page_number": 19,
+        "text": "Mandatory\u202c\n\u202dperiodic infosec training educates all employees on secure practices, like proper system\u202c\n\u202dconfigurations and strong passwords, and fosters a proactive \u201csecurity mindset.\u201d Fundamental\u202c\n\u202dinfrastructure and policies promoting secure-by-design and secure-by-default principles should be\u202c\n\u202dincorporated into the engineering process.\nAn insider risk program should tie access to job roles.\u202c\n\u202dRapid incident response protocols must be deployed.\u202c\n\u202d4.\u202c\n\u202dCompartmentalization:\u202c\u202dSegmented system isolation must\u202c\u202densure limited blast radius.\nFeatures like\u202c\n\u202dzero trust architecture should require access from approved devices.\nStrict protocols must be deployed\u202c\n\u202dto regulate weight copies on company networks and limit storage to only approved, restricted\u202c\n\u202dsystems.\u202c\n\u202d5.\u202c\n\u202dInfrastructure:\u202c\u202dStandard security infrastructure,\u202c\u202dmonitoring software, access management tools, and\u202c\n\u202ddisk encryption provide a technology baseline.\nProcess elements like incident reporting procedures,\u202c\n\u202dlost/stolen device protocols and Detection and Response should support these.\nExternal validation like\u202c\n\u202dSOC 2 compliance and continuous vulnerability management must ensure adaptations match infosec\u202c\n\u202ddevelopments."
+      },
+      "chunk_hash": "cfe4b706c94721b40061e79cfedd06e3fb5b644098d5418c21ab6f1d4659bf1c"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p19_c3": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Publisher of the Responsible Scaling Policy."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p19_c3",
+        "chunk_index": 3,
+        "page_number": 19,
+        "text": "Programs like bug bounties and vulnerability discovery should incentivize exposing\u202c\n\u202dflaws.\u202c\n\u202d6.\u202c\n\u202dOperations:\u202c\u202dOngoing configuration management, compliance\u202c\u202ddrills, integrated security approaches\u202c\n\u202dand mandatory external reviews should embed security within regular operations and harden\u202c\n\u202dprocesses during organizational changes.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d15\u202c"
+      },
+      "chunk_hash": "00c9862be3372db871777a0f47fec050af91b9925317c5f73347ac0b95a549cc"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c0": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c0",
+        "chunk_index": 0,
+        "page_number": 20,
+        "text": "\u202dAppendix C: Detailed Capability Thresholds\u202c\n\u202dThis appendix contains detailed definitions for each Capability Threshold in\u202c\u202dSection 2\u202c\u202d.\u202c\n\u202dChemical, Biological, Radiological, and Nuclear (CBRN) weapons:\u202c\n\u202dCBRN-3:\u202c\u202dThe ability to significantly assist individuals\u202c\u202dor groups with basic STEM backgrounds in\u202c\n\u202dobtaining, producing, or deploying CBRN weapons.\u202c\u202d20\u202c\u202dWe assess this by comparing what potential\u202c\n\u202dattackers could achieve with full model access versus 2023-level online resources, assuming they have\u202c\n\u202dfunding and up to one year of time to invest, but no initial specialized expertise.\u202c\u202d21\u202c\n\u202dCBRN-4:\u202c\u202dThe ability to substantially uplift CBRN development\u202c\u202dcapabilities of moderately resourced\u202c\n\u202dstate programs (with relevant expert teams), such as by novel weapons design, substantially\u202c\n\u202daccelerating existing processes, or dramatic reduction in technical barriers."
+      },
+      "chunk_hash": "b642d3a10d125eda4c9103f3ad253acdc407625016c3c7182b3077db3993969e"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c2": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Organization referenced in relation to an entry-level, remote-only Researcher."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c2",
+        "chunk_index": 2,
+        "page_number": 20,
+        "text": "We currently define this\u202c\n\u202das uplifting a team of people with skills equivalent to entry-level PhD biologists to be able to\u202c\n\u202dapproximate the capabilities of a world-class, state-backed bioweapons team.\u202c\n\u202dAutonomous AI Research and Development:\u202c\n\u202dAI R&D-4:\u202c\u202dThe ability to fully automate the work of\u202c\u202dan entry-level, remote-only Researcher at\u202c\n\u202dAnthropic.\u202c\n\u202dAI R&D-5:\u202c\u202dThe ability to cause dramatic acceleration\u202c\u202din the rate of effective scaling.\nSpecifically, this\u202c\n\u202dwould be the case if we observed or projected an increase in the effective training compute of the\u202c\n\u202dworld\u2019s most capable model that, over the course of a year, was equivalent to two years of the average\u202c\n\u202drate of progress during the period of early 2018 to early 2024.\nWe roughly estimate that the 2018-2024\u202c\n\u202daverage scaleup was around 35x per year, so this would imply an actual or projected one-year scaleup\u202c\n\u202dof 35\u202c\u202d2\u202c\u202d= ~1000x.\u202c\u202d22\u202c\n\u202dModel Autonomy checkpoint\u202c\u202d: The ability to perform\u202c\u202da wide range of advanced software engineering tasks\u202c\n\u202dautonomously that could be precursors to full autonomous replication or automated AI R&D, and that would\u202c\n\u202dtake a domain expert human 2-8 hours to complete."
+      },
+      "chunk_hash": "cc7fd16db734c57ee4dfaa9a5683e022eb8555037da9b977fffcf8e107ee4440"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c2": {
+      "entities": [
+        {
+          "name": "Responsible Scaling Officer",
+          "type": "Person",
+          "description": "Responsible Scaling Officer whose duties are expanded."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c2",
+        "chunk_index": 2,
+        "page_number": 22,
+        "text": "For internal use, safety testing and\u202c\n\u202ddeployments to sufficiently trusted users, we will instead require a combination of access controls and\u202c\n\u202dmonitoring.\u202c\n\u202dNew Capability and Safeguards Reports:\u202c\u202dWe have introduced\u202c\u202dCapability Reports and Safeguard Reports.\u202c\n\u202dWe expect that aggregating all the available evidence about model capabilities will provide decision\u202c\n\u202dmakers with a more complete picture of the overall level of risk and improve our ability to solicit\u202c\n\u202dfeedback on our work.\u202c\n\u202dInternal and external accountability:\u202c\u202dWe have made\u202c\u202da number of changes to our previous \u201cprocedural\u202c\n\u202dcommitments.\u201d These include expanding the duties of the Responsible Scaling Officer; adding\u202c\n\u202dinternal critique and external expert input on capability and safeguard assessments; new procedures\u202c\n\u202drelated to internal governance; and maintaining a public page for overviews of past Capability and\u202c\n\u202dSafeguard Reports, RSP-related updates, and future plans.\u202c\n\u202dMarch 31, 2025 (RSP v2.1)\u202c\n\u202dRSP-2025\u202c\u202d: This update clarifies which Capability Thresholds\u202c\u202dwould require enhanced safeguards beyond our\u202c\n\u202dcurrent ASL-3 standards."
+      },
+      "chunk_hash": "453b90bafc3d580f4e3dc5d4f3f25f7c6c06665500190e9c3c190b309f2be34c"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c3": {
+      "entities": [],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c3",
+        "chunk_index": 3,
+        "page_number": 22,
+        "text": "The key changes include:\u202c\n\u202dNew Capability Thresholds\u202c\u202d: We have added a new capability\u202c\u202dthreshold related to CBRN development, which\u202c\n\u202ddefines capabilities that could substantially uplift the development capabilities of moderately resourced state\u202c\n\u202dprograms.\nWe have also disaggregated our existing AI R&D capability thresholds, separating them into two\u202c\n\u202ddistinct levels (the ability to fully automate entry-level AI research work, and the ability to cause dramatic\u202c\n\u202dacceleration in the rate of effective scaling) and provided additional detail on the corresponding Required\u202c\n\u202dSafeguards.\u202c\n\u202dIterative Commitment\u202c\u202d: We have adopted a general commitment\u202c\u202dto reevaluate our Capability Thresholds\u202c\n\u202dwhenever we upgrade to a new set of Required Safeguards.\nWe have decided not to maintain a commitment to\u202c\n\u202ddefine ASL-N+1 evaluations by the time we develop ASL-N models; such an approach would add unnecessary\u202c\n\u202dcomplexity because Capability Thresholds do not naturally come grouped in discrete levels."
+      },
+      "chunk_hash": "326fa3df2e3a37bdad9b1c3399b686141b4113f0f22a75aadc470a52d1d229bd"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c4": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Entity associated with the Responsible Scaling Policy."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p22_c4",
+        "chunk_index": 4,
+        "page_number": 22,
+        "text": "We believe it is\u202c\n\u202dmore practical and sensible instead to commit to reconsidering the whole list of Capability Thresholds\u202c\n\u202dwhenever we upgrade our safeguards.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d18\u202c"
+      },
+      "chunk_hash": "c968bd6206d25953589fb629e31190519dacf674f79057e8d84e7edee43c0a77"
+    },
+    "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p23_c0": {
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "Company",
+          "description": "Entity associated with the Responsible Scaling Policy."
+        }
+      ],
+      "claims": [],
+      "relationships": [],
+      "metadata": {
+        "document_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39",
+        "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p23_c0",
+        "chunk_index": 0,
+        "page_number": 23,
+        "text": "\u202dMay 14, 2025 (RSP v2.2)\u202c\n\u202dASL-3 Security\u202c\u202d: This update excludes both sophisticated insiders and state-compromised insiders from the\u202c\n\u202dASL-3 Security Standard. Previously, only \u201chighly sophisticated state-compromised insiders\u201d were explicitly\u202c\n\u202dexcluded. The model capabilities and threat models corresponding with the ASL-3 Security Standard do not\u202c\n\u202dwarrant protection against either group: the CBRN-3 threat models entail large numbers of users having access\u202c\n\u202dto unguarded models (which is more likely to occur through a universal jailbreak than via model theft), and\u202c\n\u202dthe relatively small number of employees who might be capable of model theft does not significantly affect the\u202c\n\u202drisk level. For AI R&D-4, the threat models generally do not depend on model weight theft and instead entail\u202c\n\u202dAI systems engaging in autonomous internal sabotage.\u202c\n\u202dResponsible Scaling Policy, Anthropic\u202c\n\u202d19\u202c"
+      },
+      "chunk_hash": "0219b446ce869fea20977f653ad8a11d69f2911f44ef5438882c9ad62414a88c"
+    }
+  },
+  "skipped_chunks": [
+    {
+      "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p10_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p11_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p13_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p15_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    },
+    {
+      "chunk_id": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39_p20_c1",
+      "chunk_index": 1,
+      "reason": "duplicate_chunk"
+    }
+  ],
+  "failed_chunks": {},
+  "selection": {
+    "total_chunks": 89,
+    "selected_count": 84,
+    "skipped_count": 5
+  }
+}
