@@ -18,6 +18,12 @@ def collect_valid_citations(initial_results: dict, followup_results: dict) -> di
         for claim_id in claims:
             claim_ids.add(claim_id)
 
+        # Collect URLs when initial results come from web search.
+        for source in result.get("results", []):
+            url = source.get("url")
+            if url:
+                urls.add(url)
+
     for item in followup_results.get("final_results", []):
         result = item.get("result", {})
 

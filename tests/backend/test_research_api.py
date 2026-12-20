@@ -31,7 +31,7 @@ def client(monkeypatch):
 
 
 def test_research_success(client, monkeypatch):
-    def mock_workflow(driver, client, query):
+    def mock_workflow(driver, client, query, research_mode="hybrid"):
         return {
             "final_report": "NVIDIA has a strong position in AI chips."
         }
@@ -54,7 +54,7 @@ def test_research_success(client, monkeypatch):
 
 
 def test_research_workflow_failure(client, monkeypatch):
-    def mock_workflow(driver, client, query):
+    def mock_workflow(driver, client, query, research_mode="hybrid"):
         raise RuntimeError("Simulated research failure")
 
     monkeypatch.setattr(
@@ -83,7 +83,7 @@ def test_research_invalid_query(client):
 
 
 def test_research_structured_payload_and_graph_cache(client, monkeypatch):
-    def mock_workflow(driver, client, query):
+    def mock_workflow(driver, client, query, research_mode="hybrid"):
         return {
             "query": query,
             "research_plan": {
@@ -190,7 +190,7 @@ def test_research_structured_payload_and_graph_cache(client, monkeypatch):
 def test_research_gemini_service_error_returns_503(client, monkeypatch):
     from google.genai import errors as genai_errors
 
-    def mock_workflow(driver, client, query):
+    def mock_workflow(driver, client, query, research_mode="hybrid"):
         raise genai_errors.ServerError(503, {"error": {"message": "Gemini overloaded"}}, None)
 
     monkeypatch.setattr(
@@ -268,7 +268,7 @@ def test_direct_graph_driver_error_returns_503(client, monkeypatch):
 def test_research_driver_error_returns_503(client, monkeypatch):
     from neo4j.exceptions import ServiceUnavailable
 
-    def mock_workflow(driver, client, query):
+    def mock_workflow(driver, client, query, research_mode="hybrid"):
         raise ServiceUnavailable("Neo4j connection lost")
 
     monkeypatch.setattr(
@@ -283,3 +283,195 @@ def test_research_driver_error_returns_503(client, monkeypatch):
 
     assert response.status_code == 503
     assert "Neo4j" in response.json()["detail"]
+
+
+
+def test_research_uses_web_only_when_neo4j_unavailable(
+    client, monkeypatch
+):
+    from neo4j.exceptions import ServiceUnavailable
+
+    calls = []
+
+    def broken_verify():
+        raise ServiceUnavailable("Neo4j unavailable")
+
+    monkeypatch.setattr(
+        client.app.state.driver,
+        "verify_connectivity",
+        broken_verify,
+    )
+
+    def mock_workflow(
+        driver, gemini_client, query, research_mode="hybrid"
+    ):
+        calls.append(research_mode)
+        assert driver is None
+        return {
+            "research_plan": {
+                "research_tasks": [
+                    {
+                        "task_id": "T1",
+                        "question": "What is NVIDIA doing in AI?",
+                    }
+                ]
+            },
+            "initial_results": {
+                "completed_tasks": [
+                    {
+                        "task_id": "T1",
+                        "question": "What is NVIDIA doing in AI?",
+                        "result": {
+                            "results": [
+                                {
+                                    "title": "NVIDIA AI",
+                                    "url": "https://example.com/nvidia",
+                                    "content": "NVIDIA develops AI infrastructure.",
+                                    "score": 0.9,
+                                }
+                            ]
+                        },
+                        "error": None,
+                    }
+                ]
+            },
+            "gap_analysis": {"gaps": []},
+            "followup_results": {"final_results": []},
+            "final_report": (
+                "NVIDIA develops AI infrastructure "
+                "[https://example.com/nvidia]."
+            ),
+        }
+
+    monkeypatch.setattr(
+        "backend.api.research.run_research_workflow",
+        mock_workflow,
+    )
+
+    response = client.post(
+        "/api/research",
+        json={"query": "Analyze NVIDIA AI"},
+    )
+
+    assert response.status_code == 200
+    assert calls == ["web_only"]
+
+    body = response.json()
+    assert body["status"] == "completed"
+    assert body["final_report"]
+    assert len(body["references"]) == 1
+    assert body["references"][0]["url"] == (
+        "https://example.com/nvidia"
+    )
+    assert body["knowledge_graph"]["nodes"] == []
+    assert body["knowledge_graph"]["edges"] == []
+
+
+
+
+
+def test_research_retries_web_only_after_runtime_neo4j_failure(
+    client, monkeypatch
+):
+    from neo4j.exceptions import ServiceUnavailable
+
+    calls = []
+
+    def mock_workflow(
+        driver, gemini_client, query, research_mode="hybrid"
+    ):
+        calls.append((driver, research_mode))
+
+        if research_mode == "hybrid":
+            raise ServiceUnavailable("Neo4j failed during research")
+
+        return {
+            "research_plan": {"research_tasks": []},
+            "initial_results": {
+                "completed_tasks": [
+                    {
+                        "task_id": "T1",
+                        "question": "NVIDIA AI developments",
+                        "result": {
+                            "results": [
+                                {
+                                    "title": "NVIDIA AI",
+                                    "url": "https://example.com/nvidia",
+                                    "content": "NVIDIA develops AI infrastructure.",
+                                    "score": 0.9,
+                                }
+                            ]
+                        },
+                        "error": None,
+                    }
+                ]
+            },
+            "gap_analysis": {"gaps": []},
+            "followup_results": {"final_results": []},
+            "final_report": (
+                "NVIDIA develops AI infrastructure "
+                "[https://example.com/nvidia]."
+            ),
+        }
+
+    monkeypatch.setattr(
+        "backend.api.research.run_research_workflow",
+        mock_workflow,
+    )
+
+    response = client.post(
+        "/api/research",
+        json={"query": "Analyze NVIDIA AI"},
+    )
+
+    assert response.status_code == 200
+    assert len(calls) == 2
+    assert calls[0][1] == "hybrid"
+    assert calls[1] == (None, "web_only")
+    assert response.json()["knowledge_graph"]["nodes"] == []
+
+
+
+def test_research_retries_web_only_after_graph_extraction_failure(
+    client, monkeypatch
+):
+    from neo4j.exceptions import ServiceUnavailable
+
+    calls = []
+
+    def mock_workflow(
+        driver, gemini_client, query, research_mode="hybrid"
+    ):
+        calls.append(research_mode)
+        return {
+            "research_plan": {"research_tasks": []},
+            "initial_results": {"completed_tasks": []},
+            "gap_analysis": {"gaps": []},
+            "followup_results": {"final_results": []},
+            "final_report": (
+                "NVIDIA develops AI infrastructure "
+                "[https://example.com/nvidia]."
+            ),
+        }
+
+    def broken_extraction(driver, query, workflow_result):
+        raise ServiceUnavailable("Neo4j failed during graph extraction")
+
+    monkeypatch.setattr(
+        "backend.api.research.run_research_workflow",
+        mock_workflow,
+    )
+    monkeypatch.setattr(
+        "backend.api.research.extract_workflow_artifacts",
+        broken_extraction,
+    )
+
+    response = client.post(
+        "/api/research",
+        json={"query": "Analyze NVIDIA AI"},
+    )
+
+    assert response.status_code == 200
+    assert calls == ["hybrid", "web_only"]
+    assert response.json()["knowledge_graph"]["nodes"] == []
+    assert response.json()["knowledge_graph"]["edges"] == []

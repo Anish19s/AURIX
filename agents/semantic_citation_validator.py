@@ -50,6 +50,16 @@ def verify_citation_support(
 
                 if evidence_id and evidence_text:
                     evidence_lookup[evidence_id] = evidence_text
+
+                   # Collect initial web-search sources for semantic verification.
+        for source in result.get("results", []):
+            url = source.get("url")
+
+            if url:
+                url_lookup[url] = {
+                    "title": source.get("title"),
+                    "content": source.get("content")
+                }
     # Collect external web source content.
     for item in followup_results.get("final_results", []):
         result = item.get("result", {})

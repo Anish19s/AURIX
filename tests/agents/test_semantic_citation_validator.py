@@ -157,3 +157,46 @@ def test_verify_citation_support_rejects_invalid_json(
             initial,
             followup
         )
+
+
+
+@patch("agents.semantic_citation_validator.generate_content_with_failover")
+def test_verify_citation_support_collects_initial_web_sources(mock_generate):
+    initial = {
+        "completed_tasks": [{
+            "task_id": "task_001",
+            "result": {
+                "results": [{
+                    "url": "https://example.com/initial",
+                    "title": "AI Infrastructure Report",
+                    "content": "NVIDIA develops AI infrastructure and GPUs."
+                }]
+            }
+        }]
+    }
+
+    followup = {"final_results": []}
+
+    mock_generate.return_value = Mock(text=json.dumps({
+        "results": [{
+            "citation": "https://example.com/initial",
+            "statement": "NVIDIA develops AI infrastructure.",
+            "status": "supported",
+            "reason": "Directly supported by the source."
+        }]
+    }))
+
+    result = verify_citation_support(
+        Mock(),
+        "NVIDIA develops AI infrastructure. "
+        "Source: https://example.com/initial",
+        initial,
+        followup
+    )
+
+    prompt = mock_generate.call_args.args[1]
+
+    assert "AI Infrastructure Report" in prompt
+    assert "NVIDIA develops AI infrastructure and GPUs." in prompt
+    assert "https://example.com/initial" in prompt
+    assert len(result["supported"]) == 1

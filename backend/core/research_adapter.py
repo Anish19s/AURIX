@@ -580,3 +580,220 @@ def extract_workflow_artifacts(
         },
         "knowledge_graph": knowledge_graph,
     }
+
+
+
+def extract_web_only_artifacts(
+    query: str,
+    workflow_result: dict[str, Any],
+) -> dict[str, Any]:
+    """Build a ResearchResponse-compatible result without Neo4j."""
+
+    report_id = str(uuid.uuid4())
+    generated_at = datetime.now(timezone.utc).isoformat()
+
+    research_plan = workflow_result.get("research_plan") or {}
+    initial_results = workflow_result.get("initial_results") or {}
+    gap_analysis = workflow_result.get("gap_analysis") or {}
+    followup_results = workflow_result.get("followup_results") or {}
+
+    planned_tasks = research_plan.get("research_tasks") or []
+    completed_tasks = initial_results.get("completed_tasks") or []
+    gaps = gap_analysis.get("gaps") or []
+    followup_items = followup_results.get("final_results") or []
+
+    references = []
+    reference_by_url = {}
+
+    def add_sources(items):
+        for item in items:
+            result = item.get("result") or {}
+
+            for source in result.get("results") or []:
+                url = (source.get("url") or "").strip()
+                if not url:
+                    continue
+
+                if url in reference_by_url:
+                    continue
+
+                title = (source.get("title") or "").strip()
+                content = (source.get("content") or "").strip()
+                domain = _domain_from_url(url)
+
+                reference = {
+                    "index": len(references) + 1,
+                    "id": f"web-src-{len(references) + 1:02d}",
+                    "title": title or domain,
+                    "publisher": domain,
+                    "author": domain,
+                    "source_type": "External Web Source",
+                    "published_at": "Undated",
+                    "url": url,
+                    "excerpt": content,
+                    "domain": domain,
+                    "evidence_ids": [],
+                }
+
+                reference_by_url[url] = reference
+                references.append(reference)
+
+    add_sources(completed_tasks)
+    add_sources(followup_items)
+
+    # Build key findings from retrieved web sources.
+    key_findings = []
+    seen_urls = set()
+
+    for item in completed_tasks + followup_items:
+        result = item.get("result") or {}
+
+        for source in result.get("results") or []:
+            url = (source.get("url") or "").strip()
+            content = (source.get("content") or "").strip()
+
+            if not url or not content or url in seen_urls:
+                continue
+
+            seen_urls.add(url)
+            reference = reference_by_url.get(url)
+
+            if not reference:
+                continue
+
+            key_findings.append({
+                "id": f"web-finding-{len(key_findings) + 1:02d}",
+                "title": (source.get("title") or reference["domain"])[:78],
+                "detail": content,
+                "evidence_ids": [],
+                "citation_indices": [reference["index"]],
+                "claim_id": None,
+                "rerank_score": None,
+            })
+
+            if len(key_findings) >= 6:
+                break
+
+        if len(key_findings) >= 6:
+            break
+
+    completed_by_task = {
+        task.get("task_id"): task
+        for task in completed_tasks
+        if task.get("task_id")
+    }
+
+    task_items = []
+
+    for task in planned_tasks:
+        task_id = task.get("task_id") or ""
+        completed = completed_by_task.get(task_id)
+
+        task_items.append({
+            "task_id": task_id,
+            "question": task.get("question") or "",
+            "priority": int(task.get("priority") or 1),
+            "status": "completed" if completed else "planned",
+            "evidence_count": len(
+                ((completed or {}).get("result") or {}).get("results") or []
+            ),
+            "claim_count": 0,
+        })
+
+    followup_summaries = []
+
+    for item in followup_items:
+        result = item.get("result") or {}
+
+        followup_summaries.append({
+            "gap_id": item.get("gap_id") or "",
+            "research_question": item.get("research_question") or "",
+            "evidence_count": len(result.get("results") or []),
+            "claim_count": 0,
+            "evidence_ids": [],
+            "status": (
+                "completed" if result.get("results") else "unresolved"
+            ),
+        })
+
+    structured_gaps = []
+
+    for gap in gaps:
+        gap_id = gap.get("gap_id") or f"G{len(structured_gaps) + 1}"
+        followup = next(
+            (item for item in followup_items if item.get("gap_id") == gap_id),
+            None,
+        )
+        result = (followup or {}).get("result") or {}
+
+        structured_gaps.append({
+            "id": gap_id,
+            "gap_id": gap_id,
+            "missing_area": gap.get("missing_area") or "Unresolved Area",
+            "research_question": gap.get("research_question") or "",
+            "priority": int(gap.get("priority") or 1),
+            "status": (
+                "investigated" if result.get("results") else "unresolved"
+            ),
+            "followup_evidence_count": len(result.get("results") or []),
+        })
+
+    stages = [
+        {
+            "id": "planning",
+            "label": "Research Planning",
+            "status": "completed",
+            "detail": f"{len(planned_tasks)} research tasks generated",
+        },
+        {
+            "id": "initial_retrieval",
+            "label": "External Web Research",
+            "status": "completed",
+            "detail": f"{len(references)} unique web sources retrieved",
+        },
+        {
+            "id": "gap_analysis",
+            "label": "Gap Analysis",
+            "status": "completed",
+            "detail": f"{len(structured_gaps)} coverage gaps identified",
+        },
+        {
+            "id": "followup_research",
+            "label": "Follow-up Web Research",
+            "status": "completed" if followup_summaries else "skipped",
+            "detail": (
+                f"{len(followup_summaries)} follow-up searches executed"
+                if followup_summaries
+                else "No follow-up searches required"
+            ),
+        },
+        {
+            "id": "synthesis",
+            "label": "Evidence-Backed Synthesis",
+            "status": "completed" if workflow_result.get("final_report") else "pending",
+            "detail": f"Report synthesized using {len(references)} web sources",
+        },
+    ]
+
+    return {
+        "report_id": report_id,
+        "query": query,
+        "status": "completed",
+        "generated_at": generated_at,
+        "final_report": workflow_result.get("final_report") or "",
+        "key_findings": key_findings,
+        "evidences": [],
+        "references": references,
+        "research_gaps": structured_gaps,
+        "research_process": {
+            "stages": stages,
+            "tasks": task_items,
+            "followup_results": followup_summaries,
+        },
+        "knowledge_graph": {
+            "report_id": report_id,
+            "query_focus": query,
+            "nodes": [],
+            "edges": [],
+        },
+    }

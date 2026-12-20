@@ -1,35 +1,22 @@
-import json
-from unittest.mock import patch, Mock
-
-import pytest
-
-from agents.semantic_citation_validator import verify_citation_support
+from agents.citation_validator import (
+    collect_valid_citations,
+    validate_citations,
+)
 
 
-@pytest.fixture
-def research_data():
+def test_collect_valid_citations_from_initial_and_followup_results():
     initial = {
         "completed_tasks": [{
             "result": {
-                "evidences": [{
-                    "evidence_id": "evidence_001",
-                    "text": "NVIDIA develops GPUs.",
-                    "expanded_context": {
-                        "claims": [{
-                            "claim_id": "claim_002",
-                            "claim_description": "NVIDIA develops GPUs"
-                        }],
-                        "related_evidence": [{
-                            "evidence_id": "evidence_003",
-                            "evidence_text": "NVIDIA develops AI hardware."
-                        }]
-                    }
-                }],
+                "evidences": [
+                    {"evidence_id": "evidence_001"}
+                ],
                 "claims": {
-                    "claim_001": {
-                        "description": "NVIDIA is a technology company."
-                    }
-                }
+                    "claim_001": {"description": "A claim"}
+                },
+                "results": [{
+                    "url": "https://example.com/initial"
+                }]
             }
         }]
     }
@@ -38,126 +25,76 @@ def research_data():
         "final_results": [{
             "result": {
                 "results": [{
-                    "url": "https://example.com/nvidia",
-                    "title": "NVIDIA",
-                    "content": "NVIDIA develops GPUs and AI hardware."
+                    "url": "https://example.com/followup"
                 }]
             }
         }]
     }
 
-    return initial, followup
+    valid = collect_valid_citations(initial, followup)
+
+    assert valid["evidence_ids"] == {"evidence_001"}
+    assert valid["claim_ids"] == {"claim_001"}
+    assert valid["urls"] == {
+        "https://example.com/initial",
+        "https://example.com/followup",
+    }
 
 
-@patch("agents.semantic_citation_validator.generate_content_with_failover")
-def test_verify_citation_support_collects_all_source_types(
-    mock_generate, research_data
-):
-    initial, followup = research_data
-
-    mock_generate.return_value = Mock(text=json.dumps({
-        "results": [
-            {
-                "citation": "evidence_001",
-                "statement": "NVIDIA develops GPUs.",
-                "status": "supported",
-                "reason": "Directly supported."
-            },
-            {
-                "citation": "claim_001",
-                "statement": "NVIDIA is a technology company.",
-                "status": "supported",
-                "reason": "Supported by the claim."
-            },
-            {
-                "citation": "https://example.com/nvidia",
-                "statement": "NVIDIA develops AI hardware.",
-                "status": "uncertain",
-                "reason": "The source is not conclusive."
+def test_validate_citations_accepts_initial_web_url():
+    initial = {
+        "completed_tasks": [{
+            "result": {
+                "results": [{
+                    "url": "https://example.com/initial"
+                }]
             }
-        ]
-    }))
-
-    result = verify_citation_support(
-        Mock(),
-        "NVIDIA develops GPUs [evidence_001]. "
-        "NVIDIA is a technology company [claim_001]. "
-        "NVIDIA's GPU development is also documented [claim_002]. "
-        "Related AI hardware evidence [evidence_003]. "
-        "Further details: https://example.com/nvidia",
-        initial,
-        followup
-    )
-
-    prompt = mock_generate.call_args.args[1]
-
-    assert "NVIDIA develops GPUs." in prompt
-    assert "claim_001" in prompt
-    assert "claim_002" in prompt
-    assert "evidence_003" in prompt
-    assert "https://example.com/nvidia" in prompt
-    assert len(result["supported"]) == 2
-    assert len(result["uncertain"]) == 1
-    assert result["unsupported"] == []
-
-
-@patch("agents.semantic_citation_validator.generate_content_with_failover")
-def test_verify_citation_support_classifies_unsupported(
-    mock_generate, research_data
-):
-    initial, followup = research_data
-
-    mock_generate.return_value = Mock(text=json.dumps({
-        "results": [{
-            "citation": "evidence_001",
-            "statement": "NVIDIA manufactures smartphones.",
-            "status": "unsupported",
-            "reason": "The passage does not support this."
         }]
-    }))
+    }
 
-    result = verify_citation_support(
-        Mock(),
-        "NVIDIA manufactures smartphones [evidence_001].",
-        initial,
-        followup
+    valid = collect_valid_citations(initial, {"final_results": []})
+
+    report = (
+        "NVIDIA develops AI hardware according to this source "
+        "https://example.com/initial"
     )
 
-    assert len(result["unsupported"]) == 1
-    assert result["supported"] == []
+    result = validate_citations(report, valid)
+
+    assert result["valid"] is True
+    assert result["invalid_urls"] == []
+    assert result["uncited_sentences"] == []
 
 
-@patch("agents.semantic_citation_validator.generate_content_with_failover")
-def test_verify_citation_support_rejects_empty_response(
-    mock_generate, research_data
-):
-    initial, followup = research_data
-    mock_generate.return_value = Mock(text="")
+def test_validate_citations_rejects_unknown_web_url():
+    valid = {
+        "evidence_ids": set(),
+        "claim_ids": set(),
+        "urls": {"https://example.com/known"},
+    }
 
-    with pytest.raises(ValueError):
-        verify_citation_support(
-            Mock(),
-            "NVIDIA develops GPUs [evidence_001].",
-            initial,
-            followup
-        )
+    report = "NVIDIA develops AI hardware https://example.com/unknown"
+
+    result = validate_citations(report, valid)
+
+    assert result["valid"] is False
+    assert result["invalid_urls"] == ["https://example.com/unknown"]
 
 
-@patch("agents.semantic_citation_validator.generate_content_with_failover")
-def test_verify_citation_support_rejects_invalid_json(
-    mock_generate, research_data
-):
-    initial, followup = research_data
-    mock_generate.return_value = Mock(text="not valid json")
+def test_validate_citations_preserves_evidence_and_claim_validation():
+    valid = {
+        "evidence_ids": {"evidence_001"},
+        "claim_ids": {"claim_001"},
+        "urls": set(),
+    }
 
-    with pytest.raises(json.JSONDecodeError):
-        verify_citation_support(
-            Mock(),
-            "NVIDIA develops GPUs [evidence_001]. "
-            "NVIDIA is a technology company [claim_001]. "
-            "NVIDIA's GPU development is documented [claim_002]. "
-            "Related AI hardware evidence [evidence_003]. "
-            "Further details: https://example.com/nvidia",
-            initial,
-            followup
-        )
+    report = (
+        "NVIDIA develops GPUs [evidence_001]. "
+        "NVIDIA is a technology company [claim_001]."
+    )
+
+    result = validate_citations(report, valid)
+
+    assert result["valid"] is True
+    assert result["invalid_evidence_ids"] == []
+    assert result["invalid_claim_ids"] == []
