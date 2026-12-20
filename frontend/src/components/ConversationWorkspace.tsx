@@ -86,7 +86,7 @@ export function ConversationWorkspace({
   );
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col">
+    <div className="flex h-screen min-h-0 flex-col lg:h-full">
       {/* Conversation header */}
       <div className="flex items-center justify-between gap-3 border-b border-[#1E2830] px-4 py-2.5 sm:px-6">
         <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#7F8B95] uppercase">

@@ -55,9 +55,10 @@
     letter-spacing: 0.004em;
     background-color: #0B0E11;
     background-image:
-      radial-gradient(1100px 700px at 12% -12%, rgba(63, 191, 168, 0.14), transparent 60%),
+      radial-gradient(1100px 700px at 12% -12%, rgba(95, 216, 196, 0.16), transparent 60%),
       radial-gradient(900px 620px at 94% 0%, rgba(138, 155, 224, 0.14), transparent 58%),
-      radial-gradient(800px 600px at 50% 120%, rgba(214, 168, 107, 0.06), transparent 62%),
+      radial-gradient(900px 700px at 0% 100%, rgba(95, 216, 196, 0.14), transparent 62%),
+      radial-gradient(900px 700px at 100% 100%, rgba(127, 240, 220, 0.10), transparent 60%),
       linear-gradient(180deg, #0E1216 0%, #0B0E11 55%, #090C0F 100%);
     background-attachment: fixed;
   }
@@ -85,6 +86,20 @@
     body::before {
       display: none;
     }
+  }
+
+  /* Soft sage/green wash along the bottom edge of the viewport */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 0 0;
+    height: 42vh;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 100% at 18% 100%, rgba(95, 216, 196, 0.14), transparent 70%),
+      radial-gradient(55% 100% at 82% 100%, rgba(127, 240, 220, 0.10), transparent 70%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
   }
 
   ::-webkit-scrollbar {

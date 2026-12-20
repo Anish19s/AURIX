@@ -2,8 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KnowledgeGraphOverlay } from './components/KnowledgeGraphOverlay';
 import { LandingWorkspace } from './components/LandingWorkspace';
 import { ConversationWorkspace } from './components/ConversationWorkspace';
+import { EditorialRail } from './components/EditorialRail';
+import { AboutDropdown } from './components/AboutDropdown';
 import { SourcePreviewModal } from './components/SourcePreviewModal';
-import { TopNav } from './components/TopNav';
 import { PRESET_REPORTS } from './data/mockIntelligence';
 import {
   AurixApiError,
@@ -161,49 +162,61 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col text-[#EDEAE2]">
-      <TopNav
-        hasActiveReport={exchanges.length > 0}
-        systemStatus={systemStatus}
-        onNewInvestigation={handleNewInvestigation}
-      />
-
-      <main className="min-h-0 flex-1">
-        {bannerError && (
-          <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6">
-            <div
-              role="alert"
-              className="rounded-xl border border-red-400/35 bg-red-950/45 px-4 py-3.5 text-[13.5px] text-red-100 space-y-1"
-            >
-              <div className="font-mono text-[11px] uppercase tracking-wider text-red-300">
-                {bannerError.title}
-              </div>
-              <p className="leading-relaxed text-red-100/90">{bannerError.message}</p>
-            </div>
-          </div>
-        )}
-
-        {exchanges.length === 0 && !pendingQuery && !pendingError ? (
-          <LandingWorkspace
-            queryInput={queryInput}
-            onQueryInputChange={setQueryInput}
-            onSubmitQuery={handleSubmitQuery}
-          />
-        ) : (
-          <ConversationWorkspace
-            exchanges={exchanges}
-            pendingQuery={pendingQuery}
-            pendingError={pendingError}
-            queryInput={queryInput}
-            onQueryInputChange={setQueryInput}
-            onSubmitQuery={handleSubmitQuery}
-            showInlineClaims={showInlineClaims}
-            onToggleInlineClaims={() => setShowInlineClaims((prev) => !prev)}
-            onExploreKnowledgeGraph={handleExploreKnowledgeGraph}
-            onInspectReference={setActiveReference}
+      <div className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col lg:flex-row lg:items-start">
+        {/* Left — floating editorial card (with logo) */}
+        <div className="flex-none lg:w-[20rem] lg:pl-8 lg:pr-2 xl:pl-10">
+          <EditorialRail
+            hasActiveReport={exchanges.length > 0}
             onNewInvestigation={handleNewInvestigation}
           />
-        )}
-      </main>
+        </div>
+
+        {/* Centre — main conversation/workspace (greatest emphasis) */}
+        <main className="min-h-0 min-w-0 flex-1 lg:h-screen">
+          {bannerError && (
+            <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6">
+              <div
+                role="alert"
+                className="rounded-xl border border-red-400/35 bg-red-950/45 px-4 py-3.5 text-[13.5px] text-red-100 space-y-1"
+              >
+                <div className="font-mono text-[11px] uppercase tracking-wider text-red-300">
+                  {bannerError.title}
+                </div>
+                <p className="leading-relaxed text-red-100/90">{bannerError.message}</p>
+              </div>
+            </div>
+          )}
+
+          {exchanges.length === 0 && !pendingQuery && !pendingError ? (
+            <LandingWorkspace
+              queryInput={queryInput}
+              onQueryInputChange={setQueryInput}
+              onSubmitQuery={handleSubmitQuery}
+            />
+          ) : (
+            <ConversationWorkspace
+              exchanges={exchanges}
+              pendingQuery={pendingQuery}
+              pendingError={pendingError}
+              queryInput={queryInput}
+              onQueryInputChange={setQueryInput}
+              onSubmitQuery={handleSubmitQuery}
+              showInlineClaims={showInlineClaims}
+              onToggleInlineClaims={() => setShowInlineClaims((prev) => !prev)}
+              onExploreKnowledgeGraph={handleExploreKnowledgeGraph}
+              onInspectReference={setActiveReference}
+              onNewInvestigation={handleNewInvestigation}
+            />
+          )}
+        </main>
+
+        {/* Right — About AURIX dropdown (context on demand) */}
+        <div className="flex-none lg:w-[16rem] lg:flex lg:items-start lg:justify-end lg:px-6 xl:px-8">
+          <div className="pt-2 lg:pt-6">
+            <AboutDropdown />
+          </div>
+        </div>
+      </div>
 
       {graphOpen && activeGraph && activeGraphExchange && (
         <KnowledgeGraphOverlay
