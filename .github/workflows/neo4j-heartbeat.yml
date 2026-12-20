@@ -1,0 +1,31 @@
+name: Neo4j Heartbeat
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Neo4j driver
+        run: pip install "neo4j>=5.28,<6.0"
+
+      - name: Run heartbeat
+        env:
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+          NEO4J_CONNECTION_TIMEOUT: "30"
+          NEO4J_MAX_RETRY_TIME: "60"
+        run: python -m scripts.neo4j_heartbeat
