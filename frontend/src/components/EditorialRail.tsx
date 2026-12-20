@@ -24,7 +24,7 @@ export function EditorialRail({
       </div>
 
       {/* Floating editorial card — modestly taller, content proportionate */}
-      <div className="relative flex w-full flex-col overflow-hidden rounded-2xl border border-[#26313A] bg-gradient-to-b from-[#1E2730] via-[#1B2329] to-[#161D23] p-6 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.95)] sm:p-7 lg:min-h-[33rem]">
+      <div className="relative flex w-full flex-col overflow-hidden rounded-2xl border border-[#26313A] bg-gradient-to-b from-[#1E2730] via-[#1B2329] to-[#161D23] p-6 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.95)] sm:p-7 lg:min-h-[35rem]">
         {/* Subtle green ambient glow inside the card */}
         <div
           aria-hidden="true"
@@ -35,25 +35,27 @@ export function EditorialRail({
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#3FBFA8]/60 to-transparent"
         />
 
-        <div className="relative flex flex-1 flex-col">
-          <div className="font-mono text-[10px] tracking-[0.22em] text-[#3FBFA8] uppercase">
-            The AURIX approach
+        <div className="relative flex flex-1 flex-col justify-between">
+          <div>
+            <div className="font-mono text-[11px] tracking-[0.2em] text-[#3FBFA8] uppercase">
+              The AURIX approach
+            </div>
+            <h2 className="mt-4 font-display text-[28px] font-semibold leading-[1.15] tracking-[-0.01em] text-[#EDEAE2]">
+              Beyond the signal. Into the intelligence.
+            </h2>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-[#B4BABA]">
+              Investigate evidence. Connect relationships. Discover what comes next.
+            </p>
           </div>
-          <h2 className="mt-3.5 font-display text-[23px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#EDEAE2]">
-            Beyond the signal. Into the intelligence.
-          </h2>
-          <p className="mt-3.5 text-[14px] leading-relaxed text-[#B4BABA]">
-            Investigate evidence. Connect relationships. Discover what comes next.
-          </p>
 
-          <ol className="mt-7 space-y-3.5 border-t border-[#202A31] pt-5">
+          <ol className="mt-8 space-y-4 border-t border-[#202A31] pt-6">
             {STEPS.map((step) => (
-              <li key={step.id} className="flex items-center gap-3">
-                <span className="font-mono text-[12px] tabular-nums text-[#6E7A79]">
+              <li key={step.id} className="flex items-center gap-3.5">
+                <span className="font-mono text-[13px] tabular-nums text-[#77827F]">
                   {step.id}
                 </span>
                 <span className="h-px flex-1 bg-[#202A31]" aria-hidden="true" />
-                <span className="font-mono text-[12px] tracking-[0.14em] text-[#C2C8C2]">
+                <span className="font-mono text-[13px] tracking-[0.14em] text-[#D0D5CF]">
                   {step.label}
                 </span>
               </li>
@@ -61,15 +63,15 @@ export function EditorialRail({
           </ol>
 
           {/* Distribute remaining vertical space; no filler text */}
-          <div className="mt-auto space-y-3 pt-7">
+          <div className="pt-8">
             {hasActiveReport && (
               <button
                 type="button"
                 onClick={onNewInvestigation}
-                className="aurix-focus group flex w-full items-center justify-between gap-2 rounded-lg border border-[#3FBFA8]/30 bg-[#1E2A33] px-3.5 py-2.5 text-[13px] font-medium text-[#A9B3BC] transition-colors hover:border-[#3FBFA8]/60 hover:text-[#EDEAE2]"
+                className="aurix-focus group flex w-full items-center justify-between gap-2 rounded-lg border border-[#3FBFA8]/30 bg-[#1E2A33] px-4 py-3 text-[13.5px] font-medium text-[#A9B3BC] transition-colors hover:border-[#3FBFA8]/60 hover:text-[#EDEAE2]"
               >
                 <span>New investigation</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#3FBFA8] transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 text-[#3FBFA8] transition-transform group-hover:translate-x-0.5" />
               </button>
             )}
           </div>
