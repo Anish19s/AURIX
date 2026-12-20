@@ -47,4 +47,4 @@ app.include_router(research_router,prefix="/api")
 app.include_router(health_router)
 @app.get("/health")
 def health_check():
-    return {"status":"healthy"}
+    return {"status":"alive"}

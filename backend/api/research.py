@@ -43,7 +43,10 @@ def research(request: Request, research_request: ResearchRequest):
             status_code=503,
             detail=f"External AI synthesis service (Gemini) is temporarily unavailable: {getattr(exc, 'message', str(exc))}",
         ) from exc
-    except (neo4j_exceptions.ServiceUnavailable, neo4j_exceptions.AuthError, neo4j_exceptions.Neo4jError) as exc:
+    except (
+        neo4j_exceptions.Neo4jError,
+        neo4j_exceptions.DriverError,
+    ) as exc:
         logger.exception("Neo4j error during AURIX research workflow")
         raise HTTPException(
             status_code=503,
@@ -58,7 +61,7 @@ def research(request: Request, research_request: ResearchRequest):
 
     try:
         structured = extract_workflow_artifacts(driver, query, final)
-    except neo4j_exceptions.Neo4jError as exc:
+    except (neo4j_exceptions.Neo4jError,neo4j_exceptions.DriverError) as exc:
         logger.exception("Neo4j enrichment error after research workflow")
         raise HTTPException(
             status_code=503,
@@ -96,9 +99,9 @@ def query_knowledge_graph(
             claim_entity_names=[],
             source_index_by_key={},
         )
-    except neo4j_exceptions.Neo4jError as exc:
-        logger.exception("Neo4j query error in /api/graph")
-        raise HTTPException(
-            status_code=503,
-            detail="Neo4j knowledge graph database is currently unavailable.",
-        ) from exc
+    except (neo4j_exceptions.Neo4jError,neo4j_exceptions.DriverError) as exc:
+            logger.exception("Neo4j query error in /api/graph")
+            raise HTTPException(
+                status_code=503,
+                detail="Neo4j knowledge graph database is currently unavailable.",
+            ) from exc

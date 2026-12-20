@@ -219,3 +219,67 @@ def test_status_healthy_and_degraded(client, monkeypatch):
     bad_resp = client.get("/status")
     assert bad_resp.status_code == 503
 
+
+
+def test_status_recovers_after_neo4j_outage(client, monkeypatch):
+    driver = client.app.state.driver
+    state = {"available": False}
+
+    def mock_verify():
+        if not state["available"]:
+            raise RuntimeError("Connection refused")
+
+    monkeypatch.setattr(driver, "verify_connectivity", mock_verify)
+
+    # Neo4j unavailable
+    response = client.get("/status")
+    assert response.status_code == 503
+
+    # Neo4j recovers
+    state["available"] = True
+
+    response = client.get("/status")
+    assert response.status_code == 200
+    assert response.json() == {
+        "status": "healthy",
+        "database": "connected"
+    }
+
+def test_direct_graph_driver_error_returns_503(client, monkeypatch):
+    from neo4j.exceptions import ServiceUnavailable
+
+    def mock_build_graph(**kwargs):
+        raise ServiceUnavailable("Neo4j connection lost")
+
+    monkeypatch.setattr(
+        "backend.api.research.build_investigation_graph",
+        mock_build_graph,
+    )
+
+    response = client.get(
+        "/api/graph",
+        params={"query": "NVIDIA AI infrastructure"},
+    )
+
+    assert response.status_code == 503
+    assert "Neo4j" in response.json()["detail"]
+
+
+def test_research_driver_error_returns_503(client, monkeypatch):
+    from neo4j.exceptions import ServiceUnavailable
+
+    def mock_workflow(driver, client, query):
+        raise ServiceUnavailable("Neo4j connection lost")
+
+    monkeypatch.setattr(
+        "backend.api.research.run_research_workflow",
+        mock_workflow,
+    )
+
+    response = client.post(
+        "/api/research",
+        json={"query": "Analyze NVIDIA AI infrastructure"},
+    )
+
+    assert response.status_code == 503
+    assert "Neo4j" in response.json()["detail"]
