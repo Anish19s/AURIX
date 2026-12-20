@@ -1,7 +1,7 @@
 import argparse
 import os
 
-from google import genai
+from ingestion.extraction.llm_client import create_gemini_client
 
 from ingestion.neo4j_client import create_neo4j_driver
 
@@ -26,7 +26,7 @@ def main():
     if not api_key:
         raise ValueError("GEMINI_API_KEY is not set")
 
-    client = genai.Client(api_key=api_key)
+    client = create_gemini_client()
     driver = create_neo4j_driver()
     try:
         result = embed_all_evidence(
