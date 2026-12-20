@@ -4,6 +4,7 @@ import { LandingWorkspace } from './components/LandingWorkspace';
 import { ConversationWorkspace } from './components/ConversationWorkspace';
 import { EditorialRail } from './components/EditorialRail';
 import { AboutDropdown } from './components/AboutDropdown';
+import { MemePanel } from './components/MemePanel';
 import { SourcePreviewModal } from './components/SourcePreviewModal';
 import { PRESET_REPORTS } from './data/mockIntelligence';
 import {
@@ -84,6 +85,9 @@ export default function App() {
       const trimmed = rawQuery.trim();
       if (!trimmed || inFlight.current) return;
 
+      // Clear the composer immediately so the input never repopulates with a
+      // previous/suggested query while the request is in flight or after it resolves.
+      setQueryInput('');
       inFlight.current = true;
       setPendingQuery(trimmed);
       setPendingError(null);
@@ -162,9 +166,9 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col text-[#EDEAE2]">
-      <div className="mx-auto flex w-full max-w-[1500px] flex-1 flex-col lg:flex-row lg:items-start">
-        {/* Left — floating editorial card (with logo) */}
-        <div className="flex-none lg:w-[20rem] lg:pl-8 lg:pr-2 xl:pl-10">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col lg:flex-row lg:items-center">
+        {/* Left — floating editorial card, pushed well left and vertically centred */}
+        <div className="flex-none lg:w-[22rem] lg:pl-14 lg:pr-10 xl:pl-20">
           <EditorialRail
             hasActiveReport={exchanges.length > 0}
             onNewInvestigation={handleNewInvestigation}
@@ -210,12 +214,15 @@ export default function App() {
           )}
         </main>
 
-        {/* Right — About AURIX dropdown (context on demand) */}
-        <div className="flex-none lg:w-[16rem] lg:flex lg:items-start lg:justify-end lg:px-6 xl:px-8">
-          <div className="pt-2 lg:pt-6">
+{/* Right — About AURIX dropdown layered above the unframed meme */}
+        <aside className="relative flex-none lg:w-[24rem] lg:flex lg:items-center lg:justify-center lg:px-8 xl:px-10">
+          <div className="relative z-50 lg:absolute lg:right-8 lg:top-10 xl:right-10">
             <AboutDropdown />
           </div>
-        </div>
+          <div className="w-full max-w-sm lg:max-w-[22rem] lg:-mt-16">
+            <MemePanel imageSrc="/src/assets/meme.png" />
+          </div>
+        </aside>
       </div>
 
       {graphOpen && activeGraph && activeGraphExchange && (

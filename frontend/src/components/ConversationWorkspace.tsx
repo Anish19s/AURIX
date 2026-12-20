@@ -92,11 +92,6 @@ export function ConversationWorkspace({
         <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#7F8B95] uppercase">
           <Sparkles className="h-3.5 w-3.5 text-[#3FBFA8]" />
           <span>Research conversation</span>
-          <span aria-hidden="true" className="h-px w-4 bg-[#26313A]" />
-          <span>
-            {exchanges.length} exchange{exchanges.length === 1 ? '' : 's'}
-            {isBusy ? ' · investigating' : ''}
-          </span>
         </div>
         <button
           type="button"

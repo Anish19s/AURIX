@@ -10,12 +10,17 @@ const POINTS = [
 
 export function AboutDropdown() {
   const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
     const handleDown = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (
+        !triggerRef.current?.contains(target) &&
+        !panelRef.current?.contains(target)
+      ) {
         setOpen(false);
       }
     };
@@ -31,13 +36,14 @@ export function AboutDropdown() {
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative shrink-0">
+    <div className="relative flex flex-col items-end gap-2">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="about-aurix-panel"
-        className="aurix-focus inline-flex items-center gap-1.5 rounded-md border border-[#26313A] bg-[#161D23]/80 px-2.5 py-1.5 text-[11.5px] font-medium tracking-wide text-[#A9B3BC] transition-colors hover:border-[#3FBFA8]/40 hover:text-[#EDEAE2] whitespace-nowrap"
+        className="aurix-focus inline-flex items-center gap-1.5 rounded-md border border-[#26313A] bg-[#161D23]/90 px-2.5 py-1.5 text-[11.5px] font-medium tracking-wide text-[#A9B3BC] shadow-sm backdrop-blur-sm transition-colors hover:border-[#3FBFA8]/40 hover:text-[#EDEAE2] whitespace-nowrap"
       >
         About AURIX
         <ChevronDown
@@ -47,10 +53,11 @@ export function AboutDropdown() {
 
       {open && (
         <div
+          ref={panelRef}
           id="about-aurix-panel"
           role="dialog"
           aria-label="About AURIX"
-          className="absolute right-0 top-full mt-2 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-[#26313A] bg-gradient-to-b from-[#1A2229] to-[#161D23] p-5 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.95)]"
+          className="absolute right-0 top-full z-50 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-[#2A353D] bg-[#12181D] p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95)]"
         >
           <div
             aria-hidden="true"
@@ -73,8 +80,14 @@ export function AboutDropdown() {
               </div>
               <ul className="mt-3 space-y-2">
                 {POINTS.map((point) => (
-                  <li key={point} className="flex items-start gap-2 text-[12px] leading-relaxed text-[#A9B3BC]">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-[#3FBFA8]/80" aria-hidden="true" />
+                  <li
+                    key={point}
+                    className="flex items-start gap-2 text-[12px] leading-relaxed text-[#A9B3BC]"
+                  >
+                    <span
+                      className="mt-1.5 h-1 w-1 shrink-0 rotate-45 bg-[#3FBFA8]/80"
+                      aria-hidden="true"
+                    />
                     <span>{point}</span>
                   </li>
                 ))}

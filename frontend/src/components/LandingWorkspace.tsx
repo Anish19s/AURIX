@@ -54,7 +54,7 @@ export function LandingWorkspace({
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       if (queryInput.trim()) {
         onSubmitQuery(queryInput);
@@ -84,13 +84,9 @@ export function LandingWorkspace({
             Understand what moves the world.
           </h1>
 
-          <div className="mt-4 max-w-xl space-y-2">
+          <div className="mt-4 max-w-xl">
             <p className="text-[15px] leading-relaxed text-[#A9B3BC] sm:text-[16.5px]">
               Connect the signals. Discover the relationships. Understand what comes next.
-            </p>
-            <p className="text-[13px] leading-relaxed text-[#7F8B95]">
-              AURIX investigates a question, surfaces the evidence, and maps the relationships —
-              then you can go deeper with follow-ups.
             </p>
           </div>
         </header>
@@ -126,7 +122,7 @@ export function LandingWorkspace({
 
           <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#202A31] bg-[#0E1216]/70 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-3 text-[12px] text-[#5E6A73]">
-              <span className="hidden font-mono sm:inline">⌘ / Ctrl + Enter to investigate</span>
+              <span className="hidden font-mono sm:inline">Enter to investigate · Shift+Enter for a newline</span>
               {queryInput.trim().length > 0 && (
                 <button
                   type="button"
@@ -171,7 +167,6 @@ export function LandingWorkspace({
                 key={item.id}
                 type="button"
                 onClick={() => {
-                  onQueryInputChange(item.query);
                   onSubmitQuery(item.query);
                 }}
                 className="group flex items-start justify-between gap-3 rounded-lg border border-[#26313A] bg-[#161D23]/80 px-4 py-4 text-left transition-all duration-200 hover:-translate-y-px hover:border-[#3FBFA8]/60 hover:bg-[#1A2229] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3FBFA8]"
