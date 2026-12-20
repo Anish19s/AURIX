@@ -10,7 +10,8 @@ def search_web(query: str, max_results: int = 5,include_domains: list[str] | Non
     search_args = {
         "query": query,
         "search_depth": "basic",
-        "max_results": max_results
+        "max_results": max_results,
+        "timeout": 20
     }
 
     if include_domains:

@@ -65,5 +65,6 @@ def test_search_web_uses_basic_search_and_limit(monkeypatch):
     mock_client.search.assert_called_once_with(
         query="NVIDIA AI developments",
         search_depth="basic",
-        max_results=3
+        max_results=3,
+        timeout=20
     )

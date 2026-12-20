@@ -84,3 +84,56 @@ def test_synthesizer_receives_both_research_results():
 
     assert str(initial) in captured["prompt"]
     assert str(followup) in captured["prompt"]
+
+def test_synthesizer_handles_unavailable_tavily_results(monkeypatch):
+    captured = {}
+
+    class MockResponse:
+        text = "Report based on internal evidence [evidence_001]"
+
+    def mock_generate(client, prompt, config=None, model=None):
+        captured["prompt"] = prompt
+        return MockResponse()
+
+    monkeypatch.setattr(
+        "agents.research_synthesizer.generate_content_with_failover",
+        mock_generate
+    )
+
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": "evidence_001",
+                            "text": "NVIDIA produces GPUs."
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+
+    followup = {
+        "final_results": [
+            {
+                "gap_id": "G1",
+                "result": {"results": []},
+                "error": "Tavily API unavailable"
+            }
+        ]
+    }
+
+    result = synthesize_research(
+        None,
+        "Analyse NVIDIA",
+        initial,
+        followup
+    )
+
+    assert result == "Report based on internal evidence [evidence_001]"
+    assert "evidence_001" in captured["prompt"]
+    assert "Tavily API unavailable" in captured["prompt"]
+    assert "results" in captured["prompt"]
