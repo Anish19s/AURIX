@@ -1,20 +1,21 @@
 interface AurixLogoProps {
   showDescriptor?: boolean;
   size?: 'sm' | 'md' | 'lg';
-  variant?: 'copper' | 'monochrome';
+  variant?: 'teal' | 'copper' | 'monochrome';
 }
 
 export function AurixSymbol({
   size = 24,
-  variant = 'copper',
+  variant = 'teal',
 }: {
   size?: number;
-  variant?: 'copper' | 'monochrome';
+  variant?: 'teal' | 'copper' | 'monochrome';
 }) {
-  const lineStroke = variant === 'copper' ? '#A7AFB0' : 'currentColor';
-  const primaryAccent = variant === 'copper' ? '#D88A55' : 'currentColor';
-  const nexusHighlight = variant === 'copper' ? '#E7A77C' : 'currentColor';
-  const baseNode = variant === 'copper' ? '#E9E7E2' : 'currentColor';
+  const lineStroke = variant === 'teal' ? '#5FD8C4' : variant === 'copper' ? '#A7AFB0' : 'currentColor';
+  const primaryAccent = variant === 'teal' ? '#3FBFA8' : variant === 'copper' ? '#D88A55' : 'currentColor';
+  const nexusHighlight = variant === 'teal' ? '#8FE9DC' : variant === 'copper' ? '#E7A77C' : 'currentColor';
+  const baseNode = variant === 'teal' ? '#EDEAE2' : variant === 'copper' ? '#E9E7E2' : 'currentColor';
+  const coreFill = variant === 'teal' ? '#0E1216' : '#141719';
 
   return (
     <svg
@@ -46,7 +47,7 @@ export function AurixSymbol({
         cx="16"
         cy="19"
         r="2.4"
-        fill="#141719"
+        fill={coreFill}
         stroke={primaryAccent}
         strokeWidth="1.6"
       />

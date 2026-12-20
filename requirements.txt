@@ -6,3 +6,4 @@ fastapi
 uvicorn
 pytest
 tavily-python>=0.7,<1.0
+python-dotenv

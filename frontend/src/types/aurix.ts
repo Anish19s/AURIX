@@ -180,13 +180,18 @@ export interface ExampleQuery {
   category: string;
 }
 
-export interface ResearchHistoryItem {
+export interface ConversationExchange {
+  id: string;
+  query: string;
+  report: ResearchReport;
+  createdAt: string;
+}
+
+export interface ConversationError {
   id: string;
   query: string;
   title: string;
-  generatedAt: string;
-  citationCount: number;
-  entityCount: number;
+  message: string;
 }
 
 export interface SystemStatus {

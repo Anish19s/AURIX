@@ -9,6 +9,9 @@ from google.genai import errors, types
 import random
 logger = logging.getLogger(__name__)
 from types import SimpleNamespace
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class GeminiDailyQuotaExceeded(Exception):
     pass

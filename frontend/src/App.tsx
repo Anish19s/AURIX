@@ -1,10 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { HistoryDrawer } from './components/HistoryDrawer';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KnowledgeGraphOverlay } from './components/KnowledgeGraphOverlay';
 import { LandingWorkspace } from './components/LandingWorkspace';
-import { ResearchBriefing } from './components/ResearchBriefing';
+import { ConversationWorkspace } from './components/ConversationWorkspace';
 import { SourcePreviewModal } from './components/SourcePreviewModal';
-import { SynthesisLoader } from './components/SynthesisLoader';
 import { TopNav } from './components/TopNav';
 import { PRESET_REPORTS } from './data/mockIntelligence';
 import {
@@ -15,23 +13,31 @@ import {
   runResearchInvestigation,
 } from './services/aurixApi';
 import {
+  ConversationExchange,
+  ConversationError,
   QueryKnowledgeGraph,
-  ResearchHistoryItem,
   ResearchReference,
   ResearchReport,
 } from './types/aurix';
 
-interface ErrorBannerState {
+interface BannerError {
   title: string;
   message: string;
 }
 
+const createId = () =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
 export default function App() {
   const [systemStatus, setSystemStatus] = useState(getInitialSystemStatus);
   const [queryInput, setQueryInput] = useState('');
-  const [submittedQuery, setSubmittedQuery] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<ErrorBannerState | null>(null);
+  const [exchanges, setExchanges] = useState<ConversationExchange[]>([]);
+  const [pendingQuery, setPendingQuery] = useState<string | null>(null);
+  const [pendingError, setPendingError] = useState<ConversationError | null>(null);
+  const [bannerError, setBannerError] = useState<BannerError | null>(null);
+  const inFlight = useRef(false);
 
   // Preload preset reports only in mock preview mode so live API mode never mixes mock data
   const [reportsById, setReportsById] = useState<Record<string, ResearchReport>>(() => {
@@ -45,25 +51,16 @@ export default function App() {
     return initial;
   });
 
-  const [historyIds, setHistoryIds] = useState<string[]>(() => {
-    if (getInitialSystemStatus().mode !== 'mock') {
-      return [];
-    }
-    return Object.values(PRESET_REPORTS)
-      .slice(0, 3)
-      .map((r) => r.id);
-  });
-
-  const [activeReportId, setActiveReportId] = useState<string | null>(null);
-  const [historyOpen, setHistoryOpen] = useState(false);
-  const [showInlineClaims, setShowInlineClaims] = useState(true);
-
-  // Contextual Knowledge Graph overlay state
+  // Contextual Knowledge Graph overlay state (scoped to a single exchange)
   const [graphOpen, setGraphOpen] = useState(false);
   const [activeGraph, setActiveGraph] = useState<QueryKnowledgeGraph | null>(null);
+  const [activeGraphReportId, setActiveGraphReportId] = useState<string | null>(null);
 
   // Source citation modal state
   const [activeReference, setActiveReference] = useState<ResearchReference | null>(null);
+
+  // Inline evidence visibility is a UI preference, kept in memory (not persisted)
+  const [showInlineClaims, setShowInlineClaims] = useState(true);
 
   useEffect(() => {
     if (systemStatus.mode !== 'api') return;
@@ -81,32 +78,15 @@ export default function App() {
     };
   }, [systemStatus.apiBaseUrl, systemStatus.mode]);
 
-  const activeReport = activeReportId ? reportsById[activeReportId] ?? null : null;
-
-  const historyItems: ResearchHistoryItem[] = useMemo(
-    () =>
-      historyIds
-        .map((id) => reportsById[id])
-        .filter((r): r is ResearchReport => Boolean(r))
-        .map((r) => ({
-          id: r.id,
-          query: r.query,
-          title: r.title,
-          generatedAt: r.generatedAt,
-          citationCount: r.references.length,
-          entityCount: r.knowledgeGraph.nodes.length,
-        })),
-    [historyIds, reportsById]
-  );
-
   const handleSubmitQuery = useCallback(
-    async (query: string) => {
-      const trimmed = query.trim();
-      if (!trimmed || isLoading) return;
+    async (rawQuery: string) => {
+      const trimmed = rawQuery.trim();
+      if (!trimmed || inFlight.current) return;
 
-      setSubmittedQuery(trimmed);
-      setIsLoading(true);
-      setError(null);
+      inFlight.current = true;
+      setPendingQuery(trimmed);
+      setPendingError(null);
+      setBannerError(null);
       setGraphOpen(false);
 
       try {
@@ -115,154 +95,121 @@ export default function App() {
           systemStatus.mode === 'api' ? systemStatus.apiBaseUrl : undefined
         );
         setReportsById((prev) => ({ ...prev, [report.id]: report }));
-        setHistoryIds((prev) => [
-          report.id,
-          ...prev.filter((existingId) => existingId !== report.id),
-        ]);
-        setActiveReportId(report.id);
-        setQueryInput('');
+        setExchanges((prev) => [...prev, { id: createId(), query: trimmed, report, createdAt: new Date().toISOString() }]);
       } catch (err) {
+        let title: string;
+        let message: string;
         if (err instanceof AurixApiError) {
           if (err.kind === 'network') {
-            setError({
-              title: 'Backend Connection Failure',
-              message: err.message,
-            });
+            title = 'Backend Connection Failure';
+            message = err.message;
           } else if (err.kind === 'validation') {
-            setError({
-              title: 'Invalid Research Query (HTTP 422)',
-              message: err.message,
-            });
+            title = 'Invalid Research Query (HTTP 422)';
+            message = err.message;
           } else if (err.kind === 'llm_unavailable') {
-            setError({
-              title: `External Service Unavailable (HTTP ${err.statusCode ?? 503})`,
-              message: err.message,
-            });
+            title = `External Service Unavailable (HTTP ${err.statusCode ?? 503})`;
+            message = err.message;
           } else {
-            setError({
-              title: `Research Execution Failure (HTTP ${err.statusCode ?? 500})`,
-              message: err.message,
-            });
+            title = `Research Execution Failure (HTTP ${err.statusCode ?? 500})`;
+            message = err.message;
           }
         } else {
-          setError({
-            title: 'Unexpected Error',
-            message:
-              err instanceof Error
-                ? err.message
-                : 'An unexpected error occurred while running the investigation.',
-          });
+          title = 'Unexpected Error';
+          message =
+            err instanceof Error
+              ? err.message
+              : 'An unexpected error occurred while running the investigation.';
         }
+        setPendingError({ id: createId(), query: trimmed, title, message });
       } finally {
-        setIsLoading(false);
+        inFlight.current = false;
+        setPendingQuery(null);
       }
     },
-    [isLoading, systemStatus.apiBaseUrl, systemStatus.mode]
+    [systemStatus.apiBaseUrl, systemStatus.mode]
   );
 
   const handleNewInvestigation = useCallback(() => {
-    setActiveReportId(null);
-    setError(null);
+    setExchanges([]);
+    setPendingQuery(null);
+    setPendingError(null);
+    setBannerError(null);
     setGraphOpen(false);
+    setActiveGraph(null);
+    setActiveGraphReportId(null);
   }, []);
 
-  const handleSelectHistoryItem = useCallback((reportId: string) => {
-    setActiveReportId(reportId);
-    setError(null);
-    setGraphOpen(false);
-  }, []);
+  const handleExploreKnowledgeGraph = useCallback(
+    async (reportId: string) => {
+      const exchange = exchanges.find((e) => e.report.id === reportId);
+      if (!exchange) return;
+      const subgraph = await fetchQuerySubgraph(
+        exchange.report,
+        systemStatus.mode === 'api' ? systemStatus.apiBaseUrl : undefined
+      );
+      setActiveGraph(subgraph);
+      setActiveGraphReportId(reportId);
+      setGraphOpen(true);
+    },
+    [exchanges, systemStatus.apiBaseUrl, systemStatus.mode]
+  );
 
-  const handleClearHistory = useCallback(() => {
-    setHistoryIds([]);
-  }, []);
-
-  const handleExploreKnowledgeGraph = useCallback(async () => {
-    if (!activeReport) return;
-    const subgraph = await fetchQuerySubgraph(
-      activeReport,
-      systemStatus.mode === 'api' ? systemStatus.apiBaseUrl : undefined
-    );
-    setActiveGraph(subgraph);
-    setGraphOpen(true);
-  }, [activeReport, systemStatus.apiBaseUrl, systemStatus.mode]);
-
-  const handleUpdateApiUrl = useCallback((url: string) => {
-    const cleanUrl = url.trim();
-    if (!cleanUrl) return;
-    setSystemStatus((prev) => ({
-      ...prev,
-      mode: 'api',
-      apiBaseUrl: cleanUrl,
-      graphStatusLabel: 'Connecting to FastAPI + Neo4j…',
-    }));
-  }, []);
+  const activeGraphExchange = useMemo(
+    () => exchanges.find((e) => e.report.id === activeGraphReportId) ?? null,
+    [exchanges, activeGraphReportId]
+  );
 
   return (
-    <div className="min-h-screen flex flex-col text-[#E9E7E2]">
+    <div className="flex min-h-screen flex-col text-[#EDEAE2]">
       <TopNav
-        hasActiveReport={Boolean(activeReport) && !isLoading}
-        historyCount={historyItems.length}
+        hasActiveReport={exchanges.length > 0}
         systemStatus={systemStatus}
-        showInlineClaims={showInlineClaims}
-        onToggleInlineClaims={() => setShowInlineClaims((prev) => !prev)}
         onNewInvestigation={handleNewInvestigation}
-        onOpenHistory={() => setHistoryOpen(true)}
-        onUpdateApiUrl={handleUpdateApiUrl}
       />
 
-      <main className="flex-1">
-        {error && (
+      <main className="min-h-0 flex-1">
+        {bannerError && (
           <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6">
             <div
               role="alert"
               className="rounded-xl border border-red-400/35 bg-red-950/45 px-4 py-3.5 text-[13.5px] text-red-100 space-y-1"
             >
               <div className="font-mono text-[11px] uppercase tracking-wider text-red-300">
-                {error.title}
+                {bannerError.title}
               </div>
-              <p className="leading-relaxed text-red-100/90">{error.message}</p>
+              <p className="leading-relaxed text-red-100/90">{bannerError.message}</p>
             </div>
           </div>
         )}
 
-        {isLoading ? (
-          <SynthesisLoader query={submittedQuery} />
-        ) : activeReport ? (
-          <ResearchBriefing
-            report={activeReport}
-            queryInput={queryInput}
-            onQueryInputChange={setQueryInput}
-            onSubmitQuery={handleSubmitQuery}
-            showInlineClaims={showInlineClaims}
-            onExploreKnowledgeGraph={handleExploreKnowledgeGraph}
-            onInspectReference={setActiveReference}
-          />
-        ) : (
+        {exchanges.length === 0 && !pendingQuery && !pendingError ? (
           <LandingWorkspace
             queryInput={queryInput}
             onQueryInputChange={setQueryInput}
             onSubmitQuery={handleSubmitQuery}
-            recentHistory={historyItems}
-            onSelectHistoryItem={handleSelectHistoryItem}
-            mode={systemStatus.mode}
+          />
+        ) : (
+          <ConversationWorkspace
+            exchanges={exchanges}
+            pendingQuery={pendingQuery}
+            pendingError={pendingError}
+            queryInput={queryInput}
+            onQueryInputChange={setQueryInput}
+            onSubmitQuery={handleSubmitQuery}
+            showInlineClaims={showInlineClaims}
+            onToggleInlineClaims={() => setShowInlineClaims((prev) => !prev)}
+            onExploreKnowledgeGraph={handleExploreKnowledgeGraph}
+            onInspectReference={setActiveReference}
+            onNewInvestigation={handleNewInvestigation}
           />
         )}
       </main>
 
-      <HistoryDrawer
-        open={historyOpen}
-        items={historyItems}
-        activeReportId={activeReportId}
-        onClose={() => setHistoryOpen(false)}
-        onSelectHistoryItem={handleSelectHistoryItem}
-        onClearHistory={handleClearHistory}
-      />
-
-      {activeGraph && activeReport && (
+      {graphOpen && activeGraph && activeGraphExchange && (
         <KnowledgeGraphOverlay
           open={graphOpen}
           graph={activeGraph}
-          references={activeReport.references}
+          references={activeGraphExchange.report.references}
           onClose={() => setGraphOpen(false)}
           onInspectReference={setActiveReference}
         />

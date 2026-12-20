@@ -33,30 +33,30 @@ const ENTITY_STYLE: Record<
 > = {
   company: {
     label: 'Company',
-    stroke: '#D88A55',
-    fill: '#202528',
-    text: '#E7A77C',
+    stroke: '#3FBFA8',
+    fill: '#1A2229',
+    text: '#8FE9DC',
     short: 'CO',
   },
   technology: {
     label: 'Technology',
-    stroke: '#E9E7E2',
-    fill: '#202528',
-    text: '#E9E7E2',
+    stroke: '#EDEAE2',
+    fill: '#1A2229',
+    text: '#EDEAE2',
     short: 'TECH',
   },
   person: {
     label: 'Person',
-    stroke: '#A9653D',
-    fill: '#202528',
-    text: '#D88A55',
+    stroke: '#2B8E7E',
+    fill: '#1A2229',
+    text: '#3FBFA8',
     short: 'PER',
   },
   institution: {
     label: 'Institution',
-    stroke: '#737D80',
-    fill: '#202528',
-    text: '#A7AFB0',
+    stroke: '#7F8B95',
+    fill: '#1A2229',
+    text: '#A9B3BC',
     short: 'INST',
   },
 };
@@ -332,23 +332,23 @@ export function KnowledgeGraphOverlay({
       className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5"
     >
       <div
-        className="fixed inset-0 bg-[#0A0C0D]/80 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#05070A]/80 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex h-full w-full max-w-[1440px] flex-col overflow-hidden rounded-lg border border-[#394245] bg-[#141719] shadow-2xl shadow-black/90">
+      <div className="relative z-10 flex h-full w-full max-w-[1440px] flex-col overflow-hidden rounded-lg border border-[#26313A] bg-[#0E1216] shadow-2xl shadow-black/90">
         {/* Overlay Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#394245] bg-[#202528] px-4 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#26313A] bg-[#1A2229] px-4 py-3 sm:px-6">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-[#D88A55] uppercase tracking-[0.14em]">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-[#3FBFA8] uppercase tracking-[0.14em]">
               <span>Knowledge Graph Network</span>
-              <span aria-hidden="true" className="text-[#737D80]">·</span>
-              <span className="text-[#A7AFB0] tabular-nums">
+              <span aria-hidden="true" className="text-[#7F8B95]">·</span>
+              <span className="text-[#A9B3BC] tabular-nums">
                 {graph.nodes.length} Entities · {graph.edges.length} Connections
               </span>
             </div>
-            <h2 className="mt-0.5 font-display text-[15px] font-semibold text-[#E9E7E2] truncate">
+            <h2 className="mt-0.5 font-display text-[15px] font-semibold text-[#EDEAE2] truncate">
               {graph.queryFocus}
             </h2>
           </div>
@@ -358,7 +358,7 @@ export function KnowledgeGraphOverlay({
             <div
               role="group"
               aria-label="Filter graph entity types"
-              className="hidden md:flex items-center gap-1 rounded-md border border-[#394245] bg-[#141719] p-1"
+              className="hidden md:flex items-center gap-1 rounded-md border border-[#26313A] bg-[#0E1216] p-1"
             >
               {(
                 [
@@ -375,8 +375,8 @@ export function KnowledgeGraphOverlay({
                   onClick={() => setTypeFilter(tab.id)}
                   className={`rounded px-2.5 py-1 text-[12px] font-medium transition-colors whitespace-nowrap ${
                     typeFilter === tab.id
-                      ? 'bg-[#30383B] text-[#E7A77C] border border-[#D88A55]/50'
-                      : 'text-[#A7AFB0] hover:text-[#E9E7E2] border border-transparent'
+                      ? 'bg-[#212B33] text-[#8FE9DC] border border-[#3FBFA8]/50'
+                      : 'text-[#A9B3BC] hover:text-[#EDEAE2] border border-transparent'
                   }`}
                 >
                   {tab.label}
@@ -388,7 +388,7 @@ export function KnowledgeGraphOverlay({
               type="button"
               onClick={onClose}
               aria-label="Close knowledge graph"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#394245] bg-[#30383B] px-3 py-1.5 text-[12.5px] font-medium text-[#E9E7E2] hover:border-[#737D80] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#26313A] bg-[#212B33] px-3 py-1.5 text-[12.5px] font-medium text-[#EDEAE2] hover:border-[#7F8B95] transition-colors"
             >
               <X className="h-4 w-4" />
               <span className="hidden sm:inline">Close</span>
@@ -399,7 +399,7 @@ export function KnowledgeGraphOverlay({
         {/* Main Split Workspace: Interactive Canvas + Inspector */}
         <div className="flex flex-1 min-h-0 flex-col lg:flex-row overflow-hidden">
           {/* Interactive Graph Canvas */}
-          <div className="relative flex-1 min-h-[340px] overflow-hidden bg-[#141719]">
+          <div className="relative flex-1 min-h-[340px] overflow-hidden bg-[#0E1216]">
             <div
               ref={containerRef}
               onWheel={handleWheel}
@@ -433,7 +433,7 @@ export function KnowledgeGraphOverlay({
                     markerHeight="5"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#737D80" />
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7F8B95" />
                   </marker>
                   <marker
                     id="edge-arrow-copper"
@@ -444,7 +444,7 @@ export function KnowledgeGraphOverlay({
                     markerHeight="5.5"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#D88A55" />
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3FBFA8" />
                   </marker>
                 </defs>
 
@@ -508,10 +508,10 @@ export function KnowledgeGraphOverlay({
                           y2={t.y}
                           stroke={
                             isSelectedEdge
-                              ? '#E7A77C'
+                              ? '#8FE9DC'
                               : highlighted
-                              ? '#D88A55'
-                              : '#394245'
+                              ? '#3FBFA8'
+                              : '#26313A'
                           }
                           strokeWidth={isSelectedEdge ? 2.2 : highlighted ? 1.6 : 1.1}
                           markerEnd={
@@ -539,8 +539,8 @@ export function KnowledgeGraphOverlay({
                                 width={pillWidth}
                                 height={18}
                                 rx={3}
-                                fill={isSelectedEdge ? '#30383B' : '#141719'}
-                                stroke={highlighted ? '#D88A55' : '#394245'}
+                                fill={isSelectedEdge ? '#212B33' : '#0E1216'}
+                                stroke={highlighted ? '#3FBFA8' : '#26313A'}
                                 strokeWidth={0.8}
                               />
                             );
@@ -548,7 +548,7 @@ export function KnowledgeGraphOverlay({
                           <text
                             textAnchor="middle"
                             dominantBaseline="central"
-                            fill={highlighted ? '#E7A77C' : '#737D80'}
+                            fill={highlighted ? '#8FE9DC' : '#7F8B95'}
                             fontSize="8.5"
                             fontFamily="IBM Plex Mono, monospace"
                             fontWeight="500"
@@ -593,14 +593,14 @@ export function KnowledgeGraphOverlay({
                                 <circle
                                   r={27}
                                   fill="none"
-                                  stroke={isSelected ? '#E7A77C' : '#737D80'}
+                                  stroke={isSelected ? '#8FE9DC' : '#7F8B95'}
                                   strokeWidth={1.4}
                                 />
                               )}
                               <circle
                                 r={21}
-                                fill={isSelected ? '#30383B' : st.fill}
-                                stroke={isSelected ? '#E7A77C' : st.stroke}
+                                fill={isSelected ? '#212B33' : st.fill}
+                                stroke={isSelected ? '#8FE9DC' : st.stroke}
                                 strokeWidth={isSelected ? 2 : 1.5}
                               />
                             </>
@@ -617,7 +617,7 @@ export function KnowledgeGraphOverlay({
                                   rx={4}
                                   transform="rotate(45)"
                                   fill="none"
-                                  stroke={isSelected ? '#E7A77C' : '#737D80'}
+                                  stroke={isSelected ? '#8FE9DC' : '#7F8B95'}
                                   strokeWidth={1.4}
                                 />
                               )}
@@ -628,8 +628,8 @@ export function KnowledgeGraphOverlay({
                                 height={32}
                                 rx={3}
                                 transform="rotate(45)"
-                                fill={isSelected ? '#30383B' : st.fill}
-                                stroke={isSelected ? '#E7A77C' : st.stroke}
+                                fill={isSelected ? '#212B33' : st.fill}
+                                stroke={isSelected ? '#8FE9DC' : st.stroke}
                                 strokeWidth={isSelected ? 2 : 1.4}
                               />
                             </>
@@ -641,14 +641,14 @@ export function KnowledgeGraphOverlay({
                                 <circle
                                   r={22}
                                   fill="none"
-                                  stroke={isSelected ? '#E7A77C' : '#737D80'}
+                                  stroke={isSelected ? '#8FE9DC' : '#7F8B95'}
                                   strokeWidth={1.4}
                                 />
                               )}
                               <circle
                                 r={16}
-                                fill={isSelected ? '#30383B' : st.fill}
-                                stroke={isSelected ? '#E7A77C' : st.stroke}
+                                fill={isSelected ? '#212B33' : st.fill}
+                                stroke={isSelected ? '#8FE9DC' : st.stroke}
                                 strokeWidth={isSelected ? 2 : 1.4}
                               />
                             </>
@@ -664,7 +664,7 @@ export function KnowledgeGraphOverlay({
                                   height={38}
                                   rx={6}
                                   fill="none"
-                                  stroke={isSelected ? '#E7A77C' : '#737D80'}
+                                  stroke={isSelected ? '#8FE9DC' : '#7F8B95'}
                                   strokeWidth={1.4}
                                 />
                               )}
@@ -674,8 +674,8 @@ export function KnowledgeGraphOverlay({
                                 width={38}
                                 height={28}
                                 rx={4}
-                                fill={isSelected ? '#30383B' : st.fill}
-                                stroke={isSelected ? '#E7A77C' : st.stroke}
+                                fill={isSelected ? '#212B33' : st.fill}
+                                stroke={isSelected ? '#8FE9DC' : st.stroke}
                                 strokeWidth={isSelected ? 2 : 1.4}
                               />
                             </>
@@ -684,7 +684,7 @@ export function KnowledgeGraphOverlay({
                           <text
                             textAnchor="middle"
                             dominantBaseline="central"
-                            fill={isSelected ? '#E7A77C' : st.text}
+                            fill={isSelected ? '#8FE9DC' : st.text}
                             fontSize="9"
                             fontFamily="IBM Plex Mono, monospace"
                             fontWeight="600"
@@ -695,13 +695,13 @@ export function KnowledgeGraphOverlay({
                           <text
                             y={32}
                             textAnchor="middle"
-                            fill={isSelected ? '#E9E7E2' : '#A7AFB0'}
+                            fill={isSelected ? '#EDEAE2' : '#A9B3BC'}
                             fontSize="11.5"
                             fontWeight={isSelected ? '600' : '500'}
                             fontFamily="Inter, sans-serif"
                             style={{
                               paintOrder: 'stroke',
-                              stroke: '#141719',
+                              stroke: '#0E1216',
                               strokeWidth: '4px',
                               strokeLinejoin: 'round',
                             }}
@@ -715,11 +715,11 @@ export function KnowledgeGraphOverlay({
               </svg>
               {graph.nodes.length === 0 && (
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
-                  <div className="max-w-md rounded-lg border border-[#394245] bg-[#202528]/95 p-5 text-center">
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-[#D88A55]">
+                  <div className="max-w-md rounded-lg border border-[#26313A] bg-[#1A2229]/95 p-5 text-center">
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-[#3FBFA8]">
                       No Matching Entities
                     </div>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[#A7AFB0]">
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#A9B3BC]">
                       No Neo4j entity nodes matched the entities and evidence retrieved for this investigation.
                     </p>
                   </div>
@@ -728,23 +728,23 @@ export function KnowledgeGraphOverlay({
             </div>
 
             {/* Zoom & Fit Controls */}
-            <div className="absolute top-3 right-3 flex items-center rounded-md border border-[#394245] bg-[#202528]/95">
+            <div className="absolute top-3 right-3 flex items-center rounded-md border border-[#26313A] bg-[#1A2229]/95">
               <button
                 type="button"
                 onClick={() => zoomBy(0.85)}
                 aria-label="Zoom out"
-                className="p-2 text-[#A7AFB0] hover:text-[#E9E7E2] transition-colors"
+                className="p-2 text-[#A9B3BC] hover:text-[#EDEAE2] transition-colors"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
-              <span className="px-2 font-mono text-[11.5px] text-[#A7AFB0] tabular-nums border-x border-[#394245]">
+              <span className="px-2 font-mono text-[11.5px] text-[#A9B3BC] tabular-nums border-x border-[#26313A]">
                 {Math.round(transform.scale * 100)}%
               </span>
               <button
                 type="button"
                 onClick={() => zoomBy(1.18)}
                 aria-label="Zoom in"
-                className="p-2 text-[#A7AFB0] hover:text-[#E9E7E2] transition-colors"
+                className="p-2 text-[#A9B3BC] hover:text-[#EDEAE2] transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -753,31 +753,31 @@ export function KnowledgeGraphOverlay({
                 onClick={fitToView}
                 aria-label="Fit graph to screen"
                 title="Fit to screen"
-                className="border-l border-[#394245] p-2 text-[#A7AFB0] hover:text-[#E9E7E2] transition-colors"
+                className="border-l border-[#26313A] p-2 text-[#A9B3BC] hover:text-[#EDEAE2] transition-colors"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
               </button>
             </div>
 
             {/* Bottom Legend */}
-            <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-4 rounded-md border border-[#394245] bg-[#202528]/95 px-3.5 py-2 text-[11.5px] text-[#A7AFB0]">
+            <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-4 rounded-md border border-[#26313A] bg-[#1A2229]/95 px-3.5 py-2 text-[11.5px] text-[#A9B3BC]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full border border-[#D88A55] bg-[#202528]" />
+                <span className="h-2.5 w-2.5 rounded-full border border-[#3FBFA8] bg-[#1A2229]" />
                 Company
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rotate-45 border border-[#E9E7E2] bg-[#202528]" />
+                <span className="h-2.5 w-2.5 rotate-45 border border-[#EDEAE2] bg-[#1A2229]" />
                 Technology
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full border border-[#A9653D] bg-[#202528]" />
+                <span className="h-2.5 w-2.5 rounded-full border border-[#2B8E7E] bg-[#1A2229]" />
                 Person
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-3 rounded-[2px] border border-[#737D80] bg-[#202528]" />
+                <span className="h-2.5 w-3 rounded-[2px] border border-[#7F8B95] bg-[#1A2229]" />
                 Institution
               </span>
-              <span className="hidden sm:inline text-[#737D80] border-l border-[#394245] pl-3">
+              <span className="hidden sm:inline text-[#7F8B95] border-l border-[#26313A] pl-3">
                 Click any node or relationship label to inspect evidence
               </span>
             </div>
@@ -786,37 +786,37 @@ export function KnowledgeGraphOverlay({
           {/* Right Details Panel */}
           <aside
             aria-label="Entity and relationship details"
-            className="w-full lg:w-[390px] shrink-0 border-t lg:border-t-0 lg:border-l border-[#394245] bg-[#202528] overflow-y-auto"
+            className="w-full lg:w-[390px] shrink-0 border-t lg:border-t-0 lg:border-l border-[#26313A] bg-[#1A2229] overflow-y-auto"
           >
             {activeEdge ? (
               <div className="p-5 sm:p-6 space-y-5">
                 <div>
-                  <div className="font-mono text-[11px] text-[#D88A55] uppercase tracking-[0.14em]">
+                  <div className="font-mono text-[11px] text-[#3FBFA8] uppercase tracking-[0.14em]">
                     Relationship Evidence
                   </div>
-                  <div className="mt-2.5 rounded-md border border-[#394245] bg-[#141719] p-3.5">
-                    <div className="font-display text-[13.5px] font-medium text-[#E9E7E2]">
+                  <div className="mt-2.5 rounded-md border border-[#26313A] bg-[#0E1216] p-3.5">
+                    <div className="font-display text-[13.5px] font-medium text-[#EDEAE2]">
                       {nodesById[activeEdge.source]?.label ?? activeEdge.source}
                     </div>
-                    <div className="my-1.5 flex items-center gap-1.5 font-mono text-[11px] text-[#E7A77C]">
+                    <div className="my-1.5 flex items-center gap-1.5 font-mono text-[11px] text-[#8FE9DC]">
                       <ArrowRight className="h-3 w-3" />
                       <span>{activeEdge.relationship}</span>
                     </div>
-                    <div className="font-display text-[13.5px] font-medium text-[#E9E7E2]">
+                    <div className="font-display text-[13.5px] font-medium text-[#EDEAE2]">
                       {nodesById[activeEdge.target]?.label ?? activeEdge.target}
                     </div>
                   </div>
-                  <p className="mt-3 text-[13px] leading-relaxed text-[#A7AFB0]">
+                  <p className="mt-3 text-[13px] leading-relaxed text-[#A9B3BC]">
                     {activeEdge.summary}
                   </p>
                 </div>
 
-                <div className="border-t border-[#394245] pt-4 space-y-3">
-                  <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#737D80]">
+                <div className="border-t border-[#26313A] pt-4 space-y-3">
+                  <h3 className="font-mono text-[11px] uppercase tracking-wider text-[#7F8B95]">
                     Verified Claims ({activeEdge.claims.length})
                   </h3>
                   {activeEdge.claims.length === 0 && (
-                    <div className="rounded-md border border-[#394245] bg-[#141719] p-3.5 text-[12.5px] leading-relaxed text-[#A7AFB0]">
+                    <div className="rounded-md border border-[#26313A] bg-[#0E1216] p-3.5 text-[12.5px] leading-relaxed text-[#A9B3BC]">
                       Direct structural relationship stored in Neo4j between these entities.
                     </div>
                   )}
@@ -825,24 +825,24 @@ export function KnowledgeGraphOverlay({
                     return (
                       <div
                         key={claim.id}
-                        className="rounded-md border border-[#394245] bg-[#141719] p-3.5 space-y-2"
+                        className="rounded-md border border-[#26313A] bg-[#0E1216] p-3.5 space-y-2"
                       >
                         <div className="flex items-baseline gap-2">
-                          <span className="font-mono text-[11px] text-[#D88A55] shrink-0">
+                          <span className="font-mono text-[11px] text-[#3FBFA8] shrink-0">
                             EV-{String(idx + 1).padStart(2, '0')}
                           </span>
-                          <p className="text-[13px] font-medium text-[#E9E7E2]">
+                          <p className="text-[13px] font-medium text-[#EDEAE2]">
                             {claim.statement}
                           </p>
                         </div>
-                        <p className="text-[12.5px] leading-relaxed text-[#A7AFB0]">
+                        <p className="text-[12.5px] leading-relaxed text-[#A9B3BC]">
                           {claim.evidence}
                         </p>
                         {ref && (
                           <button
                             type="button"
                             onClick={() => onInspectReference(ref)}
-                            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#E7A77C] hover:underline"
+                            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#8FE9DC] hover:underline"
                           >
                             <span>[{ref.index}]</span>
                             <span className="truncate max-w-[260px]">
@@ -855,14 +855,14 @@ export function KnowledgeGraphOverlay({
                   })}
                 </div>
 
-                <div className="border-t border-[#394245] pt-4 flex gap-2">
+                <div className="border-t border-[#26313A] pt-4 flex gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedNodeId(activeEdge.source);
                       setSelectedEdgeId(null);
                     }}
-                    className="flex-1 rounded-md border border-[#394245] bg-[#30383B] px-3 py-2 text-[12px] font-medium text-[#E9E7E2] hover:border-[#D88A55] truncate"
+                    className="flex-1 rounded-md border border-[#26313A] bg-[#212B33] px-3 py-2 text-[12px] font-medium text-[#EDEAE2] hover:border-[#3FBFA8] truncate"
                   >
                     Inspect {nodesById[activeEdge.source]?.label}
                   </button>
@@ -872,7 +872,7 @@ export function KnowledgeGraphOverlay({
                       setSelectedNodeId(activeEdge.target);
                       setSelectedEdgeId(null);
                     }}
-                    className="flex-1 rounded-md border border-[#394245] bg-[#30383B] px-3 py-2 text-[12px] font-medium text-[#E9E7E2] hover:border-[#D88A55] truncate"
+                    className="flex-1 rounded-md border border-[#26313A] bg-[#212B33] px-3 py-2 text-[12px] font-medium text-[#EDEAE2] hover:border-[#3FBFA8] truncate"
                   >
                     Inspect {nodesById[activeEdge.target]?.label}
                   </button>
@@ -881,54 +881,54 @@ export function KnowledgeGraphOverlay({
             ) : activeNode ? (
               <div className="p-5 sm:p-6 space-y-5">
                 <div>
-                  <div className="flex items-center gap-2 text-[12px] text-[#A7AFB0]">
+                  <div className="flex items-center gap-2 text-[12px] text-[#A9B3BC]">
                     <EntityTypeIcon
                       type={activeNode.type}
-                      className="h-3.5 w-3.5 text-[#D88A55]"
+                      className="h-3.5 w-3.5 text-[#3FBFA8]"
                     />
                     <span>{ENTITY_STYLE[activeNode.type].label}</span>
-                    <span aria-hidden="true" className="text-[#737D80]">·</span>
+                    <span aria-hidden="true" className="text-[#7F8B95]">·</span>
                     <span>{activeNode.roleOrSector}</span>
                   </div>
-                  <h3 className="mt-1.5 font-display text-[18px] font-semibold text-[#E9E7E2]">
+                  <h3 className="mt-1.5 font-display text-[18px] font-semibold text-[#EDEAE2]">
                     {activeNode.label}
                   </h3>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-[#A7AFB0]">
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-[#A9B3BC]">
                     {activeNode.description}
                   </p>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-2.5 border-t border-[#394245] pt-4">
-                  <div className="rounded-md border border-[#394245] bg-[#141719] px-3 py-2">
-                    <dt className="text-[11px] text-[#737D80]">Origin / Scope</dt>
-                    <dd className="mt-0.5 text-[12.5px] font-medium text-[#E9E7E2] truncate">
+                <dl className="grid grid-cols-2 gap-2.5 border-t border-[#26313A] pt-4">
+                  <div className="rounded-md border border-[#26313A] bg-[#0E1216] px-3 py-2">
+                    <dt className="text-[11px] text-[#7F8B95]">Origin / Scope</dt>
+                    <dd className="mt-0.5 text-[12.5px] font-medium text-[#EDEAE2] truncate">
                       {activeNode.origin}
                     </dd>
                   </div>
                   {activeNode.attributes.map((attr) => (
                     <div
                       key={attr.label}
-                      className="rounded-md border border-[#394245] bg-[#141719] px-3 py-2"
+                      className="rounded-md border border-[#26313A] bg-[#0E1216] px-3 py-2"
                     >
-                      <dt className="text-[11px] text-[#737D80] truncate">
+                      <dt className="text-[11px] text-[#7F8B95] truncate">
                         {attr.label}
                       </dt>
-                      <dd className="mt-0.5 font-mono text-[12.5px] font-medium text-[#E9E7E2] tabular-nums truncate">
+                      <dd className="mt-0.5 font-mono text-[12.5px] font-medium text-[#EDEAE2] tabular-nums truncate">
                         {attr.value}
                       </dd>
                     </div>
                   ))}
                 </dl>
 
-                <div className="border-t border-[#394245] pt-4 space-y-2.5">
+                <div className="border-t border-[#26313A] pt-4 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#737D80]">
+                    <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#7F8B95]">
                       Relationships (
                       {selectedNodeEdges.outgoing.length +
                         selectedNodeEdges.incoming.length}
                       )
                     </h4>
-                    <span className="text-[11px] text-[#737D80]">
+                    <span className="text-[11px] text-[#7F8B95]">
                       Click to inspect claims
                     </span>
                   </div>
@@ -945,22 +945,22 @@ export function KnowledgeGraphOverlay({
                             setSelectedEdgeId(edge.id);
                             setSelectedNodeId(null);
                           }}
-                          className="w-full rounded-md border border-[#394245] bg-[#141719] p-3 text-left hover:border-[#D88A55] hover:bg-[#30383B]/40 transition-colors"
+                          className="w-full rounded-md border border-[#26313A] bg-[#0E1216] p-3 text-left hover:border-[#3FBFA8] hover:bg-[#212B33]/40 transition-colors"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#D88A55]">
+                            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#3FBFA8]">
                               <ArrowRight className="h-3 w-3" />
                               {edge.relationship}
                             </span>
-                            <span className="font-mono text-[10.5px] text-[#737D80]">
+                            <span className="font-mono text-[10.5px] text-[#7F8B95]">
                               {edge.claims.length} claim
                               {edge.claims.length === 1 ? '' : 's'}
                             </span>
                           </div>
-                          <div className="mt-1 font-display text-[13px] font-medium text-[#E9E7E2]">
+                          <div className="mt-1 font-display text-[13px] font-medium text-[#EDEAE2]">
                             {targetNode.label}
                           </div>
-                          <p className="mt-0.5 text-[12px] text-[#A7AFB0] line-clamp-2">
+                          <p className="mt-0.5 text-[12px] text-[#A9B3BC] line-clamp-2">
                             {edge.summary}
                           </p>
                         </button>
@@ -978,22 +978,22 @@ export function KnowledgeGraphOverlay({
                             setSelectedEdgeId(edge.id);
                             setSelectedNodeId(null);
                           }}
-                          className="w-full rounded-md border border-[#394245] bg-[#141719] p-3 text-left hover:border-[#D88A55] hover:bg-[#30383B]/40 transition-colors"
+                          className="w-full rounded-md border border-[#26313A] bg-[#0E1216] p-3 text-left hover:border-[#3FBFA8] hover:bg-[#212B33]/40 transition-colors"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#E7A77C]">
+                            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#8FE9DC]">
                               <ArrowLeft className="h-3 w-3" />
                               {edge.relationship}
                             </span>
-                            <span className="font-mono text-[10.5px] text-[#737D80]">
+                            <span className="font-mono text-[10.5px] text-[#7F8B95]">
                               {edge.claims.length} claim
                               {edge.claims.length === 1 ? '' : 's'}
                             </span>
                           </div>
-                          <div className="mt-1 font-display text-[13px] font-medium text-[#E9E7E2]">
+                          <div className="mt-1 font-display text-[13px] font-medium text-[#EDEAE2]">
                             {sourceNode.label}
                           </div>
-                          <p className="mt-0.5 text-[12px] text-[#A7AFB0] line-clamp-2">
+                          <p className="mt-0.5 text-[12px] text-[#A9B3BC] line-clamp-2">
                             {edge.summary}
                           </p>
                         </button>
@@ -1004,15 +1004,15 @@ export function KnowledgeGraphOverlay({
               </div>
             ) : (
               <div className="p-6 space-y-4">
-                <h3 className="font-display text-[14px] font-semibold text-[#E9E7E2]">
+                <h3 className="font-display text-[14px] font-semibold text-[#EDEAE2]">
                   Network Inspector
                 </h3>
-                <p className="text-[13px] leading-relaxed text-[#A7AFB0]">
+                <p className="text-[13px] leading-relaxed text-[#A9B3BC]">
                   Select any entity node to examine its attributes and connections, or click directly on a relationship edge label to inspect supporting claims and source citations.
                 </p>
 
-                <div className="border-t border-[#394245] pt-4 space-y-1.5">
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[#737D80] mb-2">
+                <div className="border-t border-[#26313A] pt-4 space-y-1.5">
+                  <div className="font-mono text-[11px] uppercase tracking-wider text-[#7F8B95] mb-2">
                     Entities in Investigation
                   </div>
                   {graph.nodes
@@ -1025,12 +1025,12 @@ export function KnowledgeGraphOverlay({
                           setSelectedNodeId(n.id);
                           setSelectedEdgeId(null);
                         }}
-                        className="flex w-full items-center justify-between gap-2 rounded-md border border-[#394245] bg-[#141719] px-3 py-2 text-left hover:border-[#D88A55] transition-colors"
+                        className="flex w-full items-center justify-between gap-2 rounded-md border border-[#26313A] bg-[#0E1216] px-3 py-2 text-left hover:border-[#3FBFA8] transition-colors"
                       >
-                        <span className="text-[13px] font-medium text-[#E9E7E2] truncate">
+                        <span className="text-[13px] font-medium text-[#EDEAE2] truncate">
                           {n.label}
                         </span>
-                        <span className="font-mono text-[11px] text-[#737D80] uppercase shrink-0">
+                        <span className="font-mono text-[11px] text-[#7F8B95] uppercase shrink-0">
                           {n.type}
                         </span>
                       </button>

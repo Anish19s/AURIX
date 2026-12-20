@@ -5,16 +5,31 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-obsidian: #141719;
-  --color-graphite: #202528;
-  --color-elevated: #30383B;
-  --color-copper: #D88A55;
-  --color-copper-deep: #A9653D;
-  --color-copper-light: #E7A77C;
-  --color-silver: #E9E7E2;
-  --color-mist: #A7AFB0;
-  --color-muted: #737D80;
-  --color-hairline: #394245;
+  /* AURIX — midnight ink, layered blue surfaces, teal/periwinkle/amber accents */
+  --color-ink: #0B0E11;
+  --color-night: #0E1216;
+  --color-abyss: #12171C;
+  --color-deep: #161D23;
+  --color-surface: #1A2229;
+  --color-elevated: #212B33;
+  --color-card: #26313A;
+  --color-ink-surface: #141B21;
+
+  --color-teal: #3FBFA8;
+  --color-teal-bright: #5FD8C4;
+  --color-teal-deep: #2B8E7E;
+  --color-periwinkle: #8A9BE0;
+  --color-periwinkle-soft: #B9C0F2;
+  --color-amber: #D6A86B;
+  --color-amber-bright: #E8BE8A;
+  --color-copper: #C18D68;
+
+  --color-silver: #EDEAE2;
+  --color-mist: #A9B3BC;
+  --color-muted: #7F8B95;
+  --color-faint: #5E6A73;
+  --color-hairline: #2A353D;
+  --color-hairline-soft: #202A31;
 }
 
 @layer base {
@@ -23,8 +38,9 @@
   #root {
     min-height: 100%;
     font-family: var(--font-sans);
-    background-color: #141719;
-    color: #E9E7E2;
+    background-color: #0B0E11;
+    color: #EDEAE2;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1,
@@ -34,32 +50,77 @@
     font-family: var(--font-display);
   }
 
-  /* Subtle architectural grid and restrained warm obsidian backdrop */
+  /* Layered midnight backdrop: ambient teal/periwinkle lighting over deep ink */
   body {
     letter-spacing: 0.004em;
+    background-color: #0B0E11;
     background-image:
-      linear-gradient(to right, rgba(57, 66, 69, 0.14) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(57, 66, 69, 0.14) 1px, transparent 1px);
-    background-size: 48px 48px;
-    background-position: top center;
+      radial-gradient(1100px 700px at 12% -12%, rgba(63, 191, 168, 0.14), transparent 60%),
+      radial-gradient(900px 620px at 94% 0%, rgba(138, 155, 224, 0.14), transparent 58%),
+      radial-gradient(800px 600px at 50% 120%, rgba(214, 168, 107, 0.06), transparent 62%),
+      linear-gradient(180deg, #0E1216 0%, #0B0E11 55%, #090C0F 100%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(95, 216, 196, 0.3);
+    color: #F5F1E8;
+  }
+
+  /* Faint technical grid, visible on wide screens only and at very low opacity */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(138, 155, 224, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(138, 155, 224, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 80%);
+  }
+
+  @media (max-width: 1024px) {
+    body::before {
+      display: none;
+    }
   }
 
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #141719;
+    background: #0B0E11;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #394245;
-    border-radius: 3px;
+    background: #2A353D;
+    border-radius: 4px;
+    border: 2px solid #0B0E11;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #737D80;
+    background: #3FBFAC;
+  }
+
+  /* Shared elevated page surface */
+  .aurix-surface {
+    background: linear-gradient(180deg, #1A2229 0%, #161D23 100%);
+    border: 1px solid #26313A;
+  }
+
+  /* Thin accent rule used for section headers and message dividers */
+  .aurix-rule {
+    border-top: 1px solid #26313A;
+  }
+
+  /* Focus-visible ring shared across interactive controls */
+  .aurix-focus:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #0B0E11, 0 0 0 4px rgba(95, 216, 196, 0.6);
   }
 }
 

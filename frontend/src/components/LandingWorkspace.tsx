@@ -1,7 +1,6 @@
 import { FormEvent, KeyboardEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Search, X } from 'lucide-react';
-import { EXAMPLE_QUERIES } from '../data/mockIntelligence';
-import { ExampleQuery, ResearchHistoryItem } from '../types/aurix';
+import { ArrowRight, ArrowUpRight, Search, Sparkles, X } from 'lucide-react';
+import { ExampleQuery } from '../types/aurix';
 import { AurixLogo } from './AurixLogo';
 
 const API_CORPUS_QUERIES: ExampleQuery[] = [
@@ -39,20 +38,16 @@ interface LandingWorkspaceProps {
   queryInput: string;
   onQueryInputChange: (value: string) => void;
   onSubmitQuery: (query: string) => void;
-  recentHistory: ResearchHistoryItem[];
-  onSelectHistoryItem: (id: string) => void;
-  mode?: 'mock' | 'api';
 }
 
 export function LandingWorkspace({
   queryInput,
   onQueryInputChange,
   onSubmitQuery,
-  recentHistory,
-  onSelectHistoryItem,
-  mode = 'api',
 }: LandingWorkspaceProps) {
-  const exampleQueries = mode === 'api' ? API_CORPUS_QUERIES : EXAMPLE_QUERIES;
+  const exampleQueries = API_CORPUS_QUERIES;
+  const canSubmit = queryInput.trim().length > 0;
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!queryInput.trim()) return;
@@ -69,28 +64,58 @@ export function LandingWorkspace({
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-4xl flex-col justify-center px-4 py-12 sm:px-6 sm:py-16">
-      {/* Brand Lockup & Headline */}
-      <div className="text-center max-w-2xl mx-auto">
-        <div className="flex justify-center">
-          <AurixLogo showDescriptor size="lg" variant="copper" />
+    <div className="relative mx-auto flex w-full max-w-5xl flex-col px-4 py-10 sm:px-6 sm:py-14">
+      {/* Ambient motif */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-72 max-w-3xl bg-[radial-gradient(ellipse_at_top,rgba(63,191,168,0.12),transparent_70%)]"
+      />
+
+      {/* Hero */}
+      <header className="relative">
+        <div className="flex items-center gap-3">
+          <AurixLogo size="md" variant="teal" />
+          <span className="font-mono text-[10.5px] tracking-[0.2em] text-[#5E6A73] uppercase">
+            Research Platform
+          </span>
         </div>
 
-        <h1 className="mt-7 font-display text-3xl sm:text-[44px] font-semibold tracking-tight leading-[1.12] text-[#E9E7E2] text-balance">
+        <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7F8B95]">
+          <Sparkles className="h-3.5 w-3.5 text-[#3FBFA8]" />
+          <span>Technology Intelligence</span>
+          <span aria-hidden="true" className="h-px w-6 bg-[#26313A]" />
+          <span className="text-[#8A9BE0]">Graph RAG</span>
+        </div>
+
+        <h1 className="mt-5 max-w-3xl font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.015em] text-[#EDEAE2] text-balance sm:text-[48px] lg:text-[56px]">
           Understand what moves the world.
         </h1>
 
-        <p className="mt-4 text-[15.5px] sm:text-[16.5px] leading-relaxed text-[#A7AFB0]">
+        <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-[#A9B3BC] sm:text-[17px]">
           Connect the signals. Discover the relationships. Understand what comes next.
         </p>
-      </div>
+
+        <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-[#7F8B95]">
+          AURIX investigates a question, surfaces the evidence, and maps the relationships —
+          then you can go deeper with follow-ups.
+        </p>
+      </header>
 
       {/* Primary Research Investigation Surface */}
       <form
         onSubmit={handleSubmit}
-        className="mt-9 rounded-lg border border-[#394245] bg-[#202528] shadow-[0_18px_48px_-20px_rgba(0,0,0,0.85)] transition-colors duration-150 focus-within:border-[#D88A55]"
+        className="group relative mt-8 overflow-hidden rounded-xl border border-[#26313A] bg-gradient-to-b from-[#1A2229] to-[#161D23] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.95)] transition-colors duration-200 focus-within:border-[#3FBFA8]/70"
       >
-        <div className="p-5 sm:p-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#3FBFA8]/50 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-10 h-24 bg-[radial-gradient(ellipse_at_top,rgba(63,191,168,0.10),transparent_70%)]"
+        />
+
+        <div className="relative px-4 pt-5 pb-1.5 sm:px-6 sm:pt-6">
           <label htmlFor="landing-query-input" className="sr-only">
             Technology intelligence inquiry
           </label>
@@ -101,20 +126,18 @@ export function LandingWorkspace({
             onChange={(e) => onQueryInputChange(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Investigate a technology shift, supply-chain dependency, frontier lab strategy, or regulatory force…"
-            className="w-full resize-none bg-transparent text-[15.5px] leading-relaxed text-[#E9E7E2] placeholder:text-[#737D80] focus:outline-none"
+            className="w-full resize-none bg-transparent text-[15.5px] leading-relaxed text-[#EDEAE2] placeholder:text-[#5E6A73] focus:outline-none sm:text-[16.5px]"
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#394245] bg-[#1A1E21] px-5 py-3.5 sm:px-6 rounded-b-lg">
-          <div className="flex items-center gap-3 text-[12px] text-[#737D80]">
-            <span className="hidden sm:inline font-mono">
-              ⌘ / Ctrl + Enter
-            </span>
+        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#202A31] bg-[#0E1216]/70 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3 text-[12px] text-[#5E6A73]">
+            <span className="hidden font-mono sm:inline">⌘ / Ctrl + Enter to investigate</span>
             {queryInput.trim().length > 0 && (
               <button
                 type="button"
                 onClick={() => onQueryInputChange('')}
-                className="inline-flex items-center gap-1 text-[#A7AFB0] hover:text-[#E9E7E2] transition-colors"
+                className="inline-flex items-center gap-1 text-[#A9B3BC] transition-colors hover:text-[#EDEAE2]"
               >
                 <X className="h-3.5 w-3.5" />
                 <span>Clear</span>
@@ -124,8 +147,8 @@ export function LandingWorkspace({
 
           <button
             type="submit"
-            disabled={!queryInput.trim()}
-            className="ml-auto inline-flex items-center gap-2 rounded-md border border-[#D88A55] bg-[#30383B] px-4 py-2 text-[13.5px] font-medium text-[#E7A77C] hover:bg-[#D88A55] hover:text-[#141719] disabled:opacity-40 disabled:border-[#394245] disabled:text-[#737D80] disabled:hover:bg-[#30383B] disabled:cursor-not-allowed transition-colors duration-150 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E7A77C]"
+            disabled={!canSubmit}
+            className="inline-flex items-center gap-2 rounded-md bg-[#3FBFA8] px-4 py-2.5 text-[13.5px] font-semibold text-[#0B0E11] shadow-[0_10px_24px_-12px_rgba(63,191,168,0.7)] transition-all duration-150 whitespace-nowrap shrink-0 hover:bg-[#5FD8C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8FE9DC] disabled:cursor-not-allowed disabled:border disabled:border-[#26313A] disabled:bg-transparent disabled:text-[#5E6A73] disabled:shadow-none"
           >
             <Search className="h-3.5 w-3.5" />
             <span>Start investigation</span>
@@ -135,10 +158,13 @@ export function LandingWorkspace({
       </form>
 
       {/* Curated Example Investigations */}
-      <section aria-label="Example investigations" className="mt-8">
+      <section aria-label="Signal inquiries" className="mt-9">
         <div className="mb-3 flex items-center justify-between">
-          <span className="font-mono text-[11.5px] tracking-wider text-[#737D80] uppercase">
+          <span className="font-mono text-[11.5px] tracking-[0.18em] text-[#7F8B95] uppercase">
             Signal Inquiries
+          </span>
+          <span className="hidden text-[11.5px] text-[#5E6A73] sm:inline">
+            Select a briefing to launch
           </span>
         </div>
 
@@ -151,38 +177,27 @@ export function LandingWorkspace({
                 onQueryInputChange(item.query);
                 onSubmitQuery(item.query);
               }}
-              className="group flex items-start justify-between gap-3 rounded-lg border border-[#394245] bg-[#202528]/70 px-4 py-3.5 text-left transition-colors duration-150 hover:border-[#A9653D] hover:bg-[#202528] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D88A55]"
+              className="group flex items-start justify-between gap-3 rounded-lg border border-[#26313A] bg-[#161D23]/80 px-4 py-4 text-left transition-all duration-200 hover:-translate-y-px hover:border-[#3FBFA8]/55 hover:bg-[#1A2229] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3FBFA8]"
             >
               <div className="min-w-0">
-                <div className="font-display text-[13.5px] font-medium text-[#E9E7E2] group-hover:text-white">
-                  {item.title}
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#3FBFA8]/70 transition-colors group-hover:bg-[#5FD8C4]"
+                  />
+                  <div className="font-display text-[14px] font-medium leading-snug text-[#EDEAE2] transition-colors group-hover:text-[#F5F1E8]">
+                    {item.title}
+                  </div>
                 </div>
-                <div className="mt-1 text-[12px] text-[#737D80]">
+                <div className="mt-1.5 pl-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#7F8B95]">
                   {item.category}
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#737D80] group-hover:text-[#D88A55] transition-colors mt-0.5" />
+              <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#5E6A73] transition-colors group-hover:text-[#5FD8C4]" />
             </button>
           ))}
         </div>
       </section>
-
-      {/* Subtle Recent Briefings Row */}
-      {recentHistory.length > 0 && (
-        <div className="mt-9 border-t border-[#394245]/70 pt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[12.5px] text-[#737D80]">
-          <span>Recent briefings:</span>
-          {recentHistory.slice(0, 3).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectHistoryItem(item.id)}
-              className="text-[#A7AFB0] hover:text-[#E7A77C] underline decoration-[#394245] underline-offset-4 transition-colors truncate max-w-[230px]"
-            >
-              {item.title}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
