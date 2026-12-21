@@ -17,6 +17,30 @@ class GeminiDailyQuotaExceeded(Exception):
     pass
 
 
+class GroqError(Exception):
+    """Base Groq provider exception."""
+
+
+class GroqOutputTokenLimitExceeded(GroqError):
+    """Groq OTPM: requested output tokens exceed per-minute limit.
+
+    Non-retryable for the identical request. Does not indicate a provider
+    failure, so Groq must not be permanently disabled for this.
+    """
+
+
+class GroqAuthenticationError(GroqError):
+    """Groq 401/403: authentication or permission failure. Non-retryable."""
+
+
+class GroqRateLimitExceeded(GroqError):
+    """Groq ordinary TPM/RPM rate limit. Retryable after cooldown."""
+
+
+class GroqTransientError(GroqError):
+    """Groq 5xx or network failure. Retryable with backoff."""
+
+
 # Model and rate limit are configurable via env vars.
 # Set GEMINI_RPM_LIMIT to the RPM shown in AI Studio for your chosen model.
 DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -172,6 +196,20 @@ _groq_cooldown_lock = threading.Lock()
 _gemini_cooldown_until = 0.0
 _gemini_cooldown_lock = threading.Lock()
 
+# Groq output-token budget.  Gemini uses max_output_tokens; Groq uses
+# max_tokens.  A conservative default (well below Groq's 1000 OTPM limit on
+# the free tier) prevents silent truncation while avoiding the pathological
+# 800-token ceiling seen in production failures.
+_GROQ_MAX_OUTPUT_TOKENS = int(os.getenv("GROQ_MAX_OUTPUT_TOKENS", "4000"))
+
+# Groq request timeout (seconds).  120s is excessive for a fallback provider.
+_GROQ_REQUEST_TIMEOUT = int(os.getenv("GROQ_REQUEST_TIMEOUT", "30"))
+
+# Maximum failover cycles when both providers are unavailable.  The previous
+# unconditional 20-cycle loop with exponential sleeps caused multi-minute
+# stalls during provider outages.
+_MAX_FAILOVER_CYCLES = int(os.getenv("MAX_FAILOVER_CYCLES", "3"))
+
 
 def _groq_available() -> bool:
     return (
@@ -239,27 +277,82 @@ def _is_transient_provider_error(exc: Exception) -> bool:
 
     return False
 
-def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
-    """Generate JSON using Groq with bounded retries for transient failures."""
-    model = model or _groq_model
+def _extract_output_budget(config) -> int | None:
+    """Extract max_output_tokens from Gemini config or dict."""
+    if config is None:
+        return None
+    if isinstance(config, dict):
+        return config.get("max_output_tokens")
+    return getattr(config, "max_output_tokens", None)
 
-    if not _groq_api_key:
-        raise RuntimeError("GROQ_API_KEY is not set")
 
+def _build_groq_payload(model: str, prompt: str, config=None) -> dict:
+    """Build Groq chat/completions payload from Gemini-style config."""
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0,
     }
 
-    response_mime_type = (
-        config.get("response_mime_type")
-        if isinstance(config, dict)
-        else getattr(config, "response_mime_type", None)
-    )
+    response_mime_type = None
+    if isinstance(config, dict):
+        response_mime_type = config.get("response_mime_type")
+    elif config is not None:
+        response_mime_type = getattr(config, "response_mime_type", None)
 
     if response_mime_type == "application/json":
         payload["response_format"] = {"type": "json_object"}
+
+    output_budget = _extract_output_budget(config)
+    if output_budget is not None:
+        payload["max_tokens"] = int(output_budget)
+    else:
+        payload["max_tokens"] = _GROQ_MAX_OUTPUT_TOKENS
+
+    return payload
+
+
+def _parse_groq_error(resp) -> tuple:
+    """Parse a Groq error response into (category, details)."""
+    details = {"status_code": resp.status_code}
+    message = ""
+    try:
+        body = resp.json()
+        error = body.get("error", {})
+        message = error.get("message", "")
+        details["code"] = error.get("code", resp.status_code)
+        details["message"] = message
+    except (ValueError, KeyError, AttributeError):
+        message = resp.text or str(resp.status_code)
+        details["message"] = message
+
+    lower = message.lower()
+    if "otpm" in lower or "output tokens per minute" in lower:
+        return "otpm", details
+    if resp.status_code == 429:
+        return "rate_limit", details
+    if resp.status_code in (401, 403):
+        return "auth", details
+    if resp.status_code in (400, 404):
+        return "invalid", details
+    if 500 <= resp.status_code < 600:
+        return "server", details
+    return "unknown", details
+
+
+def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
+    """Generate text using Groq with bounded retries for transient failures."""
+    model = model or _groq_model
+
+    if not _groq_api_key:
+        raise RuntimeError("GROQ_API_KEY is not set")
+
+    payload = _build_groq_payload(model, prompt, config)
+
+    logger.info(
+        "Groq request: provider=groq model=%s max_tokens=%s",
+        model, payload.get("max_tokens"),
+    )
 
     for attempt in range(_groq_max_retry_attempts):
         try:
@@ -270,7 +363,7 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
                 f"{_groq_base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {_groq_api_key}"},
                 json=payload,
-                timeout=120,
+                timeout=_GROQ_REQUEST_TIMEOUT,
             )
 
             if resp.status_code == 429:
