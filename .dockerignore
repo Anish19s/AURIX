@@ -27,3 +27,7 @@ frontend/dist/
 # Datasets
 datasets/raw/
 datasets/processed/
+
+# Never include local database backups or ingestion checkpoints
+backups/
+datasets/checkpoints/

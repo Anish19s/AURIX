@@ -40,3 +40,7 @@ datasets/processed/*
 frontend/node_modules/
 frontend/dist/
 backups/
+
+# Local database backups and ingestion checkpoints
+backups/
+datasets/checkpoints/
