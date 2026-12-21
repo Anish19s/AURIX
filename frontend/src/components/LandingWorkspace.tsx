@@ -53,7 +53,9 @@ export function LandingWorkspace({
 
           <div className="mx-auto mt-6 max-w-2xl">
             <p className="text-[16.5px] leading-relaxed text-[#B4BABA] sm:text-[19px]">
-              Connect the signals. Discover the relationships. Understand what comes next.
+              Connect the signals. Discover the relationships.{' '}
+              <br />
+              Understand what comes next.
             </p>
           </div>
         </header>

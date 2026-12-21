@@ -1,26 +1,29 @@
 
-# Git history
+# Git
 .git/
 .gitignore
 
-# Python virtual environments
+# Python environments and caches
 .venv/
 venv/
-
-# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Environment variables and secrets
+# Environment files and secrets
 .env
 .env.*
-!.env.example
+.env.example
+
+# Frontend development files
+frontend/node_modules/
+frontend/dist/
 
 # Local development files
 .vscode/
 .DS_Store
+*.log
 
-# Raw and processed document datasets
+# Datasets
 datasets/raw/
 datasets/processed/

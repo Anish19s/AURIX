@@ -14,12 +14,58 @@ from backend.schemas.research import (
     ResearchRequest,
     ResearchResponse,
 )
+import time
+import threading
+from collections import deque
+from math import ceil
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
 MAX_CACHED_GRAPHS = 50
 
+# Basic per-IP protection for the public research endpoint.
+RATE_LIMIT_REQUESTS = 5
+RATE_LIMIT_WINDOW = 600  # 10 minutes
+MAX_RATE_LIMIT_CLIENTS = 10000
+
+_rate_limit_data = {}
+_rate_limit_lock = threading.Lock()
+
+
+def _check_research_rate_limit(request: Request) -> None:
+    client_ip = request.client.host if request.client else "unknown"
+    now = time.monotonic()
+
+    with _rate_limit_lock:
+        # Remove expired entries.
+        expired_ips = [
+            ip for ip, timestamps in _rate_limit_data.items()
+            if not timestamps or now - timestamps[-1] >= RATE_LIMIT_WINDOW
+        ]
+        for ip in expired_ips:
+            del _rate_limit_data[ip]
+
+        timestamps = _rate_limit_data.get(client_ip)
+
+        if timestamps is None:
+            if len(_rate_limit_data) >= MAX_RATE_LIMIT_CLIENTS:
+                _rate_limit_data.pop(next(iter(_rate_limit_data)))
+            timestamps = deque()
+            _rate_limit_data[client_ip] = timestamps
+
+        while timestamps and now - timestamps[0] >= RATE_LIMIT_WINDOW:
+            timestamps.popleft()
+
+        if len(timestamps) >= RATE_LIMIT_REQUESTS:
+            retry_after = ceil(RATE_LIMIT_WINDOW - (now - timestamps[0]))
+            raise HTTPException(
+                status_code=429,
+                detail="Research request limit reached. Please try again later.",
+                headers={"Retry-After": str(retry_after)},
+            )
+
+        timestamps.append(now)
 
 def _cache_graph(request: Request, report_id: str, graph: dict) -> None:
     cache = getattr(request.app.state, "graph_cache", None)
@@ -66,9 +112,11 @@ def query_knowledge_graph(
             ) from exc
 
 
-
 @router.post("/research", response_model=ResearchResponse)
 def research(request: Request, research_request: ResearchRequest):
+    _check_research_rate_limit(request)
+
+    client = request.app.state.gemini_client
     client = request.app.state.gemini_client
     driver = request.app.state.driver
     query = research_request.query.strip()
@@ -151,10 +199,7 @@ def research(request: Request, research_request: ResearchRequest):
         logger.exception("AI API error during AURIX research workflow")
         raise HTTPException(
             status_code=503,
-            detail=(
-                "External AI synthesis service is temporarily unavailable: "
-                f"{getattr(exc, 'message', str(exc))}"
-            ),
+            detail="AI research service is temporarily unavailable. Please try again later.",
         ) from exc
 
     except (

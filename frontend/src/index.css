@@ -88,18 +88,27 @@
     }
   }
 
-  /* Soft sage/green wash along the bottom edge of the viewport */
+  /* Soft sage/green wash along the top and bottom edges of the viewport */
   body::after {
     content: "";
     position: fixed;
-    inset: auto 0 0 0;
-    height: 42vh;
+    inset: 0;
     z-index: 0;
     pointer-events: none;
     background:
+      linear-gradient(to bottom, rgba(95, 216, 196, 0.10), transparent 20vh),
+      linear-gradient(to top, rgba(95, 216, 196, 0.10), transparent 20vh),
       radial-gradient(60% 100% at 18% 100%, rgba(95, 216, 196, 0.14), transparent 70%),
       radial-gradient(55% 100% at 82% 100%, rgba(127, 240, 220, 0.10), transparent 70%);
-    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0,
+      #000 16vh,
+      transparent 40vh,
+      transparent calc(100% - 40vh),
+      #000 calc(100% - 16vh),
+      #000 100%
+    );
   }
 
   ::-webkit-scrollbar {

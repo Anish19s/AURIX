@@ -2,8 +2,7 @@ PyMuPDF>=1.24,<2.0
 requests>=2.32,<3.0
 google-genai<3.0.0
 neo4j>=5.28,<6.0
-fastapi
-uvicorn
-pytest
 tavily-python>=0.7,<1.0
 python-dotenv
+fastapi>=0.168.0,<1.0.0
+uvicorn>=0.56.0,<1.0.0

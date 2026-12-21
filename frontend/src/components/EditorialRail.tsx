@@ -8,8 +8,8 @@ interface EditorialRailProps {
 
 const STEPS = [
   { id: '01', label: 'INVESTIGATE' },
-  { id: '02', label: 'CONNECT' },
-  { id: '03', label: 'DISCOVER' },
+  { id: '02', label: 'TRACE' },
+  { id: '03', label: 'UNCOVER' },
 ];
 
 export function EditorialRail({
