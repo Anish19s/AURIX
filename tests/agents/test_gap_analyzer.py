@@ -58,7 +58,7 @@ def test_analyze_research_gaps_sends_correct_prompt():
     prompt = call_args.kwargs["contents"]
 
     assert query in prompt
-    assert str(research_results) in prompt
+    assert "EVIDENCE_IDS: (none)" in prompt
     assert call_args.kwargs["model"] == "gemini-3.5-flash-lite"
 
 

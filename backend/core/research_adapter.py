@@ -7,6 +7,7 @@ from backend.core.neo4j_graph import (
     build_investigation_graph,
     fetch_evidence_provenance,
 )
+from backend.core.source_selection import select_displayed_references
 
 
 def _domain_from_url(url: str | None) -> str:
@@ -563,6 +564,8 @@ def extract_workflow_artifacts(
         source_index_by_key=source_index_by_key,
     )
 
+    displayed_references = select_displayed_references(references, key_findings)
+
     return {
         "report_id": report_id,
         "query": query,
@@ -572,6 +575,7 @@ def extract_workflow_artifacts(
         "key_findings": key_findings,
         "evidences": evidence_records,
         "references": references,
+        "displayed_references": displayed_references,
         "research_gaps": structured_gaps,
         "research_process": {
             "stages": stages,
@@ -738,6 +742,8 @@ def extract_web_only_artifacts(
             "followup_evidence_count": len(result.get("results") or []),
         })
 
+    displayed_references = select_displayed_references(references, key_findings)
+
     stages = [
         {
             "id": "planning",
@@ -771,7 +777,10 @@ def extract_web_only_artifacts(
             "id": "synthesis",
             "label": "Evidence-Backed Synthesis",
             "status": "completed" if workflow_result.get("final_report") else "pending",
-            "detail": f"Report synthesized using {len(references)} web sources",
+            "detail": (
+                f"Report synthesized using {len(displayed_references)} "
+                f"displayed web sources (of {len(references)} retrieved)"
+            ),
         },
     ]
 
@@ -784,6 +793,7 @@ def extract_web_only_artifacts(
         "key_findings": key_findings,
         "evidences": [],
         "references": references,
+        "displayed_references": displayed_references,
         "research_gaps": structured_gaps,
         "research_process": {
             "stages": stages,

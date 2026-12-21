@@ -29,6 +29,14 @@ class GroqOutputTokenLimitExceeded(GroqError):
     """
 
 
+class GroqRequestTooLargeError(GroqError):
+    """Groq HTTP 413: request/prompt is too large.
+
+    Non-retryable for the identical request until prompt budgeting reduces
+    the payload. Do not retry the same request.
+    """
+
+
 class GroqAuthenticationError(GroqError):
     """Groq 401/403: authentication or permission failure. Non-retryable."""
 
@@ -340,6 +348,19 @@ def _parse_groq_error(resp) -> tuple:
     return "unknown", details
 
 
+def _safe_groq_error_body(resp) -> str:
+    """Return a short, non-secret snippet of a Groq error response."""
+    try:
+        body = resp.json()
+        error = body.get("error", {}) if isinstance(body, dict) else {}
+        message = error.get("message") if isinstance(error, dict) else None
+        if message:
+            return str(message)[:500]
+        return str(body)[:500]
+    except Exception:
+        return (resp.text or "")[:500]
+
+
 def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
     """Generate text using Groq with bounded retries for transient failures."""
     model = model or _groq_model
@@ -350,8 +371,11 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
     payload = _build_groq_payload(model, prompt, config)
 
     logger.info(
-        "Groq request: provider=groq model=%s max_tokens=%s",
-        model, payload.get("max_tokens"),
+        "Groq request: provider=groq model=%s max_tokens=%s prompt_chars=%d prompt_tokens_estimate=%s",
+        model,
+        payload.get("max_tokens"),
+        len(prompt),
+        "see agents.prompt_budget",
     )
 
     for attempt in range(_groq_max_retry_attempts):
@@ -369,8 +393,13 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
             if resp.status_code == 429:
                 cooldown = min(30, 10 * (2 ** attempt))
                 _set_groq_cooldown(cooldown)
-                raise GeminiDailyQuotaExceeded(
-                    "Groq rate-limited (429)"
+                raise GroqRateLimitExceeded("Groq rate-limited (429)")
+
+            # 413 is a request-size/client error: do not retry the same payload.
+            if resp.status_code == 413:
+                raise GroqRequestTooLargeError(
+                    "Groq HTTP 413 Payload Too Large: "
+                    + _safe_groq_error_body(resp)
                 )
 
             # Retry server-side failures, but not permanent client errors.
@@ -382,11 +411,17 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
             data = resp.json()
             return data["choices"][0]["message"]["content"]
 
+        except GroqRequestTooLargeError:
+            raise
+
+        except GroqRateLimitExceeded:
+            raise
+
         except GeminiDailyQuotaExceeded:
             raise
 
         except requests.HTTPError:
-            # HTTP 4xx errors are not transient (429 handled above).
+            # HTTP 4xx errors are not transient (429/413 handled above).
             status = (
                 resp.status_code
                 if "resp" in locals() and resp is not None
@@ -480,6 +515,7 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
             "No available LLM providers: Gemini and Groq are disabled."
         )
     max_cycles = _MAX_FAILOVER_CYCLES
+    groq_too_large = False
 
     for cycle in range(max_cycles):
 
@@ -526,7 +562,11 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
                     logger.exception("Gemini generation failure.")
 
         # ---------- GROQ FALLBACK ----------
-        if _groq_available() and _groq_circuit.allow_request():
+        if (
+            not groq_too_large
+            and _groq_available()
+            and _groq_circuit.allow_request()
+        ):
             try:
                 response_text = _groq_generate(prompt, config)
 
@@ -535,6 +575,28 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
 
                 _groq_circuit.record_success()
                 return response_text
+
+            except GroqRequestTooLargeError as exc:
+                # 413 is a request-size/client error. Do not retry the same
+                # payload; the caller must reduce the prompt budget instead.
+                groq_too_large = True
+                _groq_circuit.record_neutral()
+                logger.error(
+                    "Groq rejected the request as too large (HTTP 413); "
+                    "not retrying Groq for this prompt. %s", exc
+                )
+                if _gemini_exhausted or not _gemini_available():
+                    raise GroqRequestTooLargeError(
+                        "Groq rejected the request as too large and Gemini "
+                        "is unavailable. Reduce the prompt or provider quota."
+                    ) from exc
+
+            except GroqRateLimitExceeded as exc:
+                # Rate limits are temporary; do not open the circuit for
+                # these, and let the wait/retry logic handle recovery.
+                _groq_circuit.record_neutral()
+                _set_groq_cooldown(15)
+                logger.warning("Groq rate-limited; backing off: %s", exc)
 
             except Exception as exc:
                 if _is_permanent_provider_error(exc):
@@ -553,12 +615,16 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
                     logger.exception("Groq generation failure.")
 
         # ---------- WAIT AND RETRY ----------
-                # Stop if no provider can recover.
         if _gemini_exhausted and (
             _groq_disabled or not _groq_api_key
         ):
             raise GeminiDailyQuotaExceeded(
                 "No available LLM providers."
+            )
+        if groq_too_large and (_gemini_exhausted or not _gemini_available()):
+            raise GroqRequestTooLargeError(
+                "Groq rejected the request as too large and Gemini is "
+                "unavailable. Reduce the prompt or provider quota."
             )
         if cycle < max_cycles - 1:
             delay = min(30 * (2 ** min(cycle, 4)), 120)
@@ -576,7 +642,7 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
                 )
                 cooldowns.append(gemini_wait)
 
-            if _groq_api_key:
+            if _groq_api_key and not groq_too_large:
                 groq_wait = max(
                     0.0, _groq_cooldown_until - now
                 )
@@ -596,6 +662,11 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
 
             time.sleep(delay)
 
+    if groq_too_large:
+        raise GroqRequestTooLargeError(
+            "Groq rejected the request as too large and no fallback "
+            "provider succeeded."
+        )
     raise GeminiDailyQuotaExceeded(
         "Both providers unavailable after all retry cycles"
     )

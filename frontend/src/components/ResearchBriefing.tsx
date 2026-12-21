@@ -112,6 +112,8 @@ export function ResearchBriefing({
     [report.references]
   );
 
+  const displayedReferences = report.displayedReferences ?? report.references;
+
   const evidenceById = useMemo(
     () =>
       (report.evidenceRecords ?? []).reduce<Record<string, EvidenceRecord>>(
@@ -239,7 +241,7 @@ export function ResearchBriefing({
       ...bodyLines,
       '',
       '## Sources & References',
-      ...report.references.map(
+      ...displayedReferences.map(
         (r) => `[${r.index}] ${r.title} — ${r.publisher} (${r.publishedAt}) ${r.url}`
       ),
     ].join('\n');
@@ -307,7 +309,7 @@ return (
               <span aria-hidden="true" className="text-[#7F8B95]">·</span>
               <span>{formatDate(report.generatedAt)}</span>
               <span aria-hidden="true" className="text-[#7F8B95]">·</span>
-              <span>{report.references.length} Sources</span>
+              <span>{displayedReferences.length} Sources</span>
               <span aria-hidden="true" className="text-[#7F8B95]">·</span>
               <span>{report.knowledgeGraph.nodes.length} Entities</span>
             </div>
@@ -673,7 +675,7 @@ return (
         )}
 
         {/* 3. Sources & References */}
-        {report.references.length > 0 && (
+        {displayedReferences.length > 0 && (
           <section
             id="references-section"
             aria-labelledby="references-heading"
@@ -690,12 +692,12 @@ return (
                 </h2>
               </div>
               <span className="font-mono text-[11px] text-[#7F8B95] tabular-nums">
-                {report.references.length} CITED DOCUMENTS
+                {displayedReferences.length} CITED DOCUMENTS
               </span>
             </div>
 
             <ol className="divide-y divide-[#26313A] rounded-lg border border-[#26313A] bg-[#1A2229]/75">
-              {report.references.map((ref) => (
+              {displayedReferences.map((ref) => (
                 <li
                   key={ref.id}
                   id={`ref-${ref.index}`}

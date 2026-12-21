@@ -27,6 +27,9 @@ def client(monkeypatch):
     )
 
     with TestClient(app) as test_client:
+        # Reset rate limit data after each test to prevent cross-test interference
+        from backend.api import research as research_module
+        research_module._rate_limit_data = {}
         yield test_client
 
 

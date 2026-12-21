@@ -44,3 +44,5 @@ backups/
 # Local database backups and ingestion checkpoints
 backups/
 datasets/checkpoints/
+
+*.log

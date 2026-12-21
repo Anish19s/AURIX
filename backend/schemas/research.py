@@ -148,6 +148,7 @@ class ResearchResponse(BaseModel):
     key_findings: list[KeyFindingSchema] = Field(default_factory=list)
     evidences: list[EvidenceRecordSchema] = Field(default_factory=list)
     references: list[ReferenceSchema] = Field(default_factory=list)
+    displayed_references: list[ReferenceSchema] = Field(default_factory=list)
     research_gaps: list[ResearchGapSchema] = Field(default_factory=list)
     research_process: ResearchProcessSchema = Field(default_factory=ResearchProcessSchema)
     knowledge_graph: KnowledgeGraphSchema

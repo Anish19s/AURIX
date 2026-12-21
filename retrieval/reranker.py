@@ -1,39 +1,18 @@
 
 import json
+import logging
 
+from agents.prompt_budget import build_rerank_prompt
 from ingestion.extraction.llm_client import generate_content_with_failover
+
+logger = logging.getLogger(__name__)
 
 
 def rerank_evidence(client, query: str, evidences: list, limit: int = 5) -> list:
     if not evidences:
         return []
 
-    prompt = f"""
-    You are a relevance ranking system.
-
-    User query:
-    {query}
-
-    Evidence passages:
-    {evidences}
-
-    For each evidence passage:
-    - Evaluate its relevance to the query.
-    - Assign an integer score from 0 to 10.
-    - 0 means completely irrelevant.
-    - 10 means directly and strongly relevant.
-    - Return a score for every evidence_id provided.
-    - Do not invent or modify evidence IDs.
-    - Return valid JSON only, without Markdown code fences.
-
-    Return JSON in this format:
-    {{
-        "results": [
-            {{"evidence_id": "E1", "score": 9}},
-            {{"evidence_id": "E2", "score": 4}}
-        ]
-    }}
-    """
+    prompt = build_rerank_prompt(query, evidences)
 
     response = generate_content_with_failover(
         client,

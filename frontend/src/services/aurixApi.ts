@@ -125,6 +125,7 @@ interface ApiResearchResponse {
   }>;
   evidences: ApiEvidenceRecord[];
   references: ApiReference[];
+  displayed_references?: ApiReference[];
   research_gaps: Array<{
     id: string;
     gap_id: string;
@@ -214,6 +215,22 @@ function mapApiResponseToReport(data: ApiResearchResponse): ResearchReport {
     evidenceIds: ref.evidence_ids ?? [],
   }));
 
+  const displayedReferences: ResearchReference[] = (
+    data.displayed_references ?? data.references ?? []
+  ).map((ref) => ({
+    index: ref.index,
+    id: ref.id,
+    title: ref.title,
+    publisher: ref.publisher,
+    author: ref.author,
+    sourceType: ref.source_type,
+    publishedAt: ref.published_at,
+    url: ref.url,
+    excerpt: ref.excerpt,
+    domain: ref.domain,
+    evidenceIds: ref.evidence_ids ?? [],
+  }));
+
   const keyFindings = (data.key_findings ?? []).map((kf) => ({
     id: kf.id,
     title: kf.title,
@@ -276,6 +293,7 @@ function mapApiResponseToReport(data: ApiResearchResponse): ResearchReport {
     rawReport: data.final_report,
     researchGaps,
     references,
+    displayedReferences,
     evidenceRecords,
     researchProcess: {
       stages: processRaw.stages ?? [],

@@ -64,16 +64,6 @@ export function EditorialRail({
 
           {/* Distribute remaining vertical space; no filler text */}
           <div className="pt-8">
-            {hasActiveReport && (
-              <button
-                type="button"
-                onClick={onNewInvestigation}
-                className="aurix-focus group flex w-full items-center justify-between gap-2 rounded-lg border border-[#3FBFA8]/30 bg-[#1E2A33] px-4 py-3 text-[13.5px] font-medium text-[#A9B3BC] transition-colors hover:border-[#3FBFA8]/60 hover:text-[#EDEAE2]"
-              >
-                <span>New investigation</span>
-                <ArrowRight className="h-4 w-4 text-[#3FBFA8] transition-transform group-hover:translate-x-0.5" />
-              </button>
-            )}
           </div>
         </div>
       </div>

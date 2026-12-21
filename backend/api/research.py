@@ -14,6 +14,10 @@ from backend.schemas.research import (
     ResearchRequest,
     ResearchResponse,
 )
+from ingestion.extraction.llm_client import (
+    GeminiDailyQuotaExceeded,
+    GroqRequestTooLargeError,
+)
 import time
 import threading
 from collections import deque
@@ -199,7 +203,31 @@ def research(request: Request, research_request: ResearchRequest):
         logger.exception("AI API error during AURIX research workflow")
         raise HTTPException(
             status_code=503,
-            detail="AI research service is temporarily unavailable. Please try again later.",
+            detail=(
+                "LLM provider unavailable (Gemini). "
+                "Please try again later."
+            ),
+        ) from exc
+
+    except GroqRequestTooLargeError as exc:
+        logger.exception("Groq rejected the research request as too large")
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "LLM provider unavailable: Groq rejected the request as too "
+                "large. Prompt budgets should prevent this; please try again "
+                "later."
+            ),
+        ) from exc
+
+    except GeminiDailyQuotaExceeded as exc:
+        logger.exception("LLM provider unavailable during research")
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "LLM provider unavailable: Gemini quota/fallback exhausted. "
+                "Please try again later."
+            ),
         ) from exc
 
     except (

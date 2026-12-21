@@ -167,6 +167,7 @@ export interface ResearchReport {
   sections: ResearchSection[];
   researchGaps: ResearchGap[];
   references: ResearchReference[];
+  displayedReferences?: ResearchReference[];
   knowledgeGraph: QueryKnowledgeGraph;
   rawReport?: string;
   evidenceRecords?: EvidenceRecord[];
