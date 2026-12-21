@@ -479,7 +479,7 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
         raise GeminiDailyQuotaExceeded(
             "No available LLM providers: Gemini and Groq are disabled."
         )
-    max_cycles = 20
+    max_cycles = _MAX_FAILOVER_CYCLES
 
     for cycle in range(max_cycles):
 

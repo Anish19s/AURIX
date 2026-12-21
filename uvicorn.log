@@ -972,3 +972,1410 @@ Traceback (most recent call last):
   File "/app/ingestion/extraction/llm_client.py", line 506, in generate_text
     _gemini_exhausted = True
 ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+INFO:     172.18.0.1:38642 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:57544 - "GET /status HTTP/1.1" 200 OK
+INFO:     172.18.0.1:57558 - "OPTIONS /api/research HTTP/1.1" 200 OK
+INFO:     172.18.0.1:33872 - "GET /status HTTP/1.1" 200 OK
+INFO:     172.18.0.1:33872 - "OPTIONS /api/research HTTP/1.1" 200 OK
+Both providers unavailable; sleeping 10.1s (cycle 1/20).
+Both providers unavailable; sleeping 10.6s (cycle 2/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.9s (cycle 1/20).
+Both providers unavailable; sleeping 10.2s (cycle 1/20).
+INFO:     172.18.0.1:37178 - "GET /status HTTP/1.1" 200 OK
+INFO:     172.18.0.1:37178 - "OPTIONS /api/research HTTP/1.1" 200 OK
+Both providers unavailable; sleeping 1.9s (cycle 1/20).
+Both providers unavailable; sleeping 10.4s (cycle 2/20).
+Both providers unavailable; sleeping 11.0s (cycle 2/20).
+Both providers unavailable; sleeping 9.3s (cycle 2/20).
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 30.2s (cycle 3/20).
+Both providers unavailable; sleeping 29.9s (cycle 3/20).
+Both providers unavailable; sleeping 30.2s (cycle 3/20).
+Both providers unavailable; sleeping 0.0s (cycle 4/20).
+Both providers unavailable; sleeping 1.2s (cycle 5/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 11.9s (cycle 4/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 1.7s (cycle 1/20).
+Both providers unavailable; sleeping 11.1s (cycle 2/20).
+Both providers unavailable; sleeping 11.1s (cycle 5/20).
+Both providers unavailable; sleeping 7.7s (cycle 1/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 11.9s (cycle 6/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.9s (cycle 1/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 8.7s (cycle 1/20).
+Both providers unavailable; sleeping 10.2s (cycle 2/20).
+Both providers unavailable; sleeping 9.6s (cycle 2/20).
+Both providers unavailable; sleeping 9.4s (cycle 1/20).
+Both providers unavailable; sleeping 11.4s (cycle 2/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.6s (cycle 3/20).
+Both providers unavailable; sleeping 10.0s (cycle 1/20).
+Both providers unavailable; sleeping 6.9s (cycle 1/20).
+Both providers unavailable; sleeping 12.0s (cycle 2/20).
+Both providers unavailable; sleeping 10.9s (cycle 4/20).
+Both providers unavailable; sleeping 9.6s (cycle 2/20).
+Both providers unavailable; sleeping 12.0s (cycle 5/20).
+Both providers unavailable; sleeping 11.0s (cycle 3/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 9.8s (cycle 1/20).
+Both providers unavailable; sleeping 11.7s (cycle 4/20).
+Both providers unavailable; sleeping 11.3s (cycle 6/20).
+Both providers unavailable; sleeping 9.0s (cycle 1/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.1s (cycle 2/20).
+Both providers unavailable; sleeping 10.1s (cycle 5/20).
+Both providers unavailable; sleeping 9.0s (cycle 7/20).
+Both providers unavailable; sleeping 8.5s (cycle 1/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.6s (cycle 2/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.5s (cycle 6/20).
+Both providers unavailable; sleeping 1.9s (cycle 3/20).
+Both providers unavailable; sleeping 11.6s (cycle 1/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.6s (cycle 4/20).
+Both providers unavailable; sleeping 10.0s (cycle 1/20).
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 30.3s (cycle 5/20).
+Both providers unavailable; sleeping 31.5s (cycle 1/20).
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 31.8s (cycle 2/20).
+Both providers unavailable; sleeping 31.6s (cycle 2/20).
+Both providers unavailable; sleeping 1.7s (cycle 6/20).
+Both providers unavailable; sleeping 1.8s (cycle 7/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.6s (cycle 3/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 1.6s (cycle 1/20).
+Both providers unavailable; sleeping 11.5s (cycle 4/20).
+Both providers unavailable; sleeping 10.3s (cycle 2/20).
+Both providers unavailable; sleeping 9.3s (cycle 1/20).
+Both providers unavailable; sleeping 2.4s (cycle 1/20).
+Both providers unavailable; sleeping 11.5s (cycle 2/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 11.7s (cycle 5/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 9.2s (cycle 1/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 10.3s (cycle 6/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 10.1s (cycle 2/20).
+Both providers unavailable; sleeping 11.1s (cycle 1/20).
+Both providers unavailable; sleeping 2.7s (cycle 1/20).
+Both providers unavailable; sleeping 11.9s (cycle 7/20).
+Both providers unavailable; sleeping 10.0s (cycle 3/20).
+Both providers unavailable; sleeping 10.5s (cycle 2/20).
+Both providers unavailable; sleeping 10.2s (cycle 2/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.8s (cycle 4/20).
+Both providers unavailable; sleeping 11.6s (cycle 3/20).
+Both providers unavailable; sleeping 10.9s (cycle 8/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 7.5s (cycle 1/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 6.2s (cycle 5/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.2s (cycle 6/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.2s (cycle 2/20).
+Both providers unavailable; sleeping 10.6s (cycle 9/20).
+Both providers unavailable; sleeping 11.0s (cycle 3/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 8.2s (cycle 7/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.0s (cycle 8/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.8s (cycle 4/20).
+Both providers unavailable; sleeping 11.7s (cycle 1/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 9.8s (cycle 9/20).
+Both providers unavailable; sleeping 10.3s (cycle 5/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.1s (cycle 10/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.6s (cycle 6/20).
+Both providers unavailable; sleeping 11.5s (cycle 2/20).
+Both providers unavailable; sleeping 11.2s (cycle 7/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 7.2s (cycle 11/20).
+Both providers unavailable; sleeping 11.0s (cycle 3/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 11.6s (cycle 12/20).
+Both providers unavailable; sleeping 10.1s (cycle 1/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 9.3s (cycle 8/20).
+Both providers unavailable; sleeping 8.4s (cycle 1/20).
+Both providers unavailable; sleeping 10.1s (cycle 2/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 7.9s (cycle 9/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 7.0s (cycle 13/20).
+Both providers unavailable; sleeping 11.0s (cycle 3/20).
+Both providers unavailable; sleeping 11.7s (cycle 10/20).
+Both providers unavailable; sleeping 9.2s (cycle 14/20).
+Both providers unavailable; sleeping 9.4s (cycle 1/20).
+Both providers unavailable; sleeping 5.4s (cycle 1/20).
+Both providers unavailable; sleeping 11.0s (cycle 4/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 9.6s (cycle 15/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 12.0s (cycle 2/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 9.0s (cycle 11/20).
+Both providers unavailable; sleeping 2.4s (cycle 16/20).
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 30.4s (cycle 5/20).
+Both providers unavailable; sleeping 30.7s (cycle 17/20).
+Both providers unavailable; sleeping 29.8s (cycle 12/20).
+Both providers unavailable; sleeping 28.9s (cycle 3/20).
+Both providers unavailable; sleeping 25.7s (cycle 1/20).
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 31.8s (cycle 6/20).
+Both providers unavailable; sleeping 31.4s (cycle 4/20).
+Both providers unavailable; sleeping 31.2s (cycle 2/20).
+Both providers unavailable; sleeping 30.3s (cycle 13/20).
+Both providers unavailable; sleeping 30.1s (cycle 18/20).
+Both providers unavailable; sleeping 1.3s (cycle 19/20).
+Both providers unavailable; sleeping 1.6s (cycle 5/20).
+Both providers unavailable; sleeping 0.2s (cycle 3/20).
+Both providers unavailable; sleeping 1.9s (cycle 7/20).
+Both providers unavailable; sleeping 1.9s (cycle 4/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.7s (cycle 14/20).
+Both providers unavailable; sleeping 1.1s (cycle 6/20).
+Both providers unavailable; sleeping 1.6s (cycle 8/20).
+Both providers unavailable; sleeping 1.8s (cycle 5/20).
+Both providers unavailable; sleeping 1.4s (cycle 15/20).
+Both providers unavailable; sleeping 0.0s (cycle 7/20).
+Both providers unavailable; sleeping 1.3s (cycle 8/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 93, in research
+    request: Request,
+                    ^
+  File "/app/agents/research_orchestrator.py", line 33, in run_research_workflow
+    analyse_gaps = analyze_research_gaps(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/gap_analyzer.py", line 60, in analyze_research_gaps
+    response = generate_content_with_failover(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 517, in generate_content_with_failover
+    "permanent API error: %s", exc
+  File "/app/ingestion/extraction/llm_client.py", line 506, in generate_text
+    _gemini_exhausted = True
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+Both providers unavailable; sleeping 0.6s (cycle 16/20).
+Both providers unavailable; sleeping 1.8s (cycle 9/20).
+Both providers unavailable; sleeping 0.4s (cycle 6/20).
+Both providers unavailable; sleeping 0.1s (cycle 7/20).
+Both providers unavailable; sleeping 1.2s (cycle 8/20).
+Both providers unavailable; sleeping 1.2s (cycle 17/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.6s (cycle 18/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.8s (cycle 19/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 93, in research
+    request: Request,
+                    ^
+  File "/app/agents/research_orchestrator.py", line 33, in run_research_workflow
+    analyse_gaps = analyze_research_gaps(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/gap_analyzer.py", line 60, in analyze_research_gaps
+    response = generate_content_with_failover(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 517, in generate_content_with_failover
+    "permanent API error: %s", exc
+  File "/app/ingestion/extraction/llm_client.py", line 506, in generate_text
+    _gemini_exhausted = True
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+Both providers unavailable; sleeping 11.0s (cycle 1/20).
+Both providers unavailable; sleeping 5.2s (cycle 1/20).
+Both providers unavailable; sleeping 0.9s (cycle 1/20).
+INFO:     172.18.0.1:42068 - "GET /status HTTP/1.1" 200 OK
+Both providers unavailable; sleeping 10.5s (cycle 2/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 11.8s (cycle 2/20).
+Both providers unavailable; sleeping 2.1s (cycle 3/20).
+Both providers unavailable; sleeping 1.3s (cycle 1/20).
+Both providers unavailable; sleeping 11.5s (cycle 4/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 11.3s (cycle 3/20).
+Both providers unavailable; sleeping 2.7s (cycle 1/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 11.4s (cycle 2/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 11.0s (cycle 1/20).
+Both providers unavailable; sleeping 2.7s (cycle 1/20).
+Both providers unavailable; sleeping 10.8s (cycle 3/20).
+Both providers unavailable; sleeping 11.5s (cycle 2/20).
+Both providers unavailable; sleeping 11.2s (cycle 2/20).
+Both providers unavailable; sleeping 10.2s (cycle 3/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 8.0s (cycle 3/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.5s (cycle 4/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.4s (cycle 1/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.8s (cycle 5/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.5s (cycle 2/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.9s (cycle 6/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.5s (cycle 3/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.1s (cycle 7/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.5s (cycle 4/20).
+INFO:     172.18.0.1:40812 - "OPTIONS /api/research HTTP/1.1" 200 OK
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.5s (cycle 8/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.5s (cycle 5/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.5s (cycle 9/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.6s (cycle 6/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.3s (cycle 10/20).
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.4s (cycle 7/20).
+Both providers unavailable; sleeping 10.4s (cycle 1/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 9.3s (cycle 11/20).
+Both providers unavailable; sleeping 9.5s (cycle 8/20).
+Both providers unavailable; sleeping 7.3s (cycle 1/20).
+Both providers unavailable; sleeping 10.6s (cycle 2/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 8.4s (cycle 12/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 7.1s (cycle 9/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.1s (cycle 10/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.8s (cycle 13/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.9s (cycle 11/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.8s (cycle 1/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.9s (cycle 14/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.3s (cycle 2/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.5s (cycle 12/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.6s (cycle 15/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.6s (cycle 13/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.9s (cycle 3/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.3s (cycle 16/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.7s (cycle 14/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.9s (cycle 4/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.7s (cycle 15/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.8s (cycle 5/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.8s (cycle 17/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.0s (cycle 16/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.5s (cycle 6/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.1s (cycle 17/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.3s (cycle 7/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.4s (cycle 18/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.3s (cycle 8/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.9s (cycle 18/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.8s (cycle 19/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.0s (cycle 9/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.4s (cycle 19/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 93, in research
+    request: Request,
+                    ^
+  File "/app/agents/research_orchestrator.py", line 33, in run_research_workflow
+    analyse_gaps = analyze_research_gaps(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/gap_analyzer.py", line 60, in analyze_research_gaps
+    response = generate_content_with_failover(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 517, in generate_content_with_failover
+    "permanent API error: %s", exc
+  File "/app/ingestion/extraction/llm_client.py", line 506, in generate_text
+    _gemini_exhausted = True
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.4s (cycle 10/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 93, in research
+    request: Request,
+                    ^
+  File "/app/agents/research_orchestrator.py", line 33, in run_research_workflow
+    analyse_gaps = analyze_research_gaps(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/gap_analyzer.py", line 60, in analyze_research_gaps
+    response = generate_content_with_failover(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 517, in generate_content_with_failover
+    "permanent API error: %s", exc
+  File "/app/ingestion/extraction/llm_client.py", line 506, in generate_text
+    _gemini_exhausted = True
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.2s (cycle 11/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 2.0s (cycle 12/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.3s (cycle 13/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.7s (cycle 14/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.5s (cycle 15/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.6s (cycle 16/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.3s (cycle 17/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.3s (cycle 18/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.8s (cycle 19/20).
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 93, in research
+    request: Request,
+                    ^
+  File "/app/agents/research_orchestrator.py", line 33, in run_research_workflow
+    analyse_gaps = analyze_research_gaps(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/gap_analyzer.py", line 60, in analyze_research_gaps
+    response = generate_content_with_failover(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 517, in generate_content_with_failover
+    "permanent API error: %s", exc
+  File "/app/ingestion/extraction/llm_client.py", line 506, in generate_text
+    _gemini_exhausted = True
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.6s (cycle 1/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.1s (cycle 2/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.8s (cycle 3/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.4s (cycle 4/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.7s (cycle 5/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.5s (cycle 6/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.3s (cycle 7/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.7s (cycle 8/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.1s (cycle 9/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.6s (cycle 10/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.7s (cycle 11/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.9s (cycle 12/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 2.0s (cycle 13/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.9s (cycle 14/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.7s (cycle 15/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.7s (cycle 16/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.1s (cycle 17/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 0.9s (cycle 18/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+Both providers unavailable; sleeping 1.7s (cycle 19/20).
+Groq generation failure.
+Traceback (most recent call last):
+  File "/app/ingestion/extraction/llm_client.py", line 438, in generate_text
+    if status_code not in (429, 500, 502, 503, 504):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 287, in _groq_generate
+  File "/usr/local/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 413 Client Error: Payload Too Large for url: https://api.groq.com/openai/v1/chat/completions
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 93, in research
+    request: Request,
+                    ^
+  File "/app/agents/research_orchestrator.py", line 33, in run_research_workflow
+    analyse_gaps = analyze_research_gaps(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/gap_analyzer.py", line 60, in analyze_research_gaps
+    response = generate_content_with_failover(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 517, in generate_content_with_failover
+    "permanent API error: %s", exc
+  File "/app/ingestion/extraction/llm_client.py", line 506, in generate_text
+    _gemini_exhausted = True
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+INFO:     172.18.0.1:40812 - "POST /api/research HTTP/1.1" 500 Internal Server Error
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1780]
+INFO:     Started server process [1903]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('0.0.0.0', 8000): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     172.18.0.1:54080 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.18.0.1:54086 - "GET /status HTTP/1.1" 200 OK
+Gemini daily quota exhausted.
+Gemini daily quota exhausted.
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Received notification from DBMS server: {severity: WARNING} {code: Neo.ClientNotification.Statement.FeatureDeprecationWarning} {category: DEPRECATION} {title: This feature is deprecated and will be removed in future versions.} {description: The query used a deprecated procedure. ('db.index.vector.queryNodes' has been replaced by 'SEARCH')} {position: line: 2, column: 5, offset: 6} for query: " \n    CALL db.index.vector.queryNodes(\n    'evidence_embedding_index',\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    "
+Both providers unavailable; sleeping 11.5s (cycle 1/3).
+Both providers unavailable; sleeping 10.7s (cycle 2/3).
+Groq circuit OPEN for 30.0 seconds.
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 141, in research
+    final = run_research_workflow(
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/research_orchestrator.py", line 29, in run_research_workflow
+    retrieval_res = execute_research_plan(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/research_executor.py", line 11, in execute_research_plan
+    retrieval_res=search_company_knowledge(driver,client,task["question"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/research_tools.py", line 4, in search_company_knowledge
+    return hybrid_retrieve(driver,client,question,limit=limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/retrieval/hybrid_retriever.py", line 73, in hybrid_retrieve
+    ranked_evidences = rerank_evidence(
+                       ^^^^^^^^^^^^^^^^
+  File "/app/retrieval/reranker.py", line 38, in rerank_evidence
+    response = generate_content_with_failover(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 610, in generate_content_with_failover
+    response_text = generate_text(
+                    ^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 599, in generate_text
+    raise GeminiDailyQuotaExceeded(
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+INFO:     172.18.0.1:35818 - "GET /status HTTP/1.1" 200 OK
+INFO:     172.18.0.1:55660 - "GET /status HTTP/1.1" 200 OK
+INFO:     172.18.0.1:55054 - "GET /status HTTP/1.1" 200 OK
+INFO:     172.18.0.1:55054 - "OPTIONS /api/research HTTP/1.1" 200 OK
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 30.5s (cycle 1/3).
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 30.4s (cycle 2/3).
+Groq circuit OPEN for 30.0 seconds.
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 141, in research
+    final = run_research_workflow(
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/research_orchestrator.py", line 24, in run_research_workflow
+    research_plan = research_planner(client, query)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/research_planner.py", line 32, in research_planner
+    response=generate_content_with_failover(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 610, in generate_content_with_failover
+    response_text = generate_text(
+                    ^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 599, in generate_text
+    raise GeminiDailyQuotaExceeded(
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+INFO:     172.18.0.1:51900 - "POST /api/research HTTP/1.1" 500 Internal Server Error
+INFO:     172.18.0.1:57688 - "OPTIONS /api/research HTTP/1.1" 200 OK
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 30.7s (cycle 1/3).
+Groq circuit OPEN for 30.0 seconds.
+Both providers unavailable; sleeping 30.5s (cycle 2/3).
+Groq circuit OPEN for 30.0 seconds.
+AURIX research workflow failed
+Traceback (most recent call last):
+  File "/app/backend/api/research.py", line 141, in research
+    final = run_research_workflow(
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/research_orchestrator.py", line 24, in run_research_workflow
+    research_plan = research_planner(client, query)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/agents/research_planner.py", line 32, in research_planner
+    response=generate_content_with_failover(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 610, in generate_content_with_failover
+    response_text = generate_text(
+                    ^^^^^^^^^^^^^^
+  File "/app/ingestion/extraction/llm_client.py", line 599, in generate_text
+    raise GeminiDailyQuotaExceeded(
+ingestion.extraction.llm_client.GeminiDailyQuotaExceeded: Both providers unavailable after all retry cycles
+INFO:     172.18.0.1:57688 - "POST /api/research HTTP/1.1" 500 Internal Server Error
