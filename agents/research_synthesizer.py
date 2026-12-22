@@ -14,12 +14,20 @@ def synthesize_research(
     followup_results: dict,
     research_mode: str = "hybrid",
 ) -> str:
-    prompt = build_synthesis_prompt(
-        original_query,
-        initial_results,
-        followup_results,
-        research_mode=research_mode,
+    response = generate_content_with_failover(
+        client,
+        build_synthesis_prompt(
+            original_query,
+            initial_results,
+            followup_results,
+            research_mode=research_mode,
+        ),
+        prompt_builder=build_synthesis_prompt,
+        prompt_kwargs={
+            "original_query": original_query,
+            "initial_results": initial_results,
+            "followup_results": followup_results,
+            "research_mode": research_mode,
+        },
     )
-
-    response = generate_content_with_failover(client, prompt)
     return response.text

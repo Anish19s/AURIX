@@ -82,8 +82,13 @@ def test_synthesizer_receives_both_research_results():
 
     synthesize_research(MockClient(), "Test query", initial, followup)
 
-    assert str(initial) in captured["prompt"]
-    assert str(followup) in captured["prompt"]
+    assert "T1" in captured["prompt"]
+    assert "G1" in captured["prompt"]
+    assert "Test query" in captured["prompt"]
+    # Prompts must stay compact; raw research dumps must not leak into the
+    # synthesis prompt even when they exceed the prompt budget.
+    assert str(initial) not in captured["prompt"]
+    assert str(followup) not in captured["prompt"]
 
 def test_synthesizer_handles_unavailable_tavily_results(monkeypatch):
     captured = {}
@@ -91,7 +96,7 @@ def test_synthesizer_handles_unavailable_tavily_results(monkeypatch):
     class MockResponse:
         text = "Report based on internal evidence [evidence_001]"
 
-    def mock_generate(client, prompt, config=None, model=None):
+    def mock_generate(client, prompt, config=None, model=None, **kwargs):
         captured["prompt"] = prompt
         return MockResponse()
 
@@ -137,3 +142,37 @@ def test_synthesizer_handles_unavailable_tavily_results(monkeypatch):
     assert "evidence_001" in captured["prompt"]
     assert "Tavily API unavailable" in captured["prompt"]
     assert "results" in captured["prompt"]
+
+
+def test_synthesis_with_insufficient_evidence_acknowledges_limitation():
+    """When evidence is empty, the synthesis prompt must not fabricate claims."""
+    captured = {}
+
+    class MockResponse:
+        text = "Insufficient evidence is available to answer this question."
+
+    class MockModels:
+        def generate_content(self, model, contents, config=None, **kwargs):
+            captured["prompt"] = contents
+            return MockResponse()
+
+    class MockClient:
+        models = MockModels()
+
+    initial = {"completed_tasks": []}
+    followup = {"final_results": []}
+
+    result = synthesize_research(
+        MockClient(),
+        "What is the revenue of AcmeWidgets Corp in Q3 2024?",
+        initial,
+        followup,
+    )
+
+    assert result == "Insufficient evidence is available to answer this question."
+    # The prompt must contain the insufficiency guidance.
+    assert "insufficient" in captured["prompt"].lower()
+    assert "acknowledge" in captured["prompt"].lower()
+    # No evidence passages or source URLs should appear when evidence is empty.
+    assert "Text for task" not in captured["prompt"]
+    assert "https://" not in captured["prompt"]

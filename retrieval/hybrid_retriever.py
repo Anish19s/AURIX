@@ -1,12 +1,12 @@
 from retrieval.embedding_client import generate_embedding
 from retrieval.vector_retriever import retrieve_similar_evidence
 from retrieval.graph_retriever import retrieve_claims_for_entity
-from retrieval.graph_expander import expand_evidence_context
+from retrieval.graph_expander import expand_evidence_contexts_batch
 from retrieval.graph_retriever import retrieve_claims_by_keyword
 from retrieval.query_processor import extract_keywords
 from retrieval.reranker import rerank_evidence
 
-def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: int = 5) -> dict:
+def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: int = 15) -> dict:
     query_embedding=generate_embedding(client,query,"RETRIEVAL_QUERY")
     
     with driver.session() as session:
@@ -17,31 +17,32 @@ def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: 
             if entity_name is not None:
                 claims_for_entity=session.execute_read(retrieve_claims_for_entity,entity_name)
 
-            expanded_contexts=[]
-            for e in evidences:
-                expanded_context=session.execute_read(expand_evidence_context,e["evidence_id"])
-                expanded_contexts.append(expanded_context)
+            # Batch-expand all evidence contexts in a single Neo4j query
+            # instead of one round-trip per evidence.
+            evidence_ids = [e["evidence_id"] for e in evidences]
+            expanded_map = session.execute_read(
+                expand_evidence_contexts_batch, evidence_ids
+            ) if evidence_ids else {}
 
-            
             list_of_words=extract_keywords(query)
             cl=[]
             for l in list_of_words:
                 claim=session.execute_read(retrieve_claims_by_keyword,l)
                 cl.append(claim)
 
-             
+         
             res={}
             for e in evidences:
                 res[e["evidence_id"]] = e
                 res[e["evidence_id"]] ["retrieval_methods"]= ["vector"]
 
-            for e in expanded_contexts:
-                if e["evidence_id"] in res:
-                    res[e["evidence_id"]]["expanded_context"] = e
+            for eid, expanded in expanded_map.items():
+                if eid in res:
+                    res[eid]["expanded_context"] = expanded
                 else:
-                    res[e["evidence_id"]] = {
-                        "evidence_id": e["evidence_id"],
-                        "expanded_context": e
+                    res[eid] = {
+                        "evidence_id": eid,
+                        "expanded_context": expanded
                     }
             merged_claims = {}
 

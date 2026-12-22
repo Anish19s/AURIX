@@ -1,13 +1,36 @@
 from datetime import datetime, timezone
+import logging
 from typing import Any
 from urllib.parse import urlparse
 import uuid
+
+logger = logging.getLogger(__name__)
 
 from backend.core.neo4j_graph import (
     build_investigation_graph,
     fetch_evidence_provenance,
 )
 from backend.core.source_selection import select_displayed_references
+from backend.core.url_validation import validate_urls
+
+
+def _collect_reference_urls(references: list[dict]) -> list[str]:
+    urls = []
+    for ref in references or []:
+        url = (ref or {}).get("url")
+        if url:
+            urls.append(str(url))
+    return urls
+
+
+def _dead_urls_for(references: list[dict]) -> set[str]:
+    """Best-effort URL validation; never raises so research is not blocked."""
+    try:
+        results = validate_urls(_collect_reference_urls(references))
+    except Exception as exc:  # pragma: no cover - defensive
+        logger.warning("URL validation skipped due to error: %s", exc)
+        return set()
+    return {url for url, result in results.items() if result.get("dead")}
 
 
 def _domain_from_url(url: str | None) -> str:
@@ -564,7 +587,10 @@ def extract_workflow_artifacts(
         source_index_by_key=source_index_by_key,
     )
 
-    displayed_references = select_displayed_references(references, key_findings)
+    dead_urls = _dead_urls_for(references)
+    displayed_references = select_displayed_references(
+        references, key_findings, dead_urls=dead_urls
+    )
 
     return {
         "report_id": report_id,
@@ -742,7 +768,10 @@ def extract_web_only_artifacts(
             "followup_evidence_count": len(result.get("results") or []),
         })
 
-    displayed_references = select_displayed_references(references, key_findings)
+    dead_urls = _dead_urls_for(references)
+    displayed_references = select_displayed_references(
+        references, key_findings, dead_urls=dead_urls
+    )
 
     stages = [
         {

@@ -8,12 +8,12 @@ logger = logging.getLogger(__name__)
 
 
 def research_planner(client, query: str) -> dict:
-    prompt = build_planner_prompt(query)
-
     response = generate_content_with_failover(
         client,
-        prompt,
-        config={"response_mime_type": "application/json"}
+        build_planner_prompt(query),
+        config={"response_mime_type": "application/json"},
+        prompt_builder=build_planner_prompt,
+        prompt_kwargs={"query": query},
     )
     if not response.text:
         raise ValueError("Gemini returned an empty research plan.")

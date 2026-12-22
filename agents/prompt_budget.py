@@ -11,6 +11,7 @@ Token estimation is intentionally conservative (~3.5 characters/token plus
 
 import logging
 import math
+import os
 from typing import Any, Callable
 
 logger = logging.getLogger(__name__)
@@ -20,6 +21,19 @@ GAP_PROMPT_MAX_TOKENS = 8000
 SYNTHESIS_PROMPT_MAX_TOKENS = 16000
 RERANK_PROMPT_MAX_TOKENS = 4000
 SEMANTIC_PROMPT_MAX_TOKENS = 8000
+# Provider-aware budgets for Groq fallback. Groq's free tier enforces a
+# ~7000 input-token/minute limit; these budgets keep prompts well under that
+# ceiling with a safety margin, while Gemini keeps its existing budgets.
+GROQ_PLANNER_PROMPT_MAX_TOKENS = 3000
+GROQ_GAP_PROMPT_MAX_TOKENS = 4000
+GROQ_SYNTHESIS_PROMPT_MAX_TOKENS = 5000
+GROQ_RERANK_PROMPT_MAX_TOKENS = 3000
+GROQ_SEMANTIC_PROMPT_MAX_TOKENS = 4000
+# Cap the number of candidates sent to the reranker LLM. Reranking every
+# candidate is redundant and multiplies provider cost/latency; hybrid
+# retrieval already returns a bounded candidate set.
+RERANK_MAX_CANDIDATES = int(os.getenv("RERANK_MAX_CANDIDATES", "30"))
+GROQ_RERANK_MAX_CANDIDATES = int(os.getenv("GROQ_RERANK_MAX_CANDIDATES", "15"))
 
 
 def estimate_tokens(text: str) -> int:
@@ -27,6 +41,17 @@ def estimate_tokens(text: str) -> int:
     if not text:
         return 1
     return max(1, int(math.ceil(len(text) * 1.10 / 3.5)))
+
+
+def _resolve_max_tokens(provider: str, gemini_tokens: int, groq_tokens: int) -> int:
+    """Return the prompt token budget for the given provider.
+
+    Gemini keeps its existing budgets; Groq receives a reduced budget that fits
+    its free-tier input-token-per-minute limit with a safety margin.
+    """
+    if provider == "groq":
+        return groq_tokens
+    return gemini_tokens
 
 
 def truncate_text(text: str, max_chars: int) -> str:
@@ -395,6 +420,45 @@ def _rerank_context(evidences: list, max_chars: int) -> str:
     return "\n".join(lines)
 
 
+def _rerank_prompt_for_evidence_count(
+    query: str,
+    evidences: list,
+    max_chars: int,
+    max_candidates: int = RERANK_MAX_CANDIDATES,
+) -> str:
+    """Build a rerank prompt for a bounded, evidence-ordered slice.
+
+    Reranking every candidate is redundant when the vector retrieval already
+    returns a small candidate set. The slice keeps the top-N candidates by
+    score and preserves their IDs so downstream citation mapping is unaffected.
+    """
+    candidates = [
+        evidence
+        for evidence in evidences
+        if isinstance(evidence, dict)
+        and evidence.get("evidence_id")
+    ]
+    # Trim the candidate slice to a fixed size so the rerank prompt stays
+    # within its token budget even when retrieval returns very many candidates.
+    candidates = sorted(
+        candidates,
+        key=lambda item: (
+            item.get("rerank_score")
+            if item.get("rerank_score") is not None
+            else item.get("score")
+            if item.get("score") is not None
+            else -1
+        ),
+        reverse=True,
+    )[:max(0, max_candidates)]
+    return (
+        "User query:\n"
+        + query
+        + "\n\nEvidence passages:\n"
+        + _rerank_context(candidates, max_chars)
+    )
+
+
 def _semantic_context(
     report: str,
     sources: dict,
@@ -464,8 +528,13 @@ def _log_prompt(stage: str, prompt: str, budget: int, reduced: bool = False) -> 
 
 def build_planner_prompt(
     query: str,
-    max_tokens: int = PLANNER_PROMPT_MAX_TOKENS,
+    max_tokens: int | None = None,
+    provider: str = "gemini",
 ) -> str:
+    if max_tokens is None:
+        max_tokens = _resolve_max_tokens(
+            provider, PLANNER_PROMPT_MAX_TOKENS, GROQ_PLANNER_PROMPT_MAX_TOKENS
+        )
     header = """You are a research planning agent.
 
 -Break the user's broad query into focused, independently researchable tasks.
@@ -511,8 +580,13 @@ Return JSON in this exact structure:
 def build_gap_prompt(
     original_query: str,
     research_results: dict,
-    max_tokens: int = GAP_PROMPT_MAX_TOKENS,
+    max_tokens: int | None = None,
+    provider: str = "gemini",
 ) -> str:
+    if max_tokens is None:
+        max_tokens = _resolve_max_tokens(
+            provider, GAP_PROMPT_MAX_TOKENS, GROQ_GAP_PROMPT_MAX_TOKENS
+        )
     header = """You are a research gap analysis agent.
 
 Your task is to evaluate the completeness of the research conducted
@@ -560,6 +634,13 @@ this structure:
     output = ""
 
     def make_data() -> str:
+        if provider == "groq":
+            return (
+                "Original User Query:\n"
+                + original_query
+                + "\n\n"
+                + _gap_context(research_results, 3, 500, 5)
+            )
         return (
             "Original User Query:\n"
             + original_query
@@ -576,19 +657,35 @@ this structure:
             lambda: "Original User Query:\n"
             + original_query
             + "\n\n"
-            + _gap_context(research_results, 3, 800, 10),
+            + (
+                _gap_context(research_results, 2, 500, 5)
+                if provider == "groq"
+                else _gap_context(research_results, 3, 800, 10)
+            ),
             lambda: "Original User Query:\n"
             + original_query
             + "\n\n"
-            + _gap_context(research_results, 2, 500, 5),
+            + (
+                _gap_context(research_results, 1, 300, 3)
+                if provider == "groq"
+                else _gap_context(research_results, 2, 500, 5)
+            ),
             lambda: "Original User Query:\n"
             + original_query
             + "\n\n"
-            + _gap_context(research_results, 1, 300, 3),
+            + (
+                _gap_context(research_results, 1, 200, 1)
+                if provider == "groq"
+                else _gap_context(research_results, 1, 300, 3)
+            ),
             lambda: "Original User Query:\n"
             + original_query
             + "\n\n"
-            + _gap_context(research_results, 1, 200, 1),
+            + (
+                _gap_context(research_results, 1, 150, 1)
+                if provider == "groq"
+                else _gap_context(research_results, 1, 200, 1)
+            ),
         ],
     )
     _log_prompt("gap", prompt, max_tokens)
@@ -600,8 +697,13 @@ def build_synthesis_prompt(
     initial_results: dict,
     followup_results: dict,
     research_mode: str = "hybrid",
-    max_tokens: int = SYNTHESIS_PROMPT_MAX_TOKENS,
+    max_tokens: int | None = None,
+    provider: str = "gemini",
 ) -> str:
+    if max_tokens is None:
+        max_tokens = _resolve_max_tokens(
+            provider, SYNTHESIS_PROMPT_MAX_TOKENS, GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+        )
     if research_mode == "web_only":
         source_context = """All supplied research results come from external web searches
 using Tavily. There is no Neo4j knowledge graph evidence in this
@@ -649,6 +751,21 @@ EVIDENCE AND CITATION RULES:
   disagreement and cite the relevant sources.
 - If evidence is insufficient, acknowledge the limitation.
 
+COMPARATIVE QUERIES:
+
+- When the user asks to compare two or more entities (for example
+  "NVIDIA vs AMD" or "company A versus company B"), produce a genuine
+  side-by-side analysis. Do not simply list facts about each entity in
+  isolation.
+- Cover strengths, weaknesses, key differences, and implications for each
+  entity, using a consistent set of dimensions (e.g. product positioning,
+  enterprise adoption, partnerships, financial metrics, infrastructure).
+- Present the comparison explicitly (a comparison table or dedicated
+  "versus" paragraphs are encouraged) and cite the evidence that supports
+  each claim about each entity.
+- Where evidence exists for one entity but not the other, say so explicitly
+  rather than implying parity.
+
 REPORT STRUCTURE:
 
 - Begin with a concise overview answering the original query.
@@ -662,6 +779,19 @@ REPORT STRUCTURE:
     output = "FOLLOW-UP RESEARCH RESULTS (EXTERNAL WEB):\n"
 
     def make_data() -> str:
+        if provider == "groq":
+            return (
+                "ORIGINAL USER QUERY:\n"
+                + original_query
+                + "\n\n"
+                + _synthesis_context(
+                    initial_results,
+                    followup_results,
+                    4,
+                    600,
+                    10,
+                )
+            )
         return (
             "ORIGINAL USER QUERY:\n"
             + original_query
@@ -669,7 +799,7 @@ REPORT STRUCTURE:
             + _synthesis_context(
                 initial_results,
                 followup_results,
-                5,
+                8,
                 1200,
                 20,
             )
@@ -684,32 +814,62 @@ REPORT STRUCTURE:
             lambda: "ORIGINAL USER QUERY:\n"
             + original_query
             + "\n\n"
-            + _synthesis_context(
-                initial_results,
-                followup_results,
-                3,
-                800,
-                10,
+            + (
+                _synthesis_context(
+                    initial_results,
+                    followup_results,
+                    2,
+                    500,
+                    5,
+                )
+                if provider == "groq"
+                else _synthesis_context(
+                    initial_results,
+                    followup_results,
+                    3,
+                    800,
+                    10,
+                )
             ),
             lambda: "ORIGINAL USER QUERY:\n"
             + original_query
             + "\n\n"
-            + _synthesis_context(
-                initial_results,
-                followup_results,
-                2,
-                500,
-                5,
+            + (
+                _synthesis_context(
+                    initial_results,
+                    followup_results,
+                    1,
+                    300,
+                    3,
+                )
+                if provider == "groq"
+                else _synthesis_context(
+                    initial_results,
+                    followup_results,
+                    2,
+                    500,
+                    5,
+                )
             ),
             lambda: "ORIGINAL USER QUERY:\n"
             + original_query
             + "\n\n"
-            + _synthesis_context(
-                initial_results,
-                followup_results,
-                1,
-                300,
-                3,
+            + (
+                _synthesis_context(
+                    initial_results,
+                    followup_results,
+                    1,
+                    200,
+                    2,
+                )
+                if provider == "groq"
+                else _synthesis_context(
+                    initial_results,
+                    followup_results,
+                    1,
+                    300,
+                    3,
+                )
             ),
         ],
     )
@@ -720,8 +880,19 @@ REPORT STRUCTURE:
 def build_rerank_prompt(
     query: str,
     evidences: list,
-    max_tokens: int = RERANK_PROMPT_MAX_TOKENS,
+    max_tokens: int | None = None,
+    max_candidates: int | None = None,
+    provider: str = "gemini",
 ) -> str:
+    if max_tokens is None:
+        max_tokens = _resolve_max_tokens(
+            provider, RERANK_PROMPT_MAX_TOKENS, GROQ_RERANK_PROMPT_MAX_TOKENS
+        )
+    if max_candidates is None:
+        if provider == "groq":
+            max_candidates = GROQ_RERANK_MAX_CANDIDATES
+        else:
+            max_candidates = RERANK_MAX_CANDIDATES
     header = """You are a relevance ranking system.
 
 For each evidence passage:
@@ -743,11 +914,9 @@ Return JSON in this format:
     output = ""
 
     def make_data() -> str:
-        return (
-            "User query:\n"
-            + query
-            + "\n\nEvidence passages:\n"
-            + _rerank_context(evidences, 1200)
+        max_chars = 600 if provider == "groq" else 1200
+        return _rerank_prompt_for_evidence_count(
+            query, evidences, max_chars, max_candidates
         )
 
     prompt = _fit_prompt(
@@ -756,18 +925,15 @@ Return JSON in this format:
         output,
         max_tokens,
         [
-            lambda: "User query:\n"
-            + query
-            + "\n\nEvidence passages:\n"
-            + _rerank_context(evidences, 800),
-            lambda: "User query:\n"
-            + query
-            + "\n\nEvidence passages:\n"
-            + _rerank_context(evidences, 500),
-            lambda: "User query:\n"
-            + query
-            + "\n\nEvidence passages:\n"
-            + _rerank_context(evidences, 300),
+            lambda: _rerank_prompt_for_evidence_count(
+                query, evidences, 500 if provider == "groq" else 800, max_candidates
+            ),
+            lambda: _rerank_prompt_for_evidence_count(
+                query, evidences, 300 if provider == "groq" else 500, max_candidates
+            ),
+            lambda: _rerank_prompt_for_evidence_count(
+                query, evidences, 200 if provider == "groq" else 300, max_candidates
+            ),
         ],
     )
     _log_prompt("rerank", prompt, max_tokens)
@@ -777,8 +943,13 @@ Return JSON in this format:
 def build_semantic_prompt(
     report: str,
     sources: dict,
-    max_tokens: int = SEMANTIC_PROMPT_MAX_TOKENS,
+    max_tokens: int | None = None,
+    provider: str = "gemini",
 ) -> str:
+    if max_tokens is None:
+        max_tokens = _resolve_max_tokens(
+            provider, SEMANTIC_PROMPT_MAX_TOKENS, GROQ_SEMANTIC_PROMPT_MAX_TOKENS
+        )
     header = """You are a strict research citation verification agent.
 
 Determine whether the supplied sources actually support the
@@ -808,6 +979,8 @@ Return exactly this structure:
     output = ""
 
     def make_data() -> str:
+        if provider == "groq":
+            return _semantic_context(report, sources, 3000, 15000)
         return _semantic_context(report, sources, 6000, 30000)
 
     prompt = _fit_prompt(
@@ -816,9 +989,12 @@ Return exactly this structure:
         output,
         max_tokens,
         [
-            lambda: _semantic_context(report, sources, 3000, 15000),
-            lambda: _semantic_context(report, sources, 1500, 7000),
-            lambda: _semantic_context(report, sources, 700, 3000),
+            lambda: _semantic_context(
+                report, sources, 3000 if provider == "groq" else 1500, 15000 if provider == "groq" else 7000
+            ),
+            lambda: _semantic_context(
+                report, sources, 1500 if provider == "groq" else 700, 7000 if provider == "groq" else 3000
+            ),
         ],
     )
     _log_prompt("semantic", prompt, max_tokens)

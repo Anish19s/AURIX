@@ -1,8 +1,10 @@
 """Select a small, evidence-supported reference list for display.
 
 The full API/retrieval reference set remains available for citation
-resolution and internal trace-back. This module only chooses which sources
-are shown in the Sources & References section.
+resolution and internal trace-back.  This module only chooses which sources
+are shown in the Sources & References section.  Dead or unresolvable URLs are
+excluded from the displayed set so they are never presented as verified
+sources.
 """
 
 import re
@@ -80,13 +82,18 @@ def select_displayed_references(
     references: list[dict],
     key_findings: list[dict],
     max_displayed: int = MAX_DISPLAYED_REFERENCES,
+    dead_urls: set[str] | None = None,
 ) -> list[dict]:
     """Choose up to five references that support key findings.
 
     The full references list is left untouched for citation resolution.
     If fewer than four references support key findings, fewer are returned.
     If no references support a key finding, the displayed list is empty.
+
+    References whose URL is in ``dead_urls`` are excluded from the displayed
+    set so dead links are never presented as verified sources.
     """
+    dead_urls = dead_urls or set()
     if not references or not key_findings:
         return []
 
@@ -95,8 +102,13 @@ def select_displayed_references(
         for reference in references
         if isinstance(reference, dict) and reference.get("index") is not None
     }
+    # Exclude dead URLs from the displayed candidate pool entirely.
+    for dead in dead_urls:
+        for index in list(ref_by_index):
+            if ref_by_index[index].get("url") == dead:
+                del ref_by_index[index]
     evidence_to_references: dict[str, list[dict]] = defaultdict(list)
-    for reference in references:
+    for reference in ref_by_index.values():
         for evidence_id in reference.get("evidence_ids") or []:
             evidence_to_references[str(evidence_id)].append(reference)
 
@@ -111,7 +123,9 @@ def select_displayed_references(
                 candidate_indices.add(index)
         for evidence_id in finding.get("evidence_ids") or []:
             for reference in evidence_to_references.get(str(evidence_id), []):
-                candidate_indices.add(int(reference["index"]))
+                index = int(reference["index"])
+                if index in ref_by_index:
+                    candidate_indices.add(index)
 
     if not candidate_indices:
         return []

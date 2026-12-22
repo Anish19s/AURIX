@@ -39,7 +39,7 @@ def test_hybrid_retrieve(mock_embedding, mock_rerank):
     session.execute_read.side_effect = [
         [evidence],
         [entity_claim],
-        expanded,
+        {"EVD001": expanded},
         [keyword_claim],
     ]
 
@@ -90,7 +90,7 @@ def test_hybrid_retrieve_without_entity(mock_embedding, mock_rerank):
 
     session.execute_read.side_effect = [
         [evidence],
-        expanded,
+        {"EVD002": expanded},
         [keyword_claim]
     ]
 
@@ -146,3 +146,24 @@ def test_hybrid_retrieve_deduplicates_keyword_claims(mock_embedding, mock_rerank
     assert result["claims"]["CL004"]["retrieval_methods"] == ["keyword"]
     assert result["evidences"] == []
     mock_rerank.assert_called_once()
+
+
+def test_hybrid_retrieve_uses_raised_default_limit():
+    from retrieval.hybrid_retriever import hybrid_retrieve
+
+    with patch(
+        "retrieval.hybrid_retriever.generate_embedding", return_value=[0.1, 0.2, 0.3]
+    ), patch(
+        "retrieval.hybrid_retriever.rerank_evidence"
+    ) as mock_rerank, patch(
+        "retrieval.hybrid_retriever.extract_keywords", return_value=["nvidia"]
+    ):
+        driver = MagicMock()
+        session = driver.session.return_value.__enter__.return_value
+        session.execute_read.side_effect = [[], [], []]
+
+        hybrid_retrieve(driver, MagicMock(), "NVIDIA infrastructure")
+
+        # rerank_evidence is called with limit equal to the raised default (15).
+        assert mock_rerank.call_args[0][3] == 15
+

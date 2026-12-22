@@ -113,7 +113,9 @@ def verify_citation_support(
     response = generate_content_with_failover(
         client,
         prompt,
-        config={"response_mime_type": "application/json"}
+        config={"response_mime_type": "application/json"},
+        prompt_builder=build_semantic_prompt,
+        prompt_kwargs={"report": report, "sources": sources},
     )
 
     if not response.text:

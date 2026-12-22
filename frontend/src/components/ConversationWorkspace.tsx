@@ -129,14 +129,8 @@ export function ConversationWorkspace({
           {pendingError && (
             <article className="space-y-4">
               {renderUserBubble(pendingError.query)}
-              <div
-                role="alert"
-                className="rounded-xl border border-red-400/30 bg-red-950/40 px-4 py-3.5 text-[13.5px] text-red-100"
-              >
-                <div className="font-mono text-[11px] uppercase tracking-wider text-red-300">
-                  {pendingError.title}
-                </div>
-                <p className="mt-1 leading-relaxed text-red-100/90">{pendingError.message}</p>
+              <div className="px-4 py-3 text-[12.5px] leading-relaxed text-[#7F8B95]">
+                {pendingError.message}
               </div>
             </article>
           )}

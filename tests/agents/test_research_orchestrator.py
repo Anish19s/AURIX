@@ -262,3 +262,190 @@ def test_research_workflow_web_only(monkeypatch):
     assert calls["initial_results"] == web_results
     assert result["research_mode"] == "web_only"
     assert result["citation_validation"]["valid"] is True
+
+
+def test_citation_traces_map_inline_citations_to_sources(monkeypatch):
+    from agents import research_orchestrator as ro
+
+    monkeypatch.setattr(
+        ro,
+        "verify_citation_support",
+        lambda *args: {
+            "results": [],
+            "supported": [],
+            "unsupported": [],
+            "uncertain": [],
+        },
+    )
+
+    monkeypatch.setattr(
+        ro, "research_planner",
+        lambda client, query: {"research_tasks": [{"task_id": "T1"}]},
+    )
+    monkeypatch.setattr(
+        ro, "execute_research_plan",
+        lambda driver, client, plan: {
+            "completed_tasks": [
+                {
+                    "task_id": "T1",
+                    "result": {
+                        "evidences": [
+                            {
+                                "evidence_id": "evidence_001",
+                                "text": "NVIDIA produces GPUs.",
+                                "expanded_context": {
+                                    "sources": [
+                                        {
+                                            "source_title": "NVIDIA Report",
+                                            "source_url": "https://nvidia.com/report",
+                                        }
+                                    ]
+                                },
+                            }
+                        ],
+                        "claims": {},
+                    },
+                }
+            ]
+        },
+    )
+    monkeypatch.setattr(
+        ro, "analyze_research_gaps",
+        lambda client, query, results: {"gaps": []},
+    )
+    monkeypatch.setattr(
+        ro, "synthesize_research",
+        lambda client, query, initial, followup, research_mode="hybrid": (
+            "NVIDIA produces GPUs [evidence_001]."
+        ),
+    )
+
+    result = run_research_workflow(None, None, "Analyse NVIDIA")
+
+    traced = result["citation_validation"]["uncited_source_map"]
+    assert "evidence_001" in traced
+    assert traced["evidence_001"]["resolved"] is True
+    assert traced["evidence_001"]["source_title"] == "NVIDIA Report"
+    assert traced["evidence_001"]["source_url"] == "https://nvidia.com/report"
+
+
+def test_citation_traces_mark_unresolved_citations(monkeypatch):
+    from agents import research_orchestrator as ro
+
+    monkeypatch.setattr(
+        ro,
+        "verify_citation_support",
+        lambda *args: {
+            "results": [],
+            "supported": [],
+            "unsupported": [],
+            "uncertain": [],
+        },
+    )
+
+    monkeypatch.setattr(
+        ro, "research_planner",
+        lambda client, query: {"research_tasks": [{"task_id": "T1"}]},
+    )
+    monkeypatch.setattr(
+        ro, "execute_research_plan",
+        lambda driver, client, plan: {
+            "completed_tasks": [
+                {
+                    "task_id": "T1",
+                    "result": {
+                        "evidences": [
+                            {
+                                "evidence_id": "evidence_001",
+                                "text": "NVIDIA produces GPUs.",
+                                "expanded_context": {"sources": []},
+                            }
+                        ],
+                        "claims": {},
+                    },
+                }
+            ]
+        },
+    )
+    monkeypatch.setattr(
+        ro, "analyze_research_gaps",
+        lambda client, query, results: {"gaps": []},
+    )
+    monkeypatch.setattr(
+        ro, "synthesize_research",
+        lambda client, query, initial, followup, research_mode="hybrid": (
+            "NVIDIA claim [evidence_999]."
+        ),
+    )
+
+    result = run_research_workflow(None, None, "Analyse NVIDIA")
+
+    traced = result["citation_validation"]["uncited_source_map"]
+    assert "evidence_999" in traced
+    assert traced["evidence_999"]["resolved"] is False
+    assert traced["evidence_999"]["source_url"] is None
+
+
+def test_citation_traces_resolve_claim_citations_to_sources(monkeypatch):
+    from agents import research_orchestrator as ro
+
+    monkeypatch.setattr(
+        ro,
+        "verify_citation_support",
+        lambda *args: {
+            "results": [],
+            "supported": [],
+            "unsupported": [],
+            "uncertain": [],
+        },
+    )
+
+    monkeypatch.setattr(
+        ro, "research_planner",
+        lambda client, query: {"research_tasks": [{"task_id": "T1"}]},
+    )
+    monkeypatch.setattr(
+        ro, "execute_research_plan",
+        lambda driver, client, plan: {
+            "completed_tasks": [
+                {
+                    "task_id": "T1",
+                    "result": {
+                        "evidences": [
+                            {
+                                "evidence_id": "evidence_001",
+                                "text": "NVIDIA produces GPUs.",
+                                "expanded_context": {"sources": []},
+                            }
+                        ],
+                        "claims": {
+                            "claim_001": {
+                                "claim_id": "claim_001",
+                                "description": "NVIDIA partners with TSMC.",
+                                "source_title": "TSMC Announcement",
+                                "source_url": "https://tsmc.com/news",
+                            }
+                        },
+                    },
+                }
+            ]
+        },
+    )
+    monkeypatch.setattr(
+        ro, "analyze_research_gaps",
+        lambda client, query, results: {"gaps": []},
+    )
+    monkeypatch.setattr(
+        ro, "synthesize_research",
+        lambda client, query, initial, followup, research_mode="hybrid": (
+            "NVIDIA partners with TSMC [claim_001]."
+        ),
+    )
+
+    result = run_research_workflow(None, None, "Analyse NVIDIA")
+
+    traced = result["citation_validation"]["uncited_source_map"]
+    assert "claim_001" in traced
+    assert traced["claim_001"]["resolved"] is True
+    assert traced["claim_001"]["source_title"] == "TSMC Announcement"
+    assert traced["claim_001"]["source_url"] == "https://tsmc.com/news"

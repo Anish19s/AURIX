@@ -8,11 +8,14 @@ logger = logging.getLogger(__name__)
 
 
 def analyze_research_gaps(client, original_query: str, research_results: dict) -> dict:
-    prompt = build_gap_prompt(original_query, research_results)
-
     response = generate_content_with_failover(
         client,
-        prompt,
+        build_gap_prompt(original_query, research_results),
         config={"response_mime_type": "application/json"},
+        prompt_builder=build_gap_prompt,
+        prompt_kwargs={
+            "original_query": original_query,
+            "research_results": research_results,
+        },
     )
     return json.loads(response.text)

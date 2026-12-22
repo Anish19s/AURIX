@@ -164,5 +164,82 @@ class TestLLMFailover(unittest.TestCase):
 
         payload = mock_post.call_args.kwargs["json"]
         self.assertNotIn("response_format", payload)
+
+    @patch.object(llm_client, "_groq_generate")
+    @patch.object(llm_client, "generate_content_with_retry")
+    def test_gemini_503_falls_back_to_groq_with_compacted_prompt(
+        self, mock_gemini, mock_groq
+    ):
+        """When Gemini fails with 503, Groq receives a provider-compacted prompt."""
+        from agents.prompt_budget import build_synthesis_prompt
+
+        mock_gemini.side_effect = llm_client.GeminiDailyQuotaExceeded(
+            "Gemini HTTP 503 - quota exhausted"
+        )
+        mock_groq.return_value = '{"result": "groq success"}'
+
+        def fake_builder(**kwargs):
+            self.assertEqual(kwargs.get("provider"), "groq")
+            return "compacted groq prompt"
+
+        result = llm_client.generate_text(
+            client=None,
+            prompt="original large prompt",
+            prompt_builder=fake_builder,
+            prompt_kwargs={
+                "original_query": "test query",
+                "initial_results": {},
+                "followup_results": {},
+                "research_mode": "hybrid",
+            },
+        )
+
+        self.assertEqual(result, '{"result": "groq success"}')
+        # Groq must be called with the compacted prompt, not the original.
+        mock_groq.assert_called_once_with("compacted groq prompt", None)
+
+    @patch.object(llm_client, "_groq_generate")
+    @patch.object(llm_client, "generate_content_with_retry")
+    def test_groq_413_not_retried(self, mock_gemini, mock_groq):
+        """HTTP 413 from Groq must not trigger repeated retries."""
+        from google.genai import errors as genai_errors
+
+        mock_gemini.side_effect = genai_errors.ServerError(503, {}, None)
+        mock_groq.side_effect = llm_client.GroqRequestTooLargeError(
+            "Groq HTTP 413 Payload Too Large"
+        )
+
+        with self.assertRaises(llm_client.GroqRequestTooLargeError):
+            llm_client.generate_text(
+                client=None,
+                prompt="large prompt",
+                prompt_builder=lambda **kw: "compacted prompt",
+                prompt_kwargs={"query": "test"},
+            )
+
+        # Groq must be called exactly once (no retry on 413).
+        mock_groq.assert_called_once()
+
+    @patch.object(llm_client, "_groq_generate")
+    @patch.object(llm_client, "generate_content_with_retry")
+    def test_gemini_503_then_groq_success_full_cycle(self, mock_gemini, mock_groq):
+        """Gemini 503 followed by Groq success returns the Groq response."""
+        mock_gemini.side_effect = llm_client.GeminiDailyQuotaExceeded(
+            "Gemini HTTP 503"
+        )
+        mock_groq.return_value = "Final research report with citations [evidence_001]"
+
+        result = llm_client.generate_text(
+            client=None,
+            prompt="original prompt",
+            prompt_builder=lambda **kw: "groq compacted prompt",
+            prompt_kwargs={"query": "test"},
+        )
+
+        self.assertEqual(result, "Final research report with citations [evidence_001]")
+        mock_gemini.assert_called()
+        mock_groq.assert_called_once_with("groq compacted prompt", None)
+
+
 if __name__ == "__main__":
     unittest.main()

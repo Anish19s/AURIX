@@ -507,8 +507,20 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
 
 
 
-def generate_text(client, prompt: str, config=None, model=None) -> str:
-    """Generate text using Gemini primary and Groq fallback."""
+def generate_text(
+    client,
+    prompt: str,
+    config=None,
+    model=None,
+    prompt_builder=None,
+    prompt_kwargs=None,
+) -> str:
+    """Generate text using Gemini primary and Groq fallback.
+
+    When Gemini is unavailable and Groq is used as fallback, the prompt is
+    rebuilt with ``provider="groq"`` so it fits Groq's input-token limits.
+    ``prompt_builder`` and ``prompt_kwargs`` enable that rebuild.
+    """
     global _gemini_exhausted, _groq_disabled
     if _gemini_exhausted and (_groq_disabled or not _groq_api_key):
         raise GeminiDailyQuotaExceeded(
@@ -516,6 +528,13 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
         )
     max_cycles = _MAX_FAILOVER_CYCLES
     groq_too_large = False
+
+    # Build a Groq-appropriate prompt once, if a builder is supplied.
+    groq_prompt = prompt
+    if prompt_builder is not None and prompt_kwargs is not None:
+        groq_kwargs = dict(prompt_kwargs)
+        groq_kwargs["provider"] = "groq"
+        groq_prompt = prompt_builder(**groq_kwargs)
 
     for cycle in range(max_cycles):
 
@@ -568,7 +587,7 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
             and _groq_circuit.allow_request()
         ):
             try:
-                response_text = _groq_generate(prompt, config)
+                response_text = _groq_generate(groq_prompt, config)
 
                 if not response_text:
                     raise RuntimeError("Groq returned an empty response")
@@ -578,11 +597,12 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
 
             except GroqRequestTooLargeError as exc:
                 # 413 is a request-size/client error. Do not retry the same
-                # payload; the caller must reduce the prompt budget instead.
+                # payload; the compacted Groq prompt already fits within
+                # Groq's limits, so a 413 here means Groq cannot serve it.
                 groq_too_large = True
                 _groq_circuit.record_neutral()
                 logger.error(
-                    "Groq rejected the request as too large (HTTP 413); "
+                    "Groq rejected the compacted request as too large (HTTP 413); "
                     "not retrying Groq for this prompt. %s", exc
                 )
                 if _gemini_exhausted or not _gemini_available():
@@ -672,7 +692,8 @@ def generate_text(client, prompt: str, config=None, model=None) -> str:
     )
 
 def generate_content_with_failover(
-    client, prompt: str, config=None, model=None
+    client, prompt: str, config=None, model=None,
+    prompt_builder=None, prompt_kwargs=None,
 ):
     """Generate content with Gemini primary and Groq fallback.
 
@@ -683,6 +704,8 @@ def generate_content_with_failover(
         prompt,
         config=config,
         model=model,
+        prompt_builder=prompt_builder,
+        prompt_kwargs=prompt_kwargs,
     )
 
     return SimpleNamespace(text=response_text)

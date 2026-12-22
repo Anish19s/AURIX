@@ -112,8 +112,8 @@ export default function App() {
             title = 'Invalid Research Query (HTTP 422)';
             message = err.message;
           } else if (err.kind === 'llm_unavailable') {
-            title = `External Service Unavailable (HTTP ${err.statusCode ?? 503})`;
-            message = err.message;
+            title = 'Unable to complete research';
+            message = 'Unable to complete your research right now. Please try again later.';
           } else {
             title = `Research Execution Failure (HTTP ${err.statusCode ?? 500})`;
             message = err.message;

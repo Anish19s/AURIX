@@ -75,3 +75,20 @@ def test_attach_does_not_modify_full_references():
         displayed["index"] in {1, 2, 3, 4, 5, 6}
         for displayed in result["displayed_references"]
     )
+
+
+def test_excludes_dead_urls_from_displayed_references():
+    references = [_reference(i, f"dom{i}", f"E{i}") for i in range(1, 6)]
+    # Mark source 3's URL as dead.
+    dead_urls = {references[2]["url"]}
+    key_findings = [_finding([1, 2, 3, 4, 5], ["E1", "E2", "E3", "E4", "E5"])]
+
+    displayed = select_displayed_references(
+        references, key_findings, dead_urls=dead_urls
+    )
+
+    assert 3 not in {ref["index"] for ref in displayed}
+    assert all(ref["index"] != 3 for ref in displayed)
+    # The full reference list is unchanged; only the displayed set excludes it.
+    assert len(references) == 5
+

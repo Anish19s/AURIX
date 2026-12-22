@@ -1,7 +1,12 @@
+import logging
 import math
 import re
 from typing import Any
 from urllib.parse import urlparse
+
+from neo4j.exceptions import DriverError, Neo4jError
+
+logger = logging.getLogger(__name__)
 
 
 ENTITY_TYPE_LABELS = ("company", "product", "person", "location")
@@ -202,7 +207,15 @@ def fetch_evidence_provenance(
         return {"evidences": evidence_map, "claims": claim_map}
 
     with driver.session() as session:
-        return session.execute_read(_run_queries)
+        try:
+            return session.execute_read(_run_queries)
+        except (Neo4jError, DriverError) as exc:
+            logger.warning(
+                "fetch_evidence_provenance Neo4j query failed; "
+                "returning empty provenance.",
+                exc_info=True,
+            )
+            return {"evidences": {}, "claims": {}}
 
 
 def _compute_graph_layout(
@@ -496,7 +509,23 @@ def build_investigation_graph(
         }
 
     with driver.session() as session:
-        raw = session.execute_read(_query_graph_data)
+        try:
+            raw = session.execute_read(_query_graph_data)
+        except (Neo4jError, DriverError) as exc:
+            logger.warning(
+                "build_investigation_graph Neo4j query failed; "
+                "returning empty graph.",
+                exc_info=True,
+            )
+            raw = {
+                "seed_canonical_keys": set(),
+                "query_canonical_keys": set(),
+                "direct_rels": [],
+                "investments": [],
+                "claim_rels": [],
+                "entity_claims": [],
+                "source_links": [],
+            }
 
     nodes_by_key: dict[str, dict[str, Any]] = {}
     edges_by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
