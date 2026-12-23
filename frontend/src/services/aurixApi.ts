@@ -160,6 +160,10 @@ interface ApiResearchResponse {
     }>;
   };
   knowledge_graph: ApiKnowledgeGraph;
+  // Stage 4A: auditability fields (optional for backward compatibility).
+  citation_validation?: Record<string, unknown>;
+  semantic_validation?: Record<string, unknown>;
+  deterministic_findings?: Array<Record<string, unknown>>;
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -315,6 +319,10 @@ function mapApiResponseToReport(data: ApiResearchResponse): ResearchReport {
       })),
     },
     knowledgeGraph: mapApiGraph(data.knowledge_graph),
+    // Stage 4A: carry auditability fields onto the report object.
+    citation_validation: data.citation_validation,
+    semantic_validation: data.semantic_validation,
+    deterministic_findings: data.deterministic_findings,
   };
 }
 
@@ -451,7 +459,11 @@ export async function fetchQuerySubgraph(
       );
       if (byIdResponse.ok) {
         const raw = (await byIdResponse.json()) as ApiKnowledgeGraph;
-        return mapApiGraph(raw);
+        if (raw.nodes && raw.nodes.length > 0) {
+          return mapApiGraph(raw);
+        }
+        // Empty cached graph: fall through to fresh query rather than
+        // returning a graph with no nodes.
       }
 
       const byQueryResponse = await fetch(

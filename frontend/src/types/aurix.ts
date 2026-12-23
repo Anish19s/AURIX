@@ -172,6 +172,10 @@ export interface ResearchReport {
   rawReport?: string;
   evidenceRecords?: EvidenceRecord[];
   researchProcess?: ResearchProcess;
+  // Stage 4A: auditability fields preserved from the API response.
+  citation_validation?: Record<string, unknown>;
+  semantic_validation?: Record<string, unknown>;
+  deterministic_findings?: Array<Record<string, unknown>>;
 }
 
 export interface ExampleQuery {
