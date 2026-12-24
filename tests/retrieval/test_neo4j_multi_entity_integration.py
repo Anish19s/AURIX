@@ -13,12 +13,21 @@ from unittest.mock import MagicMock, patch
 import pytest
 from neo4j import GraphDatabase
 import os
+
+import pytest
+from neo4j import GraphDatabase
+from dotenv import load_dotenv
+
 from retrieval.graph_retriever import retrieve_claims_for_entities, retrieve_claims_via_multi_hop
 from retrieval.hybrid_retriever import hybrid_retrieve
 
 
+# Load credentials from the project .env so the live integration test can
+# connect. Canonical names match ingestion/neo4j_client.py.
+load_dotenv()
+
 NEO4J_URI = os.getenv("NEO4J_URI")
-NEO4J_USER = os.getenv("NEO4J_USER")
+NEO4J_USER = os.getenv("NEO4J_USERNAME")
 NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 
 def _connect():
@@ -88,10 +97,14 @@ def test_real_neo4j_multi_entity_direct(mock_rerank, mock_kw, mock_emb, neo4j_dr
             entities_seen.add(e)
     assert "NVIDIA" in entities_seen or "AMD" in entities_seen, f"no entity attribution: {entities_seen}"
 
-    # Evidence IDs present and unique.
-    eids = [r.get("evidence_id") for r in rows if r.get("evidence_id")]
-    assert eids, "expected evidence_ids from multi-entity retrieval"
-    assert len(eids) == len(set(eids)), f"duplicate evidence_ids: {eids}"
+    # Evidence IDs present and unique at the (claim, evidence) level. The
+    # function returns claims, so one evidence legitimately backs multiple
+    # claims; exact duplicate (claim, evidence) rows must nonetheless be gone.
+    pairs = [(r.get("claim_id"), r.get("evidence_id")) for r in rows if r.get("evidence_id")]
+    assert pairs, "expected evidence_ids from multi-entity retrieval"
+    assert len(pairs) == len(set(pairs)), f"duplicate (claim, evidence) rows: {pairs}"
+    # Evidence-level dedup is enforced downstream by hybrid_retrieve (covered by
+    # the end-to-end test), which collapses multiple claims per evidence.
 
 
 @patch("retrieval.hybrid_retriever.generate_embedding", return_value=[0.1] * 768)

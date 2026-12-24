@@ -222,3 +222,23 @@ def test_verify_gap_evidence_insufficient_not_verified(monkeypatch):
 
     assert verification["verified"] is False
     assert verification["status"] == "insufficiently_supported"
+
+
+def test_verify_gap_evidence_exception_no_crash(monkeypatch):
+    """A verification exception must not crash with UnboundLocalError on 'e'."""
+    from agents.followup_research import _verify_gap_evidence
+    from unittest.mock import patch, MagicMock
+
+    client = MagicMock()
+    def mock_generate(client_arg, prompt, config=None, **kw):
+        raise RuntimeError("LLM verification blew up")
+
+    gap = {"gap_id": "G1", "task_id": "T1", "research_question": "x", "req_id": "R1"}
+    search_result = {"results": [{"title": "T", "content": "c", "url": "https://example.com", "score": 0.5}]}
+
+    with patch("agents.followup_research.generate_content_with_failover", side_effect=mock_generate):
+        verification = _verify_gap_evidence(client, gap, search_result)
+
+    assert verification["verified"] is False
+    assert verification["status"] == "insufficiently_supported"
+    assert "LLM verification blew up" in verification["reason"]

@@ -121,7 +121,11 @@ def run_research_workflow(
         research_again = {"final_results": []}
 
     # Build validated key findings from retrieval results for synthesis context.
-    key_findings = _extract_key_findings(retrieval_res, research_again)
+    # Scoped to the plan entities so single-company reports do not absorb
+    # cross-company findings that retrieval may return alongside the target.
+    key_findings = _extract_key_findings(
+        retrieval_res, research_again, entities=plan_entities
+    )
 
     final_report = _stage(
         synthesize_research,
@@ -398,7 +402,79 @@ def _score_key(ev: dict) -> float:
     return score if score is not None else -1.0
 
 
-def _extract_key_findings(retrieval_res: dict, research_again: dict) -> list[dict]:
+_GENERIC_SOURCE_TOKENS = {
+    "unknown", "key", "powerpoint", "form", "presentation", "document",
+    "report", "file", "slide", "the", "a", "an", "note", "excerpt",
+}
+
+
+def _is_generic_source_token(token: str) -> bool:
+    """True when a source-derived token is not a recognizable company name.
+
+    Used to avoid dropping findings whose source title is generic/ambiguous
+    (e.g. "Key Takeaways", "PowerPoint Presentation") where we cannot prove
+    the finding belongs to a different entity.
+    """
+    if not token:
+        return True
+    token = str(token).strip().lower()
+    if token in _GENERIC_SOURCE_TOKENS:
+        return True
+    # Treat a leading generic word (e.g. "Key Takeaways", "PowerPoint
+    # Presentation") as ambiguous rather than a company name.
+    return token.split()[0] in _GENERIC_SOURCE_TOKENS
+
+
+def _mentions_any_entity(text: str, entity_set: list[str]) -> bool:
+    lowered = (text or "").lower()
+    return any(e and e.lower() in lowered for e in entity_set)
+
+
+def _evidence_relevant_to_entities(ev: dict, entity_set: list[str]) -> bool:
+    """Return True when an evidence record is about one of the query entities.
+
+    Conservative by design: a finding is dropped only when it can be positively
+    attributed to a *different* company (via structured ``entity_names`` or a
+    recognizable source-title company) AND does not mention any query entity.
+    Ambiguous/generic sources and anything mentioning a query entity are kept,
+    so comparative/multi-entity queries are not broken and no finding is
+    dropped merely for lacking a company name.
+    """
+    if not entity_set:
+        return True
+    ents_lower = {e.lower() for e in entity_set if e}
+
+    # Structured entity attribution (from graph/entity retrieval).
+    ev_entities = ev.get("entity_names") or []
+    if ev_entities:
+        if any(str(x).lower() in ents_lower for x in ev_entities):
+            return True
+        # Has attribution but none match: only drop if the source also clearly
+        # identifies a different company; otherwise keep (ambiguous).
+        src_ent = _entity_from_source(ev.get("source_title"))
+        if src_ent and not _is_generic_source_token(src_ent) \
+                and src_ent.lower() not in ents_lower:
+            return False
+        return True
+
+    # No structured attribution: use the source title company and text.
+    src_ent = _entity_from_source(ev.get("source_title"))
+    text = " ".join(
+        str(ev.get(k) or "") for k in ("text", "evidence_text", "source_title")
+    )
+    if _mentions_any_entity(text, entity_set):
+        return True
+    if src_ent and not _is_generic_source_token(src_ent) \
+            and src_ent.lower() not in ents_lower:
+        return False
+    return True
+
+
+def _extract_key_findings(
+    retrieval_res: dict,
+    research_again: dict,
+    entities: list[str] | None = None,
+) -> list[dict]:
     """Build a lightweight, provenance-preserving key-findings list from
     retrieval results for synthesis context.
 
@@ -412,9 +488,16 @@ def _extract_key_findings(retrieval_res: dict, research_again: dict) -> list[dic
     higher), the best evidence per entity is chosen first, then the top N
     across entities are returned. This preserves the same evidence count and
     token budget while ensuring multiple companies/dimensions are represented.
+
+    When ``entities`` (the plan's target entities) is provided, candidates are
+    first filtered to those entities so a single-company report cannot absorb
+    cross-company findings (e.g. Microsoft/NVIDIA evidence) that keyword/vector
+    retrieval may return alongside the target entity. Comparative queries pass
+    all compared entities, so their findings are preserved.
     """
     findings: list[dict] = []
     seen: set[str] = set()
+    entity_set = [str(e) for e in (entities or []) if e]
 
     def _ingest(results: dict) -> None:
         if not isinstance(results, dict):
@@ -431,6 +514,13 @@ def _extract_key_findings(retrieval_res: dict, research_again: dict) -> list[dic
             if isinstance(evidences, dict):
                 evidences = list(evidences.values())
             evidences = [e for e in evidences if isinstance(e, dict)]
+            # Scope to the query entities so cross-company evidence that keyword/
+            # vector retrieval may return alongside the target entity cannot
+            # become key findings in a single-company report. Comparative plans
+            # pass all compared entities, so their evidence is retained.
+            if entity_set:
+                evidences = [e for e in evidences
+                             if _evidence_relevant_to_entities(e, entity_set)]
             evidences.sort(key=_score_key, reverse=True)
 
             # Entity-diversity aware selection: pick the best evidence per

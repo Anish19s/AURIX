@@ -22,6 +22,7 @@ from retrieval.hybrid_retriever import (
     _select_entity_diverse_candidates,
     hybrid_retrieve,
 )
+from agents.research_orchestrator import _evidence_relevant_to_entities, _extract_key_findings
 
 
 def _tx_capture(rows=None):
@@ -88,32 +89,33 @@ def test_multi_hop_requires_company_or_product_intermediate():
     assert "intermediate:company OR intermediate:product" in query
 
 
-def test_retrieve_claims_for_entities_returns_entity_attribution():
-    """Per-entity retrieval dedups by (claim_id, evidence_id) and keeps entity_names."""
+def test_retrieve_claims_for_entities_dedups_and_attributes():
+    """Multi-entity retrieval dedups exact (claim, evidence) rows and merges
+    entity attribution, while keeping distinct claims separate."""
     rows = [
-        {
-            "claim_id": "CL1",
-            "evidence_id": "EV1",
-            "description": "NVIDIA data center revenue grew",
-            "entity_names": ["NVIDIA"],
-        },
-        {
-            "claim_id": "CL1",
-            "evidence_id": "EV1",
-            "description": "NVIDIA data center revenue grew",
-            "entity_names": ["AMD"],  # same evidence, other entity
-        },
+        # Exact duplicate (CL1, EV1) reachable via two entity paths -> collapse,
+        # merging entity attribution.
+        {"claim_id": "CL1", "evidence_id": "EV1", "description": "NVIDIA revenue grew",
+         "entity_names": ["NVIDIA"]},
+        {"claim_id": "CL1", "evidence_id": "EV1", "description": "NVIDIA revenue grew",
+         "entity_names": ["AMD"]},
+        # Distinct claim sharing EV1 -> kept separate (claim-level dedup).
+        {"claim_id": "CL2", "evidence_id": "EV1", "description": "AMD margin expanded",
+         "entity_names": ["AMD"]},
     ]
     tx = _tx_capture(rows=rows)
     result = retrieve_claims_for_entities(tx, ["NVIDIA", "AMD"])
 
-    # The graph query itself returns both rows; the dedupe-by-evidence step is
-    # exercised in hybrid_retrieve / _dedupe_claims_by_evidence. Here we assert
-    # the query is a single multi-entity match (not a per-entity loop).
     query = tx.captured["query"]
     assert "IN $entity_names_lower" in query
     assert tx.captured["params"]["entity_names_lower"] == ["nvidia", "amd"]
-    assert len(result) == 2  # raw rows returned; dedupe happens downstream
+
+    # Exact duplicate (CL1, EV1) collapsed to one row with merged entities.
+    assert len(result) == 2  # (CL1, EV1) merged + (CL2, EV1)
+    cl1 = [r for r in result if r["claim_id"] == "CL1"][0]
+    assert set(cl1["entity_names"]) == {"NVIDIA", "AMD"}
+    # Distinct claim CL2 preserved.
+    assert any(r["claim_id"] == "CL2" for r in result)
 
 
 def test_dedupe_claims_by_evidence_merges_entity_attribution():
@@ -301,3 +303,80 @@ def test_single_entity_uses_fast_path(mock_embedding, mock_rerank):
     assert entity_call.args[0] is retrieve_claims_for_entity
     assert entity_call.args[1] == "NVIDIA"
     assert entity_call.args[0] is not retrieve_claims_for_entities
+
+
+def _ev(evidence_id, source_title, entity_names=None, text=""):
+    return {
+        "evidence_id": evidence_id,
+        "text": text,
+        "source_title": source_title,
+        "entity_names": list(entity_names or []),
+    }
+
+
+def test_evidence_relevant_filters_to_query_entities():
+    entities = ["JPMorgan Chase"]
+    assert _evidence_relevant_to_entities(
+        _ev("E1", "JPMorgan Chase Form 10-K", ["JPMorgan Chase"], "NII $27B"), entities
+    )
+    # Clear different company via source title + no plan entity mention -> drop.
+    assert not _evidence_relevant_to_entities(
+        _ev("E2", "Microsoft Corporation Form 10-K", ["Microsoft"], "Revenue $36B"), entities
+    )
+    # Intel via source title -> drop.
+    assert not _evidence_relevant_to_entities(
+        _ev("E3", "Intel Corporation Form 10-K", ["Intel"], "AI investment $2B"), entities
+    )
+    # Structured attribution disjoint + clear other company -> drop.
+    assert not _evidence_relevant_to_entities(
+        _ev("E4", "Alphabet Inc. Form 10-K", ["Alphabet"], "Google Cloud revenue"), entities
+    )
+    # Generic/ambiguous source title -> keep (cannot prove a different entity).
+    assert _evidence_relevant_to_entities(
+        _ev("E5", "Key Takeaways", [], "Operating margin improved"), entities
+    )
+    # Generic source but text mentions plan entity -> keep.
+    assert _evidence_relevant_to_entities(
+        _ev("E6", "Untitled Report", [], "JPMorgan Chase credit quality metrics"), entities
+    )
+    # Empty entity list -> keep everything.
+    assert _evidence_relevant_to_entities(_ev("E7", "Microsoft Corporation Form 10-K", ["Microsoft"], "x"), [])
+
+
+def test_evidence_relevant_comparative_keeps_all_compared_entities():
+    entities = ["Alphabet Inc", "Microsoft Corporation"]
+    assert _evidence_relevant_to_entities(
+        _ev("E1", "Alphabet Inc. Form 10-K", ["Alphabet Inc"], "Google Cloud revenue"), entities
+    )
+    assert _evidence_relevant_to_entities(
+        _ev("E2", "Microsoft Corporation Form 10-K", ["Microsoft Corporation"], "Azure revenue"), entities
+    )
+    # NVIDIA not in plan entities and clear source -> drop.
+    assert not _evidence_relevant_to_entities(
+        _ev("E3", "NVIDIA Corporation Form 10-K", ["NVIDIA Corporation"], "AI capex"), entities
+    )
+
+
+@patch("retrieval.hybrid_retriever.rerank_evidence")
+@patch("retrieval.hybrid_retriever.generate_embedding")
+def test_extract_key_findings_scoped_to_plan_entities(mock_embedding, mock_rerank):
+    from agents.research_orchestrator import _extract_key_findings
+    mock_embedding.return_value = [0.1, 0.2]
+    mock_rerank.side_effect = lambda c, q, evs, lim: evs[:lim]
+
+    retrieval_res = {
+        "completed_tasks": [{
+            "result": {
+                "evidences": [
+                    _ev("E1", "JPMorgan Chase Form 10-K", ["JPMorgan Chase"], "JPMorgan NII $27B"),
+                    _ev("E2", "Microsoft Corporation Form 10-K", ["Microsoft"], "MSFT revenue $36B"),
+                    _ev("E3", "Intel Corporation Form 10-K", ["Intel"], "Intel AI capex"),
+                ]
+            }
+        }]
+    }
+    findings = _extract_key_findings(retrieval_res, {}, entities=["JPMorgan Chase"])
+    sources = {f["source_title"] for f in findings}
+    assert "JPMorgan Chase Form 10-K" in sources
+    assert "Microsoft Corporation Form 10-K" not in sources
+    assert "Intel Corporation Form 10-K" not in sources

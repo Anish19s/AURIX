@@ -83,7 +83,27 @@ def retrieve_claims_for_entities(tx, entity_names: list[str]) -> list:
 
     lowered = [name.strip().lower() for name in entity_names if name and name.strip()]
     res = tx.run(query, entity_names_lower=lowered)
-    return res.data()
+    rows = res.data()
+
+    # Deduplicate by (claim_id, evidence_id): a single claim/evidence can be
+    # reachable via multiple entity paths in a multi-entity match. Merge entity
+    # attribution so no information is lost, while dropping exact duplicate
+    # rows. (Distinct claims sharing one evidence are intentionally kept here;
+    # the retrieval pipeline dedups by evidence_id downstream.)
+    seen: dict = {}
+    order: list = []
+    for row in rows:
+        key = (row.get("claim_id"), row.get("evidence_id"))
+        if key not in seen:
+            seen[key] = dict(row)
+            seen[key]["entity_names"] = list(row.get("entity_names") or [])
+            order.append(key)
+        else:
+            existing = seen[key]
+            existing["entity_names"] = list(dict.fromkeys(
+                (existing.get("entity_names") or []) + (row.get("entity_names") or [])
+            ))
+    return [seen[k] for k in order]
 
 
 def retrieve_claims_via_multi_hop(

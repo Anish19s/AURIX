@@ -198,6 +198,7 @@ Return JSON only:
     "reason": "Brief explanation"
 }}"""
 
+    reason = "Verification failed"
     try:
         response = generate_content_with_failover(
             client,
@@ -223,12 +224,12 @@ Return JSON only:
                 "reason": reason,
             }
     except Exception as e:
-        pass
+        reason = f"Verification error: {e}"
 
     return {
         "verified": False,
         "status": "insufficiently_supported",
-        "reason": f"Verification error: {e}"
+        "reason": reason,
     }
 
 
