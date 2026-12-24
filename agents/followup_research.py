@@ -208,10 +208,19 @@ Return JSON only:
             verification = json.loads(response.text)
             verdict = verification.get("verdict", "insufficiently_supported")
             reason = verification.get("reason", "Verification failed")
+            # ``partially_covered`` means relevant evidence was retrieved but is
+            # incomplete — it is still verified coverage, just not complete.
+            # Only truly insufficient/unsupported verdicts count as failures.
+            if verdict in ("adequately_covered", "partially_covered"):
+                return {
+                    "verified": True,
+                    "status": verdict,
+                    "reason": reason,
+                }
             return {
-                "verified": verdict == "adequately_covered",
+                "verified": False,
                 "status": verdict,
-                "reason": reason
+                "reason": reason,
             }
     except Exception as e:
         pass

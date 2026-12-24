@@ -98,3 +98,34 @@ def test_validate_citations_preserves_evidence_and_claim_validation():
     assert result["valid"] is True
     assert result["invalid_evidence_ids"] == []
     assert result["invalid_claim_ids"] == []
+
+def test_deterministic_claim_evidence_check_none_subject_no_crash():
+    """A claim clause with no subject/entities must not crash the check.
+
+    Regression: ``claim_subject`` could be None and was used in ``in`` against
+    a string evidence subject, raising TypeError and aborting validation.
+    """
+    from agents.citation_validator import deterministic_claim_evidence_check
+
+    report = "The results were positive. [evidence_E1]"
+    evidence_records = [{
+        "evidence_id": "evidence_E1",
+        "text": "NVIDIA data center revenue grew.",
+        "claims": [{
+            "description": "NVIDIA data center revenue grew.",
+            "subject": "NVIDIA",
+            "predicate": "grew",
+            "object": "revenue",
+        }],
+    }]
+    claim_records = {}
+
+    findings = deterministic_claim_evidence_check(
+        report, evidence_records, claim_records
+    )
+    # No crash, and the entity-less clause is not mis-flagged as a high entity
+    # mismatch (there is no claim subject to mismatch).
+    assert findings, "expected a finding for the citation"
+    assert all(f["severity"] != "high" or "entity_mismatch" not in
+               [m["category"] for m in f["mismatches"]]
+               for f in findings)

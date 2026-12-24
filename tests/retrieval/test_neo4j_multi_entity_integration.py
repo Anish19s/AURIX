@@ -12,15 +12,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from neo4j import GraphDatabase
-
+import os
 from retrieval.graph_retriever import retrieve_claims_for_entities, retrieve_claims_via_multi_hop
 from retrieval.hybrid_retriever import hybrid_retrieve
 
 
-NEO4J_URI = "neo4j+s://5e7d8b14.databases.neo4j.io"
-NEO4J_USER = "5e7d8b14"
-NEO4J_PASSWORD = "1G4yuL5j5agI3_6bAaNlZD8hfdDMoWpKC96s0PA"
-
+NEO4J_URI = os.getenv("NEO4J_URI")
+NEO4J_USER = os.getenv("NEO4J_USER")
+NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 
 def _connect():
     try:

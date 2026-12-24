@@ -174,3 +174,51 @@ def test_followup_research_continues_after_one_failure(monkeypatch):
 
     assert len(second["result"]["results"]) == 1
     assert second["error"] is None
+
+def test_verify_gap_evidence_partial_is_verified(monkeypatch):
+    """``partially_covered`` evidence is relevant and must count as verified."""
+    from agents.followup_research import _verify_gap_evidence
+    from unittest.mock import patch, MagicMock
+
+    client = MagicMock()
+    # Client that returns a "partially_covered" verification verdict
+    def mock_generate(client_arg, prompt, config=None, **kw):
+        return type("Resp", (), {"text": '{"verdict": "partially_covered", "reason": "Some evidence, incomplete"}'})()
+
+    gap = {
+        "gap_id": "G1",
+        "task_id": "T1",
+        "research_question": "What is JPMorgan's net interest income?",
+        "req_id": "R1",
+    }
+    search_result = {
+        "results": [
+            {"title": "JPM Earnings", "content": "Net interest income of $27.0 billion, up 13%.", "url": "https://jpmorganchase.com/earnings", "score": 0.9}
+        ]
+    }
+
+    with patch("agents.followup_research.generate_content_with_failover", side_effect=mock_generate):
+        verification = _verify_gap_evidence(client, gap, search_result)
+
+    # Partial evidence is still verified coverage — it is not rejected.
+    assert verification["verified"] is True, verification
+    assert verification["status"] == "partially_covered"
+
+
+def test_verify_gap_evidence_insufficient_not_verified(monkeypatch):
+    """Truly insufficient evidence remains unverified."""
+    from agents.followup_research import _verify_gap_evidence
+    from unittest.mock import patch, MagicMock
+
+    client = MagicMock()
+    def mock_generate(client_arg, prompt, config=None, **kw):
+        return type("Resp", (), {"text": '{"verdict": "insufficiently_supported", "reason": "irrelevant"}'})()
+
+    gap = {"gap_id": "G1", "task_id": "T1", "research_question": "What is JPMorgan's net interest income?", "req_id": "R1"}
+    search_result = {"results": [{"title": "Unrelated", "content": "Nothing about JPMorgan.", "url": "https://example.com", "score": 0.1}]}
+
+    with patch("agents.followup_research.generate_content_with_failover", side_effect=mock_generate):
+        verification = _verify_gap_evidence(client, gap, search_result)
+
+    assert verification["verified"] is False
+    assert verification["status"] == "insufficiently_supported"

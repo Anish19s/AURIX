@@ -731,14 +731,16 @@ def deterministic_claim_evidence_check(
                 evidence_main_subjects.append(ec["subject"])
         
         # Check if claim subject appears as the MAIN subject in evidence
-        # (not just as a target or mentioned entity)
-        claim_is_main_subject = any(
+        # (not just as a target or mentioned entity). Guard against a None
+        # claim subject (claims with no comparison subject and no entities)
+        # because ``None in <string>`` raises TypeError.
+        claim_is_main_subject = bool(claim_subject) and any(
             claim_subject == es or claim_subject in es or es in claim_subject
             for es in evidence_main_subjects
         )
         
         # Also check if claim subject is exactly an evidence entity
-        claim_is_evidence_entity = any(
+        claim_is_evidence_entity = bool(claim_subject) and any(
             claim_subject == es or claim_subject in es or es in claim_subject
             for es in evidence_subjects
         )
