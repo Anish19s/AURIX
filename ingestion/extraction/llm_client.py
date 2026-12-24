@@ -218,6 +218,12 @@ _GROQ_REQUEST_TIMEOUT = int(os.getenv("GROQ_REQUEST_TIMEOUT", "30"))
 # stalls during provider outages.
 _MAX_FAILOVER_CYCLES = int(os.getenv("MAX_FAILOVER_CYCLES", "3"))
 
+# Overall per-call wall-clock budget for generate_text across every failover
+# cycle.  Prevents a single research stage from stalling for minutes when both
+# providers are degraded.  Gemini-to-Groq fallback and prompt compaction are
+# preserved; the deadline only bounds how long a single call keeps retrying.
+_GENERATE_TEXT_DEADLINE = float(os.getenv("AURIX_GENERATE_TEXT_DEADLINE", "90"))
+
 
 def _groq_available() -> bool:
     return (
@@ -284,6 +290,33 @@ def _is_transient_provider_error(exc: Exception) -> bool:
         return status_code in (429, 500, 502, 503, 504)
 
     return False
+
+
+def _retry_after_seconds(exc: Exception) -> float | None:
+    """Best-effort Retry-After delay in seconds from a provider error.
+
+    Parses "retry in Ns" style messages and any exposed headers.  Returns None
+    when no retry-after information is available.
+    """
+    message = str(exc)
+    match = re.search(
+        r"(?:retry.in|retry.?after|retry-delay)[^\d]*([\d.]+)\s*s?",
+        message, re.IGNORECASE,
+    )
+    if match:
+        try:
+            return float(match.group(1))
+        except ValueError:
+            return None
+    headers = getattr(exc, "headers", None) or getattr(getattr(exc, "response", None), "headers", None)
+    if headers is not None:
+        try:
+            value = headers.get("Retry-After") or headers.get("retry-after")
+            if value is not None:
+                return float(value)
+        except (ValueError, TypeError, AttributeError):
+            return None
+    return None
 
 def _extract_output_budget(config) -> int | None:
     """Extract max_output_tokens from Gemini config or dict."""
@@ -391,7 +424,15 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
             )
 
             if resp.status_code == 429:
-                cooldown = min(30, 10 * (2 ** attempt))
+                headers = getattr(resp, "headers", None) or {}
+                retry_after = headers.get("Retry-After") or headers.get("retry-after")
+                if retry_after is not None:
+                    try:
+                        cooldown = float(retry_after)
+                    except (ValueError, TypeError):
+                        cooldown = min(30, 10 * (2 ** attempt))
+                else:
+                    cooldown = min(30, 10 * (2 ** attempt))
                 _set_groq_cooldown(cooldown)
                 raise GroqRateLimitExceeded("Groq rate-limited (429)")
 
@@ -452,7 +493,16 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
     raise RuntimeError("Groq generation failed after all retries")
 
 
-def generate_content_with_retry(client, prompt: str, config=None, model=None):
+def generate_content_with_retry(
+    client, prompt: str, config=None, model=None, deadline=None
+):
+    """Generate content via Gemini with bounded transient retries.
+
+    ``deadline`` (monotonic clock seconds) bounds total retry wall time.  When
+    the deadline is reached mid-retry, the last provider error is raised
+    immediately instead of sleeping again, so a single research stage cannot
+    stall for minutes while Gemini is degraded.
+    """
     model = model or DEFAULT_MODEL
     max_attempts = MAX_RETRY_ATTEMPTS
 
@@ -463,7 +513,7 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
             response = client.models.generate_content(
                 model=model,
                 contents=prompt,
-                config=config
+                config=config,
             )
             return response
 
@@ -480,28 +530,34 @@ def generate_content_with_retry(client, prompt: str, config=None, model=None):
                     logger.error("Gemini daily quota exhausted.")
                     raise GeminiDailyQuotaExceeded(error_message) from exc
 
-                retry_match = re.search(
-                    r"(?:Please retry in |retry-delay[^\d]*)([\d.]+)s",
-                    error_message,
-                    re.IGNORECASE,
-                )
-                delay = float(retry_match.group(1)) if retry_match else 60
+                retry_after = _retry_after_seconds(exc)
+                delay = retry_after if retry_after is not None else 10
             else:
-                base_delay = min(10 * (2 ** attempt), 60)
-                delay = base_delay + random.uniform(0, base_delay * 0.25)
+                retry_after = _retry_after_seconds(exc)
+                if retry_after is not None:
+                    delay = retry_after
+                else:
+                    base_delay = min(2 * (2 ** attempt), 30)
+                    delay = base_delay + random.uniform(0, base_delay * 0.25)
 
             if attempt == max_attempts - 1:
                 logger.error(
                     "Gemini generation failed after %s attempts. "
                     "Propagating original provider error.",
-                    max_attempts
+                    max_attempts,
                 )
                 raise
+
+            if deadline is not None:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise
+                delay = min(delay, remaining)
 
             logger.warning(
                 "Gemini HTTP %s. Retrying in %.1f seconds "
                 "(attempt %s/%s).",
-                status_code, delay, attempt + 1, max_attempts
+                status_code, delay, attempt + 1, max_attempts,
             )
             time.sleep(delay)
 
@@ -520,6 +576,9 @@ def generate_text(
     When Gemini is unavailable and Groq is used as fallback, the prompt is
     rebuilt with ``provider="groq"`` so it fits Groq's input-token limits.
     ``prompt_builder`` and ``prompt_kwargs`` enable that rebuild.
+
+    The whole call is bounded by ``_GENERATE_TEXT_DEADLINE`` seconds of wall
+    time so provider degradation cannot stall a research stage for minutes.
     """
     global _gemini_exhausted, _groq_disabled
     if _gemini_exhausted and (_groq_disabled or not _groq_api_key):
@@ -528,6 +587,8 @@ def generate_text(
         )
     max_cycles = _MAX_FAILOVER_CYCLES
     groq_too_large = False
+    start = time.monotonic()
+    deadline = start + _GENERATE_TEXT_DEADLINE
 
     # Build a Groq-appropriate prompt once, if a builder is supplied.
     groq_prompt = prompt
@@ -539,10 +600,12 @@ def generate_text(
     for cycle in range(max_cycles):
 
         # ---------- GEMINI ----------
+        if time.monotonic() >= deadline:
+            break
         if _gemini_available() and _gemini_circuit.allow_request():
             try:
                 response = generate_content_with_retry(
-                    client, prompt, config, model
+                    client, prompt, config, model, deadline=deadline
                 )
 
                 response_text = response.text
@@ -646,11 +709,11 @@ def generate_text(
                 "Groq rejected the request as too large and Gemini is "
                 "unavailable. Reduce the prompt or provider quota."
             )
-        if cycle < max_cycles - 1:
-            delay = min(30 * (2 ** min(cycle, 4)), 120)
-            delay += random.uniform(0, 15)
+        if cycle < max_cycles - 1 and time.monotonic() < deadline:
+            delay = min(10 * (2 ** cycle), 60)
 
             now = time.monotonic()
+            remaining = deadline - now
             cooldowns = []
 
             if not _gemini_exhausted:
@@ -673,6 +736,11 @@ def generate_text(
 
             if cooldowns:
                 delay = min(delay, min(cooldowns) + random.uniform(0, 2))
+
+            # Never sleep past the overall per-call deadline.
+            delay = min(delay, remaining)
+            if delay <= 0:
+                break
 
             logger.warning(
                 "Both providers unavailable; sleeping %.1fs "

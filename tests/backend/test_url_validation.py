@@ -180,3 +180,140 @@ def test_validate_urls_returns_unknown_for_network_errors(monkeypatch):
     result = validate_url("https://example.com/page")
     assert result["valid"] is None
     assert result["dead"] is False
+
+
+def test_validate_url_403_is_not_dead(monkeypatch):
+    """HTTP 403 (forbidden) must be treated as inaccessible, not dead."""
+    _validate_url_cached.cache_clear()
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session",
+        lambda: FakeSession(status_code=403),
+    )
+    result = validate_url("https://sec.gov/filing")
+    assert result["valid"] is None
+    assert result["dead"] is False
+    assert result["status_code"] == 403
+    assert result["reason"] == "http_403"
+
+
+def test_validate_url_401_is_not_dead(monkeypatch):
+    """HTTP 401 (unauthorized) must be treated as inaccessible, not dead."""
+    _validate_url_cached.cache_clear()
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session",
+        lambda: FakeSession(status_code=401),
+    )
+    result = validate_url("https://example.com/private")
+    assert result["valid"] is None
+    assert result["dead"] is False
+    assert result["status_code"] == 401
+
+
+def test_validate_url_405_is_not_dead(monkeypatch):
+    """HTTP 405 (method not allowed) must be treated as inaccessible, not dead."""
+    _validate_url_cached.cache_clear()
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session",
+        lambda: FakeSession(status_code=405),
+    )
+    result = validate_url("https://example.com/page")
+    assert result["valid"] is None
+    assert result["dead"] is False
+    assert result["status_code"] == 405
+
+
+def test_validate_url_406_is_not_dead(monkeypatch):
+    """HTTP 406 (not acceptable) must be treated as inaccessible, not dead."""
+    _validate_url_cached.cache_clear()
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session",
+        lambda: FakeSession(status_code=406),
+    )
+    result = validate_url("https://example.com/page")
+    assert result["valid"] is None
+    assert result["dead"] is False
+    assert result["status_code"] == 406
+
+
+def test_validate_url_429_is_not_dead(monkeypatch):
+    """HTTP 429 (rate limited) must be treated as inaccessible, not dead."""
+    _validate_url_cached.cache_clear()
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session",
+        lambda: FakeSession(status_code=429),
+    )
+    result = validate_url("https://example.com/page")
+    assert result["valid"] is None
+    assert result["dead"] is False
+    assert result["status_code"] == 429
+
+
+def test_validate_url_410_is_dead(monkeypatch):
+    """HTTP 410 (gone) must be classified as dead."""
+    _validate_url_cached.cache_clear()
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session",
+        lambda: FakeSession(status_code=410),
+    )
+    result = validate_url("https://example.com/removed")
+    assert result["valid"] is False
+    assert result["dead"] is True
+    assert result["status_code"] == 410
+
+
+def test_validate_url_500_is_not_dead(monkeypatch):
+    """HTTP 5xx (server error) must be treated as unknown, not dead."""
+    _validate_url_cached.cache_clear()
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session",
+        lambda: FakeSession(status_code=500),
+    )
+    result = validate_url("https://example.com/page")
+    assert result["valid"] is None
+    assert result["dead"] is False
+    assert result["status_code"] == 500
+
+
+def test_validate_url_503_is_not_dead(monkeypatch):
+    """HTTP 503 (service unavailable) must be treated as unknown, not dead."""
+    _validate_url_cached.cache_clear()
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session",
+        lambda: FakeSession(status_code=503),
+    )
+    result = validate_url("https://example.com/page")
+    assert result["valid"] is None
+    assert result["dead"] is False
+    assert result["status_code"] == 503
+
+
+def test_validate_url_timeout_is_not_dead(monkeypatch):
+    """Timeout must be treated as unknown, not dead."""
+    _validate_url_cached.cache_clear()
+
+    class TimeoutSession:
+        def request(self, *args, **kwargs):
+            raise requests.exceptions.Timeout("read timed out")
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session", lambda: TimeoutSession()
+    )
+    result = validate_url("https://example.com/page")
+    assert result["valid"] is None
+    assert result["dead"] is False
+
+
+def test_validate_url_403_get_fallback_is_not_dead(monkeypatch):
+    """HEAD 403 followed by GET 403 must be inaccessible, not dead."""
+    _validate_url_cached.cache_clear()
+    session = FakeSession(status_code=403, head_blocked=False)
+    monkeypatch.setattr(
+        "backend.core.url_validation.requests.Session", lambda: session
+    )
+    result = validate_url("https://example.com/page")
+    assert result["valid"] is None
+    assert result["dead"] is False
+    assert result["status_code"] == 403

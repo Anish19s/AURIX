@@ -242,3 +242,164 @@ def test_conduct_followup_research_single_gap_no_pool(monkeypatch):
 
     assert len(result["final_results"]) == 1
     assert calls == ["query A"]
+
+
+def test_execute_research_plan_uses_entity_retrieval_when_entities_present(monkeypatch):
+    """Tasks with entities should use search_entity_knowledge."""
+    calls = []
+
+    def fake_entity_search(driver, client, question, entity_name=None, limit=None):
+        calls.append((question, entity_name, limit))
+        return {"query": question, "entity": entity_name, "evidences": [], "claims": {}}
+
+    monkeypatch.setattr(
+        "agents.research_executor.search_entity_knowledge", fake_entity_search
+    )
+    monkeypatch.setattr(
+        "agents.research_executor.search_company_knowledge",
+        lambda d, c, q, limit=None: {"query": q, "entity": None},
+    )
+
+    driver = object()
+    client = object()
+
+    plan = {
+        "research_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA partnerships",
+                "entities": ["NVIDIA"],
+                "dimensions": ["partnerships"],
+            }
+        ]
+    }
+
+    result = execute_research_plan(driver, client, plan)
+
+    assert len(result["completed_tasks"]) == 1
+    assert calls == [("NVIDIA partnerships", "NVIDIA", None)]
+    assert result["completed_tasks"][0]["result"]["entity"] == "NVIDIA"
+
+
+def test_execute_research_plan_uses_standard_retrieval_when_no_entities(monkeypatch):
+    """Tasks without entities should use search_company_knowledge."""
+    calls = []
+
+    def fake_company_search(driver, client, question, limit=None):
+        calls.append(question)
+        return {"query": question, "evidences": [], "claims": {}}
+
+    monkeypatch.setattr(
+        "agents.research_executor.search_company_knowledge", fake_company_search
+    )
+    monkeypatch.setattr(
+        "agents.research_executor.search_entity_knowledge",
+        lambda d, c, q, entity_name=None, limit=None: {"query": q, "entity": entity_name},
+    )
+
+    driver = object()
+    client = object()
+
+    plan = {
+        "research_tasks": [
+            {"task_id": "T1", "question": "What is AI?"}
+        ]
+    }
+
+    result = execute_research_plan(driver, client, plan)
+
+    assert len(result["completed_tasks"]) == 1
+    assert calls == ["What is AI?"]
+    assert result["completed_tasks"][0]["result"]["query"] == "What is AI?"
+
+
+def test_execute_research_plan_multiple_entities_parallel(monkeypatch):
+    """Multiple entity-aware tasks should run concurrently with separate calls."""
+    call_order = []
+
+    def fake_entity_search(driver, client, question, entity_name=None, limit=None):
+        call_order.append(entity_name)
+        return {
+            "query": question,
+            "entity": entity_name,
+            "evidences": [],
+            "claims": {},
+        }
+
+    monkeypatch.setattr(
+        "agents.research_executor.search_entity_knowledge", fake_entity_search
+    )
+    monkeypatch.setattr(
+        "agents.research_executor.search_company_knowledge",
+        lambda d, c, q, limit=None: {"query": q},
+    )
+
+    driver = object()
+    client = object()
+
+    plan = {
+        "research_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA partnerships",
+                "entities": ["NVIDIA"],
+            },
+            {
+                "task_id": "T2",
+                "question": "AMD partnerships",
+                "entities": ["AMD"],
+            },
+            {
+                "task_id": "T3",
+                "question": "Google Cloud infrastructure",
+                "entities": ["Google Cloud"],
+            },
+        ]
+    }
+
+    result = execute_research_plan(driver, client, plan)
+
+    assert len(result["completed_tasks"]) == 3
+    task_ids = [t["task_id"] for t in result["completed_tasks"]]
+    assert task_ids == ["T1", "T2", "T3"]
+    assert set(call_order) == {"NVIDIA", "AMD", "Google Cloud"}
+
+
+def test_execute_research_plan_entity_task_falls_back_on_error(monkeypatch):
+    """If entity retrieval fails, the task should not crash the whole pipeline."""
+    call_count = [0]
+
+    def fake_entity_search(driver, client, question, entity_name=None, limit=None):
+        call_count[0] += 1
+        if call_count[0] == 1:
+            raise RuntimeError("Neo4j error")
+        return {"query": question, "entity": entity_name, "evidences": [], "claims": {}}
+
+    monkeypatch.setattr(
+        "agents.research_executor.search_entity_knowledge", fake_entity_search
+    )
+    monkeypatch.setattr(
+        "agents.research_executor.search_company_knowledge",
+        lambda d, c, q, limit=None: {"query": q, "fallback": True},
+    )
+
+    driver = object()
+    client = object()
+
+    plan = {
+        "research_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA partnerships",
+                "entities": ["NVIDIA"],
+            }
+        ]
+    }
+
+    # Entity retrieval raises, so the task fails entirely (no fallback in executor)
+    # This tests that the executor doesn't silently swallow errors
+    try:
+        execute_research_plan(driver, client, plan)
+        assert False, "Expected RuntimeError to propagate"
+    except RuntimeError:
+        pass

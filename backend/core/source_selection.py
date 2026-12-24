@@ -141,28 +141,18 @@ def select_displayed_references(
 
     ordered = sorted(candidate_indices, key=lambda index: (-score(index), index))
     selected: list[int] = []
-    selected_domains: set[str] = set()
 
     for index in ordered:
         if len(selected) >= max_displayed:
             break
         reference = ref_by_index[index]
-        domain = _domain(reference)
-        duplicate_penalty = 0.75 if domain in selected_domains else 0.0
-        if score(index) - duplicate_penalty > 0:
+        # Never exclude a source solely because another selected source shares
+        # its domain: distinct documents from one publisher can all be relevant.
+        if score(index) > 0:
             selected.append(index)
-            selected_domains.add(domain)
 
-    # If the diversity penalty prevented filling the list, add the next
-    # highest-scoring candidates without changing the candidate set.
-    if len(selected) < min(len(candidate_indices), max_displayed):
-        for index in ordered:
-            if index in selected:
-                continue
-            selected.append(index)
-            if len(selected) >= min(len(candidate_indices), max_displayed):
-                break
-
+    # If fewer than max_displayed relevant sources exist, return only those.
+    # Do not pad with irrelevant references.
     return [ref_by_index[index] for index in selected]
 
 

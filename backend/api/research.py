@@ -5,6 +5,11 @@ from neo4j import exceptions as neo4j_exceptions
 
 from agents.research_orchestrator import run_research_workflow
 from backend.core.neo4j_graph import build_investigation_graph
+from backend.core.report_store import (
+    is_valid_report_id,
+    load_report,
+    save_report,
+)
 from backend.core.research_adapter import (
     extract_workflow_artifacts,
     extract_web_only_artifacts,
@@ -252,5 +257,66 @@ def research(request: Request, research_request: ResearchRequest):
         structured["report_id"],
         structured["knowledge_graph"],
     )
+    # Best-effort persistence of the auditable bundle. If this fails the
+    # research response is still returned successfully; the failure is logged.
+    _persist_report_bundle(structured)
 
     return structured
+
+
+def _persist_report_bundle(structured: dict) -> None:
+    """Persist the auditable report bundle keyed by its existing report_id.
+
+    Never raises: persistence failure is logged and the caller still returns
+    the successful research response. Excludes the knowledge graph to keep
+    stored files small and avoid duplicating graph payloads.
+
+    Persists all auditable artifacts where available, falling back to safe
+    defaults for any field the extraction did not produce. Existing
+    seven-field stored reports remain readable because load_report returns
+    whatever keys are present in the file.
+    """
+    try:
+        bundle = {
+            "report_id": structured.get("report_id"),
+            "query": structured.get("query"),
+            "final_report": structured.get("final_report"),
+            "evidences": structured.get("evidences", []),
+            "citation_validation": structured.get("citation_validation", {}),
+            "semantic_validation": structured.get("semantic_validation", {}),
+            "deterministic_findings": structured.get("deterministic_findings", []),
+            "requirements": structured.get("requirements", []),
+            "research_gaps": structured.get("research_gaps", []),
+            "research_process": structured.get("research_process", {}),
+            "key_findings": structured.get("key_findings", []),
+            "references": structured.get("references", []),
+            "displayed_references": structured.get("displayed_references", []),
+            "generated_at": structured.get("generated_at"),
+            "status": structured.get("status"),
+        }
+        if not save_report(bundle):
+            logger.warning(
+                "Audit persistence failed for report_id=%s; "
+                "research response returned without audit storage.",
+                structured.get("report_id"),
+            )
+    except Exception:  # pragma: no cover - defensive; persistence must not break the response
+        logger.exception("Unexpected error persisting audit bundle for report_id=%s", structured.get("report_id"))
+
+
+@router.get("/report/{report_id}")
+def get_report(request: Request, report_id: str):
+    """Retrieve a stored, completed research report bundle (read-only).
+
+    Returns HTTP 404 when the report_id is invalid or no stored bundle exists.
+    This endpoint never triggers research, LLM calls, web searches, or graph
+    rebuilding; it only reads a previously persisted JSON file.
+    """
+    if not is_valid_report_id(report_id):
+        raise HTTPException(status_code=404, detail="Report not found.")
+
+    bundle = load_report(report_id)
+    if bundle is None:
+        raise HTTPException(status_code=404, detail="Report not found.")
+
+    return bundle

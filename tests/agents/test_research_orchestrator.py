@@ -37,7 +37,7 @@ def test_research_workflow_with_gaps(monkeypatch):
             ]
         }
 
-    def mock_gap_analyzer(client, query, results):
+    def mock_gap_analyzer(client, query, results, **kwargs):
         calls.append("gap_analyzer")
         return {"gaps": [{"gap_id": "G1"}]}
 
@@ -61,7 +61,7 @@ def test_research_workflow_with_gaps(monkeypatch):
     captured = {}
 
     def mock_synthesizer(
-    client, query, initial, followup, research_mode="hybrid"
+    client, query, initial, followup, research_mode="hybrid", **kwargs
     ):
         calls.append("synthesizer")
         captured["followup"] = followup
@@ -113,7 +113,7 @@ def test_research_workflow_without_gaps(monkeypatch):
     )
     monkeypatch.setattr(
         ro, "analyze_research_gaps",
-        lambda client, query, results: {"gaps": []}
+        lambda client, query, results, **kwargs: {"gaps": []}
     )
 
     def mock_followup(*args):
@@ -123,7 +123,7 @@ def test_research_workflow_without_gaps(monkeypatch):
     monkeypatch.setattr(ro, "conduct_followup_research", mock_followup)
     monkeypatch.setattr(
         ro, "synthesize_research",
-        lambda client, query, initial, followup, research_mode="hybrid": "Final report"
+        lambda client, query, initial, followup, research_mode="hybrid", **kwargs: "Final report"
     )
 
     result = run_research_workflow(None, None, "Test query")
@@ -171,11 +171,11 @@ def test_research_workflow_detects_fabricated_citations(monkeypatch):
     )
     monkeypatch.setattr(
         ro, "analyze_research_gaps",
-        lambda client, query, results: {"gaps": []}
+        lambda client, query, results, **kwargs: {"gaps": []}
     )
     monkeypatch.setattr(
         ro, "synthesize_research",
-        lambda client, query, initial, followup, research_mode="hybrid": (
+        lambda client, query, initial, followup, research_mode="hybrid", **kwargs: (
             "NVIDIA claim [evidence_999] [claim_999]. "
             "Revenue increased by 30%."
     )
@@ -230,11 +230,11 @@ def test_research_workflow_web_only(monkeypatch):
         calls["web_executor"] = True
         return web_results
 
-    def mock_gap_analyzer(client, query, results):
+    def mock_gap_analyzer(client, query, results, **kwargs):
         return {"gaps": []}
 
     def mock_synthesizer(
-        client, query, initial, followup, research_mode="hybrid"
+        client, query, initial, followup, research_mode="hybrid", **kwargs
     ):
         calls["research_mode"] = research_mode
         calls["initial_results"] = initial
@@ -311,11 +311,11 @@ def test_citation_traces_map_inline_citations_to_sources(monkeypatch):
     )
     monkeypatch.setattr(
         ro, "analyze_research_gaps",
-        lambda client, query, results: {"gaps": []},
+        lambda client, query, results, **kwargs: {"gaps": []},
     )
     monkeypatch.setattr(
         ro, "synthesize_research",
-        lambda client, query, initial, followup, research_mode="hybrid": (
+        lambda client, query, initial, followup, research_mode="hybrid", **kwargs: (
             "NVIDIA produces GPUs [evidence_001]."
         ),
     )
@@ -369,11 +369,11 @@ def test_citation_traces_mark_unresolved_citations(monkeypatch):
     )
     monkeypatch.setattr(
         ro, "analyze_research_gaps",
-        lambda client, query, results: {"gaps": []},
+        lambda client, query, results, **kwargs: {"gaps": []},
     )
     monkeypatch.setattr(
         ro, "synthesize_research",
-        lambda client, query, initial, followup, research_mode="hybrid": (
+        lambda client, query, initial, followup, research_mode="hybrid", **kwargs: (
             "NVIDIA claim [evidence_999]."
         ),
     )
@@ -433,11 +433,11 @@ def test_citation_traces_resolve_claim_citations_to_sources(monkeypatch):
     )
     monkeypatch.setattr(
         ro, "analyze_research_gaps",
-        lambda client, query, results: {"gaps": []},
+        lambda client, query, results, **kwargs: {"gaps": []},
     )
     monkeypatch.setattr(
         ro, "synthesize_research",
-        lambda client, query, initial, followup, research_mode="hybrid": (
+        lambda client, query, initial, followup, research_mode="hybrid", **kwargs: (
             "NVIDIA partners with TSMC [claim_001]."
         ),
     )

@@ -45,4 +45,7 @@ backups/
 backups/
 datasets/checkpoints/
 
+# Generated report audit storage (Stage 4A)
+backend/data/reports/
+
 *.log

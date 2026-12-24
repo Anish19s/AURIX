@@ -1,11 +1,41 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from agents.research_tools import search_company_knowledge
+from agents.research_tools import search_company_knowledge, search_entity_knowledge
 
 # Bounded concurrency for independent retrieval tasks.  Each task performs its
 # own Neo4j queries and (optionally) an LLM rerank, so they are CPU/network
 # bound and benefit from parallel execution without redesigning the pipeline.
 MAX_RETRIEVAL_WORKERS = 4
+
+
+def _retrieve_for_task(driver, client, task: dict) -> dict:
+    """Retrieve evidence for a single research task.
+
+    Uses entity-aware graph retrieval when the planner identified relevant
+    entities for the task, falling back to standard hybrid retrieval
+    otherwise.  Every call opens its own Neo4j session inside
+    hybrid_retrieve, so parallel workers never share session state.
+    """
+    entities = task.get("entities") or []
+    question = task["question"]
+
+    if entities:
+        # Use the primary entity for graph-aware retrieval.  Additional
+        # entities are captured in the task metadata but hybrid_retrieve
+        # accepts a single entity_name; the first entity is the most
+        # relevant for this task's dimension.
+        entity_name = entities[0]
+        retrieval_res = search_entity_knowledge(
+            driver, client, question, entity_name=entity_name
+        )
+    else:
+        retrieval_res = search_company_knowledge(driver, client, question)
+
+    return {
+        "task_id": task["task_id"],
+        "question": question,
+        "result": retrieval_res,
+    }
 
 
 def execute_research_plan(driver, client, research_plan: dict) -> dict:
@@ -17,35 +47,21 @@ def execute_research_plan(driver, client, research_plan: dict) -> dict:
 
     if len(research_tasks) <= 1:
         for task in research_tasks:
-            retrieval_res = search_company_knowledge(driver, client, task["question"])
-            fin = {
-                "task_id": task["task_id"],
-                "question": task["question"],
-                "result": retrieval_res
-            }
-            result["completed_tasks"].append(fin)
+            result["completed_tasks"].append(_retrieve_for_task(driver, client, task))
         return result
 
     # Independent tasks can be retrieved concurrently.  Neo4j driver sessions
     # are thread-safe for concurrent reads; each task opens its own session
-    # inside hybrid_retrieve / search_company_knowledge.
+    # inside hybrid_retrieve / search_entity_knowledge.
     max_workers = min(MAX_RETRIEVAL_WORKERS, len(research_tasks))
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_to_task = {
-            executor.submit(
-                search_company_knowledge, driver, client, task["question"]
-            ): task
+            executor.submit(_retrieve_for_task, driver, client, task): task
             for task in research_tasks
         }
         for future in as_completed(future_to_task):
             task = future_to_task[future]
-            retrieval_res = future.result()
-            fin = {
-                "task_id": task["task_id"],
-                "question": task["question"],
-                "result": retrieval_res
-            }
-            result["completed_tasks"].append(fin)
+            result["completed_tasks"].append(future.result())
 
     # Keep tasks in planner order so downstream stages see deterministic input.
     result["completed_tasks"].sort(key=lambda t: t["task_id"])

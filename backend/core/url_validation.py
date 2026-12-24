@@ -29,6 +29,13 @@ logger = logging.getLogger(__name__)
 _URL_TIMEOUT = float(os.getenv("AURIX_URL_VALIDATION_TIMEOUT", "8"))
 _VALID_STATUS = {200, 201, 202, 204, 301, 302, 303, 307, 308}
 
+# Status codes that indicate a resource is confirmed dead (gone, not found).
+_DEAD_STATUS = {404, 410}
+
+# Status codes that indicate access control or rate limiting but not
+# necessarily a dead resource.  These must not exclude sources from display.
+_INACCESSIBLE_STATUS = {401, 403, 405, 406, 429}
+
 # Some servers block HEAD; fall back to GET for those.
 _HEAD_FALLBACK_STATUS = {405, 403, 401, 501, 505}
 
@@ -80,9 +87,14 @@ def validate_url(url: str, timeout: float | None = None) -> dict:
     """Return {valid, status_code, reason, dead} for a single URL.
 
     - valid=True: the URL responded with a success/redirect status.
-    - valid=False: the URL responded with a client or server error (dead link).
-    - valid=None: the outcome could not be determined (network error, timeout).
-    - dead=True only when a definitive error status was observed.
+    - valid=False: the URL responded with a definitive dead status (404, 410,
+      or other client error indicating a bad URL).
+    - valid=None: the outcome could not be determined (network error, timeout,
+      server error, or access-control/rate-limit status such as 401/403/405/
+      406/429).
+    - dead=True only when a definitive dead status was observed (404, 410, or
+      other client error).  Inaccessible URLs (401/403/405/406/429) and server
+      errors (5xx) are NOT dead.
 
     Results are cached in-process keyed by (url, timeout) so repeated checks of
     the same reference within a long-running process do not re-probe the host.
@@ -141,9 +153,26 @@ def _validate_url_once(url: str, timeout: float) -> dict:
         if status in _VALID_STATUS:
             result["valid"] = True
             result["reason"] = "ok"
-        elif 400 <= status < 600:
+        elif status in _DEAD_STATUS:
             result["valid"] = False
             result["dead"] = True
+            result["reason"] = f"http_{status}"
+        elif status in _INACCESSIBLE_STATUS:
+            # Access control or rate limiting: the resource may exist but is
+            # not accessible.  Do not classify as dead so sources are not
+            # excluded from display.
+            result["valid"] = None
+            result["dead"] = False
+            result["reason"] = f"http_{status}"
+        elif 400 <= status < 500:
+            # Other client errors indicate a bad/malformed request.
+            result["valid"] = False
+            result["dead"] = True
+            result["reason"] = f"http_{status}"
+        elif 500 <= status < 600:
+            # Server errors are transient; do not classify as dead.
+            result["valid"] = None
+            result["dead"] = False
             result["reason"] = f"http_{status}"
         else:
             result["valid"] = None

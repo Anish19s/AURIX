@@ -58,7 +58,10 @@ def _collect_retrieval_items(
         if not isinstance(payload, dict):
             return
 
-        for ev in payload.get("evidences") or []:
+        # Process both "evidences" (Neo4j) and "normalized_evidence" (Tavily).
+        all_evs = list(payload.get("evidences") or [])
+        all_evs.extend(payload.get("normalized_evidence") or [])
+        for ev in all_evs:
             eid = ev.get("evidence_id")
             if not eid:
                 continue
@@ -98,7 +101,10 @@ def _collect_retrieval_items(
             if gap_id and gap_id not in entry["gap_ids"]:
                 entry["gap_ids"].append(gap_id)
 
-            for cl in expanded.get("claims") or []:
+            expanded_claims_raw = expanded.get("claims") or []
+            if isinstance(expanded_claims_raw, dict):
+                expanded_claims_raw = list(expanded_claims_raw.values())
+            for cl in expanded_claims_raw:
                 if not cl:
                     continue
                 cid = cl.get("claim_id")
@@ -106,7 +112,9 @@ def _collect_retrieval_items(
                     entry["expanded_claims"].append(
                         {
                             "claim_id": cid,
-                            "description": cl.get("claim_description") or "",
+                            "description": cl.get("claim_description")
+                            or cl.get("description")
+                            or "",
                             "predicate": cl.get("predicate") or "",
                             "subject": cl.get("subject") or "",
                             "object": cl.get("object") or "",
@@ -115,7 +123,9 @@ def _collect_retrieval_items(
                 if cid and cid not in claims_by_id:
                     claims_by_id[cid] = {
                         "claim_id": cid,
-                        "description": cl.get("claim_description") or "",
+                        "description": cl.get("claim_description")
+                        or cl.get("description")
+                        or "",
                         "predicate": cl.get("predicate") or "",
                         "subject": cl.get("subject") or "",
                         "object": cl.get("object") or "",
@@ -201,8 +211,193 @@ def _collect_retrieval_items(
 
     for item in followup_items:
         _ingest_retrieval_payload(item.get("result") or {}, gap_id=item.get("gap_id"))
+        # Also ingest normalized Tavily evidence (Stage 2D).
+        ne = item.get("normalized_evidence")
+        if isinstance(ne, list) and ne:
+            _ingest_retrieval_payload(
+                {"evidences": ne}, gap_id=item.get("gap_id"), task_id=item.get("task_id")
+            )
 
     return evidences_by_id, claims_by_id
+
+
+def _build_requirement_evidence_map(
+    initial_results_raw: dict[str, Any],
+    gap_analysis_raw: dict[str, Any],
+    followup_results_raw: dict[str, Any],
+) -> dict[str, set[str]]:
+    """Build deterministic requirement -> evidence ID mapping.
+
+    Chain A: requirement.req_id -> gap.req_id -> followup.gap_id -> evidence.gap_ids
+    Chain B: requirement.req_id -> gap.req_id -> gap.task_id -> evidence.task_ids
+
+    Only links when all intermediate IDs are present in the raw workflow data.
+    Never invents associations: if a gap lacks req_id or a followup/task lacks
+    evidence IDs, that path simply contributes nothing.
+    """
+    req_to_evidence: dict[str, set[str]] = {}
+
+    gaps = gap_analysis_raw.get("gaps") or []
+    followup_items = followup_results_raw.get("final_results") or []
+    completed_tasks = initial_results_raw.get("completed_tasks") or []
+
+    # gap_id -> req_id and gap_id -> task_id
+    gap_to_req: dict[str, str] = {}
+    gap_to_task: dict[str, str] = {}
+    for gap in gaps:
+        if not isinstance(gap, dict):
+            continue
+        gid = gap.get("gap_id")
+        if not gid:
+            continue
+        rid = gap.get("req_id")
+        if rid:
+            gap_to_req[gid] = rid
+        tid = gap.get("task_id")
+        if tid:
+            gap_to_task[gid] = tid
+
+    # gap_id -> evidence IDs from follow-up results (evidence carries gap_ids)
+    gap_to_evidence: dict[str, set[str]] = {}
+    for item in followup_items:
+        if not isinstance(item, dict):
+            continue
+        gid = item.get("gap_id")
+        if not gid:
+            continue
+        result = item.get("result") or {}
+        # Tavily follow-up results use "results" key; Neo4j uses "evidences".
+        # Only map records that already have evidence_id (normalized evidence).
+        # Do NOT fabricate IDs from URLs or titles.
+        ev_list = result.get("evidences") or []
+        if not ev_list:
+            ev_list = result.get("results") or []
+        # Also check normalized_evidence (Stage 2D).
+        ne = item.get("normalized_evidence")
+        if isinstance(ne, list) and ne:
+            ev_list = list(ev_list) + ne
+        eids = {
+            e.get("evidence_id")
+            for e in ev_list
+            if isinstance(e, dict) and e.get("evidence_id")
+        }
+        if eids:
+            gap_to_evidence.setdefault(gid, set()).update(eids)
+
+    # task_id -> evidence IDs from completed initial tasks (evidence carries task_ids)
+    task_to_evidence: dict[str, set[str]] = {}
+    for task in completed_tasks:
+        if not isinstance(task, dict):
+            continue
+        tid = task.get("task_id")
+        if not tid:
+            continue
+        result = task.get("result") or {}
+        ev_list = result.get("evidences") or []
+        eids = {
+            e.get("evidence_id")
+            for e in ev_list
+            if isinstance(e, dict) and e.get("evidence_id")
+        }
+        if eids:
+            task_to_evidence.setdefault(tid, set()).update(eids)
+
+    # Compose: requirement -> gaps -> evidence via both chains.
+    for gid, rid in gap_to_req.items():
+        if gid in gap_to_evidence:
+            req_to_evidence.setdefault(rid, set()).update(gap_to_evidence[gid])
+        if gid in gap_to_task:
+            tid = gap_to_task[gid]
+            if tid in task_to_evidence:
+                req_to_evidence.setdefault(rid, set()).update(task_to_evidence[tid])
+
+    return req_to_evidence
+
+
+def _link_requirements_to_evidence(
+    requirements: list[dict[str, Any]],
+    req_to_evidence: dict[str, set[str]],
+    gap_analysis_raw: dict[str, Any] | None = None,
+    followup_results_raw: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Add ``evidence_ids``, ``gap_ids`` and ``coverage_status`` to each requirement.
+
+    Coverage status is derived from actual associated evidence and gaps:
+    - adequately_covered: evidence exists and no unresolved gaps
+    - partially_covered: evidence exists but gaps remain
+    - insufficiently_supported: gaps exist but no evidence
+    - not_researched: no evidence and no gaps
+
+    Only requirements whose ``req_id`` resolves to evidence IDs are annotated
+    with evidence_ids. Requirements with no linkage are returned with
+    coverage_status="not_researched" and empty evidence_ids.
+    """
+    gap_analysis_raw = gap_analysis_raw or {}
+    gaps = gap_analysis_raw.get("gaps") or []
+    followup_results_raw = followup_results_raw or {}
+
+    # Map gap_id -> verification verdict.
+    gap_verification: dict[str, dict] = {}
+    for item in (followup_results_raw.get("final_results") or []):
+        if isinstance(item, dict):
+            gid = item.get("gap_id")
+            ver = item.get("verification")
+            if gid and isinstance(ver, dict):
+                gap_verification[gid] = ver
+
+    # Map req_id -> list of gap_ids
+    req_to_gaps: dict[str, list[str]] = {}
+    for gap in gaps:
+        if not isinstance(gap, dict):
+            continue
+        rid = gap.get("req_id")
+        gid = gap.get("gap_id")
+        if rid and gid:
+            req_to_gaps.setdefault(rid, []).append(gid)
+
+    linked: list[dict[str, Any]] = []
+    for req in requirements:
+        if not isinstance(req, dict):
+            linked.append(req)
+            continue
+        req_copy = dict(req)
+        rid = req.get("req_id")
+        eids = req_to_evidence.get(rid, set()) if rid else set()
+        req_copy["evidence_ids"] = sorted(eids) if eids else []
+        req_copy["gap_ids"] = req_to_gaps.get(rid, []) if rid else []
+
+        # Derive coverage status from evidence AND verification verdicts.
+        has_evidence = bool(eids)
+        has_gaps = bool(req_copy["gap_ids"])
+        # Check if any associated gap was verified as adequately_covered.
+        verified_adequate = False
+        verified_partial = False
+        for gid in req_copy["gap_ids"]:
+            ver = gap_verification.get(gid, {})
+            status = ver.get("status", "")
+            verified = ver.get("verified", False)
+            if verified and status == "adequately_covered":
+                verified_adequate = True
+            if status in ("partially_covered",) or (verified and status != "adequately_covered"):
+                verified_partial = True
+
+        if has_evidence and verified_adequate and not has_gaps:
+            req_copy["coverage_status"] = "adequately_covered"
+        elif has_evidence and verified_adequate:
+            req_copy["coverage_status"] = "adequately_covered"
+        elif has_evidence and (verified_partial or has_gaps):
+            req_copy["coverage_status"] = "partially_covered"
+        elif not has_evidence and has_gaps:
+            # Gap exists but no evidence — check if verification failed.
+            if any(gap_verification.get(gid, {}).get("status") in ("insufficiently_supported", "not_researched") for gid in req_copy["gap_ids"]):
+                req_copy["coverage_status"] = "insufficiently_supported"
+            else:
+                req_copy["coverage_status"] = "insufficiently_supported"
+        else:
+            req_copy["coverage_status"] = "not_researched"
+
+        linked.append(req_copy)
+    return linked
 
 
 def _build_finding_title(claim: dict[str, Any], evidence: dict[str, Any]) -> str:
@@ -239,6 +434,21 @@ def extract_workflow_artifacts(
     completed_tasks = initial_results_raw.get("completed_tasks") or []
     gaps = gap_analysis_raw.get("gaps") or []
     followup_items = followup_results_raw.get("final_results") or []
+
+    # Extract query entities from planned tasks and query text for attribution validation.
+    query_entities: set[str] = set()
+    for task in planned_tasks:
+        for ent in task.get("entities") or []:
+            if ent:
+                query_entities.add(str(ent).strip())
+    # Also extract capitalised multi-word entities and single capitalised words from the query text.
+    import re as _re
+    # Multi-word entities (e.g., "NVIDIA Corporation", "Blackwell Ultra")
+    for match in _re.finditer(r"\b([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)+)\b", query):
+        query_entities.add(match.group(1).strip())
+    # Single capitalised words (e.g., "NVIDIA", "AMD", "Anthropic")
+    for match in _re.finditer(r"\b([A-Z][a-zA-Z]{2,})\b", query):
+        query_entities.add(match.group(1).strip())
 
     evidences_by_id, claims_by_id = _collect_retrieval_items(completed_tasks, followup_items)
     provenance = fetch_evidence_provenance(
@@ -422,46 +632,135 @@ def extract_workflow_artifacts(
             )
 
     # Derive Key Findings strictly from top retrieved claims and evidence (up to 6).
+    # Two-pass selection: claim-based evidence first, then non-claim evidence for
+    # remaining slots.  Each finding is attribution-validated against query entities
+    # so that, for example, Microsoft's OpenAI partnership (from Microsoft's 10-K)
+    # is not presented as an NVIDIA finding when the query is about NVIDIA vs AMD.
     key_findings: list[dict[str, Any]] = []
     seen_finding_texts: set[str] = set()
+
+    def _attribution_ok(ev: dict[str, Any]) -> bool:
+        """Return True if the evidence's source or any claim subject/object
+        references a query entity, so the finding can be attributed to the query.
+
+        Evidence is excluded only when neither its source nor any claim subject/
+        object mentions a query entity (e.g. Microsoft's OpenAI partnership from
+        Microsoft's 10-K is not an NVIDIA finding for an NVIDIA vs AMD query).
+
+        This function is strict: the evidence must be ABOUT the query entity,
+        not merely mention it in passing. For claims, the subject OR object (for
+        symmetric relationships like partnerships) should be the query entity
+        or a product/technology of that entity.
+        """
+        if not query_entities:
+            return True
+
+        source_title = (ev.get("source_title") or "")
+        source_url = (ev.get("source_url") or "")
+        source_blob_lower = f"{source_title} {source_url}".lower()
+
+        # Source references a query entity -> attributable.
+        if any(qe and qe.lower() in source_blob_lower for qe in query_entities):
+            return True
+
+        # Check claims: the SUBJECT or OBJECT (for symmetric predicates) of the claim
+        # should be the query entity or a product/technology clearly associated with it.
+        for cl in ev.get("claims") or []:
+            subject = (cl.get("subject") or "").strip()
+            predicate = (cl.get("predicate") or "").strip()
+            object_ = (cl.get("object") or "").strip()
+
+            if not subject and not object_:
+                continue
+
+            # Normalize for matching
+            subject_lower = subject.lower()
+            object_lower = object_.lower()
+            predicate_lower = predicate.lower()
+
+            # Symmetric predicates where either subject or object indicates attribution
+            symmetric_predicates = ("partner", "collaborat", "alliance", "joint venture", "cooperat")
+
+            is_symmetric = any(p in predicate_lower for p in symmetric_predicates)
+
+            # Direct match: subject IS a query entity
+            if any(qe and qe.lower() == subject_lower for qe in query_entities):
+                return True
+
+            # For symmetric predicates, object match also counts
+            if is_symmetric and any(qe and qe.lower() == object_lower for qe in query_entities):
+                return True
+
+            # Subject CONTAINS a query entity name (e.g., "NVIDIA Blackwell", "NVIDIA's Data Center")
+            if any(qe and qe.lower() in subject_lower for qe in query_entities):
+                return True
+
+            # For symmetric predicates, object containing query entity also counts
+            if is_symmetric and any(qe and qe.lower() in object_lower for qe in query_entities):
+                return True
+
+            # Check if subject/object is a known product/technology of the query entity
+            # by checking if the evidence text mentions the query entity
+            evidence_text = (ev.get("text") or "").lower()
+            if any(qe and qe.lower() in evidence_text for qe in query_entities):
+                # The evidence text mentions the query entity - could be attributable
+                # But verify it's not just a passing mention in a different company's doc
+                if any(qe and qe.lower() in source_blob_lower for qe in query_entities):
+                    return True
+
+        # No source or claim strongly references a query entity -> not attributable.
+        return False
+
+    def _add_finding(
+        ev: dict[str, Any],
+        detail: str,
+        claim_id: str | None,
+        title: str,
+    ) -> bool:
+        norm = detail.strip().lower()
+        if not norm or norm in seen_finding_texts:
+            return False
+        seen_finding_texts.add(norm)
+        cit_list = [ev["citation_index"]] if ev["citation_index"] else []
+        key_findings.append(
+            {
+                "id": claim_id or ev["evidence_id"],
+                "title": title,
+                "detail": detail,
+                "evidence_ids": [ev["evidence_id"]],
+                "citation_indices": cit_list,
+                "claim_id": claim_id,
+                "rerank_score": ev["rerank_score"],
+                "source_title": ev.get("source_title") or "",
+                "source_url": ev.get("source_url") or "",
+            }
+        )
+        return True
+
+    # Pass 1: claim-based evidence with attribution validation.
     for ev in evidence_records:
         if len(key_findings) >= 6:
             break
-        cit_list = [ev["citation_index"]] if ev["citation_index"] else []
+        if not ev["claims"]:
+            continue
+        if not _attribution_ok(ev):
+            continue
+        primary_claim = ev["claims"][0]
+        detail = primary_claim["description"] or ev["text"]
+        title = _build_finding_title(primary_claim, ev)
+        _add_finding(ev, detail, primary_claim["claim_id"], title)
+
+    # Pass 2: non-claim evidence with attribution validation (fill remaining slots).
+    for ev in evidence_records:
+        if len(key_findings) >= 6:
+            break
         if ev["claims"]:
-            primary_claim = ev["claims"][0]
-            detail = primary_claim["description"] or ev["text"]
-            norm = detail.strip().lower()
-            if not norm or norm in seen_finding_texts:
-                continue
-            seen_finding_texts.add(norm)
-            key_findings.append(
-                {
-                    "id": primary_claim["claim_id"],
-                    "title": _build_finding_title(primary_claim, ev),
-                    "detail": detail,
-                    "evidence_ids": [ev["evidence_id"]],
-                    "citation_indices": cit_list,
-                    "claim_id": primary_claim["claim_id"],
-                    "rerank_score": ev["rerank_score"],
-                }
-            )
-        else:
-            norm = ev["text"].strip().lower()
-            if not norm or norm in seen_finding_texts:
-                continue
-            seen_finding_texts.add(norm)
-            key_findings.append(
-                {
-                    "id": ev["evidence_id"],
-                    "title": ev["section"] or f"Retrieved Evidence {ev['evidence_id']}",
-                    "detail": ev["text"],
-                    "evidence_ids": [ev["evidence_id"]],
-                    "citation_indices": cit_list,
-                    "claim_id": None,
-                    "rerank_score": ev["rerank_score"],
-                }
-            )
+            continue
+        if not _attribution_ok(ev):
+            continue
+        detail = ev["text"]
+        title = ev["section"] or f"Retrieved Evidence {ev['evidence_id']}"
+        _add_finding(ev, detail, None, title)
 
     # Build Research Gaps & Follow-up Results.
     followup_by_gap: dict[str, dict[str, Any]] = {
@@ -592,6 +891,14 @@ def extract_workflow_artifacts(
         references, key_findings, dead_urls=dead_urls
     )
 
+    # Link requirements to evidence IDs deterministically (additive only).
+    req_to_evidence = _build_requirement_evidence_map(
+        initial_results_raw, gap_analysis_raw, followup_results_raw
+    )
+    linked_requirements = _link_requirements_to_evidence(
+        research_plan_raw.get("requirements", []), req_to_evidence, gap_analysis_raw, followup_results_raw
+    )
+
     return {
         "report_id": report_id,
         "query": query,
@@ -609,8 +916,11 @@ def extract_workflow_artifacts(
             "followup_results": followup_summaries,
         },
         "knowledge_graph": knowledge_graph,
+        "citation_validation": workflow_result.get("citation_validation", {}),
+        "semantic_validation": workflow_result.get("semantic_validation", {}),
+        "deterministic_findings": workflow_result.get("deterministic_findings", []),
+        "requirements": linked_requirements,
     }
-
 
 
 def extract_web_only_artifacts(
@@ -813,6 +1123,14 @@ def extract_web_only_artifacts(
         },
     ]
 
+    # Link requirements to evidence IDs deterministically (additive only).
+    req_to_evidence = _build_requirement_evidence_map(
+        initial_results, gap_analysis, followup_results
+    )
+    linked_requirements = _link_requirements_to_evidence(
+        research_plan.get("requirements", []), req_to_evidence, gap_analysis, followup_results
+    )
+
     return {
         "report_id": report_id,
         "query": query,
@@ -835,4 +1153,8 @@ def extract_web_only_artifacts(
             "nodes": [],
             "edges": [],
         },
+        "citation_validation": workflow_result.get("citation_validation", {}),
+        "semantic_validation": workflow_result.get("semantic_validation", {}),
+        "deterministic_findings": workflow_result.get("deterministic_findings", []),
+        "requirements": linked_requirements,
     }

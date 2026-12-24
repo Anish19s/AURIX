@@ -152,3 +152,7 @@ class ResearchResponse(BaseModel):
     research_gaps: list[ResearchGapSchema] = Field(default_factory=list)
     research_process: ResearchProcessSchema = Field(default_factory=ResearchProcessSchema)
     knowledge_graph: KnowledgeGraphSchema
+    citation_validation: dict = Field(default_factory=dict)
+    semantic_validation: dict = Field(default_factory=dict)
+    deterministic_findings: list[dict] = Field(default_factory=list)
+    requirements: list[dict] = Field(default_factory=list)

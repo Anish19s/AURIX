@@ -7,11 +7,13 @@ from ingestion.extraction.llm_client import generate_content_with_failover
 
 logger = logging.getLogger(__name__)
 
+
 def verify_citation_support(
     client,
     report: str,
     initial_results: dict,
-    followup_results: dict
+    followup_results: dict,
+    deterministic_findings: list[dict] | None = None,
 ) -> dict:
 
     evidence_lookup = {}
@@ -90,6 +92,8 @@ def verify_citation_support(
         re.findall(r"https?://[^\s\])>]+", report)
     )
 
+    total_citations = len(cited_evidence) + len(cited_claims) + len(cited_urls)
+
     sources = {
         "evidence": {
             key: evidence_lookup[key]
@@ -108,7 +112,7 @@ def verify_citation_support(
         }
     }
 
-    prompt = build_semantic_prompt(report, sources)
+    prompt = build_semantic_prompt(report, sources, deterministic_findings=deterministic_findings)
 
     response = generate_content_with_failover(
         client,
@@ -123,18 +127,87 @@ def verify_citation_support(
 
     result = json.loads(response.text)
 
+    # Check for missing or malformed 'results' key
+    if "results" not in result:
+        logger.warning("Semantic validator response missing 'results' key")
+        return {
+            "status": "unavailable",
+            "error": "Missing 'results' key in validator response",
+            "results": [],
+            "supported": [],
+            "partially_supported": [],
+            "unsupported": [],
+            "uncertain": [],
+        }
+
+    raw_results = result.get("results")
+    if not isinstance(raw_results, list):
+        logger.warning("Semantic validator 'results' is not a list: %s", type(raw_results))
+        return {
+            "status": "unavailable",
+            "error": "Invalid 'results' format in validator response",
+            "results": [],
+            "supported": [],
+            "partially_supported": [],
+            "unsupported": [],
+            "uncertain": [],
+        }
+
+    supported = [
+        item for item in raw_results
+        if item.get("status") == "supported"
+    ]
+    partially_supported = [
+        item for item in raw_results
+        if item.get("status") == "partially_supported"
+    ]
+    unsupported = [
+        item for item in raw_results
+        if item.get("status") == "unsupported"
+    ]
+    uncertain = [
+        item for item in raw_results
+        if item.get("status") == "uncertain"
+    ]
+
+    # Determine overall validation status
+    if total_citations == 0:
+        # No citations in report to validate
+        logger.info("No citations found in report for semantic validation")
+        return {
+            "status": "unavailable",
+            "error": "No citations available for semantic validation",
+            "results": [],
+            "supported": [],
+            "partially_supported": [],
+            "unsupported": [],
+            "uncertain": [],
+        }
+
+    if len(raw_results) == 0:
+        # Validator returned empty results but there are citations to validate
+        logger.warning("Semantic validator returned empty results for %d citations", total_citations)
+        return {
+            "status": "unavailable",
+            "error": "Validator returned no evaluation results",
+            "results": [],
+            "supported": [],
+            "partially_supported": [],
+            "unsupported": [],
+            "uncertain": [],
+        }
+
+    if unsupported:
+        status = "failed"
+    else:
+        status = "passed"
+
     return {
-        "results": result.get("results", []),
-        "supported": [
-            item for item in result.get("results", [])
-            if item.get("status") == "supported"
-        ],
-        "unsupported": [
-            item for item in result.get("results", [])
-            if item.get("status") == "unsupported"
-        ],
-        "uncertain": [
-            item for item in result.get("results", [])
-            if item.get("status") == "uncertain"
-        ]
+        "status": status,
+        "results": raw_results,
+        "supported": supported,
+        "partially_supported": partially_supported,
+        "unsupported": unsupported,
+        "uncertain": uncertain,
+        "deterministic_findings": deterministic_findings or [],
     }

@@ -388,6 +388,42 @@ def build_investigation_graph(
                 seed_eids.add(row["eid"])
                 seed_canonical_keys.add(key)
 
+        # When no evidence or claim IDs are available, expand seed entities by
+        # one hop through relevant direct relationships so the graph includes
+        # related entities (e.g. competitors, partners, investments).
+        if (
+            not clean_evidence_ids
+            and not clean_claim_ids
+            and seed_eids
+        ):
+            expansion_rows = tx.run(
+                """
+                MATCH (a)-[r]->(b)
+                WHERE type(r) IN $rel_types
+                  AND (elementId(a) IN $seed_eids OR elementId(b) IN $seed_eids)
+                  AND any(lbl IN labels(a) WHERE lbl IN $entity_labels)
+                  AND any(lbl IN labels(b) WHERE lbl IN $entity_labels)
+                RETURN
+                    CASE WHEN elementId(a) IN $seed_eids THEN elementId(b)
+                         ELSE elementId(a) END AS eid,
+                    CASE WHEN elementId(a) IN $seed_eids THEN labels(b)
+                         ELSE labels(a) END AS labels,
+                    CASE WHEN elementId(a) IN $seed_eids THEN properties(b)
+                         ELSE properties(a) END AS props
+                LIMIT 40
+                """,
+                rel_types=DIRECT_ENTITY_REL_TYPES,
+                seed_eids=sorted(seed_eids),
+                entity_labels=list(ENTITY_TYPE_LABELS),
+            ).data()
+            for row in expansion_rows:
+                eid = row["eid"]
+                if eid and eid not in seed_eids:
+                    seed_eids.add(eid)
+                    seed_canonical_keys.add(
+                        _canonical_node_key(row["labels"], row["props"], eid)
+                    )
+
         # Include duplicate Neo4j nodes that share a canonical key with any seed entity
         # (for example, CSV company C005 'NVIDIA' and PDF company 'NVIDIA').
         for row in entity_rows:

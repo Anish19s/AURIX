@@ -20,6 +20,7 @@ from agents.prompt_budget import (
     build_semantic_prompt,
     build_synthesis_prompt,
     estimate_tokens,
+    _is_comparative_query,
 )
 
 
@@ -119,7 +120,7 @@ def test_synthesis_prompt_bounded_and_preserves_citations():
 def test_planner_prompt_bounded_with_huge_query():
     prompt = build_planner_prompt("Q" * 100000)
     assert estimate_tokens(prompt) <= PLANNER_PROMPT_MAX_TOKENS
-    assert "User's query:" in prompt
+    assert "Q" * 1000 in prompt  # Query text should be present (possibly truncated)
 
 
 def test_rerank_and_semantic_prompts_bounded():
@@ -369,7 +370,7 @@ def test_build_planner_prompt_groq_smaller_than_gemini():
     assert GROQ_PLANNER_PROMPT_MAX_TOKENS < PLANNER_PROMPT_MAX_TOKENS
     assert estimate_tokens(groq_prompt) <= GROQ_PLANNER_PROMPT_MAX_TOKENS
     assert estimate_tokens(gemini_prompt) <= PLANNER_PROMPT_MAX_TOKENS
-    assert "User's query:" in groq_prompt
+    assert big_query[:200] in groq_prompt or "Compare everything" in groq_prompt
 
 
 def test_build_semantic_prompt_groq_smaller_than_gemini():
@@ -389,3 +390,210 @@ def test_build_semantic_prompt_groq_smaller_than_gemini():
 
     assert estimate_tokens(groq_prompt) < estimate_tokens(gemini_prompt)
     assert estimate_tokens(groq_prompt) <= GROQ_SEMANTIC_PROMPT_MAX_TOKENS
+
+
+def test_planner_detects_comparative_query():
+    """Comparative queries should be detected and routed to comparison planning."""
+    query = "Compare OpenAI, Anthropic and Google DeepMind"
+    assert _is_comparative_query(query) is True
+
+
+def test_planner_detects_versus_query():
+    query = "NVIDIA versus AMD in AI accelerators"
+    assert _is_comparative_query(query) is True
+
+
+def test_planner_detects_non_comparative_query():
+    query = "What is NVIDIA's Blackwell architecture?"
+    assert _is_comparative_query(query) is False
+
+
+def test_planner_generates_comparison_tasks():
+    """Comparative query should produce entities, dimensions and comparison tasks."""
+    query = "Compare OpenAI, Anthropic and Google DeepMind across foundation models, enterprise adoption and cloud infrastructure."
+    prompt = build_planner_prompt(query)
+    assert "COMPARATIVE QUERY DETECTED" in prompt
+    assert "entities" in prompt.lower()
+    assert "dimensions" in prompt.lower()
+    assert query in prompt
+
+
+def test_planner_standard_query_unchanged():
+    """Non-comparative queries should still use the standard planner prompt."""
+    query = "What is NVIDIA's Blackwell architecture?"
+    prompt = build_planner_prompt(query)
+    assert "COMPARATIVE QUERY DETECTED" not in prompt
+    assert query in prompt
+
+
+def test_synthesis_includes_comparison_targets():
+    """Synthesis prompt should include entities and dimensions for comparative queries."""
+    initial = {"completed_tasks": []}
+    followup = {"final_results": []}
+    prompt = build_synthesis_prompt(
+        "Compare NVIDIA and AMD",
+        initial,
+        followup,
+        entities=["NVIDIA", "AMD"],
+        comparison_dimensions=["performance", "enterprise adoption"],
+        is_comparative=True,
+    )
+    assert "COMPARISON TARGETS" in prompt
+    assert "NVIDIA" in prompt
+    assert "AMD" in prompt
+    assert "performance" in prompt
+    assert "enterprise adoption" in prompt
+
+
+def test_synthesis_preserves_evidence_beyond_top_8():
+    """More than 8 evidence items per task should be available when budget allows."""
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA products",
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": f"EVD{i:03d}",
+                            "text": f"Evidence text for item {i} with details about NVIDIA.",
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": f"Source {i}",
+                                        "source_url": f"https://example.com/src{i}",
+                                    }
+                                ]
+                            },
+                        }
+                        for i in range(12)
+                    ],
+                    "claims": {},
+                },
+            }
+        ]
+    }
+    prompt = build_synthesis_prompt(
+        "NVIDIA products", initial, {"final_results": []}, provider="gemini"
+    )
+    # 12 evidences should be included (budget allows 12 per task for Gemini)
+    assert "EVD000" in prompt
+    assert "EVD011" in prompt
+
+
+def test_synthesis_groq_smaller_than_gemini_with_comparison():
+    """Groq synthesis prompt should be smaller than Gemini for same comparative input."""
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA vs AMD performance",
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": "EVD001",
+                            "text": "NVIDIA Blackwell architecture details." * 40,
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": "NVIDIA Blog",
+                                        "source_url": "https://nvidia.com/blog/blackwell",
+                                    }
+                                ]
+                            },
+                        }
+                    ],
+                    "claims": {},
+                },
+            }
+        ]
+    }
+    gemini_prompt = build_synthesis_prompt(
+        "Compare NVIDIA and AMD",
+        initial,
+        {"final_results": []},
+        entities=["NVIDIA", "AMD"],
+        comparison_dimensions=["performance"],
+        is_comparative=True,
+        provider="gemini",
+    )
+    groq_prompt = build_synthesis_prompt(
+        "Compare NVIDIA and AMD",
+        initial,
+        {"final_results": []},
+        entities=["NVIDIA", "AMD"],
+        comparison_dimensions=["performance"],
+        is_comparative=True,
+        provider="groq",
+    )
+
+    assert estimate_tokens(groq_prompt) < estimate_tokens(gemini_prompt)
+    assert estimate_tokens(groq_prompt) <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    assert "NVIDIA" in groq_prompt
+    assert "AMD" in groq_prompt
+    assert "EVD001" in groq_prompt
+
+
+def test_gap_prompt_includes_comparative_coverage_check():
+    """Gap prompt for comparative queries should check entity-dimension coverage."""
+    results = {"completed_tasks": []}
+    prompt = build_gap_prompt(
+        "Compare NVIDIA and AMD",
+        results,
+        entities=["NVIDIA", "AMD"],
+        comparison_dimensions=["performance", "enterprise adoption"],
+        is_comparative=True,
+    )
+    assert "COMPARATIVE COVERAGE CHECK" in prompt
+    assert "NVIDIA" in prompt
+    assert "AMD" in prompt
+    assert "performance" in prompt
+    assert "enterprise adoption" in prompt
+
+
+def test_gap_prompt_standard_query_unchanged():
+    """Non-comparative gap prompt should not include coverage check."""
+    results = {"completed_tasks": []}
+    prompt = build_gap_prompt("What is NVIDIA's revenue?", results)
+    assert "COMPARATIVE COVERAGE CHECK" not in prompt
+
+
+def test_synthesis_requires_evidence_grounding():
+    """Synthesis prompt should require claims to be tied to specific evidence IDs."""
+    prompt = build_synthesis_prompt(
+        "Test query",
+        {"completed_tasks": []},
+        {"final_results": []},
+        max_tokens=20000,  # Large budget to avoid trimming for this check
+    )
+    assert "Cite the specific evidence ID" in prompt
+    assert "distinguish documented facts from analytical inference" in prompt
+    assert "evidence is insufficient" in prompt.lower()
+    assert "[evidence_001]" in prompt
+
+
+def test_synthesis_omits_evidence_with_record():
+    """When evidence exceeds budget, omitted IDs should be recorded."""
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "Test",
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": f"EVD{i:03d}",
+                            "text": f"Evidence {i}" * 200,
+                        }
+                        for i in range(15)
+                    ],
+                    "claims": {},
+                },
+            }
+        ]
+    }
+    # Groq budget allows only 6 evidence items per task
+    prompt = build_synthesis_prompt(
+        "Test query", initial, {"final_results": []}, provider="groq"
+    )
+    assert "Omitted evidence IDs:" in prompt

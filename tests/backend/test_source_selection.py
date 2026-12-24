@@ -92,3 +92,50 @@ def test_excludes_dead_urls_from_displayed_references():
     # The full reference list is unchanged; only the displayed set excludes it.
     assert len(references) == 5
 
+
+def test_multiple_documents_same_domain_both_displayed():
+    """Distinct documents from one publisher can both be selected (no
+    same-domain exclusion)."""
+    references = [
+        _reference(1, "investor.nvidia.com", "E1", "PDF Filing / Presentation"),
+        _reference(2, "investor.nvidia.com", "E2", "Technical Report"),
+        _reference(3, "sec.gov", "E3", "10-K"),
+    ]
+    key_findings = [
+        _finding([1], ["E1"]),
+        _finding([2], ["E2"]),
+    ]
+
+    displayed = select_displayed_references(references, key_findings)
+
+    assert {ref["index"] for ref in displayed} == {1, 2}
+
+
+def test_inaccessible_403_url_remains_eligible():
+    """A 403/inaccessible URL is not dead, so it stays eligible for display."""
+    references = [
+        _reference(1, "investor.nvidia.com", "E1"),
+        _reference(2, "sec.gov", "E2"),
+    ]
+    # 403 URLs are indeterminate (valid=None, dead=False), never in dead_urls.
+    dead_urls = set()
+    key_findings = [_finding([1, 2], ["E1", "E2"])]
+
+    displayed = select_displayed_references(
+        references, key_findings, dead_urls=dead_urls
+    )
+
+    assert {ref["index"] for ref in displayed} == {1, 2}
+
+
+def test_irrelevant_references_not_padded_to_five():
+    """Only references that support key findings are displayed; the list is
+    not padded with irrelevant sources to reach five."""
+    references = [_reference(i, f"dom{i}", f"E{i}") for i in range(1, 11)]
+    key_findings = [_finding([1], ["E1"])]
+
+    displayed = select_displayed_references(references, key_findings)
+
+    assert len(displayed) == 1
+    assert displayed[0]["index"] == 1
+

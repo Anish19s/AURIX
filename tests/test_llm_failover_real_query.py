@@ -1,6 +1,8 @@
 import pytest
 from unittest.mock import MagicMock
 
+from google.genai import errors as genai_errors
+
 from ingestion.extraction import llm_client
 
 
@@ -115,4 +117,361 @@ def test_groq_rate_limit_does_not_open_circuit(monkeypatch):
         llm_client._groq_generate("test prompt")
 
     assert llm_client._groq_circuit.state == "CLOSED"
+
+
+def test_generate_text_deadline_bounds_transient_failures(monkeypatch):
+    """Transient failures from both providers must terminate within the
+    overall per-call deadline, not stall for minutes."""
+    import time as _time
+
+    monkeypatch.setattr(
+        llm_client,
+        "generate_content_with_retry",
+        lambda *a, **k: (_ for _ in ()).throw(
+            genai_errors.ServerError(503, {}, None)
+        ),
+    )
+    monkeypatch.setattr(
+        llm_client,
+        "_groq_generate",
+        lambda *a, **k: (_ for _ in ()).throw(
+            llm_client.requests.HTTPError(
+                "HTTP 503",
+                response=FakeResponse(503, {}),
+            )
+        ),
+    )
+    monkeypatch.setattr(llm_client, "_GENERATE_TEXT_DEADLINE", 0.05)
+    monkeypatch.setattr(llm_client, "_MAX_FAILOVER_CYCLES", 3)
+    for cb in (llm_client._gemini_circuit, llm_client._groq_circuit):
+        cb.state = "CLOSED"
+        cb.failures = 0
+        cb.open_until = 0.0
+
+    start = _time.monotonic()
+    with pytest.raises(llm_client.GeminiDailyQuotaExceeded):
+        llm_client.generate_text(None, "prompt")
+    elapsed = _time.monotonic() - start
+    assert elapsed < 5
+
+
+def test_retry_after_parsed_from_message():
+    exc = genai_errors.ServerError(
+        429,
+        {"error": {"message": "Please retry in 27s."}},
+        None,
+    )
+    assert llm_client._retry_after_seconds(exc) == 27.0
+
+
+def test_retry_after_parsed_from_headers():
+    class FakeResp:
+        headers = {"Retry-After": "12"}
+
+    class FakeHTTPError(llm_client.requests.HTTPError):
+        def __init__(self):
+            self.response = FakeResp()
+
+    assert llm_client._retry_after_seconds(FakeHTTPError()) == 12.0
+
+
+def test_retry_after_none_when_unavailable():
+    assert llm_client._retry_after_seconds(ValueError("boom")) is None
     assert llm_client._groq_circuit.failures == 0
+
+
+def test_gemini_503_then_groq_success_uses_compacted_prompt(monkeypatch):
+    """Gemini transient failure falls back to Groq using the compacted
+    Groq prompt (built with provider="groq"), not the original prompt."""
+    import time as _time
+
+    captured = {}
+
+    def fake_gemini(*a, **k):
+        raise genai_errors.ServerError(503, {"error": {"message": "overloaded"}}, None)
+
+    monkeypatch.setattr(llm_client, "generate_content_with_retry", fake_gemini)
+
+    def fake_groq(prompt, config=None):
+        captured["prompt"] = prompt
+        return '{"ok": true}'
+
+    monkeypatch.setattr(llm_client, "_groq_generate", fake_groq)
+
+    def builder(query, provider=None, **kwargs):
+        if provider == "groq":
+            return f"groq-compacted:{query}"
+        return f"gemini:{query}"
+
+    result = llm_client.generate_text(
+        None,
+        "original prompt",
+        prompt_builder=builder,
+        prompt_kwargs={"query": "research question"},
+    )
+    assert result == '{"ok": true}'
+    assert captured["prompt"] == "groq-compacted:research question"
+
+
+def test_gemini_exhausted_groq_413_raises_groq_too_large(monkeypatch):
+    """When Gemini is exhausted and Groq returns 413 on the compacted
+    prompt, generate_text raises GroqRequestTooLargeError."""
+    llm_client._gemini_exhausted = True
+
+    response = FakeResponse(
+        413,
+        {"error": {"message": "Prompt too large"}},
+    )
+    monkeypatch.setattr(
+        llm_client.requests, "post", lambda *args, **kwargs: response
+    )
+
+    with pytest.raises(llm_client.GroqRequestTooLargeError):
+        llm_client.generate_text(None, "original prompt")
+
+
+def test_gemini_quota_then_groq_413_raises_groq_too_large(monkeypatch):
+    """Gemini daily quota exhaustion followed by Groq 413 raises
+    GroqRequestTooLargeError rather than looping."""
+    monkeypatch.setattr(
+        llm_client,
+        "generate_content_with_retry",
+        lambda *a, **k: (_ for _ in ()).throw(
+            llm_client.GeminiDailyQuotaExceeded("daily quota")
+        ),
+    )
+    response = FakeResponse(
+        413,
+        {"error": {"message": "Prompt too large"}},
+    )
+    monkeypatch.setattr(
+        llm_client.requests, "post", lambda *args, **kwargs: response
+    )
+
+    with pytest.raises(llm_client.GroqRequestTooLargeError):
+        llm_client.generate_text(None, "original prompt")
+
+
+def test_gemini_503_cycle_0_fails_cycle_1_succeeds_via_gemini(monkeypatch):
+    """Gemini 503 on cycle 0 (Groq also fails), success on cycle 1 via Gemini
+    — shorter inter-cycle sleep means prompt recovery without burning the full deadline."""
+    import time as _time
+
+    cycle = {"n": 0}
+
+    def cycle_gemini(*a, **k):
+        cycle["n"] += 1
+        if cycle["n"] == 1:
+            raise genai_errors.ServerError(503, {"error": {"message": "overloaded"}}, None)
+        return MagicMock(text='{"ok": true}')
+
+    def failing_groq(*a, **k):
+        raise llm_client.requests.HTTPError(
+            "HTTP 503", response=FakeResponse(503, {})
+        )
+
+    monkeypatch.setattr(llm_client, "generate_content_with_retry", cycle_gemini)
+    monkeypatch.setattr(llm_client, "_groq_generate", failing_groq)
+    monkeypatch.setattr(llm_client, "_gemini_cooldown_until", 0.0)
+    monkeypatch.setattr(llm_client, "_gemini_exhausted", False)
+    monkeypatch.setattr(llm_client, "_GENERATE_TEXT_DEADLINE", 30.0)
+    monkeypatch.setattr(llm_client, "_set_gemini_cooldown", lambda s: None)
+
+    start = _time.monotonic()
+    result = llm_client.generate_text(None, "prompt")
+    elapsed = _time.monotonic() - start
+
+    assert result == '{"ok": true}'
+    assert cycle["n"] == 2
+    assert elapsed < 8
+
+
+def test_gemini_503_all_attempts_then_groq_success(monkeypatch):
+    """Gemini exhausts all 4 attempts on 503, then Groq fallback succeeds."""
+    import time as _time
+
+    def failing_gemini(*a, **k):
+        raise genai_errors.ServerError(503, {"error": {"message": "overloaded"}}, None)
+
+    monkeypatch.setattr(llm_client, "generate_content_with_retry", failing_gemini)
+    monkeypatch.setattr(llm_client, "_groq_generate", lambda *a, **k: '{"ok": true}')
+
+    start = _time.monotonic()
+    result = llm_client.generate_text(None, "prompt")
+    elapsed = _time.monotonic() - start
+
+    assert result == '{"ok": true}'
+    assert elapsed < 10
+
+
+def test_gemini_quota_exhaustion_immediate_groq_fallback(monkeypatch):
+    """Gemini daily quota exhaustion skips retries and falls back to Groq."""
+    call_count = {"n": 0}
+
+    def quota_gemini(*a, **k):
+        call_count["n"] += 1
+        raise llm_client.GeminiDailyQuotaExceeded("per day quota")
+
+    monkeypatch.setattr(llm_client, "generate_content_with_retry", quota_gemini)
+    monkeypatch.setattr(llm_client, "_groq_generate", lambda *a, **k: '{"ok": true}')
+
+    llm_client._gemini_exhausted = False
+    result = llm_client.generate_text(None, "prompt")
+
+    assert result == '{"ok": true}'
+    assert llm_client._gemini_exhausted is True
+
+
+def test_groq_429_respects_retry_after_header(monkeypatch):
+    """Groq 429 with Retry-After header sets cooldown from the header."""
+    import time as _time
+
+    class RespWithHeaders:
+        status_code = 429
+        headers = {"Retry-After": "8"}
+        text = "rate limited"
+
+        def json(self):
+            return {"error": {"message": "rate limited"}}
+
+        def raise_for_status(self):
+            raise llm_client.requests.HTTPError("HTTP 429", response=self)
+
+    monkeypatch.setattr(llm_client.requests, "post", lambda *a, **k: RespWithHeaders())
+
+    with pytest.raises(llm_client.GroqRateLimitExceeded):
+        llm_client._groq_generate("test prompt")
+
+    now = _time.monotonic()
+    assert llm_client._groq_cooldown_until >= now + 7
+
+
+def test_both_providers_unavailable_fails_within_deadline(monkeypatch):
+    """When both Gemini and Groq are unavailable, generate_text raises
+    within the bounded deadline, not after unbounded waiting."""
+    import time as _time
+
+    monkeypatch.setattr(
+        llm_client,
+        "generate_content_with_retry",
+        lambda *a, **k: (_ for _ in ()).throw(
+            genai_errors.ServerError(503, {}, None)
+        ),
+    )
+    monkeypatch.setattr(
+        llm_client,
+        "_groq_generate",
+        lambda *a, **k: (_ for _ in ()).throw(
+            llm_client.requests.HTTPError(
+                "HTTP 503", response=FakeResponse(503, {})
+            )
+        ),
+    )
+    monkeypatch.setattr(llm_client, "_GENERATE_TEXT_DEADLINE", 0.05)
+    monkeypatch.setattr(llm_client, "_MAX_FAILOVER_CYCLES", 3)
+    for cb in (llm_client._gemini_circuit, llm_client._groq_circuit):
+        cb.state = "CLOSED"
+        cb.failures = 0
+        cb.open_until = 0.0
+
+    start = _time.monotonic()
+    with pytest.raises(llm_client.GeminiDailyQuotaExceeded):
+        llm_client.generate_text(None, "prompt")
+    elapsed = _time.monotonic() - start
+    assert elapsed < 5
+
+
+def test_concurrent_requests_share_cooldown_state(monkeypatch):
+    """Multiple concurrent generate_text calls share provider cooldown
+    state safely via thread-safe locks."""
+    import threading
+
+    results = []
+    errors = []
+
+    def blocked_gemini(*a, **k):
+        raise genai_errors.ServerError(503, {}, None)
+
+    def blocked_groq(*a, **k):
+        raise llm_client.requests.HTTPError(
+            "HTTP 503", response=FakeResponse(503, {})
+        )
+
+    monkeypatch.setattr(llm_client, "generate_content_with_retry", blocked_gemini)
+    monkeypatch.setattr(llm_client, "_groq_generate", blocked_groq)
+    monkeypatch.setattr(llm_client, "_GENERATE_TEXT_DEADLINE", 0.05)
+    monkeypatch.setattr(llm_client, "_MAX_FAILOVER_CYCLES", 2)
+    for cb in (llm_client._gemini_circuit, llm_client._groq_circuit):
+        cb.state = "CLOSED"
+        cb.failures = 0
+        cb.open_until = 0.0
+
+    def call():
+        try:
+            results.append(llm_client.generate_text(None, "prompt"))
+        except Exception as exc:
+            errors.append(exc)
+
+    threads = [threading.Thread(target=call) for _ in range(5)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+    assert len(results) + len(errors) == 5
+
+
+def test_provider_recovery_after_cooldown(monkeypatch):
+    """After a Gemini transient failure and cooldown, the circuit breaker
+    allows a HALF-OPEN probe that can recover to CLOSED on success."""
+    import time as _time
+
+    def always_fail_gemini(*a, **k):
+        raise genai_errors.ServerError(503, {}, None)
+
+    def failing_groq(*a, **k):
+        raise llm_client.requests.HTTPError(
+            "HTTP 503", response=FakeResponse(503, {})
+        )
+
+    monkeypatch.setattr(llm_client, "generate_content_with_retry", always_fail_gemini)
+    monkeypatch.setattr(llm_client, "_groq_generate", failing_groq)
+    monkeypatch.setattr(llm_client, "_gemini_cooldown_until", 0.0)
+    monkeypatch.setattr(llm_client, "_gemini_exhausted", False)
+    monkeypatch.setattr(llm_client, "_set_gemini_cooldown", lambda s: None)
+    monkeypatch.setattr(llm_client, "_GENERATE_TEXT_DEADLINE", 5.0)
+
+    # First two calls fail (Gemini 503 + Groq 503)
+    with pytest.raises(llm_client.GeminiDailyQuotaExceeded):
+        llm_client.generate_text(None, "prompt")
+    with pytest.raises(llm_client.GeminiDailyQuotaExceeded):
+        llm_client.generate_text(None, "prompt")
+
+    # Now make Gemini succeed on the next call
+    def recovering_gemini(*a, **k):
+        return MagicMock(text='{"ok": true}')
+
+    monkeypatch.setattr(llm_client, "generate_content_with_retry", recovering_gemini)
+
+    # Reset circuit and cooldown so Gemini is immediately available
+    llm_client._gemini_circuit.state = "CLOSED"
+    llm_client._gemini_circuit.failures = 0
+    llm_client._gemini_circuit.open_until = 0.0
+    llm_client._gemini_cooldown_until = 0.0
+
+    result = llm_client.generate_text(None, "prompt")
+    assert result == '{"ok": true}'
+
+
+def test_successful_gemini_call_unaffected(monkeypatch):
+    """A successful Gemini call on first attempt returns immediately
+    with no added latency from the failover changes."""
+    monkeypatch.setattr(
+        llm_client,
+        "generate_content_with_retry",
+        lambda *a, **k: MagicMock(text='{"ok": true}'),
+    )
+    monkeypatch.setattr(llm_client, "_groq_generate", lambda *a, **k: None)
+
+    result = llm_client.generate_text(None, "prompt")
+    assert result == '{"ok": true}'
