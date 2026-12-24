@@ -228,11 +228,16 @@ class MockSessionFactory:
         # Build side effects matching actual call sequence:
         # 1. retrieve_similar_evidence
         # 2. claims_for_entity (if entity_name provided)
-        # 3. expand_evidence_contexts_batch
-        # 4. retrieve_claims_by_keyword (once per keyword from extract_keywords)
+        # 3. retrieve_claims_via_multi_hop (if entity_name provided, bounded)
+        # 4. expand_evidence_contexts_batch
+        # 5. retrieve_claims_by_keyword (once per keyword from extract_keywords)
         side_effects = []
         side_effects.append(self.vector_results)
         if self.entity_results is not None:
+            side_effects.append(self.entity_results)
+            # Multi-hop reuses the same entity results in this mock so entity
+            # evidence still enters the pool; real dedup by evidence_id keeps
+            # the count correct.
             side_effects.append(self.entity_results)
         side_effects.append(self.expanded_results)
         for kr in self.keyword_results_list:

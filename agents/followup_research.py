@@ -22,12 +22,19 @@ def _search_one_gap(gap: dict) -> dict:
 
     normalized_evidence = _normalize_gap_results(gap, retrieve)
 
+    # Promote normalized web evidence into the standard "evidences" slot inside
+    # the result dict (matching the retrieval_res task structure) so downstream
+    # stages (key findings, evidence lookup, synthesis task sections) can
+    # consume web evidence the same way as graph evidence.
+    retrieve["evidences"] = normalized_evidence
+
     return {
         "gap_id": gap["gap_id"],
         "task_id": gap["task_id"],
         "research_question": gap["research_question"],
         "result": retrieve,
         "normalized_evidence": normalized_evidence,
+        "evidences": normalized_evidence,
         "error": error
     }
 

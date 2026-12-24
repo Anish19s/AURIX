@@ -86,9 +86,20 @@ def run_research_workflow(
             execute_web_research_plan, "web_retrieval", research_plan
         )
     else:
-        retrieval_res = _stage(
-            execute_research_plan, "hybrid_retrieval", driver, client, research_plan
-        )
+        try:
+            retrieval_res = _stage(
+                execute_research_plan, "hybrid_retrieval", driver, client, research_plan
+            )
+        except Exception as exc:
+            # Neo4j unavailable or incomplete: fall back to web-only research
+            # instead of failing the entire workflow.
+            logger.warning(
+                "Hybrid retrieval failed (%s); falling back to web-only mode.", exc
+            )
+            retrieval_res = _stage(
+                execute_web_research_plan, "web_retrieval", research_plan
+            )
+            research_mode = "web_only"
 
     analyse_gaps = _stage(
         analyze_research_gaps,
@@ -476,6 +487,12 @@ def _extract_key_findings(retrieval_res: dict, research_again: dict) -> list[dic
                     claim_id = str(eid)
                     source_title = None
                     source_url = None
+                # Fall back to top-level source fields when expanded_context
+                # does not carry them (e.g. normalized web evidence).
+                if not source_title:
+                    source_title = ev.get("source_title")
+                if not source_url:
+                    source_url = ev.get("source_url")
                 if not detail:
                     continue
                 findings.append(

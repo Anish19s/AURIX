@@ -20,14 +20,18 @@ def _retrieve_for_task(driver, client, task: dict) -> dict:
     question = task["question"]
 
     if entities:
-        # Use the primary entity for graph-aware retrieval.  Additional
-        # entities are captured in the task metadata but hybrid_retrieve
-        # accepts a single entity_name; the first entity is the most
-        # relevant for this task's dimension.
-        entity_name = entities[0]
-        retrieval_res = search_entity_knowledge(
-            driver, client, question, entity_name=entity_name
-        )
+        # Retrieve evidence for every entity in the task. A single entity uses
+        # the original single-entity path; multiple entities are passed together
+        # so the retriever merges and deduplicates by evidence_id instead of
+        # searching only entities[0].
+        if len(entities) == 1:
+            retrieval_res = search_entity_knowledge(
+                driver, client, question, entity_name=entities[0]
+            )
+        else:
+            retrieval_res = search_entity_knowledge(
+                driver, client, question, entity_names=list(entities)
+            )
     else:
         retrieval_res = search_company_knowledge(driver, client, question)
 

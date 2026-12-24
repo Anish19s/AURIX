@@ -1,4 +1,18 @@
+# Relationship types safe to traverse for bounded multi-hop retrieval.
+# Excludes MADE and INTO (malformed/incorrect directions), the misspelled
+# HEADQUATERED_IN, WORKS_FOR (person-centric, not company/product paths),
+# and SUBJECT_OF/OBJECT_OF (those are claim links, not entity hops).
+VALID_MULTI_HOP_RELS = (
+    "DEVELOPS",
+    "OUTPERFORMS",
+    "COMPETES_WITH",
+    "PARTNERS_WITH",
+    "INVESTS_IN",
+    "PART_OF",
+)
+
 def retrieve_claims_for_entity(tx, entity_name: str) -> list:
+
     query='''
         MATCH (entity)
         WHERE entity.name is NOT NULL and toLower(entity.name)=toLower($entity_name)
@@ -20,6 +34,119 @@ def retrieve_claims_for_entity(tx, entity_name: str) -> list:
 
     res=tx.run(query,entity_name=entity_name)
 
+    return res.data()
+
+
+def retrieve_claims_for_entities(tx, entity_names: list[str]) -> list:
+    """Retrieve claims/evidence linked to any of several entities in one query.
+
+    This replaces the previous single-entity call so tasks with multiple
+    entities retrieve evidence for every entity instead of only ``entities[0]``.
+    Results are deduplicated by (claim_id, evidence_id) and carry the set of
+    entities that led to each row, so downstream selection can preserve entity
+    diversity and avoid over-representing one entity.
+    """
+    if not entity_names:
+        return []
+
+    query = '''
+        MATCH (entity)
+        WHERE entity.name IS NOT NULL
+          AND toLower(entity.name) IN $entity_names_lower
+
+        MATCH (entity)-[:SUBJECT_OF|OBJECT_OF]-(claim)
+        OPTIONAL MATCH (subject)-[:SUBJECT_OF]->(claim)
+        OPTIONAL MATCH (object)<-[:OBJECT_OF]-(claim)
+        OPTIONAL MATCH (evidence)-[:SUPPORTS]->(claim)
+        OPTIONAL MATCH (source)<-[:EXTRACTED_FROM]-(evidence)
+
+        WITH claim, subject, object, evidence, source,
+             collect(DISTINCT entity.name) AS entity_names
+
+        WHERE evidence IS NOT NULL
+
+        RETURN
+            claim.predicate AS predicate,
+            claim.description AS description,
+            coalesce(subject.name, claim.subject_text) AS subject,
+            coalesce(object.name, claim.object_text) AS object,
+            evidence.text AS evidence_text,
+            evidence.page_number AS page_number,
+            source.title AS source_title,
+            source.url AS source_url,
+            claim.claim_id AS claim_id,
+            evidence.evidence_id AS evidence_id,
+            source.publisher AS publisher,
+            source.published_at AS published_date,
+            entity_names
+    '''
+
+    lowered = [name.strip().lower() for name in entity_names if name and name.strip()]
+    res = tx.run(query, entity_names_lower=lowered)
+    return res.data()
+
+
+def retrieve_claims_via_multi_hop(
+    tx,
+    entity_names: list[str],
+    max_hops: int = 2,
+    max_results: int = 50,
+) -> list:
+    """Bounded multi-hop retrieval from one or more entities to claims/evidence.
+
+    Traverses up to ``max_hops`` entity-to-entity hops using only semantically
+    valid relationship types, then reaches a claim via SUBJECT_OF/OBJECT_OF and
+    its supporting evidence via SUPPORTS. Traversal is directional, requires
+    the intermediate node to be a company or product, and stops before any
+    malformed or unreliable relationship type (MADE, INTO, HEADQUATERED_IN,
+    WORKS_FOR, SUBJ/OBJ_OF used as entity hops). Cycles are prevented by
+    keeping paths simple (Neo4j variable-length paths are simple by default)
+    and results are deduplicated by evidence_id by the caller.
+    """
+    if not entity_names:
+        return []
+
+    rels = "|".join(VALID_MULTI_HOP_RELS)
+    hop_pattern = f"-[:{rels}*1..{max_hops}]->"
+
+    query = f'''
+        MATCH (entity)
+        WHERE entity.name IS NOT NULL
+          AND toLower(entity.name) IN $entity_names_lower
+
+        MATCH (entity){hop_pattern}(intermediate)
+        WHERE intermediate:company OR intermediate:product
+
+        MATCH (intermediate)-[:SUBJECT_OF|OBJECT_OF]->(claim)
+        OPTIONAL MATCH (subject)-[:SUBJECT_OF]->(claim)
+        OPTIONAL MATCH (object)<-[:OBJECT_OF]-(claim)
+        OPTIONAL MATCH (evidence)-[:SUPPORTS]->(claim)
+        OPTIONAL MATCH (source)<-[:EXTRACTED_FROM]-(evidence)
+
+        WITH claim, subject, object, evidence, source,
+             collect(DISTINCT entity.name) AS entity_names
+
+        WHERE evidence IS NOT NULL
+
+        RETURN
+            claim.predicate AS predicate,
+            claim.description AS description,
+            coalesce(subject.name, claim.subject_text) AS subject,
+            coalesce(object.name, claim.object_text) AS object,
+            evidence.text AS evidence_text,
+            evidence.page_number AS page_number,
+            source.title AS source_title,
+            source.url AS source_url,
+            claim.claim_id AS claim_id,
+            evidence.evidence_id AS evidence_id,
+            source.publisher AS publisher,
+            source.published_at AS published_date,
+            entity_names
+        LIMIT $max_results
+    '''
+
+    lowered = [name.strip().lower() for name in entity_names if name and name.strip()]
+    res = tx.run(query, entity_names_lower=lowered, max_results=max_results)
     return res.data()
 
 

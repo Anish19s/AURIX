@@ -200,7 +200,9 @@ class TestExtractKeyFindings:
         assert len(findings) == 1
         assert findings[0]["detail"] == "Evidence text without metadata"
         assert findings[0]["claim_id"] == "ev_no_meta"
-        assert findings[0]["source_title"] is None
+        # Top-level source_title is preserved as fallback when expanded_context
+        # carries no sources.
+        assert findings[0]["source_title"] == "Unknown Source"
 
     def test_missing_detail_skipped(self):
         """Evidence with no detail and no text should be skipped."""

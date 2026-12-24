@@ -167,44 +167,10 @@ def _collect_retrieval_items(
                     "publisher": cl.get("publisher"),
                     "published_date": cl.get("published_date"),
                 }
-            if eid and eid not in evidences_by_id:
-                evidences_by_id[eid] = {
-                    "evidence_id": eid,
-                    "text": cl.get("evidence_text") or "",
-                    "score": None,
-                    "rerank_score": None,
-                    "retrieval_methods": list(cl.get("retrieval_methods") or ["keyword"]),
-                    "task_ids": [task_id] if task_id else [],
-                    "gap_ids": [gap_id] if gap_id else [],
-                    "expanded_claims": [
-                        {
-                            "claim_id": cid,
-                            "description": cl.get("description") or "",
-                            "predicate": cl.get("predicate") or "",
-                            "subject": cl.get("subject") or "",
-                            "object": cl.get("object") or "",
-                        }
-                    ]
-                    if cid
-                    else [],
-                    "expanded_sources": [
-                        {
-                            "source_title": cl.get("source_title"),
-                            "source_url": cl.get("source_url"),
-                        }
-                    ]
-                    if cl.get("source_title") or cl.get("source_url")
-                    else [],
-                }
-            elif eid:
-                entry = evidences_by_id[eid]
-                if task_id and task_id not in entry["task_ids"]:
-                    entry["task_ids"].append(task_id)
-                if gap_id and gap_id not in entry["gap_ids"]:
-                    entry["gap_ids"].append(gap_id)
-                for method in cl.get("retrieval_methods") or []:
-                    if method not in entry["retrieval_methods"]:
-                        entry["retrieval_methods"].append(method)
+            # Evidence records are built only from actual retrieved evidence
+            # (payload["evidences"] / payload["normalized_evidence"]). Claims are
+            # kept separately in claims_by_id and must not inflate the evidence
+            # bundle with claim-derived entries.
 
     for task in completed_tasks:
         _ingest_retrieval_payload(task.get("result") or {}, task_id=task.get("task_id"))

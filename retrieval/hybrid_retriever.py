@@ -1,6 +1,6 @@
 from retrieval.embedding_client import generate_embedding
 from retrieval.vector_retriever import retrieve_similar_evidence
-from retrieval.graph_retriever import retrieve_claims_for_entity
+from retrieval.graph_retriever import retrieve_claims_for_entity, retrieve_claims_for_entities, retrieve_claims_via_multi_hop
 from retrieval.graph_expander import expand_evidence_contexts_batch
 from retrieval.graph_retriever import retrieve_claims_by_keyword
 from retrieval.query_processor import extract_keywords
@@ -10,6 +10,10 @@ from retrieval.reranker import rerank_evidence
 MAX_CANDIDATE_POOL = 50
 MAX_VECTOR_SLOTS = 15
 MAX_KEYWORD_SLOTS = 35
+# Bounded multi-hop: at most this many entity-to-entity hops, and at most this
+# many multi-hop candidate records, to keep traversal and rerank cost bounded.
+MAX_MULTI_HOP_HOPS = 2
+MAX_MULTI_HOP_RESULTS = 50
 
 
 def _claims_to_evidence_records(claims: dict) -> list[dict]:
@@ -54,6 +58,8 @@ def _claims_to_evidence_records(claims: dict) -> list[dict]:
             "source_title": claim.get("source_title"),
             "source_url": claim.get("source_url"),
             "retrieval_methods": claim.get("retrieval_methods", ["keyword"]),
+            # Preserve entity attribution for multi-entity diversity.
+            "entity_names": claim.get("entity_names") or [],
         })
     return evidence_records
 
@@ -123,15 +129,138 @@ def _select_balanced_candidates(vector_evidences: list[dict], claim_evidences: l
     return merged
 
 
-def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: int = 15) -> dict:
+def _dedupe_claims_by_evidence(merged_claims: dict) -> dict:
+    """Deduplicate claim records by evidence_id, merging entity attribution.
+
+    Returns a dict keyed by claim_id (first claim_id encountered per evidence)
+    so downstream callers keep working with the claim_id keying, while the
+    candidate pool never contains duplicate evidence. ``entity_names`` and
+    ``retrieval_methods`` are merged across duplicates so evidence reachable
+    from multiple entities is represented once but reflects all entities.
+    """
+    by_eid: dict[str, dict] = {}
+    order: list[tuple[str, str]] = []
+    for claim_id, claim in merged_claims.items():
+        eid = claim.get("evidence_id") or claim_id
+        if eid not in by_eid:
+            by_eid[eid] = dict(claim)
+            by_eid[eid]["entity_names"] = list(claim.get("entity_names") or [])
+            by_eid[eid]["retrieval_methods"] = list(claim.get("retrieval_methods") or [])
+            order.append((claim_id, eid))
+        else:
+            existing = by_eid[eid]
+            existing["entity_names"] = list(dict.fromkeys(
+                (existing.get("entity_names") or []) + (claim.get("entity_names") or [])
+            ))
+            methods = list(existing.get("retrieval_methods") or [])
+            for m in (claim.get("retrieval_methods") or []):
+                if m not in methods:
+                    methods.append(m)
+            existing["retrieval_methods"] = methods
+    result: dict = {}
+    for claim_id, eid in order:
+        result[claim_id] = by_eid[eid]
+    return result
+
+
+def _select_entity_diverse_candidates(
+    claim_evidences: list[dict],
+    max_claim_slots: int,
+) -> list[dict]:
+    """Select claim candidates with at least one per entity when possible.
+
+    Ensures a task with multiple entities is not dominated by evidence from a
+    single entity. Preserves existing score order within each entity.
+    """
+    if not claim_evidences:
+        return []
+
+    by_entity: dict[str, list[dict]] = {}
+    no_entity: list[dict] = []
+    for ev in claim_evidences:
+        names = ev.get("entity_names") or []
+        if names:
+            # Attribute to the first entity for bucket selection; evidence
+            # tied to several entities is still counted once per bucket.
+            by_entity.setdefault(str(names[0]), []).append(ev)
+        else:
+            no_entity.append(ev)
+
+    selected: list[dict] = []
+    seen_ids = set()
+    # Round-robin across entities so each entity contributes before any one
+    # entity is exhausted, up to the hard slot cap.
+    buckets = list(by_entity.values())
+    index = 0
+    while len(selected) < max_claim_slots and (buckets or no_entity):
+        progressed = False
+        # Take one from each non-empty bucket in rotation, then fill no_entity.
+        for bucket in buckets:
+            if len(selected) >= max_claim_slots:
+                break
+            if index < len(bucket):
+                ev = bucket[index]
+                if ev["evidence_id"] not in seen_ids:
+                    selected.append(ev)
+                    seen_ids.add(ev["evidence_id"])
+                    progressed = True
+        if index < len(no_entity) and len(selected) < max_claim_slots:
+            ev = no_entity[index]
+            if ev["evidence_id"] not in seen_ids:
+                selected.append(ev)
+                seen_ids.add(ev["evidence_id"])
+                progressed = True
+        if not progressed:
+            break
+        index += 1
+
+    return selected[:max_claim_slots]
+
+
+def hybrid_retrieve(
+    driver,
+    client,
+    query: str,
+    entity_name: str = None,
+    entity_names: list[str] | None = None,
+    limit: int = 15,
+) -> dict:
     query_embedding = generate_embedding(client, query, "RETRIEVAL_QUERY")
+
+    # Resolve the effective entity list: explicit multi-entity list takes
+    # precedence; fall back to a single entity_name for backward compatibility.
+    names = list(entity_names) if entity_names else ([entity_name] if entity_name else None)
+    entity_names_lower = None
+    if names:
+        entity_names_lower = [n.strip().lower() for n in names if n and n.strip()]
 
     with driver.session() as session:
         evidences = session.execute_read(retrieve_similar_evidence, query_embedding, limit)
 
         claims_for_entity = []
-        if entity_name is not None:
-            claims_for_entity = session.execute_read(retrieve_claims_for_entity, entity_name)
+        if names:
+            if len(names) == 1 and not entity_names:
+                # Single-entity fast path preserves the original query shape.
+                claims_for_entity = session.execute_read(
+                    retrieve_claims_for_entity, names[0]
+                )
+            else:
+                # Multi-entity: one query matching any entity, deduped below.
+                claims_for_entity = session.execute_read(
+                    retrieve_claims_for_entities, names
+                )
+
+        # Bounded multi-hop traversal (only when entities are provided) to
+        # reach evidence via company -> product -> claim -> evidence and
+        # related entity hops. Results are merged with single-hop results.
+        multi_hop_claims = []
+        if names:
+            multi_hop_claims = session.execute_read(
+                retrieve_claims_via_multi_hop,
+                names,
+                max_hops=MAX_MULTI_HOP_HOPS,
+                max_results=MAX_MULTI_HOP_RESULTS,
+            ) if names else []
 
         # Batch-expand all evidence contexts in a single Neo4j query
         # instead of one round-trip per evidence.
@@ -161,36 +290,67 @@ def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: 
                     "expanded_context": expanded
                 }
 
-        # Build merged claims from entity and keyword retrieval
-        merged_claims = {}
+        # Build merged claims from entity, multi-hop and keyword retrieval.
+        # Deduplicate by evidence_id (then claim_id) and merge entity_names so
+        # evidence reachable from multiple entities is represented once.
+        merged_claims: dict = {}
 
-        for claim in claims_for_entity:
-            claim_text = (claim.get("description") or "").lower()
-
-            if not any(word in claim_text for word in list_of_words):
-                continue
-
-            claim_id = claim["claim_id"]
-
-            merged_claims[claim_id] = {
-                **claim,
-                "retrieval_methods": ["entity"]
-            }
-        for c1 in cl:
-            for c in c1:
-                claim_id = c["claim_id"]
-
+        def _add_claims(records, method):
+            for claim in records or []:
+                claim_id = claim.get("claim_id")
+                if not claim_id:
+                    continue
+                # Evidence_id is the preferred dedup key; fall back to claim_id
+                # so claims without an evidence_id (e.g. keyword hits) are not
+                # silently dropped.
+                eid = claim.get("evidence_id") or claim_id
+                entities = claim.get("entity_names") or []
                 if claim_id in merged_claims:
-                    if "keyword" not in merged_claims[claim_id]["retrieval_methods"]:
-                        merged_claims[claim_id]["retrieval_methods"].append("keyword")
+                    existing = merged_claims[claim_id]
+                    existing["entity_names"] = list(dict.fromkeys(
+                        (existing.get("entity_names") or []) + list(entities)
+                    ))
+                    methods = list(existing.get("retrieval_methods", []))
+                    if method not in methods:
+                        methods.append(method)
+                    existing["retrieval_methods"] = methods
                 else:
                     merged_claims[claim_id] = {
-                        **c,
-                        "retrieval_methods": ["keyword"]
+                        **claim,
+                        "retrieval_methods": [method],
+                        "entity_names": list(entities),
                     }
 
-        # Convert keyword/entity claims to evidence records for reranking
+        # Entity-based single/multi-hop claims: filter by keyword relevance like
+        # the original code did for the entity path.
+        keyword_tokens = list_of_words
+        for claim in claims_for_entity:
+            claim_text = (claim.get("description") or "").lower()
+            if keyword_tokens and not any(
+                word in claim_text for word in keyword_tokens
+            ):
+                continue
+            _add_claims([claim], "entity")
+
+        for claim in multi_hop_claims:
+            _add_claims([claim], "multi_hop")
+
+        for c1 in cl:
+            for c in c1:
+                _add_claims([c], "keyword")
+
+        # Final dedup by evidence_id merging entity attribution.
+        merged_claims = _dedupe_claims_by_evidence(merged_claims)
+
+        # Convert keyword/entity/multi-hop claims to evidence records for reranking
         claim_evidences = _claims_to_evidence_records(merged_claims)
+
+        # Preserve entity diversity in the claim candidate pool before the
+        # vector/keyword balance so multiple entities are represented.
+        if claim_evidences and names and len(names) > 1:
+            claim_evidences = _select_entity_diverse_candidates(
+                claim_evidences, min(MAX_KEYWORD_SLOTS, len(claim_evidences))
+            )
 
         # Select balanced candidates with hard pool limit
         vector_evidences = list(res.values())
@@ -206,5 +366,5 @@ def hybrid_retrieve(driver, client, query: str, entity_name: str = None, limit: 
         return {
             "query": query,
             "evidences": ranked_evidences,
-            "claims": merged_claims
+            "claims": merged_claims,
         }

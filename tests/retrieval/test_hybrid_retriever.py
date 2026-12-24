@@ -39,6 +39,7 @@ def test_hybrid_retrieve(mock_embedding, mock_rerank):
     session.execute_read.side_effect = [
         [evidence],
         [entity_claim],
+        [],  # multi-hop retrieval (bounded, empty for this single-entity case)
         {"EVD001": expanded},
         [keyword_claim],
     ]

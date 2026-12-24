@@ -110,7 +110,8 @@ def test_followup_research_handles_search_failure(monkeypatch):
 
     assert failed_result["gap_id"] == "G1"
     assert failed_result["task_id"] == "T1"
-    assert failed_result["result"] == {"results": []}
+    assert failed_result["result"]["results"] == []
+    assert failed_result["result"].get("evidences") == []
     assert failed_result["error"] == "Tavily API unavailable"
 
 
@@ -167,7 +168,8 @@ def test_followup_research_continues_after_one_failure(monkeypatch):
     first = result["final_results"][0]
     second = result["final_results"][1]
 
-    assert first["result"] == {"results": []}
+    assert first["result"]["results"] == []
+    assert first["result"].get("evidences") == []
     assert first["error"] == "Tavily unavailable"
 
     assert len(second["result"]["results"]) == 1
