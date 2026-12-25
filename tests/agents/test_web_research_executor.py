@@ -48,7 +48,10 @@ def test_execute_web_research_plan_continues_after_search_failure(mock_search):
     assert len(result["completed_tasks"]) == 2
 
     failed_task = result["completed_tasks"][0]
-    assert failed_task["result"] == {"results": []}
+    # Failed tasks record empty results AND the provider error (no longer
+    # silently an empty result); the executor continues to the next task.
+    assert failed_task["result"]["results"] == []
+    assert "Tavily unavailable" in failed_task["result"]["error"]
     assert failed_task["error"] == "Tavily unavailable"
 
     successful_task = result["completed_tasks"][1]
@@ -63,3 +66,22 @@ def test_execute_web_research_plan_handles_empty_plan():
 
     assert result == {"completed_tasks": []}
 
+
+
+@patch("agents.web_research_executor.search_web")
+def test_execute_web_research_plan_propagates_search_error_field(mock_search):
+    """search_web returns an error field (no exception) -> recorded on the task."""
+    mock_search.return_value = {
+        "results": [],
+        "error": "provider unavailable after 3 attempts",
+    }
+
+    plan = {"research_tasks": [
+        {"task_id": "T1", "question": "NVIDIA AI products"},
+    ]}
+    result = execute_web_research_plan(plan)
+
+    task = result["completed_tasks"][0]
+    assert task["result"]["results"] == []
+    assert "provider unavailable" in task["result"]["error"]
+    assert task["error"] == "provider unavailable after 3 attempts"

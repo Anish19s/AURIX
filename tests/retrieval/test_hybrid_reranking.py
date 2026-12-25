@@ -70,8 +70,12 @@ class TestHybridReranking:
         rec = evidence_records[0]
         assert rec["retrieval_methods"] == ["entity"]
 
-    def test_claim_without_evidence_id_or_text_skipped(self):
-        """Claims missing evidence_id or evidence_text should be skipped."""
+    def test_claim_without_evidence_id_or_text_retained(self):
+        """Claims missing evidence_id or evidence_text are retained, keyed by claim_id.
+
+        Previously such claims were silently dropped from the reranking pool. They
+        are now addressable by claim_id so no keyword/entity hit is lost.
+        """
         from retrieval.hybrid_retriever import _claims_to_evidence_records
 
         merged_claims = {
@@ -92,8 +96,11 @@ class TestHybridReranking:
 
         evidence_records = _claims_to_evidence_records(merged_claims)
 
-        assert len(evidence_records) == 1
-        assert evidence_records[0]["evidence_id"] == "E4"
+        # claim_no_id keys on its claim_id, claim_no_text keys on E3, claim_valid on E4.
+        by_id = {r["evidence_id"]: r for r in evidence_records}
+        assert set(by_id) == {"claim_no_id", "E3", "E4"}, by_id.keys()
+        assert by_id["E4"]["text"] == "Valid text."
+        assert by_id["claim_no_id"]["text"] == "Some text."
 
     def test_multiple_retrieval_methods_preserved(self):
         """Claims with multiple retrieval methods should preserve all methods."""

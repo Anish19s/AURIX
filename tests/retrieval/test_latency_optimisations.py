@@ -396,10 +396,16 @@ def test_execute_research_plan_entity_task_falls_back_on_error(monkeypatch):
         ]
     }
 
-    # Entity retrieval raises, so the task fails entirely (no fallback in executor)
-    # This tests that the executor doesn't silently swallow errors
-    try:
-        execute_research_plan(driver, client, plan)
-        assert False, "Expected RuntimeError to propagate"
-    except RuntimeError:
-        pass
+    # Retrieval failures are isolated per task: the failing task is recorded
+    # with its error and an empty result, while the rest of the plan still
+    # completes (successful results are preserved rather than discarding the
+    # whole plan).  The error is never silently dropped -- it is surfaced on
+    # the task record.
+    result = execute_research_plan(driver, client, plan)
+
+    assert len(result["completed_tasks"]) == 1
+    task = result["completed_tasks"][0]
+    assert task["task_id"] == "T1"
+    assert task["error"] == "Neo4j error"
+    assert task["result"]["evidences"] == []
+    assert "Neo4j error" in task["result"]["error"]

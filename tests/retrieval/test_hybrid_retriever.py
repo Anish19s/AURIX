@@ -28,12 +28,16 @@ def test_hybrid_retrieve(mock_embedding, mock_rerank):
 
     entity_claim = {
         "claim_id": "CL001",
-        "description": "NVIDIA expands infrastructure"
+        "evidence_id": "EVD001",
+        "description": "NVIDIA expands infrastructure",
+        "evidence_text": "NVIDIA expands infrastructure",
     }
 
     keyword_claim = {
         "claim_id": "CL001",
-        "description": "NVIDIA expands infrastructure"
+        "evidence_id": "EVD001",
+        "description": "NVIDIA expands infrastructure",
+        "evidence_text": "NVIDIA expands infrastructure",
     }
 
     session.execute_read.side_effect = [
@@ -86,7 +90,9 @@ def test_hybrid_retrieve_without_entity(mock_embedding, mock_rerank):
 
     keyword_claim = {
         "claim_id": "CL003",
-        "description": "NVIDIA develops Blackwell GPUs"
+        "evidence_id": "EVD002",
+        "description": "NVIDIA develops Blackwell GPUs",
+        "evidence_text": "NVIDIA develops Blackwell GPUs",
     }
 
     session.execute_read.side_effect = [
@@ -123,7 +129,9 @@ def test_hybrid_retrieve_deduplicates_keyword_claims(mock_embedding, mock_rerank
 
     claim = {
         "claim_id": "CL004",
-        "description": "NVIDIA expands AI infrastructure"
+        "evidence_id": "EVD004",
+        "description": "NVIDIA expands AI infrastructure",
+        "evidence_text": "NVIDIA expands AI infrastructure",
     }
 
     session.execute_read.side_effect = [
@@ -145,7 +153,9 @@ def test_hybrid_retrieve_deduplicates_keyword_claims(mock_embedding, mock_rerank
 
     assert len(result["claims"]) == 1
     assert result["claims"]["CL004"]["retrieval_methods"] == ["keyword"]
-    assert result["evidences"] == []
+    # The claim is carried into the evidence pool exactly once (deduped by evidence_id).
+    assert len(result["evidences"]) == 1
+    assert result["evidences"][0]["evidence_id"] == "EVD004"
     mock_rerank.assert_called_once()
 
 

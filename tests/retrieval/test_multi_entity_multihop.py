@@ -359,3 +359,103 @@ def test_graph_evidence_in_reranking_pool(mock_generate):
     ranked = rerank_evidence(MagicMock(), "NVIDIA Blackwell", candidates, limit=5)
     eids = [e.get("evidence_id") for e in ranked]
     assert "G1" in eids, f"graph evidence G1 dropped from rerank output: {eids}"
+
+
+# ---------------------------------------------------------------------------
+# Regression: entity claims must not be dropped by the keyword filter
+# ---------------------------------------------------------------------------
+
+
+@patch("retrieval.hybrid_retriever.generate_embedding", return_value=[0.1, 0.2, 0.3])
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["quantum", "tensor"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_entity_claim_kept_without_keyword_match(mock_rerank, mock_kw, mock_emb):
+    """A claim structurally attributed to the entity but lacking query tokens is kept.
+
+    Before the fix, entity claims were filtered by substring presence of every
+    query token, so valid entity claims whose phrasing differed were silently
+    discarded. The structural (subject/object/entity_names) match must win.
+    """
+    driver = MagicMock()
+    session = driver.session.return_value.__enter__.return_value
+
+    # Claim about NVIDIA but the text mentions "datacenter" not the query tokens.
+    entity_claims = [
+        {
+            "claim_id": "C-NV-1",
+            "evidence_id": "E-NV-1",
+            "description": "NVIDIA's datacenter accelerator line expanded in FY27.",
+            "predicate": "DEVELOPS",
+            "subject": "NVIDIA",
+            "object": "datacenter accelerator",
+            "entity_names": ["NVIDIA"],
+        }
+    ]
+    # A keyword-only claim that should still flow through the keyword path.
+    keyword_claims = [
+        {
+            "claim_id": "C-KW-1",
+            "evidence_id": "E-KW-1",
+            "description": "Quantum tensor processors measured a record.",
+            "entity_names": [],
+        }
+    ]
+
+    session.execute_read.side_effect = [
+        [],                                          # vector
+        entity_claims,                               # entity (single name)
+        [],                                          # multi-hop
+        {},                                          # expanded
+        keyword_claims,                              # keyword "quantum" -> flat list
+        keyword_claims,                              # keyword "tensor"
+    ]
+
+    result = hybrid_retrieve(
+        driver, MagicMock(), "NVIDIA quantum tensor datacenter", entity_name="NVIDIA"
+    )
+
+    claim_ids = set(result["claims"].keys())
+    # The structurally-attributed NVIDIA claim must be present despite no token match.
+    assert "C-NV-1" in claim_ids, f"entity claim dropped by keyword filter: {claim_ids}"
+    # The keyword-only claim is still retrieved.
+    assert "C-KW-1" in claim_ids, f"keyword claim missing: {claim_ids}"
+
+
+@patch("retrieval.hybrid_retriever.generate_embedding", return_value=[0.1, 0.2, 0.3])
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["quantum", "tensor"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_unrelated_entity_claim_still_filtered(mock_rerank, mock_kw, mock_emb):
+    """A claim attributed to a DIFFERENT entity and lacking tokens is still excluded."""
+    driver = MagicMock()
+    session = driver.session.return_value.__enter__.return_value
+
+    entity_claims = [
+        {
+            "claim_id": "C-OTHER-1",
+            "evidence_id": "E-OTHER-1",
+            "description": "Anthropic's datacenter accelerator line expanded.",
+            "predicate": "DEVELOPS",
+            "subject": "Anthropic",
+            "object": "datacenter accelerator",
+            "entity_names": ["Anthropic"],
+        }
+    ]
+
+    session.execute_read.side_effect = [
+        [],        # vector
+        entity_claims,   # entity
+        [],        # multi-hop
+        {},        # expanded
+        [],        # keyword 1
+        [],        # keyword 2
+    ]
+
+    # Multi-entity path: the claim is attributed to Anthropic, not NVIDIA, so it
+    # must not be attributed to the requested entities and is dropped by the
+    # keyword filter (it lacks the query tokens).
+    result = hybrid_retrieve(
+        driver, MagicMock(), "NVIDIA quantum tensor datacenter",
+        entity_names=["NVIDIA", "AMD"],
+    )
+
+    assert "C-OTHER-1" not in result["claims"], result["claims"].keys()

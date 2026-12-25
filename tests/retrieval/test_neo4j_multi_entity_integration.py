@@ -125,3 +125,37 @@ def test_real_neo4j_multi_hop_bounded(mock_rerank, mock_kw, mock_emb, neo4j_driv
             assert all(e == "NVIDIA" for e in ents), f"unexpected entity attribution: {ents}"
         # Evidence present (multi-hop reaches evidence).
         assert r.get("evidence_id"), "multi-hop row missing evidence_id"
+
+
+@patch("retrieval.hybrid_retriever.generate_embedding", return_value=[0.1] * 768)
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["partnership", "collaboration", "compute"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_real_neo4j_entity_claims_not_dropped_by_keywords(mock_rerank, mock_kw, mock_emb, neo4j_driver):
+    """Structurally-attributed entity claims survive even when the query text lacks their tokens.
+
+    Regression: the entity path used to filter every claim by substring presence
+    of a query token, dropping valid claims about the entities whose phrasing
+    differed. The structural match (subject/object/entity_names) must keep them.
+    """
+    from retrieval.hybrid_retriever import hybrid_retrieve
+
+    result = hybrid_retrieve(
+        neo4j_driver,
+        MagicMock(),
+        "partnership collaboration compute between these companies",
+        entity_names=["NVIDIA", "AMD"],
+        limit=10,
+    )
+
+    claims = result["claims"]
+    # At least one NVIDIA/AMD-attributed claim must be present.
+    attributed = [
+        c for c in claims.values()
+        if any(str(e).lower() in {"nvidia", "amd"} for e in (c.get("entity_names") or []))
+        or "nvidia" in (c.get("subject") or "").lower()
+        or "amd" in (c.get("subject") or "").lower()
+    ]
+    assert attributed, (
+        "Entity-attributed claims were dropped by the keyword filter; "
+        f"returned {len(claims)} claims"
+    )

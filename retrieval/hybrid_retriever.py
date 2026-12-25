@@ -21,47 +21,89 @@ def _claims_to_evidence_records(claims: dict) -> list[dict]:
 
     Each claim already references an evidence_id and contains evidence_text,
     source metadata, and claim details. We convert them to the same structure
-    expected by rerank_evidence().
+    expected by rerank_evidence(). The returned list is keyed by evidence_id so
+    the candidate pool never contains duplicate evidence: multiple claims that
+    share one evidence are collapsed into a single record whose expanded_context
+    lists every claim (preserving entity attribution and provenance).
+    Claims without an evidence_id are retained and keyed by their claim_id so no
+    keyword/entity hit is silently dropped.
     """
-    evidence_records = []
+    by_eid: dict = {}
+    order: list[str] = []
     for claim_id, claim in claims.items():
+        # The merged dict is keyed by claim_id (or evidence_id); carry that key
+        # as the claim_id when the record does not embed it.
+        cid = claim.get("claim_id") or claim_id
         eid = claim.get("evidence_id")
         if not eid:
-            continue
-        evidence_text = claim.get("evidence_text")
-        if not evidence_text:
-            continue
-        evidence_records.append({
-            "evidence_id": eid,
-            "text": evidence_text,
-            "expanded_context": {
-                "evidence_text": evidence_text,
-                "claims": [{
-                    "claim_id": claim_id,
-                    "description": claim.get("description"),
-                    "predicate": claim.get("predicate"),
-                    "subject": claim.get("subject"),
-                    "object": claim.get("object"),
-                    "source_title": claim.get("source_title"),
-                    "source_url": claim.get("source_url"),
-                    "page_number": claim.get("page_number"),
-                    "publisher": claim.get("publisher"),
-                    "published_date": claim.get("published_date"),
-                }],
-                "sources": [{
-                    "source_title": claim.get("source_title"),
-                    "source_url": claim.get("source_url"),
-                    "publisher": claim.get("publisher"),
-                    "published_at": claim.get("published_date"),
-                }] if claim.get("source_title") or claim.get("source_url") else [],
-            },
-            "source_title": claim.get("source_title"),
-            "source_url": claim.get("source_url"),
-            "retrieval_methods": claim.get("retrieval_methods", ["keyword"]),
-            # Preserve entity attribution for multi-entity diversity.
-            "entity_names": claim.get("entity_names") or [],
-        })
-    return evidence_records
+            # No evidence link: keep it addressable by claim_id so it is not
+            # silently dropped (keyword hits always carry an evidence_id in
+            # practice, but be defensive).
+            eid = cid
+        if eid not in by_eid:
+            by_eid[eid] = {
+                "evidence_id": eid,
+                "text": claim.get("evidence_text") or "",
+                "expanded_context": {
+                    "evidence_text": claim.get("evidence_text") or "",
+                    "claims": [],
+                    "sources": [],
+                },
+                "source_title": claim.get("source_title"),
+                "source_url": claim.get("source_url"),
+                "retrieval_methods": list(claim.get("retrieval_methods") or []),
+                "entity_names": list(claim.get("entity_names") or []),
+                "_claims": [],
+            }
+            order.append(eid)
+        rec = by_eid[eid]
+        if claim.get("evidence_text") and not rec["text"]:
+            rec["text"] = claim["evidence_text"]
+        if claim.get("source_title") or claim.get("source_url"):
+            rec["source_title"] = claim.get("source_title")
+            rec["source_url"] = claim.get("source_url")
+        methods = rec["retrieval_methods"]
+        for m in (claim.get("retrieval_methods") or []):
+            if m not in methods:
+                methods.append(m)
+        ents = rec["entity_names"]
+        for e in (claim.get("entity_names") or []):
+            if e not in ents:
+                ents.append(e)
+        rec["_claims"].append(claim)
+    # Build the public records: attach all claims to expanded_context so no
+    # claim/evidence attribution is lost.
+    records = []
+    for eid in order:
+        rec = by_eid[eid]
+        claims_list = []
+        sources = []
+        for c in rec["_claims"]:
+            claims_list.append({
+                "claim_id": cid,
+                "description": c.get("description"),
+                "predicate": c.get("predicate"),
+                "subject": c.get("subject"),
+                "object": c.get("object"),
+                "source_title": c.get("source_title"),
+                "source_url": c.get("source_url"),
+                "page_number": c.get("page_number"),
+                "publisher": c.get("publisher"),
+                "published_date": c.get("published_date"),
+            })
+            src = c.get("source_title") or c.get("source_url")
+            if src and not any(s.get("source_title") == c.get("source_title") or s.get("source_url") == c.get("source_url") for s in sources):
+                sources.append({
+                    "source_title": c.get("source_title"),
+                    "source_url": c.get("source_url"),
+                    "publisher": c.get("publisher"),
+                    "published_at": c.get("published_date"),
+                })
+        rec["expanded_context"]["claims"] = claims_list
+        rec["expanded_context"]["sources"] = sources
+        rec.pop("_claims", None)
+        records.append(rec)
+    return records
 
 
 def _select_balanced_candidates(vector_evidences: list[dict], claim_evidences: list[dict]) -> list[dict]:
@@ -241,9 +283,15 @@ def hybrid_retrieve(
         if names:
             if len(names) == 1 and not entity_names:
                 # Single-entity fast path preserves the original query shape.
-                claims_for_entity = session.execute_read(
-                    retrieve_claims_for_entity, names[0]
-                )
+                # Tag each row with the requested entity so structural
+                # attribution is exact (the Cypher returns only this entity's rows).
+                requested = names[0]
+                claims_for_entity = [
+                    {**c, "entity_names": [requested]}
+                    for c in session.execute_read(
+                        retrieve_claims_for_entity, requested
+                    )
+                ]
             else:
                 # Multi-entity: one query matching any entity, deduped below.
                 claims_for_entity = session.execute_read(
@@ -321,10 +369,32 @@ def hybrid_retrieve(
                         "entity_names": list(entities),
                     }
 
-        # Entity-based single/multi-hop claims: filter by keyword relevance like
-        # the original code did for the entity path.
+        # Entity-based single/multi-hop claims: keep every claim that is structurally
+        # attributable to a requested entity, regardless of whether its free text
+        # happens to contain a query token. The keyword filter is applied only as
+        # a tie-breaker for claims that have no entity attribution at all (e.g.
+        # keyword-only hits), so entity claims are never discarded because the
+        # query wording differs from the claim phrasing.
+        entity_key = {n.strip().lower() for n in (names or []) if n and n.strip()}
         keyword_tokens = list_of_words
+
+        def _claim_entities(claim) -> set[str]:
+            ents = {str(e).strip().lower() for e in (claim.get("entity_names") or []) if e}
+            if ents:
+                return ents
+            # No entity_names: fall back to subject/object text (multi-hop rows).
+            subj = str(claim.get("subject") or "").strip().lower()
+            obj = str(claim.get("object") or "").strip().lower()
+            return {x for x in (subj, obj) if x}
+
         for claim in claims_for_entity:
+            ents = _claim_entities(claim)
+            structurally_attributed = bool(ents & entity_key)
+            if structurally_attributed:
+                _add_claims([claim], "entity")
+                continue
+            # No structural attribution: apply the keyword filter as before so
+            # unrelated keyword noise is not promoted to the entity path.
             claim_text = (claim.get("description") or "").lower()
             if keyword_tokens and not any(
                 word in claim_text for word in keyword_tokens

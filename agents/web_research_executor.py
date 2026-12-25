@@ -10,9 +10,13 @@ def execute_web_research_plan(research_plan: dict) -> dict:
                 task["question"],
                 max_results=5,
             )
-            error = None
+            # search_web already retries transient failures and returns an
+            # ``error`` field on exhausted retries; propagate it.
+            error = result.get("error")
         except Exception as exc:
-            result = {"results": []}
+            # search_web should not raise except for a missing API key (config
+            # error). Defensive: record the failure and continue.
+            result = {"results": [], "error": str(exc)}
             error = str(exc)
 
         completed_tasks.append({

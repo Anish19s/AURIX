@@ -32,6 +32,19 @@ def _stage(fn, label: str, *args, **kwargs):
         raise
 
 
+def _count_evidence(retrieval_res: dict) -> int:
+    """Total evidence records across all completed retrieval tasks."""
+    total = 0
+    for task in (retrieval_res or {}).get("completed_tasks", []) or []:
+        result = task.get("result") or {}
+        total += len(result.get("evidences") or [])
+    return total
+
+
+def _total_task_count(retrieval_res: dict) -> int:
+    return len((retrieval_res or {}).get("completed_tasks", []) or [])
+
+
 def run_research_workflow(
     driver,
     client,
@@ -94,7 +107,28 @@ def run_research_workflow(
             # Neo4j unavailable or incomplete: fall back to web-only research
             # instead of failing the entire workflow.
             logger.warning(
-                "Hybrid retrieval failed (%s); falling back to web-only mode.", exc
+                "Hybrid retrieval failed (%s); falling back to web-only mode.", exc,
+            )
+            retrieval_res = _stage(
+                execute_web_research_plan, "web_retrieval", research_plan
+            )
+            research_mode = "web_only"
+
+        # Deterministic fallback: if the graph returned NO evidence at all but
+        # web research is available, do not rely on the (LLM) gap analysis to
+        # notice the emptiness.  Switch to web-only retrieval so the user still
+        # gets a grounded answer.  A non-empty graph result is left untouched
+        # (partial successes are preserved by the per-task isolation in the
+        # research executor).
+        if (
+            research_mode == "hybrid"
+            and _count_evidence(retrieval_res) == 0
+            and _total_task_count(retrieval_res) > 0
+        ):
+            logger.warning(
+                "Hybrid retrieval returned no evidence across %d task(s); "
+                "falling back deterministically to web-only research.",
+                _total_task_count(retrieval_res),
             )
             retrieval_res = _stage(
                 execute_web_research_plan, "web_retrieval", research_plan
@@ -263,6 +297,27 @@ def run_research_workflow(
         }
         logger.exception("semantic validation failed: %s", exc)
 
+    # Report explicit limitations when web research was needed but unavailable,
+    # while preserving any valid graph evidence already retrieved.  Graph
+    # evidence remains in retrieval_res and is still fed to synthesis below.
+    limitations = []
+    followup_evidences = []
+    for item in (research_again or {}).get("final_results", []):
+        followup_evidences.extend(
+            item.get("result", {}).get("evidences", []) or []
+        )
+    web_attempted = bool(analyse_gaps.get("gaps"))
+    if web_attempted and not followup_evidences:
+        limitations.append(
+            "Web search was attempted to fill research gaps but returned no "
+            "usable evidence; findings rely on graph evidence only."
+        )
+    if research_mode == "web_only":
+        limitations.append(
+            "Research ran in web-only mode (Neo4j graph unavailable); graph-"
+            "sourced evidence is not included."
+        )
+
     return {
         "query": query,
         "research_mode": research_mode,
@@ -274,6 +329,7 @@ def run_research_workflow(
         "citation_validation": citation_validation,
         "semantic_validation": semantic_validation,
         "deterministic_findings": deterministic_findings,
+        "limitations": limitations,
     }
 
 

@@ -1,6 +1,9 @@
+import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from agents.research_tools import search_company_knowledge, search_entity_knowledge
+
+logger = logging.getLogger(__name__)
 
 # Bounded concurrency for independent retrieval tasks.  Each task performs its
 # own Neo4j queries and (optionally) an LLM rerank, so they are CPU/network
@@ -15,31 +18,50 @@ def _retrieve_for_task(driver, client, task: dict) -> dict:
     entities for the task, falling back to standard hybrid retrieval
     otherwise.  Every call opens its own Neo4j session inside
     hybrid_retrieve, so parallel workers never share session state.
+
+    Retrieval failures are isolated per task: a failing task is recorded with
+    its ``error`` and an empty result so that other tasks' successful graph
+    results are preserved instead of discarding the whole plan.
     """
     entities = task.get("entities") or []
     question = task["question"]
 
-    if entities:
-        # Retrieve evidence for every entity in the task. A single entity uses
-        # the original single-entity path; multiple entities are passed together
-        # so the retriever merges and deduplicates by evidence_id instead of
-        # searching only entities[0].
-        if len(entities) == 1:
-            retrieval_res = search_entity_knowledge(
-                driver, client, question, entity_name=entities[0]
-            )
+    try:
+        if entities:
+            # Retrieve evidence for every entity in the task. A single entity uses
+            # the original single-entity path; multiple entities are passed together
+            # so the retriever merges and deduplicates by evidence_id instead of
+            # searching only entities[0].
+            if len(entities) == 1:
+                retrieval_res = search_entity_knowledge(
+                    driver, client, question, entity_name=entities[0]
+                )
+            else:
+                retrieval_res = search_entity_knowledge(
+                    driver, client, question, entity_names=list(entities)
+                )
         else:
-            retrieval_res = search_entity_knowledge(
-                driver, client, question, entity_names=list(entities)
-            )
-    else:
-        retrieval_res = search_company_knowledge(driver, client, question)
+            retrieval_res = search_company_knowledge(driver, client, question)
 
-    return {
-        "task_id": task["task_id"],
-        "question": question,
-        "result": retrieval_res,
-    }
+        return {
+            "task_id": task["task_id"],
+            "question": question,
+            "result": retrieval_res,
+            "error": None,
+        }
+    except Exception as exc:
+        # Isolate the failure: keep the task in the plan with an empty result
+        # and a recorded error, so successful tasks are not lost.
+        logger.warning(
+            "Retrieval failed for task %s: %s", task.get("task_id"), exc,
+            exc_info=True,
+        )
+        return {
+            "task_id": task["task_id"],
+            "question": question,
+            "result": {"evidences": [], "claims": {}, "error": str(exc)},
+            "error": str(exc),
+        }
 
 
 def execute_research_plan(driver, client, research_plan: dict) -> dict:

@@ -25,11 +25,14 @@ def retrieve_claims_for_entity(tx, entity_name: str) -> list:
 
         WHERE evidence is not NULL
 
+        WITH claim, subject, object, evidence, source, collect(DISTINCT entity.name) AS entity_names
+
         RETURN
             claim.predicate as predicate,claim.description as description,coalesce(subject.name, claim.subject_text) AS subject,
         coalesce(object.name, claim.object_text) AS object,evidence.text as evidence_text,evidence.page_number as page_number,
             source.title as source_title,source.url as source_url,claim.claim_id as claim_id,evidence.evidence_id as evidence_id,
-            source.publisher as publisher,source.published_at as published_date
+            source.publisher as publisher,source.published_at as published_date,
+            entity_names
     '''
 
     res=tx.run(query,entity_name=entity_name)

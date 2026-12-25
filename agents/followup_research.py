@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
+import re
 
 from agents.web_search import search_web
 from ingestion.extraction.llm_client import generate_content_with_failover
@@ -8,14 +9,52 @@ from ingestion.extraction.llm_client import generate_content_with_failover
 # bounded concurrency so multiple gap investigations don't add linearly.
 MAX_FOLLOWUP_WORKERS = 4
 
+# Near-duplicate follow-up queries are skipped to avoid repeatedly requesting
+# nearly identical searches (wasting API credits without new coverage).
+_NEAR_DUP_JACCARD_THRESHOLD = 0.8
 
-def _search_one_gap(gap: dict) -> dict:
+
+def _normalize_query(query: str) -> str:
+    """Lowercase, collapse whitespace and strip punctuation.
+
+    Used for duplicate-query detection so trailing ``!``/``?``/``.``/``-`` etc.
+    do not make two otherwise identical queries look different.
+    """
+    normalized = (query or "").strip().lower()
+    tokens = [t for t in re.split(r"[^0-9a-z]+", normalized) if t]
+    return " ".join(tokens)
+
+
+def _queries_are_near_dups(a: str, b: str) -> bool:
+    """True when two queries are identical or share most of their words."""
+    ta = set(_normalize_query(a).split())
+    tb = set(_normalize_query(b).split())
+    if not ta or not tb:
+        return a == b
+    overlap = len(ta & tb) / len(ta | tb)
+    return overlap >= _NEAR_DUP_JACCARD_THRESHOLD
+
+
+def _search_one_gap(
+    gap: dict,
+    seen_urls: set[str] | None = None,
+    seen_queries: list[str] | None = None,
+) -> dict:
+    """Search a single gap and normalize its results into evidence records.
+
+    Near-duplicate queries are filtered up-front in ``conduct_followup_research``
+    (deterministically, before any search runs); cross-gap evidence dedup is
+    applied after collection in ``_dedupe_across_gaps``. This function only
+    performs the individual gap's search and within-gap URL/ID dedup.
+    """
+    question = gap.get("research_question") or ""
+
     try:
         retrieve = search_web(
-            gap["research_question"],
+            question,
             max_results=5
         )
-        error = None
+        error = retrieve.get("error")
     except Exception as e:
         retrieve = {"results": []}
         error = str(e)
@@ -29,9 +68,9 @@ def _search_one_gap(gap: dict) -> dict:
     retrieve["evidences"] = normalized_evidence
 
     return {
-        "gap_id": gap["gap_id"],
-        "task_id": gap["task_id"],
-        "research_question": gap["research_question"],
+        "gap_id": gap.get("gap_id"),
+        "task_id": gap.get("task_id"),
+        "research_question": question,
         "result": retrieve,
         "normalized_evidence": normalized_evidence,
         "evidences": normalized_evidence,
@@ -53,6 +92,7 @@ def _normalize_tavily_result(
     result: dict,
     gap: dict,
     existing_evidence_ids: set[str] | None = None,
+    seen_urls: set[str] | None = None,
 ) -> dict | None:
     """Normalize a single Tavily result into an evidence record.
 
@@ -114,20 +154,30 @@ def _normalize_tavily_result(
     }
 
 
-def _normalize_gap_results(gap: dict, search_result: dict) -> list[dict]:
-    """Normalize all Tavily results for a single gap into evidence records."""
+def _normalize_gap_results(
+    gap: dict,
+    search_result: dict,
+    seen_urls: set[str] | None = None,
+) -> list[dict]:
+    """Normalize all Tavily results for a single gap into evidence records.
+
+    Results whose canonical URL was already seen (across gaps) are skipped so
+    the same source is not re-fetched for multiple gaps.
+    """
+    seen_urls = seen_urls or set()
     raw_results = (search_result or {}).get("results") or []
     if not isinstance(raw_results, list):
         return []
 
     normalized: list[dict] = []
     seen_ids: set[str] = set()
-    seen_urls: set[str] = set()
     for result in raw_results:
-        canonical = _canonical_url(result.get("url") if isinstance(result, dict) else None)
+        if not isinstance(result, dict):
+            continue
+        canonical = _canonical_url(result.get("url"))
         if canonical and canonical in seen_urls:
-            continue  # deduplicate by canonical URL
-        ev = _normalize_tavily_result(result, gap, seen_ids)
+            continue  # deduplicate by canonical URL across gaps
+        ev = _normalize_tavily_result(result, gap, seen_ids, seen_urls)
         if ev is not None:
             if ev["evidence_id"] not in seen_ids:
                 seen_ids.add(ev["evidence_id"])
@@ -233,8 +283,68 @@ Return JSON only:
     }
 
 
+def _dedupe_across_gaps(results: list[dict]) -> list[dict]:
+    """Deduplicate evidence across follow-up gaps deterministically.
+
+    Searches run in parallel, so a shared ``seen_urls`` set cannot be trusted
+    during execution. After all searches complete we rebuild the evidence
+    lists, keeping the first occurrence of each canonical URL / evidence_id.
+    """
+    seen_ids: set[str] = set()
+    seen_urls: set[str] = set()
+    out: list[dict] = []
+    for item in results:
+        result = item.get("result") or {}
+        evidences = list(result.get("evidences") or [])
+        deduped: list[dict] = []
+        for ev in evidences:
+            eid = ev.get("evidence_id")
+            canonical = _canonical_url(ev.get("source_url"))
+            if eid and eid in seen_ids:
+                continue
+            if canonical and canonical in seen_urls:
+                continue
+            if eid:
+                seen_ids.add(eid)
+            if canonical:
+                seen_urls.add(canonical)
+            deduped.append(ev)
+        # Keep every result slot (gaps remain), but replace its evidence list
+        # with the deduped version so cross-gap duplicates are removed while
+        # the gap still carries its other sources.
+        new_result = dict(result)
+        new_result["evidences"] = deduped
+        new_result["normalized_evidence"] = deduped
+        item = dict(item)
+        item["result"] = new_result
+        item["evidences"] = deduped
+        out.append(item)
+    return out
+
+
+def _dedupe_near_duplicate_gaps(gaps: list[dict]) -> list[dict]:
+    """Drop follow-up gaps whose research_question is near-duplicate.
+
+    Keeps the first occurrence of each distinct (or near-duplicate) query so
+    near-identical searches are not repeated. Deterministic and order-stable.
+    """
+    kept: list[dict] = []
+    kept_queries: list[str] = []
+    for gap in gaps:
+        question = gap.get("research_question") or ""
+        if any(_queries_are_near_dups(question, q) for q in kept_queries):
+            continue
+        kept.append(gap)
+        kept_queries.append(question)
+    return kept
+
+
 def conduct_followup_research(driver, client, gap_analysis: dict) -> dict:
     gaps = gap_analysis["gaps"]
+
+    # Deterministic near-duplicate query filtering BEFORE any search runs, so
+    # near-identical follow-ups are not re-executed regardless of parallelism.
+    gaps = _dedupe_near_duplicate_gaps(gaps)
 
     if len(gaps) <= 1:
         results = [_search_one_gap(g) for g in gaps]
@@ -251,6 +361,10 @@ def conduct_followup_research(driver, client, gap_analysis: dict) -> dict:
 
     # Keep gap order deterministic for downstream stages.
     results.sort(key=lambda r: r["gap_id"])
+
+    # Race-free cross-gap evidence dedup (parallel searches may have fetched
+    # the same URL for more than one gap).
+    results = _dedupe_across_gaps(results)
 
     # Verify each gap's evidence addresses the requirement
     verified_results = []

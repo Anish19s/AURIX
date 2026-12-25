@@ -611,8 +611,18 @@ def test_legacy_workflow_without_validation_fields_backward_compatible():
 
     result = extract_workflow_artifacts(driver, "Test query", workflow_result)
 
-    assert result["citation_validation"] == {}
+    # Backward compatibility: LLM-driven semantic_validation still defaults to
+    # {} when the workflow did not provide it.  Deterministic citation
+    # normalization now enriches citation_validation with a report_validation
+    # for citation-bearing reports (no LLM call involved).
     assert result["semantic_validation"] == {}
+    rv = result["citation_validation"].get("report_validation")
+    assert rv is not None
+    assert rv["is_valid"] is True
+    # The inline citation was deterministically renumbered to match a reference.
+    assert "[E1]" not in result["final_report"]
+    assert "[1]" in result["final_report"]
+    assert "## References" in result["final_report"]
 
 
 # =============================================================================

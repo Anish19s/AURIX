@@ -386,3 +386,88 @@ def test_extract_workflow_artifacts_with_large_claims_pool():
     synth_stage = [s for s in result["research_process"]["stages"] if s["id"] == "synthesis"][0]
     assert "15 evidence records" in synth_stage["detail"]
 
+
+
+def test_extract_workflow_artifacts_normalizes_citations_and_appends_references():
+    """Deterministic post-processing: evidence citations -> [N], references
+    section appended, and a report_validation record stored."""
+    driver = None
+
+    completed_tasks = [
+        {
+            "task_id": "T1",
+            "question": "NVIDIA revenue?",
+            "entities": ["NVIDIA"],
+            "result": {
+                "evidences": [
+                    _make_evidence_record(
+                        "evidence_0001", "NVIDIA revenue grew.", "NVIDIA 10-K",
+                        "https://sec.gov/nvidia-1", rerank_score=8.0, citation_index=1,
+                    ),
+                    _make_evidence_record(
+                        "evidence_0002", "NVIDIA launched GPUs.", "NVIDIA Press",
+                        "https://nvidia.com/press", rerank_score=7.0, citation_index=2,
+                    ),
+                ],
+                "claims": {},
+            },
+        }
+    ]
+
+    workflow_result = {
+        "research_plan": {
+            "research_tasks": [
+                {"task_id": "T1", "question": "NVIDIA revenue?", "entities": ["NVIDIA"], "priority": 1}
+            ],
+            "requirements": [
+                {"req_id": "R1", "description": "NVIDIA revenue", "category": "financial"},
+            ],
+        },
+        "initial_results": {
+            "completed_tasks": [
+                {"task_id": "T1", "question": "NVIDIA revenue?", "result": completed_tasks[0]["result"]}
+            ],
+        },
+        "gap_analysis": {
+            "gaps": [
+                # Deterministic requirement->task->evidence linkage: the gap
+                # carries req_id R1 and task_id T1, which chain to the initial
+                # task's evidence records.
+                {"gap_id": "G1", "req_id": "R1", "task_id": "T1",
+                 "research_question": "NVIDIA revenue?", "priority": 1}
+            ]
+        },
+        "followup_results": {"final_results": []},
+        "final_report": (
+            "NVIDIA revenue grew [evidence_0001] and it launched GPUs [evidence_0002]."
+        ),
+        "citation_validation": {"valid": True},
+        "semantic_validation": {"status": "completed"},
+    }
+
+    result = extract_workflow_artifacts(driver, "NVIDIA revenue analysis", workflow_result)
+
+    report = result["final_report"]
+    # Inline citations converted to stable numbers matching reference order.
+    assert "[evidence_001]" not in report
+    assert "[evidence_002]" not in report
+    assert "[1]" in report and "[2]" in report
+    # A numbered References section with clean clickable URLs appended.
+    assert "## References" in report
+    assert "<https://sec.gov/nvidia-1>" in report
+    assert "<https://nvidia.com/press>" in report
+
+    # Validation recorded and clean.
+    rv = result["citation_validation"].get("report_validation")
+    assert rv is not None
+    assert rv["is_valid"] is True
+    assert rv["errors"] == []
+
+    # Requirement sufficiency metadata is attached deterministically.
+    req = result["requirements"][0]
+    assert req["req_id"] == "R1"
+    suff = req.get("sufficiency")
+    assert suff is not None
+    assert suff["evidence_count"] == 2
+    assert suff["distinct_source_count"] == 2
+    assert suff["has_sufficient_metadata"] is True

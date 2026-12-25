@@ -285,8 +285,10 @@ def _link_requirements_to_evidence(
     req_to_evidence: dict[str, set[str]],
     gap_analysis_raw: dict[str, Any] | None = None,
     followup_results_raw: dict[str, Any] | None = None,
+    evidence_records: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Add ``evidence_ids``, ``gap_ids`` and ``coverage_status`` to each requirement.
+    """Add ``evidence_ids``, ``gap_ids``, ``coverage_status`` and deterministic
+    sufficiency metadata to each requirement.
 
     Coverage status is derived from actual associated evidence and gaps:
     - adequately_covered: evidence exists and no unresolved gaps
@@ -297,10 +299,17 @@ def _link_requirements_to_evidence(
     Only requirements whose ``req_id`` resolves to evidence IDs are annotated
     with evidence_ids. Requirements with no linkage are returned with
     coverage_status="not_researched" and empty evidence_ids.
+
+    When ``evidence_records`` is supplied, each requirement additionally gets a
+    deterministic ``sufficiency`` block computed from its associated evidence:
+    counts, distinct-source counts, duplicates, and flags for missing/invalid
+    source attribution or empty content.  These are metadata only; coverage
+    status is NOT redefined by a fixed count (see task guidance).
     """
     gap_analysis_raw = gap_analysis_raw or {}
     gaps = gap_analysis_raw.get("gaps") or []
     followup_results_raw = followup_results_raw or {}
+
 
     # Map gap_id -> verification verdict.
     gap_verification: dict[str, dict] = {}
@@ -353,6 +362,12 @@ def _link_requirements_to_evidence(
             req_copy["coverage_status"] = "adequately_covered"
         elif has_evidence and (verified_partial or has_gaps):
             req_copy["coverage_status"] = "partially_covered"
+        elif has_evidence and not has_gaps and not verified_partial:
+            # Evidence exists from initial retrieval and no gaps were raised and
+            # no verification flagged a problem: treat as adequately covered.
+            # (Previously this fell through to "not_researched" when no follow-up
+            # verification record existed.)
+            req_copy["coverage_status"] = "adequately_covered"
         elif not has_evidence and has_gaps:
             # Gap exists but no evidence — check if verification failed.
             if any(gap_verification.get(gid, {}).get("status") in ("insufficiently_supported", "not_researched") for gid in req_copy["gap_ids"]):
@@ -361,6 +376,59 @@ def _link_requirements_to_evidence(
                 req_copy["coverage_status"] = "insufficiently_supported"
         else:
             req_copy["coverage_status"] = "not_researched"
+
+        # Deterministic sufficiency metadata (additive; does not change
+        # coverage_status).  A fixed source count is never treated as
+        # sufficient — this only surfaces what is present/verifiable.
+        if evidence_records is not None:
+            # Associated evidence, preserving multiplicity from the records so
+            # duplicate evidence entries are detectable.  A record counts as
+            # associated when its evidence_id is in the requirement's set.
+            eid_set = {str(e) for e in eids}
+            associated = [
+                ev for ev in (evidence_records or [])
+                if isinstance(ev, dict) and str(ev.get("evidence_id")) in eid_set
+            ]
+            distinct_sources: set[str] = set()
+            missing_source = 0
+            missing_url = 0
+            empty_content = 0
+            duplicate_ids: set[str] = set()
+            seen_ids: set[str] = set()
+            for ev in associated:
+                eid = ev.get("evidence_id")
+                if eid and str(eid) in seen_ids:
+                    duplicate_ids.add(str(eid))
+                if eid:
+                    seen_ids.add(str(eid))
+                src_title = (ev.get("source_title") or "").strip()
+                src_url = (ev.get("source_url") or "").strip()
+                if not src_title:
+                    missing_source += 1
+                if not src_url:
+                    missing_url += 1
+                elif not str(src_url).lower().startswith(("http://", "https://")):
+                    missing_url += 1
+                else:
+                    distinct_sources.add(str(src_url))
+                if not (ev.get("text") or "").strip():
+                    empty_content += 1
+
+            req_copy["sufficiency"] = {
+                "evidence_count": len(associated),
+                "distinct_source_count": len(distinct_sources),
+                "duplicate_evidence_count": len(duplicate_ids),
+                "missing_source_attribution_count": missing_source,
+                "missing_or_invalid_url_count": missing_url,
+                "empty_content_count": empty_content,
+                # Explicit flags for downstream consumers/follow-up decisions.
+                "has_sufficient_metadata": bool(associated)
+                and missing_source == 0
+                and missing_url == 0
+                and empty_content == 0,
+                # Note: this is NOT an assertion that evidence is adequate;
+                # adequacy remains governed by coverage_status + verification.
+            }
 
         linked.append(req_copy)
     return linked
@@ -862,8 +930,47 @@ def extract_workflow_artifacts(
         initial_results_raw, gap_analysis_raw, followup_results_raw
     )
     linked_requirements = _link_requirements_to_evidence(
-        research_plan_raw.get("requirements", []), req_to_evidence, gap_analysis_raw, followup_results_raw
+        research_plan_raw.get("requirements", []), req_to_evidence, gap_analysis_raw, followup_results_raw, evidence_records
     )
+
+    # Deterministic citation normalization: convert the synthesizer's
+    # evidence/claim/URL citations into stable numbered [1]/[2]/... that match
+    # the References section, append a References section with clean links, and
+    # validate the result.  No LLM calls involved.
+    try:
+        from generation.numbered_citations import (
+            convert_report_to_numbered,
+            validate_numbered_report,
+        )
+
+        normalization = convert_report_to_numbered(
+            final_report, references, evidences=evidence_records
+        )
+        # Only rewrite the report / enrich validation when there was at least
+        # one resolvable citation to normalize.  Otherwise preserve the legacy
+        # behaviour exactly (a citation-free report and empty validation stay
+        # unchanged, preserving backward compatibility).
+        had_citations = bool(normalization["citation_map"]) or bool(
+            normalization["unknown_citations"]
+        )
+        final_report = normalization["report"]
+        report_validation = validate_numbered_report(
+            final_report, references, evidences=evidence_records
+        )
+        existing_cv = workflow_result.get("citation_validation") or {}
+        if had_citations or existing_cv:
+            citation_validation = dict(existing_cv)
+            citation_validation["report_citation_normalization"] = {
+                "unknown_citations": normalization["unknown_citations"],
+                "malformed_citations": normalization["malformed_citations"],
+                "citations_converted": bool(normalization["citation_map"]),
+            }
+            citation_validation["report_validation"] = report_validation
+        else:
+            citation_validation = {}
+    except Exception as exc:  # pragma: no cover - defensive; never break research
+        logger.warning("Numbered-citation normalization skipped: %s", exc)
+        citation_validation = dict(workflow_result.get("citation_validation") or {})
 
     return {
         "report_id": report_id,
@@ -882,7 +989,7 @@ def extract_workflow_artifacts(
             "followup_results": followup_summaries,
         },
         "knowledge_graph": knowledge_graph,
-        "citation_validation": workflow_result.get("citation_validation", {}),
+        "citation_validation": citation_validation,
         "semantic_validation": workflow_result.get("semantic_validation", {}),
         "deterministic_findings": workflow_result.get("deterministic_findings", []),
         "requirements": linked_requirements,
@@ -1097,12 +1204,42 @@ def extract_web_only_artifacts(
         research_plan.get("requirements", []), req_to_evidence, gap_analysis, followup_results
     )
 
+    # Deterministic citation normalization for the web-only path (no Neo4j
+    # evidence records, but the web references carry index/url/ids).
+    try:
+        from generation.numbered_citations import (
+            convert_report_to_numbered,
+            validate_numbered_report,
+        )
+
+        web_final_report = workflow_result.get("final_report") or ""
+        normalization = convert_report_to_numbered(
+            web_final_report, references, evidences=[]
+        )
+        web_final_report = normalization["report"]
+        web_validation = validate_numbered_report(
+            web_final_report, references, evidences=[]
+        )
+        web_citation_validation = dict(
+            workflow_result.get("citation_validation") or {}
+        )
+        web_citation_validation["report_citation_normalization"] = {
+            "unknown_citations": normalization["unknown_citations"],
+            "malformed_citations": normalization["malformed_citations"],
+            "citations_converted": bool(normalization["citation_map"]),
+        }
+        web_citation_validation["report_validation"] = web_validation
+    except Exception as exc:  # pragma: no cover - defensive
+        logger.warning("Web-only numbered-citation normalization skipped: %s", exc)
+        web_final_report = workflow_result.get("final_report") or ""
+        web_citation_validation = dict(workflow_result.get("citation_validation") or {})
+
     return {
         "report_id": report_id,
         "query": query,
         "status": "completed",
         "generated_at": generated_at,
-        "final_report": workflow_result.get("final_report") or "",
+        "final_report": web_final_report,
         "key_findings": key_findings,
         "evidences": [],
         "references": references,
@@ -1119,7 +1256,7 @@ def extract_web_only_artifacts(
             "nodes": [],
             "edges": [],
         },
-        "citation_validation": workflow_result.get("citation_validation", {}),
+        "citation_validation": web_citation_validation,
         "semantic_validation": workflow_result.get("semantic_validation", {}),
         "deterministic_findings": workflow_result.get("deterministic_findings", []),
         "requirements": linked_requirements,
