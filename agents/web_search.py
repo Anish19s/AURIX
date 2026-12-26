@@ -22,6 +22,24 @@ DEFAULT_SEARCH_DEPTH = "advanced"
 DEFAULT_INCLUDE_RAW_CONTENT = True
 
 
+
+def _is_transient_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    permanent_markers = (
+        "api key", "unauthorized", "forbidden", "invalid", "quota",
+        "payment", "bad request", "not found", "401", "403", "429",
+    )
+    # Rate limits are transient, but quota exhaustion is permanent; distinguish
+    # by common wording.
+    if "quota" in text:
+        return False
+    if any(m in text for m in ("timeout", "timed out", "connection", "500", "502", "503", "504", "rate limit", "too many requests", "429")):
+        return True
+    if any(m in text for m in permanent_markers):
+        return False
+    return True
+
+
 def search_web(
     query: str,
     max_results: int = 5,
@@ -64,7 +82,13 @@ def search_web(
             response = client.search(**search_args)
         except Exception as exc:  # noqa: BLE001 - Tavily surfaces many error types
             last_error = exc
-            # Retry on transient failures only; stop early when retries remain.
+            # Retry only transient failures; permanent client/auth/quota errors
+            # are not retried.
+            if not _is_transient_error(exc):
+                logger.error(
+                    "web_search permanent failure for query %r: %s", query, exc
+                )
+                return {"results": [], "error": f"search provider error: {exc}"}
             if attempt < MAX_RETRIES:
                 sleep_for = BACKOFF_BASE_SECONDS * (2 ** (attempt - 1))
                 logger.warning(

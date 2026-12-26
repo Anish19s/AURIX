@@ -27,6 +27,8 @@ class FakeResponse:
 def reset_llm_state():
     llm_client._gemini_exhausted = False
     llm_client._groq_disabled = False
+    llm_client._groq_access_blocked_since = 0.0
+    llm_client._gemini_quota_reset_at = 0.0
     llm_client._groq_api_key = "test-groq-key"
     llm_client._gemini_cooldown_until = 0
     llm_client._groq_cooldown_until = 0
@@ -473,5 +475,277 @@ def test_successful_gemini_call_unaffected(monkeypatch):
     )
     monkeypatch.setattr(llm_client, "_groq_generate", lambda *a, **k: None)
 
+    result = llm_client.generate_text(None, "prompt")
+    assert result == '{"ok": true}'
+
+
+# ---------------------------------------------------------------------------
+# New: accurate classification when Groq is access-blocked (403/1010) and
+# Gemini is merely unavailable (503).  Must NOT be a plain/misleading quota
+# success, and must carry provider-specific reasons.
+# ---------------------------------------------------------------------------
+
+def test_groq_403_is_permanent_auth_error_not_transient(monkeypatch):
+    """_groq_generate maps HTTP 401/403 (incl. CF 1010) to GroqAuthenticationError."""
+
+    class ForbiddenResponse:
+        status_code = 403
+        headers = {}
+        text = "error code: 1010"
+
+        def json(self):
+            return {}
+
+        def raise_for_status(self):
+            raise llm_client.requests.HTTPError(
+                "HTTP 403", response=self
+            )
+
+    monkeypatch.setattr(
+        llm_client.requests, "post", lambda *a, **k: ForbiddenResponse()
+    )
+    with pytest.raises(llm_client.GroqAuthenticationError):
+        llm_client._groq_generate("test prompt")
+
+
+def test_groq_503_is_transient_not_permanent(monkeypatch):
+    """_groq_generate classifies 5xx as GroqTransientError (retryable)."""
+
+    class ServerErrorResponse:
+        status_code = 503
+        headers = {}
+        text = "overloaded"
+
+        def json(self):
+            return {}
+
+        def raise_for_status(self):
+            raise llm_client.requests.HTTPError(
+                "HTTP 503", response=self
+            )
+
+    monkeypatch.setattr(
+        llm_client.requests, "post", lambda *a, **k: ServerErrorResponse()
+    )
+    monkeypatch.setattr(llm_client, "_groq_max_retry_attempts", 2)
+    monkeypatch.setattr(llm_client.time, "sleep", lambda _: None)
+    with pytest.raises(llm_client.GroqTransientError):
+        llm_client._groq_generate("test prompt")
+
+
+def test_gemini_503_plus_groq_403_accurate_failure(monkeypatch):
+    """Gemini 503 (transient) + Groq 403 (access blocked) -> LLMProvidersUnavailableError
+    with reasons, NOT a silent/ambiguous quota-only error, and NOT fake success."""
+    monkeypatch.setattr(
+        llm_client,
+        "generate_content_with_retry",
+        lambda *a, **k: (_ for _ in ()).throw(
+            genai_errors.ServerError(503, {}, None)
+        ),
+    )
+
+    def groq_403(*a, **k):
+        raise llm_client.GroqAuthenticationError("Groq 403 access denied")
+
+    monkeypatch.setattr(llm_client, "_groq_generate", groq_403)
+    monkeypatch.setattr(llm_client, "_GENERATE_TEXT_DEADLINE", 0.05)
+    monkeypatch.setattr(llm_client, "_MAX_FAILOVER_CYCLES", 2)
+
+    with pytest.raises(llm_client.LLMProvidersUnavailableError) as ei:
+        llm_client.generate_text(None, "prompt")
+
+    # It IS a subclass of GeminiDailyQuotaExceeded for backwards compat...
+    assert isinstance(ei.value, llm_client.GeminiDailyQuotaExceeded)
+    # ...but carries accurate reasons: Groq access_blocked, Gemini transient.
+    reasons = ei.value.reasons
+    assert reasons.get("groq") == "access_blocked"
+    assert reasons.get("gemini") == "transient_unavailable"
+    assert "Groq access" in str(ei.value) or "access" in str(ei.value).lower()
+
+
+def test_gemini_quota_plus_groq_403_raises_with_both_reasons(monkeypatch):
+    """Gemini quota exhausted AND Groq access-blocked -> accurate combined reason."""
+    def quota_gemini(*a, **k):
+        raise llm_client.GeminiDailyQuotaExceeded("per day quota")
+
+    def groq_403(*a, **k):
+        raise llm_client.GroqAuthenticationError("Groq 403")
+
+    monkeypatch.setattr(llm_client, "generate_content_with_retry", quota_gemini)
+    monkeypatch.setattr(llm_client, "_groq_generate", groq_403)
+
+    with pytest.raises(llm_client.LLMProvidersUnavailableError) as ei:
+        llm_client.generate_text(None, "prompt")
+
+    reasons = ei.value.reasons
+    assert reasons.get("gemini") == "daily_quota_exhausted"
+    assert reasons.get("groq") == "access_blocked"
+
+
+def test_both_transient_failures_still_raise_quota_error_for_backward_compat(monkeypatch):
+    """Both providers transiently failing (503/503) keeps raising
+    GeminiDailyQuotaExceeded (no false 'access blocked'), preserving existing
+    contract/test."""
+    monkeypatch.setattr(
+        llm_client,
+        "generate_content_with_retry",
+        lambda *a, **k: (_ for _ in ()).throw(
+            genai_errors.ServerError(503, {}, None)
+        ),
+    )
+    monkeypatch.setattr(
+        llm_client,
+        "_groq_generate",
+        lambda *a, **k: (_ for _ in ()).throw(
+            llm_client.requests.HTTPError(
+                "HTTP 503", response=FakeResponse(503, {})
+            )
+        ),
+    )
+    monkeypatch.setattr(llm_client, "_GENERATE_TEXT_DEADLINE", 0.05)
+    monkeypatch.setattr(llm_client, "_MAX_FAILOVER_CYCLES", 2)
+
+    with pytest.raises(llm_client.GeminiDailyQuotaExceeded):
+        llm_client.generate_text(None, "prompt")
+
+
+# ---------------------------------------------------------------------------
+# New: provider recovery after cooldown / configuration change.
+# ---------------------------------------------------------------------------
+
+def test_provider_recovery_after_reprobe_window(monkeypatch):
+    """A Groq access-block gets re-enabled after LLM_PROVIDER_REPROBE_SECONDS."""
+    monkeypatch.setattr(llm_client, "LLM_PROVIDER_REPROBE_SECONDS", 1000)
+    llm_client._groq_disabled = True
+    llm_client._groq_access_blocked_since = 0.0  # not yet blocked-time
+    llm_client._maybe_reenable_providers()
+    assert llm_client._groq_disabled is True, "should NOT re-enable before window"
+
+    # Simulate the block having happened long ago.
+    llm_client._groq_access_blocked_since = (
+        __import__("time").monotonic() - 2000
+    )
+    llm_client._maybe_reenable_providers()
+    assert llm_client._groq_disabled is False, "should re-enable after reprobe"
+
+
+def test_reset_llm_providers_clears_state(monkeypatch):
+    """_reset_llm_providers clears exhausted/disabled/cooldowns/circuits."""
+    llm_client._gemini_exhausted = True
+    llm_client._groq_disabled = True
+    llm_client._groq_access_blocked_since = __import__("time").monotonic()
+    llm_client._gemini_cooldown_until = __import__("time").monotonic() + 100
+    llm_client._groq_cooldown_until = __import__("time").monotonic() + 100
+    llm_client._gemini_circuit.state = "OPEN"
+    llm_client._groq_circuit.state = "OPEN"
+
+    llm_client._reset_llm_providers()
+
+    assert llm_client._gemini_exhausted is False
+    assert llm_client._groq_disabled is False
+    assert llm_client._groq_access_blocked_since == 0.0
+    assert llm_client._gemini_cooldown_until == 0.0
+    assert llm_client._groq_cooldown_until == 0.0
+    assert llm_client._gemini_circuit.state == "CLOSED"
+    assert llm_client._groq_circuit.state == "CLOSED"
+
+
+def test_permanent_credential_vs_transient_classification(monkeypatch):
+    """_is_permanent_provider_error vs _is_transient_provider_error boundaries."""
+    # permanent: GroqAuthenticationError, HTTP 401/403/404, Gemini 401/403/404
+    assert llm_client._is_permanent_provider_error(
+        llm_client.GroqAuthenticationError("403")
+    )
+    assert llm_client._is_permanent_provider_error(
+        llm_client.requests.HTTPError(
+            "403", response=FakeResponse(403, {})
+        )
+    )
+    assert llm_client._is_permanent_provider_error(
+        genai_errors.APIError(401, {}, None)
+    )
+    # transient: 503, timeouts, 429
+    assert llm_client._is_transient_provider_error(
+        llm_client.requests.HTTPError(
+            "503", response=FakeResponse(503, {})
+        )
+    )
+    assert llm_client._is_transient_provider_error(
+        llm_client.requests.Timeout("timeout")
+    )
+    assert llm_client._is_transient_provider_error(
+        genai_errors.APIError(503, {}, None)
+    )
+    # 404 on Groq via HTTPError is permanent; Groq-specific 404 handled as
+    # GroqError (not permanent) by _groq_generate, but the classifier sees
+    # requests.HTTPError 404 as permanent.
+    assert llm_client._is_permanent_provider_error(
+        llm_client.requests.HTTPError(
+            "404", response=FakeResponse(404, {})
+        )
+    )
+
+
+def test_no_fabricated_success_when_all_providers_fail(monkeypatch):
+    """When all providers fail, generate_text raises; it never returns dummy text."""
+    monkeypatch.setattr(
+        llm_client,
+        "generate_content_with_retry",
+        lambda *a, **k: (_ for _ in ()).throw(
+            genai_errors.ServerError(503, {}, None)
+        ),
+    )
+    monkeypatch.setattr(
+        llm_client,
+        "_groq_generate",
+        lambda *a, **k: (_ for _ in ()).throw(
+            llm_client.requests.HTTPError(
+                "HTTP 503", response=FakeResponse(503, {})
+            )
+        ),
+    )
+    monkeypatch.setattr(llm_client, "_GENERATE_TEXT_DEADLINE", 0.05)
+    monkeypatch.setattr(llm_client, "_MAX_FAILOVER_CYCLES", 2)
+    # Must raise, never return a fabricated string.
+    with pytest.raises(Exception):
+        result = llm_client.generate_text(None, "prompt")
+        # If we get here, it fabricated -> fail.
+        raise AssertionError(f"fabricated success: {result!r}")
+
+
+def test_gemini_quota_reenabled_after_reset_window(monkeypatch):
+    """Gemini daily-quota exhaustion is re-enabled after the reset window
+    (next UTC day), so the daily refresh recovers without a restart."""
+    import time as _time
+    monkeypatch.setattr(llm_client, "LLM_PROVIDER_REPROBE_SECONDS", 1000)
+
+    llm_client._gemini_exhausted = True
+    llm_client._gemini_quota_reset_at = _time.monotonic() + 3600  # 1h ahead
+    llm_client._maybe_reenable_providers()
+    assert llm_client._gemini_exhausted is True, "should stay exhausted before window"
+
+    # Fast-forward past the reset window.
+    llm_client._gemini_quota_reset_at = _time.monotonic() - 1
+    llm_client._maybe_reenable_providers()
+    assert llm_client._gemini_exhausted is False, "should re-enable after reset window"
+
+
+def test_groq_403_then_recovery_allows_retry_after_reset(monkeypatch):
+    """After _reset_llm_providers (credential/config change), Groq is usable
+    again and generate_text attempts it (not permanently bricked)."""
+    monkeypatch.setattr(llm_client, "_groq_generate", lambda *a, **k: '{"ok": true}')
+    monkeypatch.setattr(
+        llm_client,
+        "generate_content_with_retry",
+        lambda *a, **k: (_ for _ in ()).throw(
+            genai_errors.ServerError(503, {}, None)
+        ),
+    )
+    # Simulate Groq access-blocked from a prior 403.
+    llm_client._groq_disabled = True
+    llm_client._groq_access_blocked_since = __import__("time").monotonic() - 100000
+    llm_client._maybe_reenable_providers()  # reprobe window elapsed -> re-enabled
+
+    # Now generate_text should reach Groq and succeed on the fallback.
     result = llm_client.generate_text(None, "prompt")
     assert result == '{"ok": true}'

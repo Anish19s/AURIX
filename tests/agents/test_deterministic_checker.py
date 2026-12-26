@@ -759,5 +759,223 @@ class TestStage3DNumericalCompatibility:
         assert any(f.get("ambiguous") for f in findings)
 
 
+# =============================================================================
+# Evidence-to-Claim Attribution Regression Tests
+# =============================================================================
+
+class TestEvidenceClaimAttribution:
+    """Test that evidence is associated with claims only when it substantively
+    supports them — same company/topic is NOT enough."""
+
+    # --- Helper ---
+
+    def _ev(self, eid, text, subject, predicate, obj):
+        return {
+            "evidence_id": eid,
+            "text": text,
+            "expanded_context": {
+                "claims": [{
+                    "claim_id": f"claim_{eid}",
+                    "description": text,
+                    "subject": subject,
+                    "predicate": predicate,
+                    "object": obj,
+                    "evidence_text": text,
+                }]
+            }
+        }
+
+    def _findings(self, report, evidence, claims=None):
+        from agents.citation_validator import deterministic_claim_evidence_check
+        return deterministic_claim_evidence_check(report, evidence, claims or {})
+
+    # 1. Same company, different financial event.
+    def test_same_company_different_financial_event(self):
+        """Evidence about Anthropic $1.3B note does NOT support claim about
+        Amazon's $13.8B fair value of Anthropic convertible notes as of
+        December 31, 2024."""
+        evidence = [self._ev(
+            "evidence_anthropic",
+            "In Q2 2025, we invested $1.3 billion in a new convertible note from Anthropic.",
+            "Amazon",
+            "invested in convertible note from",
+            "Anthropic",
+        )]
+        report = (
+            "Amazon's estimated fair value of Anthropic convertible notes was "
+            "approximately $13.8 billion as of December 31, 2024 [evidence_anthropic]."
+        )
+        findings = self._findings(report, evidence)
+        assert len(findings) == 1
+        f = findings[0]
+        cats = {m["category"] for m in f["mismatches"]}
+        # Amount mismatch: $13.8B vs $1.3B
+        assert "amount_mismatch" in cats, f"expected amount_mismatch, got {cats}"
+        # Date mismatch: Dec 31, 2024 vs Q2 2025
+        assert "date_period_mismatch" in cats, f"expected date_period_mismatch, got {cats}"
+        # Support level should be contextual (same entity but amounts/dates differ)
+        assert f["support_level"] in ("contextual", "unsupported"), f"expected contextual/unsupported, got {f['support_level']}"
+
+    # 2. Same topic, different reporting period.
+    def test_same_topic_different_reporting_period(self):
+        """Evidence about Q2 2025 revenue does NOT support claim about FY2024 revenue."""
+        evidence = [self._ev(
+            "evidence_q2",
+            "In Q2 2025, revenue grew 15% year over year.",
+            "NVIDIA",
+            "grew",
+            "revenue",
+        )]
+        report = "NVIDIA's FY2024 revenue grew 20% [evidence_q2]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        cats = {m["category"] for m in f["mismatches"]}
+        assert "date_period_mismatch" in cats, f"expected date_period_mismatch, got {cats}"
+        assert f["support_level"] in ("contextual", "unsupported")
+
+    # 3. Same entity, incorrect relationship attribution.
+    def test_same_entity_incorrect_relationship(self):
+        """Evidence about NVIDIA supplying Blackwell to Amazon does NOT support
+        claim that Amazon acquired Blackwell."""
+        evidence = [self._ev(
+            "evidence_supply",
+            "NVIDIA supplies Blackwell chips to Amazon for AWS.",
+            "NVIDIA",
+            "supplies",
+            "Amazon",
+        )]
+        report = "Amazon acquired Blackwell technology [evidence_supply]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        cats = {m["category"] for m in f["mismatches"]}
+        assert "entity_mismatch" in cats or "comparison_target_mismatch" in cats, f"expected entity/comparison mismatch, got {cats}"
+        assert f["support_level"] == "unsupported"
+
+    # 4. Investor versus investee confusion.
+    def test_investor_vs_investee_confusion(self):
+        """Evidence that Amazon invested in Anthropic does NOT support
+        claim that Anthropic invested in Amazon."""
+        evidence = [self._ev(
+            "evidence_invest",
+            "Amazon invested $4 billion in Anthropic.",
+            "Amazon",
+            "invested in",
+            "Anthropic",
+        )]
+        report = "Anthropic invested $4 billion in Amazon [evidence_invest]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        cats = {m["category"] for m in f["mismatches"]}
+        assert "entity_mismatch" in cats or "direction_reversal" in cats, f"expected entity/direction mismatch, got {cats}"
+        assert f["support_level"] == "unsupported"
+
+    # 5. Same amount, different financial metric.
+    def test_same_amount_different_metric(self):
+        """Evidence about $13.8B revenue does NOT support claim about $13.8B
+        market cap."""
+        evidence = [self._ev(
+            "evidence_revenue",
+            "NVIDIA's quarterly revenue was $13.8 billion.",
+            "NVIDIA",
+            "had revenue of",
+            "$13.8 billion",
+        )]
+        report = "NVIDIA's market cap was $13.8 billion [evidence_revenue]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        cats = {m["category"] for m in f["mismatches"]}
+        assert "metric_mismatch" in cats, f"expected metric_mismatch, got {cats}"
+        assert f["support_level"] == "contextual"
+
+    # 6. Technical performance claim with evidence from a different benchmark.
+    def test_different_benchmark(self):
+        """Evidence about MLPerf Training does NOT support claim about
+        MLPerf Inference."""
+        evidence = [self._ev(
+            "evidence_mlperf_train",
+            "Vera Rubin NVL72 delivers 2x performance per GPU versus Blackwell Ultra in MLPerf Training.",
+            "Vera Rubin NVL72",
+            "delivers performance",
+            "2x per GPU versus Blackwell Ultra",
+        )]
+        report = "Vera Rubin delivers 2x performance versus Blackwell Ultra in MLPerf Inference [evidence_mlperf_train]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        cats = {m["category"] for m in f["mismatches"]}
+        # Evidence supports the comparison target and amount, but benchmark differs
+        # This should be at most partial/contextual, not clean direct support
+        assert f["support_level"] != "direct", f"expected non-direct support, got {f['support_level']}"
+
+    # 7. Partnership claim supported only by evidence of a separate commercial relationship.
+    def test_separate_commercial_relationship(self):
+        """Evidence about a supply agreement does NOT support a partnership claim."""
+        evidence = [self._ev(
+            "evidence_supply",
+            "NVIDIA has a supply agreement with TSMC for chip manufacturing.",
+            "NVIDIA",
+            "has supply agreement with",
+            "TSMC",
+        )]
+        report = "NVIDIA and TSMC are strategic partners [evidence_supply]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        cats = {m["category"] for m in f["mismatches"]}
+        # Entity matches (both mention NVIDIA and TSMC) but relationship type differs
+        assert f["support_level"] in ("partial", "contextual"), f"expected partial/contextual, got {f['support_level']}"
+
+    # 8. Evidence supporting only part of a multi-part claim.
+    def test_partial_support_multi_part_claim(self):
+        """Evidence about NVIDIA revenue does NOT fully support claim about
+        NVIDIA revenue AND market share."""
+        evidence = [self._ev(
+            "evidence_rev_only",
+            "NVIDIA's revenue grew 30% in FY2024.",
+            "NVIDIA",
+            "grew",
+            "revenue",
+        )]
+        report = "NVIDIA's revenue grew 30% and its market share increased to 80% in FY2024 [evidence_rev_only]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        cats = {m["category"] for m in f["mismatches"]}
+        # Evidence supports revenue part but not market share part -> partial support
+        assert f["support_level"] in ("partial", "contextual"), f"expected partial/contextual, got {f['support_level']}"
+
+    # 9. Fully supported claim that should pass.
+    def test_fully_supported_claim_passes(self):
+        """Evidence that matches the claim should be classified as direct support."""
+        evidence = [self._ev(
+            "evidence_clean",
+            "Vera Rubin delivers up to 10x lower token cost versus Blackwell.",
+            "Vera Rubin",
+            "delivers lower token cost",
+            "up to 10x versus Blackwell",
+        )]
+        report = "Vera Rubin delivers up to 10x lower token cost versus Blackwell [evidence_clean]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        assert f["support_level"] == "direct", f"expected direct support, got {f['support_level']}"
+        assert f["status"] == "clean", f"expected clean status, got {f['status']}"
+
+    # 10. Contextual evidence that remains available without being treated as direct support.
+    def test_contextual_evidence_not_direct_support(self):
+        """Evidence about Anthropic financing is contextual for a claim about
+        Anthropic's valuation — available but not direct support."""
+        evidence = [self._ev(
+            "evidence_anthropic",
+            "In Q2 2025, Amazon invested $1.3 billion in a new convertible note from Anthropic.",
+            "Amazon",
+            "invested in convertible note from",
+            "Anthropic",
+        )]
+        report = "Anthropic's valuation was approximately $13.8 billion [evidence_anthropic]."
+        findings = self._findings(report, evidence)
+        f = findings[0]
+        # Should NOT be direct support — the evidence is about a different amount and different assertion
+        assert f["support_level"] != "direct", f"expected non-direct support, got {f['support_level']}"
+        # But the finding should still exist (evidence is available as context)
+        assert f["citation_id"] == "evidence_anthropic"
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

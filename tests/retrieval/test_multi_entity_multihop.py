@@ -459,3 +459,160 @@ def test_unrelated_entity_claim_still_filtered(mock_rerank, mock_kw, mock_emb):
     )
 
     assert "C-OTHER-1" not in result["claims"], result["claims"].keys()
+
+
+# ---------------------------------------------------------------------------
+# Fix 1: Keyword-channel entity filtering regression tests
+# ---------------------------------------------------------------------------
+
+
+@patch("retrieval.hybrid_retriever.generate_embedding", return_value=[0.1, 0.2, 0.3])
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["revenue"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_keyword_claims_unrelated_company_excluded(mock_rerank, mock_kw, mock_emb):
+    """A keyword-matched claim about a non-requested company is excluded."""
+    driver = MagicMock()
+    session = driver.session.return_value.__enter__.return_value
+
+    # Keyword claim about TSMC (not a requested entity).
+    keyword_claims = [
+        {
+            "claim_id": "C-TSMC-1",
+            "evidence_id": "E-TSMC-1",
+            "description": "TSMC revenue grew 30% in FY25.",
+            "subject": "TSMC",
+            "object": "30%",
+            "entity_names": [],
+        }
+    ]
+
+    # Call order: vector, entity, multi-hop, keyword (expanded skipped: no evidences).
+    session.execute_read.side_effect = [
+        [],                                          # vector
+        [],                                          # entity
+        [],                                          # multi-hop
+        keyword_claims,                              # keyword "revenue"
+    ]
+
+    result = hybrid_retrieve(
+        driver, MagicMock(), "NVIDIA revenue growth", entity_name="NVIDIA"
+    )
+
+    assert "C-TSMC-1" not in result["claims"], result["claims"].keys()
+
+
+@patch("retrieval.hybrid_retriever.generate_embedding", return_value=[0.1, 0.2, 0.3])
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["revenue"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_keyword_claims_requested_entity_preserved(mock_rerank, mock_kw, mock_emb):
+    """A keyword-matched claim about a requested entity is preserved."""
+    driver = MagicMock()
+    session = driver.session.return_value.__enter__.return_value
+
+    keyword_claims = [
+        {
+            "claim_id": "C-NV-1",
+            "evidence_id": "E-NV-1",
+            "description": "NVIDIA revenue grew 30% in FY25.",
+            "subject": "NVIDIA",
+            "object": "30%",
+            "entity_names": [],
+        }
+    ]
+
+    session.execute_read.side_effect = [
+        [],                                          # vector
+        [],                                          # entity
+        [],                                          # multi-hop
+        keyword_claims,                              # keyword "revenue"
+    ]
+
+    result = hybrid_retrieve(
+        driver, MagicMock(), "NVIDIA revenue growth", entity_name="NVIDIA"
+    )
+
+    assert "C-NV-1" in result["claims"], result["claims"].keys()
+
+
+@patch("retrieval.hybrid_retriever.generate_embedding", return_value=[0.1, 0.2, 0.3])
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["growth"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_keyword_claims_ambiguous_preserved(mock_rerank, mock_kw, mock_emb):
+    """A keyword-matched claim with no clear entity mention is preserved (ambiguous)."""
+    driver = MagicMock()
+    session = driver.session.return_value.__enter__.return_value
+
+    keyword_claims = [
+        {
+            "claim_id": "C-AMB-1",
+            "evidence_id": "E-AMB-1",
+            "description": "Revenue grew significantly across the sector.",
+            "subject": "",
+            "object": "",
+            "entity_names": [],
+        }
+    ]
+
+    session.execute_read.side_effect = [
+        [],                                          # vector
+        [],                                          # entity
+        [],                                          # multi-hop
+        keyword_claims,                              # keyword "growth"
+    ]
+
+    result = hybrid_retrieve(
+        driver, MagicMock(), "NVIDIA revenue growth", entity_name="NVIDIA"
+    )
+
+    assert "C-AMB-1" in result["claims"], result["claims"].keys()
+
+
+@patch("retrieval.hybrid_retriever.generate_embedding", return_value=[0.1, 0.2, 0.3])
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["revenue"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_keyword_claims_multi_entity_preserved(mock_rerank, mock_kw, mock_emb):
+    """Multi-entity query: keyword claims about either requested entity are preserved."""
+    driver = MagicMock()
+    session = driver.session.return_value.__enter__.return_value
+
+    keyword_claims = [
+        {
+            "claim_id": "C-NV-1",
+            "evidence_id": "E-NV-1",
+            "description": "NVIDIA revenue grew 30%.",
+            "subject": "NVIDIA",
+            "object": "30%",
+            "entity_names": [],
+        },
+        {
+            "claim_id": "C-AMD-1",
+            "evidence_id": "E-AMD-1",
+            "description": "AMD revenue grew 20%.",
+            "subject": "AMD",
+            "object": "20%",
+            "entity_names": [],
+        },
+        {
+            "claim_id": "C-INTEL-1",
+            "evidence_id": "E-INTEL-1",
+            "description": "Intel revenue grew 10%.",
+            "subject": "Intel",
+            "object": "10%",
+            "entity_names": [],
+        },
+    ]
+
+    session.execute_read.side_effect = [
+        [],                                          # vector
+        [],                                          # multi-entity
+        [],                                          # multi-hop
+        keyword_claims,                              # keyword "revenue"
+    ]
+
+    result = hybrid_retrieve(
+        driver, MagicMock(), "NVIDIA AMD revenue", entity_names=["NVIDIA", "AMD"]
+    )
+
+    assert "C-NV-1" in result["claims"], result["claims"].keys()
+    assert "C-AMD-1" in result["claims"], result["claims"].keys()
+    assert "C-INTEL-1" not in result["claims"], result["claims"].keys()

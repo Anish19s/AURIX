@@ -471,3 +471,798 @@ def test_extract_workflow_artifacts_normalizes_citations_and_appends_references(
     assert suff["evidence_count"] == 2
     assert suff["distinct_source_count"] == 2
     assert suff["has_sufficient_metadata"] is True
+
+
+def test_extract_workflow_artifacts_normalizes_tavily_and_url_citations():
+    """Adapter normalizes web-style evidence citations ([tavily_...] and bracketed
+    URLs) to [N] and appends a References section; no raw ids / empty brackets."""
+    completed_tasks = [
+        {
+            "task_id": "T1",
+            "question": "NVIDIA Rubin vs Blackwell",
+            "entities": ["NVIDIA"],
+            "result": {
+                "evidences": [
+                    _make_evidence_record(
+                        "tavily_aaaa1111", "Rubin is a new GPU architecture.",
+                        "NVIDIA Rubin Blog", "https://nvidia.com/blog/rubin",
+                        citation_index=1,
+                    ),
+                    _make_evidence_record(
+                        "evidence_0042", "Blackwell Ultra is the prior flagship.",
+                        "NVIDIA Blackwell Blog", "https://nvidia.com/blog/blackwell",
+                        citation_index=2,
+                    ),
+                ],
+                "claims": {},
+            },
+        }
+    ]
+    workflow_result = {
+        "research_plan": {
+            "research_tasks": [
+                {"task_id": "T1", "question": "NVIDIA Rubin vs Blackwell", "entities": ["NVIDIA"], "priority": 1}
+            ],
+            "requirements": [{"req_id": "R1", "description": "Rubin vs Blackwell", "category": "technology"}],
+        },
+        "initial_results": {"completed_tasks": completed_tasks},
+        "gap_analysis": {"gaps": []},
+        "followup_results": {"final_results": []},
+        "final_report": (
+            "NVIDIA's Rubin architecture is a new GPU platform [tavily_aaaa1111]. "
+            "Blackwell Ultra remains the prior flagship [evidence_0042] and is "
+            "detailed at [https://nvidia.com/blog/rubin]."
+        ),
+        "citation_validation": {"valid": True},
+        "semantic_validation": {"status": "completed"},
+    }
+
+    result = extract_workflow_artifacts(None, "NVIDIA Rubin vs Blackwell", workflow_result)
+
+    report = result["final_report"]
+    body = report.split("## References")[0]
+    # No raw evidence ids or empty brackets remain in prose.
+    assert "tavily_" not in body
+    assert "evidence_0042" not in body
+    assert "[]" not in body
+    # Numbered citations present, numbering matches references order.
+    assert "[1]" in body and "[2]" in body
+    # References section has clean clickable URLs for both sources.
+    assert "<https://nvidia.com/blog/rubin>" in report
+    assert "<https://nvidia.com/blog/blackwell>" in report
+    # Validation recorded and clean.
+    rv = result["citation_validation"].get("report_validation")
+    assert rv is not None and rv["is_valid"] is True, (rv or {}).get("errors")
+
+
+def test_extract_workflow_artifacts_removes_unresolved_questions_section():
+    """A trailing 'Unresolved Questions' section is stripped deterministically;
+    limitations remain in the body and no such section is returned."""
+    completed_tasks = [
+        {
+            "task_id": "T1",
+            "question": "Anthropic partnerships",
+            "entities": ["Anthropic"],
+            "result": {
+                "evidences": [
+                    _make_evidence_record(
+                        "evidence_0001", "Anthropic partnered with NVIDIA.",
+                        "Anthropic News", "https://anthropic.com/news/1",
+                        citation_index=1,
+                    ),
+                ],
+                "claims": {},
+            },
+        }
+    ]
+    workflow_result = {
+        "research_plan": {
+            "research_tasks": [
+                {"task_id": "T1", "question": "Anthropic partnerships", "entities": ["Anthropic"], "priority": 1}
+            ],
+            "requirements": [],
+        },
+        "initial_results": {"completed_tasks": completed_tasks},
+        "gap_analysis": {"gaps": []},
+        "followup_results": {"final_results": []},
+        "final_report": (
+            "Anthropic has partnerships [evidence_0001].\n\n"
+            "## Unresolved Questions\n"
+            "- What equity stake did Anthropic receive?\n"
+            "- Which other partners are involved?\n"
+        ),
+        "citation_validation": {"valid": True},
+        "semantic_validation": {"status": "completed"},
+    }
+
+    result = extract_workflow_artifacts(None, "Anthropic partnerships", workflow_result)
+    report = result["final_report"]
+    assert "Unresolved Questions" not in report
+    assert "open questions" not in report.lower()
+    # The supported finding remains.
+    assert "Anthropic has partnerships" in report
+    assert "[1]" in report
+    # References section present and cites the one source.
+    assert "## References" in report
+    assert "<https://anthropic.com/news/1>" in report
+
+
+def test_displayed_references_are_cited_only_and_preserve_numbering():
+    """displayed_references contains exactly the cited sources (not unused
+    retrieved ones) and keeps the original inline numbering."""
+    completed_tasks = [
+        {
+            "task_id": "T1",
+            "question": "multi",
+            "entities": ["X"],
+            "result": {
+                "evidences": [
+                    _make_evidence_record("evidence_0001", "claim one", "Src A", "https://a.com", citation_index=1),
+                    _make_evidence_record("evidence_0002", "unused retrieved", "Src Unused", "https://unused.com", citation_index=2),
+                    _make_evidence_record("evidence_0003", "claim three", "Src C", "https://c.com", citation_index=3),
+                ],
+                "claims": {},
+            },
+        }
+    ]
+    workflow_result = {
+        "research_plan": {
+            "research_tasks": [
+                {"task_id": "T1", "question": "multi", "entities": ["X"], "priority": 1}
+            ],
+            "requirements": [],
+        },
+        "initial_results": {"completed_tasks": completed_tasks},
+        "gap_analysis": {"gaps": []},
+        "followup_results": {"final_results": []},
+        # Body cites 1 and 3, NOT 2 (the unused retrieved source).
+        "final_report": "First [evidence_0001] and third [evidence_0003].",
+        "citation_validation": {"valid": True},
+        "semantic_validation": {"status": "completed"},
+    }
+
+    result = extract_workflow_artifacts(None, "multi", workflow_result)
+    displayed = result["displayed_references"]
+    displayed_indices = [r["index"] for r in displayed]
+    # Only cited 1 and 3; the unused index 2 is excluded; numbering preserved.
+    assert 2 not in displayed_indices, f"unused source leaked into displayed: {displayed_indices}"
+    assert 1 in displayed_indices and 3 in displayed_indices
+    # The References section in the report lists the same cited entries.
+    assert "<https://a.com>" in result["final_report"]
+    assert "<https://c.com>" in result["final_report"]
+    assert "<https://unused.com>" not in result["final_report"]
+
+
+def test_extract_workflow_artifacts_surfaces_entity_denial_warning():
+    """When the report denies evidence for an entity that actually has retrieved
+    evidence, the adapter records an evidence_denied_but_present warning (does
+    not fabricate or rewrite)."""
+    completed_tasks = [
+        {
+            "task_id": "T1",
+            "question": "Anthropic partnerships",
+            "entities": ["Anthropic", "Amazon"],
+            "result": {
+                "evidences": [
+                    _make_evidence_record(
+                        "evidence_0001", "Anthropic partnered with Amazon.",
+                        "Amazon Press", "https://amazon.com/news/1",
+                        citation_index=1,
+                    ),
+                ],
+                "claims": {},
+            },
+        }
+    ]
+    workflow_result = {
+        "research_plan": {
+            "research_tasks": [
+                {"task_id": "T1", "question": "Anthropic partnerships", "entities": ["Anthropic", "Amazon"], "priority": 1}
+            ],
+            "requirements": [],
+        },
+        "initial_results": {"completed_tasks": completed_tasks},
+        "gap_analysis": {"gaps": []},
+        "followup_results": {"final_results": []},
+        "final_report": (
+            "Anthropic partnered with Amazon [evidence_0001]. "
+            "Amazon evidence was not retrieved for this query."
+        ),
+        "citation_validation": {"valid": True},
+        "semantic_validation": {"status": "completed"},
+    }
+
+    result = extract_workflow_artifacts(None, "Anthropic partnerships", workflow_result)
+    rv = result["citation_validation"].get("report_validation") or {}
+    codes = {w.get("code") for w in (rv.get("warnings") or [])}
+    assert "evidence_denied_but_present" in codes, codes
+
+
+def test_extract_workflow_artifacts_consolidates_repetitive_generic_filler():
+    """A report repeating generic 'evidence not retrieved' filler across
+    sections is consolidated to a single disclosure; specific findings and
+    the References section are preserved, and no generic filler remains."""
+    completed_tasks = [
+        {
+            "task_id": "T1",
+            "question": "Anthropic partnerships",
+            "entities": ["Anthropic", "Amazon"],
+            "result": {
+                "evidences": [
+                    _make_evidence_record(
+                        "evidence_0001", "Anthropic partnered with Amazon.",
+                        "Amazon Press", "https://amazon.com/news/1",
+                        citation_index=1,
+                    ),
+                ],
+                "claims": {},
+            },
+        }
+    ]
+    workflow_result = {
+        "research_plan": {
+            "research_tasks": [
+                {"task_id": "T1", "question": "Anthropic partnerships", "entities": ["Anthropic", "Amazon"], "priority": 1}
+            ],
+            "requirements": [],
+        },
+        "initial_results": {"completed_tasks": completed_tasks},
+        "gap_analysis": {"gaps": []},
+        "followup_results": {"final_results": []},
+        "final_report": (
+            "## Partnerships\nAnthropic partnered with Amazon [evidence_0001].\n"
+            "Evidence not retrieved.\n"
+            "## Investments\nInformation not available in retrieved evidence.\n"
+            "## Strategy\nNo relevant evidence was retrieved.\n"
+            "## Conclusion\nSummary.\n"
+            "## References\n[1] Amazon Press — <https://amazon.com/news/1>\n"
+        ),
+        "citation_validation": {"valid": True},
+        "semantic_validation": {"status": "completed"},
+    }
+
+    result = extract_workflow_artifacts(None, "Anthropic partnerships", workflow_result)
+    report = result["final_report"]
+    # No generic filler remains.
+    assert "evidence not retrieved" not in report.lower()
+    assert "information not available" not in report.lower()
+    assert "no relevant evidence was retrieved" not in report.lower()
+    # A single consolidated disclosure is present.
+    assert report.count("_Note: Some requested information") == 1
+    # Real finding and References preserved.
+    assert "Anthropic partnered with Amazon" in report
+    assert "<https://amazon.com/news/1>" in report
+
+
+# =============================================================================
+# Key Findings conciseness regression tests
+# =============================================================================
+
+
+def test_key_findings_are_concise_not_essays():
+    """Key finding detail must be truncated to at most ~2 sentences / 260 chars,
+    not the full evidence paragraph."""
+    from backend.core.research_adapter import _truncate_to_sentences
+
+    long_text = (
+        "Amazon has expanded its financial commitment to Anthropic through "
+        "staged investment arrangements. The initial investment was $1.25 "
+        "billion in September 2023, followed by an additional $2.75 billion "
+        "in March 2024, bringing the total commitment to $4 billion. "
+        "This multi-billion dollar investment represents one of the largest "
+        "venture investments in AI history and includes AWS compute credits "
+        "valued at several hundred million dollars over multiple years. "
+        "The partnership gives Anthropic preferred access to AWS Trainium "
+        "and Inferentia chips for training and inference workloads."
+    )
+    truncated = _truncate_to_sentences(long_text, max_chars=260)
+    # Should be at most 2 sentences and under the char limit.
+    assert len(truncated) <= 260
+    # Should end at a sentence boundary.
+    assert truncated.endswith(".") or truncated.endswith("!") or truncated.endswith("?")
+    # Should not contain the full multi-sentence paragraph.
+    assert "multi-billion dollar investment" not in truncated
+    assert "Trainium" not in truncated
+
+
+def test_short_finding_preserved_as_is():
+    """Findings already short enough must not be modified."""
+    from backend.core.research_adapter import _truncate_to_sentences
+
+    short = "Amazon invested $4 billion in Anthropic."
+    result = _truncate_to_sentences(short, max_chars=260)
+    assert result == short
+
+
+def test_empty_text_returns_empty():
+    from backend.core.research_adapter import _truncate_to_sentences
+    assert _truncate_to_sentences("", max_chars=260) == ""
+
+
+# =============================================================================
+# Citation accuracy regression tests: unsupported citation removal
+# =============================================================================
+
+
+def _make_workflow_result(
+    report: str,
+    evidence_records: list[dict] | None = None,
+    deterministic_findings: list[dict] | None = None,
+    entities: list[str] | None = None,
+) -> dict:
+    """Build a minimal workflow_result for extract_workflow_artifacts."""
+    return {
+        "research_plan": {
+            "research_tasks": [
+                {
+                    "task_id": "T1",
+                    "question": "NVIDIA vs Amazon?",
+                    "entities": entities or ["NVIDIA", "Amazon"],
+                    "priority": 1,
+                }
+            ],
+            "requirements": [],
+        },
+        "initial_results": {
+            "completed_tasks": [
+                {
+                    "task_id": "T1",
+                    "question": "NVIDIA vs Amazon?",
+                    "result": {
+                        "evidences": evidence_records or [],
+                        "claims": {},
+                    },
+                }
+            ]
+        },
+        "gap_analysis": {"gaps": []},
+        "followup_results": {"final_results": []},
+        "final_report": report,
+        "citation_validation": {"valid": True},
+        "semantic_validation": {"status": "completed"},
+        "deterministic_findings": deterministic_findings or [],
+    }
+
+
+def test_unsupported_citation_removed_from_report():
+    """When deterministic checking finds support_level == "unsupported"
+    (entity mismatch), the citation marker is removed from the report
+    before numbered conversion, preventing false attribution."""
+    driver = None
+
+    evidence_records = [
+        _make_evidence_record(
+            "evidence_0001",
+            "NVIDIA revenue grew 30% in FY2024.",
+            "NVIDIA 10-K",
+            "https://sec.gov/nvidia-1",
+            citation_index=1,
+        ),
+        _make_evidence_record(
+            "evidence_0002",
+            "Amazon invested $4 billion in Anthropic.",
+            "Amazon Press",
+            "https://amazon.com/news/1",
+            citation_index=2,
+        ),
+    ]
+
+    # deterministic_check found evidence_0001 does NOT support its claim
+    # (entity mismatch - evidence about NVIDIA, claim about Amazon).
+    deterministic_findings = [
+        {
+            "citation_id": "evidence_0001",
+            "evidence_id": "evidence_0001",
+            "support_level": "unsupported",
+            "status": "mismatch",
+            "mismatches": [
+                {
+                    "category": "entity_mismatch",
+                    "claim_side": "Amazon",
+                    "evidence_side": "NVIDIA",
+                    "explanation": "Claim subject 'Amazon' not found as main subject in evidence.",
+                    "severity": "high",
+                }
+            ],
+        },
+        # evidence_0002 is clean - direct support.
+        {
+            "citation_id": "evidence_0002",
+            "evidence_id": "evidence_0002",
+            "support_level": "direct",
+            "status": "clean",
+            "mismatches": [],
+        },
+    ]
+
+    workflow_result = _make_workflow_result(
+        report=(
+            "Amazon's investment in Anthropic [evidence_0001] "
+            "and the cloud partnership [evidence_0002]."
+        ),
+        evidence_records=evidence_records,
+        deterministic_findings=deterministic_findings,
+    )
+
+    result = extract_workflow_artifacts(
+        driver, "Amazon Anthropic investment", workflow_result
+    )
+
+    report = result["final_report"]
+    # The unsupported citation [evidence_0001] must be removed.
+    assert "[evidence_0001]" not in report
+    # The supported citation [evidence_0002] must be converted to [2]
+    # (keeping its original citation_index since only it remains).
+    assert "[2]" in report
+    # The claim text itself must be preserved.
+    assert "Amazon's investment in Anthropic" in report
+    assert "cloud partnership" in report
+    # No dangling double spaces.
+    assert "  " not in report
+
+
+def test_cross_investigation_evidence_not_attributed():
+    """Evidence belonging to a different investigation (different entity)
+    must not be cited as supporting a claim in this investigation."""
+    driver = None
+
+    evidence_records = [
+        _make_evidence_record(
+            "evidence_msft",
+            "Microsoft invested $13 billion in OpenAI.",
+            "Microsoft 10-K",
+            "https://sec.gov/microsoft-1",
+            citation_index=1,
+        ),
+    ]
+
+    # Deterministic check: entity mismatch - evidence about Microsoft,
+    # claim about Amazon -> unsupported.
+    deterministic_findings = [
+        {
+            "citation_id": "evidence_msft",
+            "evidence_id": "evidence_msft",
+            "support_level": "unsupported",
+            "status": "mismatch",
+            "mismatches": [
+                {
+                    "category": "entity_mismatch",
+                    "claim_side": "Amazon",
+                    "evidence_side": "Microsoft",
+                    "explanation": "Claim subject 'Amazon' not found as main subject in evidence.",
+                    "severity": "high",
+                }
+            ],
+        },
+    ]
+
+    workflow_result = _make_workflow_result(
+        report=(
+            "Amazon's cloud commitment to Anthropic [evidence_msft] "
+            "represents a strategic partnership."
+        ),
+        evidence_records=evidence_records,
+        deterministic_findings=deterministic_findings,
+    )
+
+    result = extract_workflow_artifacts(
+        driver, "Amazon Anthropic", workflow_result
+    )
+
+    report = result["final_report"]
+    # Cross-investigation citation must be removed.
+    assert "[evidence_msft]" not in report
+    assert "evidence_msft" not in report
+    # Claim text preserved.
+    assert "Amazon's cloud commitment to Anthropic" in report
+
+
+def test_incorrect_figures_citation_removed():
+    """When evidence cites a different amount than the claim (amount_mismatch),
+    support_level is "contextual" not "unsupported".  Contextual means the
+    evidence does not substantively support the specific assertion, so the
+    citation is removed — the claim text is preserved without false
+    attribution.  Only "direct" and "partial" support levels keep citations."""
+    driver = None
+
+    evidence_records = [
+        _make_evidence_record(
+            "evidence_0001",
+            "NVIDIA revenue was $10 billion in Q2.",
+            "NVIDIA 10-K",
+            "https://sec.gov/nvidia-1",
+            citation_index=1,
+        ),
+    ]
+
+    # Amount mismatch -> support_level = "contextual".  The evidence does not
+    # substantively support the $100 billion claim, so the citation is removed.
+    deterministic_findings = [
+        {
+            "citation_id": "evidence_0001",
+            "evidence_id": "evidence_0001",
+            "support_level": "contextual",
+            "status": "mismatch",
+            "mismatches": [
+                {
+                    "category": "amount_mismatch",
+                    "claim_side": "$100 billion",
+                    "evidence_side": "$10 billion",
+                    "explanation": "Claim references $100 billion but evidence references $10 billion.",
+                    "severity": "high",
+                }
+            ],
+        },
+    ]
+
+    workflow_result = _make_workflow_result(
+        report="NVIDIA revenue was $100 billion [evidence_0001].",
+        evidence_records=evidence_records,
+        deterministic_findings=deterministic_findings,
+    )
+
+    result = extract_workflow_artifacts(
+        driver, "NVIDIA revenue", workflow_result
+    )
+
+    report = result["final_report"]
+    # Contextual citation is REMOVED (not "unsupported" but still no substantive support).
+    assert "evidence_0001" not in report
+    assert "[1]" not in report
+    # Claim text is preserved without the citation marker.
+    assert "NVIDIA revenue was $100 billion" in report
+
+
+def test_multiple_citations_one_unsupported():
+    """With multiple citations, only the unsupported one is removed;
+    valid ones are preserved and numbered."""
+    driver = None
+
+    evidence_records = [
+        _make_evidence_record(
+            "evidence_0001",
+            "NVIDIA makes GPUs.",
+            "NVIDIA Press",
+            "https://nvidia.com/press",
+            citation_index=1,
+        ),
+        _make_evidence_record(
+            "evidence_0002",
+            "Amazon runs AWS.",
+            "Amazon Press",
+            "https://amazon.com/aws",
+            citation_index=2,
+        ),
+    ]
+
+    # evidence_0001: entity mismatch (claim about Amazon, evidence about NVIDIA) -> unsupported
+    # evidence_0002: direct support -> kept
+    deterministic_findings = [
+        {
+            "citation_id": "evidence_0001",
+            "evidence_id": "evidence_0001",
+            "support_level": "unsupported",
+            "status": "mismatch",
+            "mismatches": [
+                {
+                    "category": "entity_mismatch",
+                    "claim_side": "Amazon",
+                    "evidence_side": "NVIDIA",
+                    "explanation": "Entity mismatch.",
+                    "severity": "high",
+                }
+            ],
+        },
+        {
+            "citation_id": "evidence_0002",
+            "evidence_id": "evidence_0002",
+            "support_level": "direct",
+            "status": "clean",
+            "mismatches": [],
+        },
+    ]
+
+    workflow_result = _make_workflow_result(
+        report=(
+            "Amazon makes GPUs [evidence_0001] and runs AWS [evidence_0002]."
+        ),
+        evidence_records=evidence_records,
+        deterministic_findings=deterministic_findings,
+    )
+
+    result = extract_workflow_artifacts(
+        driver, "Amazon AWS", workflow_result
+    )
+
+    report = result["final_report"]
+    # Unsupported citation removed.
+    assert "[evidence_0001]" not in report
+    # Valid citation converted to [2] (keeping its original citation_index
+    # since only evidence_0002 remains).
+    assert "[2]" in report
+    # Claim text for both preserved.
+    assert "Amazon makes GPUs" in report
+    assert "runs AWS" in report
+
+
+def test_valid_direct_citation_preserved():
+    """When deterministic checking finds support_level == "direct",
+    the citation is preserved and converted to [N]."""
+    driver = None
+
+    evidence_records = [
+        _make_evidence_record(
+            "evidence_0001",
+            "NVIDIA makes GPUs.",
+            "NVIDIA Press",
+            "https://nvidia.com/press",
+            citation_index=1,
+        ),
+    ]
+
+    deterministic_findings = [
+        {
+            "citation_id": "evidence_0001",
+            "evidence_id": "evidence_0001",
+            "support_level": "direct",
+            "status": "clean",
+            "mismatches": [],
+        },
+    ]
+
+    workflow_result = _make_workflow_result(
+        report="NVIDIA makes GPUs [evidence_0001].",
+        evidence_records=evidence_records,
+        deterministic_findings=deterministic_findings,
+    )
+
+    result = extract_workflow_artifacts(
+        driver, "NVIDIA GPUs", workflow_result
+    )
+
+    report = result["final_report"]
+    assert "[1]" in report
+    assert "[evidence_0001]" not in report
+    assert "NVIDIA makes GPUs" in report
+
+
+def test_no_deterministic_findings_preserves_all_citations():
+    """When no deterministic_findings are provided, all citations
+    are preserved and converted normally (no regression)."""
+    driver = None
+
+    evidence_records = [
+        _make_evidence_record(
+            "evidence_0001",
+            "NVIDIA makes GPUs.",
+            "NVIDIA Press",
+            "https://nvidia.com/press",
+            citation_index=1,
+        ),
+    ]
+
+    workflow_result = _make_workflow_result(
+        report="NVIDIA makes GPUs [evidence_0001].",
+        evidence_records=evidence_records,
+        deterministic_findings=[],  # empty - no findings
+    )
+
+    result = extract_workflow_artifacts(
+        driver, "NVIDIA GPUs", workflow_result
+    )
+
+    report = result["final_report"]
+    assert "[1]" in report
+    assert "[evidence_0001]" not in report
+
+
+def test_partial_support_citation_preserved():
+    """When support_level == "partial", the citation is preserved
+    (partial support is still valid support)."""
+    driver = None
+
+    evidence_records = [
+        _make_evidence_record(
+            "evidence_0001",
+            "NVIDIA revenue grew 30%.",
+            "NVIDIA 10-K",
+            "https://sec.gov/nvidia-1",
+            citation_index=1,
+        ),
+    ]
+
+    deterministic_findings = [
+        {
+            "citation_id": "evidence_0001",
+            "evidence_id": "evidence_0001",
+            "support_level": "partial",
+            "status": "mismatch",
+            "mismatches": [
+                {
+                    "category": "qualifier_strengthening",
+                    "claim_side": "unqualified claim",
+                    "evidence_side": "up to",
+                    "explanation": "Evidence uses qualifier 'up to' but claim presents value without qualifier.",
+                    "severity": "medium",
+                }
+            ],
+        },
+    ]
+
+    workflow_result = _make_workflow_result(
+        report="NVIDIA revenue grew 50% [evidence_0001].",
+        evidence_records=evidence_records,
+        deterministic_findings=deterministic_findings,
+    )
+
+    result = extract_workflow_artifacts(
+        driver, "NVIDIA revenue", workflow_result
+    )
+
+    report = result["final_report"]
+    # Partial support citation is KEPT and converted.
+    assert "[1]" in report
+    assert "[evidence_0001]" not in report
+
+
+def test_unsupported_citation_removed_web_only_path():
+    """The web-only artifact path also removes unsupported citations."""
+    driver = None
+
+    workflow_result = {
+        "research_plan": {
+            "research_tasks": [
+                {"task_id": "T1", "question": "NVIDIA?", "entities": ["NVIDIA"], "priority": 1}
+            ],
+            "requirements": [],
+        },
+        "initial_results": {
+            "completed_tasks": [
+                {
+                    "task_id": "T1",
+                    "result": {
+                        "results": [
+                            {
+                                "url": "https://example.com/nvidia",
+                                "title": "NVIDIA AI",
+                                "content": "NVIDIA develops AI.",
+                            }
+                        ]
+                    },
+                }
+            ]
+        },
+        "gap_analysis": {"gaps": []},
+        "followup_results": {"final_results": []},
+        "final_report": (
+            "Microsoft invested in NVIDIA [evidence_msft] and NVIDIA develops AI."
+        ),
+        "citation_validation": {"valid": True},
+        "semantic_validation": {"status": "completed"},
+        "deterministic_findings": [
+            {
+                "citation_id": "evidence_msft",
+                "evidence_id": "evidence_msft",
+                "support_level": "unsupported",
+                "status": "mismatch",
+                "mismatches": [
+                    {
+                        "category": "entity_mismatch",
+                        "claim_side": "Microsoft",
+                        "evidence_side": "NVIDIA",
+                        "explanation": "Entity mismatch.",
+                        "severity": "high",
+                    }
+                ],
+            }
+        ],
+    }
+
+    result = extract_web_only_artifacts(
+        "Analyse NVIDIA", workflow_result
+    )
+
+    report = result["final_report"]
+    assert "[evidence_msft]" not in report
+    assert "evidence_msft" not in report
+    assert "NVIDIA develops AI" in report

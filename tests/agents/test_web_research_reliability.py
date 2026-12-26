@@ -825,3 +825,287 @@ def test_execute_research_plan_preserves_successful_tasks_on_failure():
     assert by_id["T2"]["result"]["evidences"] == []
     assert len(by_id["T1"]["result"]["evidences"]) == 1
     assert len(by_id["T3"]["result"]["evidences"]) == 1
+
+
+# ---------------------------------------------------------------------------
+# Scenario 13: Both channels fail/empty -> deterministic web-only fallback with
+# explicit limitation and channel diagnostics (no silent success).
+# ---------------------------------------------------------------------------
+
+def test_both_channels_empty_triggers_web_only_with_diagnostics(monkeypatch):
+    plan = {
+        "entities": ["NVIDIA"],
+        "comparison_dimensions": [],
+        "is_comparative": False,
+        "requirements": [],
+        "research_tasks": [
+            {"task_id": "T1", "question": "NVIDIA revenue", "entities": ["NVIDIA"], "dimensions": []}
+        ],
+    }
+    # Hybrid retrieval: the task succeeded at the task level but BOTH channels
+    # returned no evidence, with per-channel errors recorded (as the new
+    # hybrid_retrieve does).
+    both_failed = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA revenue",
+                "entities": ["NVIDIA"],
+                "result": {
+                    "evidences": [],
+                    "claims": {},
+                    "channel_errors": {
+                        "embedding": "embedding unavailable",
+                        "vector": "vector index unavailable",
+                        "graph_entity": "neo4j query failed",
+                    },
+                },
+                "error": None,
+            }
+        ]
+    }
+    web_results = {
+        "completed_tasks": [
+            {"task_id": "T1", "question": "NVIDIA revenue",
+             "result": {"results": [{"title": "NVIDIA Rev", "url": "https://example.com/r",
+                                    "content": "NVIDIA revenue grew.", "score": 0.9}]},
+             "error": None}
+        ]
+    }
+
+    monkeypatch.setattr("agents.research_orchestrator.research_planner",
+                        lambda c, q: plan)
+    monkeypatch.setattr("agents.research_orchestrator.execute_research_plan",
+                        lambda driver, client, p: both_failed)
+    monkeypatch.setattr("agents.research_orchestrator.execute_web_research_plan",
+                        lambda p: web_results)
+    monkeypatch.setattr("agents.research_orchestrator.analyze_research_gaps",
+                        lambda client, q, rr, **kw: {"gaps": []})
+    monkeypatch.setattr("agents.research_orchestrator.conduct_followup_research",
+                        lambda driver, client, ga: {"final_results": []})
+    monkeypatch.setattr("agents.research_orchestrator.synthesize_research",
+                        lambda c, q, r, ra, **kw: "Web-only report after both-channel failure.")
+    monkeypatch.setattr("agents.research_orchestrator.collect_valid_citations",
+                        lambda r, ra: {"evidence_ids": set(), "claim_ids": set(), "urls": set()})
+    monkeypatch.setattr("agents.research_orchestrator.validate_citations",
+                        lambda report, citations: {"valid": True, "invalid_evidence_ids": [],
+                                                   "invalid_claim_ids": [], "invalid_urls": [],
+                                                   "uncited_sentences": [],
+                                                   "citation_coverage_valid": True})
+    monkeypatch.setattr("agents.research_orchestrator.deterministic_claim_evidence_check",
+                        lambda report, evs, claims: {"status": "passed", "findings": []})
+    monkeypatch.setattr("agents.research_orchestrator.verify_citation_support",
+                        lambda c, r, ra, d, df: {"status": "passed", "results": [], "supported": [],
+                                                 "partially_supported": [], "unsupported": [],
+                                                 "uncertain": []})
+
+    client = _mock_llm_client(json.dumps({"gaps": []}))
+    result = run_research_workflow("driver", client, "NVIDIA revenue")
+
+    # Deterministic web-only fallback because combined retrieval was empty.
+    assert result["research_mode"] == "web_only"
+    assert result["final_report"] == "Web-only report after both-channel failure."
+    # Explicit limitation mentions web-only/graph exclusion AND channel failure.
+    joined = " ".join(result["limitations"])
+    assert "web-only mode" in joined
+    assert "Retrieval channel failure" in joined
+    # Channel diagnostics surfaced in the result.
+    assert "vector" in result["retrieval_channel_errors"]
+    assert "graph_entity" in result["retrieval_channel_errors"]
+
+
+# ---------------------------------------------------------------------------
+# Scenario 14: Partial channel failure with partial evidence is preserved and
+# the failing channel is recorded (no silent conflation).
+# ---------------------------------------------------------------------------
+
+def test_partial_channel_failure_preserves_evidence_and_records_error(monkeypatch):
+    plan = {
+        "entities": ["NVIDIA"],
+        "comparison_dimensions": [],
+        "is_comparative": False,
+        "requirements": [],
+        "research_tasks": [
+            {"task_id": "T1", "question": "NVIDIA revenue", "entities": ["NVIDIA"], "dimensions": []}
+        ],
+    }
+    # Graph returned evidence (non-zero), but the vector channel failed.
+    partial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA revenue",
+                "entities": ["NVIDIA"],
+                "result": {
+                    "evidences": [{"evidence_id": "G1", "text": "graph evidence",
+                                   "retrieval_methods": ["entity"], "expanded_context": {"sources": [], "claims": []}}],
+                    "claims": {},
+                    "channel_errors": {"vector": "vector index unavailable"},
+                },
+                "error": None,
+            }
+        ]
+    }
+
+    monkeypatch.setattr("agents.research_orchestrator.research_planner",
+                        lambda c, q: plan)
+    monkeypatch.setattr("agents.research_orchestrator.execute_research_plan",
+                        lambda driver, client, p: partial)
+    monkeypatch.setattr("agents.research_orchestrator.execute_web_research_plan",
+                        lambda p: {"completed_tasks": []})
+    # Gap analysis finds no gaps (graph evidence considered sufficient), so no
+    # follow-up web; but the vector channel failure must still be surfaced.
+    monkeypatch.setattr("agents.research_orchestrator.analyze_research_gaps",
+                        lambda client, q, rr, **kw: {"gaps": []})
+    monkeypatch.setattr("agents.research_orchestrator.conduct_followup_research",
+                        lambda driver, client, ga: {"final_results": []})
+    monkeypatch.setattr("agents.research_orchestrator.synthesize_research",
+                        lambda c, q, r, ra, **kw: "Report from graph evidence.")
+    monkeypatch.setattr("agents.research_orchestrator.collect_valid_citations",
+                        lambda r, ra: {"evidence_ids": set(), "claim_ids": set(), "urls": set()})
+    monkeypatch.setattr("agents.research_orchestrator.validate_citations",
+                        lambda report, citations: {"valid": True, "invalid_evidence_ids": [],
+                                                   "invalid_claim_ids": [], "invalid_urls": [],
+                                                   "uncited_sentences": [],
+                                                   "citation_coverage_valid": True})
+    monkeypatch.setattr("agents.research_orchestrator.deterministic_claim_evidence_check",
+                        lambda report, evs, claims: {"status": "passed", "findings": []})
+    monkeypatch.setattr("agents.research_orchestrator.verify_citation_support",
+                        lambda c, r, ra, d, df: {"status": "passed", "results": [], "supported": [],
+                                                 "partially_supported": [], "unsupported": [],
+                                                 "uncertain": []})
+
+    client = _mock_llm_client(json.dumps({"gaps": []}))
+    result = run_research_workflow("driver", client, "NVIDIA revenue")
+
+    # Stayed hybrid (graph evidence present, not empty).
+    assert result["research_mode"] == "hybrid"
+    assert result["final_report"] == "Report from graph evidence."
+    # Vector channel failure surfaced, but graph evidence preserved.
+    assert "vector" in result["retrieval_channel_errors"]
+    assert any("Retrieval channel failure" in lim for lim in result["limitations"])
+
+
+# ---------------------------------------------------------------------------
+# Scenario 15: LLM synthesis unavailable but evidence exists -> deterministic
+# citation-preserving fallback (no fabrication), with a limitation recorded.
+# When there is NO evidence, the genuine failure is re-raised (no fabrication).
+# ---------------------------------------------------------------------------
+
+def _orchestrator_mocks_with_synthesis_failure(monkeypatch, plan, retrieval_res,
+                                              gap_result, report_for_nonfallback):
+    # Reuse the helper but force synthesize_research to raise.
+    monkeypatch.setattr(
+        "agents.research_orchestrator.research_planner",
+        lambda c, q: plan,
+    )
+    monkeypatch.setattr(
+        "agents.research_orchestrator.execute_research_plan",
+        lambda driver, client, p: retrieval_res,
+    )
+    monkeypatch.setattr(
+        "agents.research_orchestrator.execute_web_research_plan",
+        lambda p: {"completed_tasks": []},
+    )
+    monkeypatch.setattr(
+        "agents.research_orchestrator.analyze_research_gaps",
+        lambda client, q, rr, **kw: gap_result,
+    )
+    monkeypatch.setattr(
+        "agents.research_orchestrator.conduct_followup_research",
+        lambda driver, client, ga: {"final_results": []},
+    )
+
+    def failing_synthesis(*a, **k):
+        raise RuntimeError("LLM provider unavailable")
+
+    monkeypatch.setattr(
+        "agents.research_orchestrator.synthesize_research",
+        failing_synthesis,
+    )
+    monkeypatch.setattr(
+        "agents.research_orchestrator.collect_valid_citations",
+        lambda r, ra: {"evidence_ids": set(), "claim_ids": set(), "urls": set()},
+    )
+    monkeypatch.setattr(
+        "agents.research_orchestrator.validate_citations",
+        lambda report, citations: {
+            "valid": True, "invalid_evidence_ids": [],
+            "invalid_claim_ids": [], "invalid_urls": [],
+            "uncited_sentences": [], "citation_coverage_valid": True,
+        },
+    )
+    monkeypatch.setattr(
+        "agents.research_orchestrator.deterministic_claim_evidence_check",
+        lambda report, evs, claims: {"status": "passed", "findings": []},
+    )
+    monkeypatch.setattr(
+        "agents.research_orchestrator.verify_citation_support",
+        lambda c, r, ra, d, df: {"status": "passed", "results": [], "supported": [],
+                                 "partially_supported": [], "unsupported": [],
+                                 "uncertain": []},
+    )
+
+
+def test_synthesis_unavailable_uses_deterministic_citation_fallback(monkeypatch):
+    plan = {
+        "entities": ["NVIDIA"],
+        "comparison_dimensions": [],
+        "is_comparative": False,
+        "requirements": [],
+        "research_tasks": [
+            {"task_id": "T1", "question": "NVIDIA revenue", "entities": ["NVIDIA"], "dimensions": []}
+        ],
+    }
+    retrieval_res = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA revenue",
+                "entities": ["NVIDIA"],
+                "result": {
+                    "evidences": [
+                        {"evidence_id": "E1", "text": "NVIDIA revenue grew.",
+                         "source_title": "NVIDIA 10-K",
+                         "expanded_context": {"claims": [
+                             {"claim_id": "C1", "description": "NVIDIA revenue grew."}
+                         ], "sources": [{"source_title": "NVIDIA 10-K"}]}},
+                    ],
+                    "claims": {},
+                },
+                "error": None,
+            }
+        ]
+    }
+    _orchestrator_mocks_with_synthesis_failure(
+        monkeypatch, plan, retrieval_res, {"gaps": []}, None
+    )
+    client = _mock_llm_client(json.dumps({"gaps": []}))
+    result = run_research_workflow("driver", client, "NVIDIA revenue")
+
+    # Deterministic fallback: no fabricated narrative, but factual cited findings.
+    assert "LLM synthesis was unavailable" in result["final_report"]
+    assert "NVIDIA revenue grew" in result["final_report"]
+    assert "[E1]" in result["final_report"]
+    # Limitation recorded.
+    assert any("LLM synthesis was unavailable" in lim for lim in result["limitations"])
+
+
+def test_synthesis_unavailable_without_evidence_reraises(monkeypatch):
+    plan = {
+        "entities": ["NVIDIA"],
+        "comparison_dimensions": [],
+        "is_comparative": False,
+        "requirements": [],
+        "research_tasks": [
+            {"task_id": "T1", "question": "NVIDIA revenue", "entities": ["NVIDIA"], "dimensions": []}
+        ],
+    }
+    retrieval_res = {"completed_tasks": []}  # no evidence at all
+    _orchestrator_mocks_with_synthesis_failure(
+        monkeypatch, plan, retrieval_res, {"gaps": []}, None
+    )
+    client = _mock_llm_client(json.dumps({"gaps": []}))
+    # No evidence -> genuine failure re-raised (no fabricated report).
+    with pytest.raises(RuntimeError, match="LLM provider unavailable"):
+        run_research_workflow("driver", client, "NVIDIA revenue")

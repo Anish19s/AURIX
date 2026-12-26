@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 import logging
+import re
 from typing import Any
 from urllib.parse import urlparse
 import uuid
@@ -12,6 +13,33 @@ from backend.core.neo4j_graph import (
 )
 from backend.core.source_selection import select_displayed_references
 from backend.core.url_validation import validate_urls
+
+
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+
+
+def _truncate_to_sentences(text: str, max_chars: int = 260) -> str:
+    """Truncate ``text`` to at most two complete sentences, capped at
+    ``max_chars``.  Preserves sentence boundaries so findings stay concise
+    and scannable without losing the substantive claim.
+
+    Returns the original text when it is already short enough.
+    """
+    if not text:
+        return ""
+    text = text.strip()
+    if len(text) <= max_chars:
+        return text
+    sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(text) if s.strip()]
+    result = ""
+    for sentence in sentences[:2]:
+        candidate = (result + " " + sentence).strip() if result else sentence
+        if len(candidate) > max_chars and result:
+            break
+        result = candidate
+    if not result:
+        result = text[:max_chars].rstrip()
+    return result
 
 
 def _collect_reference_urls(references: list[dict]) -> list[str]:
@@ -751,6 +779,8 @@ def extract_workflow_artifacts(
         claim_id: str | None,
         title: str,
     ) -> bool:
+        # Keep findings concise: one or two sentences, citation preserved.
+        detail = _truncate_to_sentences(detail, max_chars=260)
         norm = detail.strip().lower()
         if not norm or norm in seen_finding_texts:
             return False
@@ -940,8 +970,52 @@ def extract_workflow_artifacts(
     try:
         from generation.numbered_citations import (
             convert_report_to_numbered,
+            strip_unresolved_questions_section,
             validate_numbered_report,
+cited_references_from_report,
+            rebuild_references_section,
+            consolidate_generic_limitation_fillers,
+            validate_report_entity_denials,
         )
+
+        # Remove any standalone "Unresolved Questions" section the model may
+        # still emit; limitations are preserved within the relevant sections.
+        final_report = strip_unresolved_questions_section(final_report)
+
+        # Remove citation markers for evidence that deterministic checking
+        # found does NOT support its claim (support_level == "unsupported" or
+        # "contextual").  Citations with no deterministic finding are left for
+        # convert_report_to_numbered to handle: resolvable ones become [N],
+        # unresolvable ones are stripped.  This preserves backward
+        # compatibility while preventing false attribution.
+        _unsupported_citation_ids: set[str] = set()
+        _findings_by_citation: dict[str, dict] = {}
+        for _f in (workflow_result.get("deterministic_findings") or []):
+            if isinstance(_f, dict):
+                _cid = _f.get("citation_id") or _f.get("evidence_id")
+                if _cid:
+                    _findings_by_citation[str(_cid)] = _f
+
+        for match in re.finditer(
+            r"\[(evidence_[A-Za-z0-9_-]+|claim_[A-Za-z0-9_-]+)\]", final_report
+        ):
+            _cid = match.group(1)
+            _f = _findings_by_citation.get(_cid)
+            if _f is not None and _f.get("support_level") in ("unsupported", "contextual"):
+                # Evidence does not substantively support the claim.
+                _unsupported_citation_ids.add(_cid)
+
+        if _unsupported_citation_ids:
+            for _cid in _unsupported_citation_ids:
+                # Replace the unsupported citation marker with an explicit
+                # qualification so the remaining claim text is not presented
+                # as an established fact without verifiable support.  Use
+                # plain parentheses (not brackets) so citation normalization
+                # does not treat it as a citation token and strip it.
+                final_report = re.sub(
+                    rf"\[{re.escape(_cid)}\]", " (unverified)", final_report
+                )
+            final_report = re.sub(r"  +", " ", final_report)
 
         normalization = convert_report_to_numbered(
             final_report, references, evidences=evidence_records
@@ -954,9 +1028,33 @@ def extract_workflow_artifacts(
             normalization["unknown_citations"]
         )
         final_report = normalization["report"]
+        # References section must contain exactly the sources cited in the body
+        # (in their existing numbering), never unused or extra entries.
+        cited_refs = cited_references_from_report(
+            final_report, references, evidence_records
+        )
+        displayed_references = cited_refs or displayed_references
+        # Rebuild the in-report bibliography from exactly the cited sources so
+        # it does not list retrieved-but-uncited sources.
+        if cited_refs is not None:
+            final_report = rebuild_references_section(final_report, cited_refs)
+        # Collapse repeated generic "evidence not retrieved" filler into one
+        # concise disclosure (never removes specific limitations or evidence).
+        final_report = consolidate_generic_limitation_fillers(final_report)
         report_validation = validate_numbered_report(
             final_report, references, evidences=evidence_records
         )
+        # Flag narrative denials of evidence that was actually retrieved
+        # (e.g. "Amazon evidence was not retrieved" while Amazon evidence
+        # exists).  Surfaced as warnings; the narrative is left intact.
+        denial_warnings = validate_report_entity_denials(
+            final_report, evidence_records
+        )
+        if denial_warnings:
+            report_validation = dict(report_validation or {})
+            warnings = list(report_validation.get("warnings") or [])
+            warnings.extend(denial_warnings)
+            report_validation["warnings"] = warnings
         existing_cv = workflow_result.get("citation_validation") or {}
         if had_citations or existing_cv:
             citation_validation = dict(existing_cv)
@@ -970,6 +1068,25 @@ def extract_workflow_artifacts(
             citation_validation = {}
     except Exception as exc:  # pragma: no cover - defensive; never break research
         logger.warning("Numbered-citation normalization skipped: %s", exc)
+        # Defensive: strip any remaining internal citation identifiers so they
+        # never reach user-facing output, even when normalization fails.
+        try:
+            _report_for_cleanup = final_report
+            _report_for_cleanup = re.sub(
+                r"\[evidence_[A-Za-z0-9_-]+\]", "", _report_for_cleanup
+            )
+            _report_for_cleanup = re.sub(
+                r"\[claim_[A-Za-z0-9_-]+\]", "", _report_for_cleanup
+            )
+            _report_for_cleanup = re.sub(r"\[E\d+\]", "", _report_for_cleanup)
+            _report_for_cleanup = re.sub(r"\[web:[^\]]*\]", "", _report_for_cleanup)
+            _report_for_cleanup = re.sub(
+                r"https?://[^\s\])>]+", "", _report_for_cleanup
+            )
+            _report_for_cleanup = re.sub(r"\s{2,}", " ", _report_for_cleanup)
+            final_report = _report_for_cleanup
+        except Exception:  # pragma: no cover - best-effort cleanup
+            pass
         citation_validation = dict(workflow_result.get("citation_validation") or {})
 
     return {
@@ -1043,7 +1160,7 @@ def extract_web_only_artifacts(
                     "source_type": "External Web Source",
                     "published_at": "Undated",
                     "url": url,
-                    "excerpt": content,
+                    "excerpt": _truncate_to_sentences(content, max_chars=260),
                     "domain": domain,
                     "evidence_ids": [],
                 }
@@ -1077,7 +1194,7 @@ def extract_web_only_artifacts(
             key_findings.append({
                 "id": f"web-finding-{len(key_findings) + 1:02d}",
                 "title": (source.get("title") or reference["domain"])[:78],
-                "detail": content,
+                "detail": _truncate_to_sentences(content, max_chars=260),
                 "evidence_ids": [],
                 "citation_indices": [reference["index"]],
                 "claim_id": None,
@@ -1209,14 +1326,62 @@ def extract_web_only_artifacts(
     try:
         from generation.numbered_citations import (
             convert_report_to_numbered,
+            strip_unresolved_questions_section,
             validate_numbered_report,
+            cited_references_from_report,
+            validate_report_entity_denials,
+            rebuild_references_section,
+            consolidate_generic_limitation_fillers,
         )
 
         web_final_report = workflow_result.get("final_report") or ""
+        # Remove any standalone "Unresolved Questions" section the model emitted.
+        web_final_report = strip_unresolved_questions_section(web_final_report)
+
+        # Remove citation markers for evidence that deterministic checking
+        # found does NOT support its claim (support_level == "unsupported" or
+        # "contextual").  Also remove citations that have no deterministic
+        # finding at all (unverified).  This prevents false attribution:
+        # evidence about a different entity is not presented as verified
+        # support for a claim it does not substantiate.  The claim text
+        # itself is preserved; only the misleading citation marker is removed.
+        _unsupported_citation_ids: set[str] = set()
+        _findings_by_citation: dict[str, dict] = {}
+        for _f in (workflow_result.get("deterministic_findings") or []):
+            if isinstance(_f, dict):
+                _cid = _f.get("citation_id") or _f.get("evidence_id")
+                if _cid:
+                    _findings_by_citation[str(_cid)] = _f
+
+        for match in re.finditer(
+            r"\[(evidence_[A-Za-z0-9_-]+|claim_[A-Za-z0-9_-]+)\]", web_final_report
+        ):
+            _cid = match.group(1)
+            _f = _findings_by_citation.get(_cid)
+            if _f is not None and _f.get("support_level") in ("unsupported", "contextual"):
+                # Evidence does not substantively support the claim.
+                _unsupported_citation_ids.add(_cid)
+
+        if _unsupported_citation_ids:
+            for _cid in _unsupported_citation_ids:
+                web_final_report = re.sub(
+                    rf"\[{re.escape(_cid)}\]", " (unverified)", web_final_report
+                )
+            web_final_report = re.sub(r"  +", " ", web_final_report)
+
         normalization = convert_report_to_numbered(
             web_final_report, references, evidences=[]
         )
         web_final_report = normalization["report"]
+        # References section == exactly the cited sources (matching numbering).
+        cited = cited_references_from_report(
+            web_final_report, references, evidences=[]
+        )
+        if cited is not None:
+            displayed_references = cited
+            web_final_report = rebuild_references_section(web_final_report, cited)
+        # Collapse repeated generic "evidence not retrieved" filler (web path).
+        web_final_report = consolidate_generic_limitation_fillers(web_final_report)
         web_validation = validate_numbered_report(
             web_final_report, references, evidences=[]
         )
@@ -1231,7 +1396,25 @@ def extract_web_only_artifacts(
         web_citation_validation["report_validation"] = web_validation
     except Exception as exc:  # pragma: no cover - defensive
         logger.warning("Web-only numbered-citation normalization skipped: %s", exc)
-        web_final_report = workflow_result.get("final_report") or ""
+        # Defensive: strip any remaining internal citation identifiers so they
+        # never reach user-facing output, even when normalization fails.
+        try:
+            _report_for_cleanup = web_final_report
+            _report_for_cleanup = re.sub(
+                r"\[evidence_[A-Za-z0-9_-]+\]", "", _report_for_cleanup
+            )
+            _report_for_cleanup = re.sub(
+                r"\[claim_[A-Za-z0-9_-]+\]", "", _report_for_cleanup
+            )
+            _report_for_cleanup = re.sub(r"\[E\d+\]", "", _report_for_cleanup)
+            _report_for_cleanup = re.sub(r"\[web:[^\]]*\]", "", _report_for_cleanup)
+            _report_for_cleanup = re.sub(
+                r"https?://[^\s\])>]+", "", _report_for_cleanup
+            )
+            _report_for_cleanup = re.sub(r"\s{2,}", " ", _report_for_cleanup)
+            web_final_report = _report_for_cleanup
+        except Exception:  # pragma: no cover - best-effort cleanup
+            pass
         web_citation_validation = dict(workflow_result.get("citation_validation") or {})
 
     return {

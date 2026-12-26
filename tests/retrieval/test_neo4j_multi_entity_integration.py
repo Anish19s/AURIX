@@ -159,3 +159,70 @@ def test_real_neo4j_entity_claims_not_dropped_by_keywords(mock_rerank, mock_kw, 
         "Entity-attributed claims were dropped by the keyword filter; "
         f"returned {len(claims)} claims"
     )
+
+
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["ai", "revenue"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_real_neo4j_vector_uses_stored_embedding(mock_kw, mock_rerank, neo4j_driver):
+    """Live: vector retrieval uses a REAL stored embedding as the query vector
+    (no embedding API call) and returns relevant evidence with provenance.
+
+    The query embedding is read from the graph, so this exercises the real
+    index and the production vector query path without any external call.
+    """
+    with neo4j_driver.session() as session:
+        record = session.run(
+            "MATCH (e:evidence) WHERE e.embedding IS NOT NULL "
+            "RETURN e.embedding AS emb LIMIT 1"
+        ).single()
+    assert record is not None, "expected at least one evidence with an embedding"
+    query_embedding = record["emb"]
+    assert isinstance(query_embedding, list) and len(query_embedding) == 768
+
+    client = MagicMock()
+    with patch("retrieval.hybrid_retriever.generate_embedding",
+               return_value=query_embedding):
+        result = hybrid_retrieve(
+            neo4j_driver, client, "AI revenue", entity_name="NVIDIA", limit=10
+        )
+
+    # Vector channel succeeded (no vector error) and returned evidence.
+    assert result["channel_errors"]["vector"] is None, result["channel_errors"]
+    assert result["evidences"], "expected vector-derived evidence from the live index"
+    for ev in result["evidences"]:
+        assert ev.get("evidence_id"), "evidence missing evidence_id"
+        # Provenance: vector evidence carries the vector method.
+        methods = ev.get("retrieval_methods") or []
+        assert "vector" in methods or any(
+            c.get("evidence_id") == ev["evidence_id"] and "vector" in (c.get("retrieval_methods") or [])
+            for c in result["claims"].values()
+        ), f"evidence {ev['evidence_id']} lacks vector provenance"
+
+
+@patch("retrieval.hybrid_retriever.extract_keywords", return_value=["ai"])
+@patch("retrieval.hybrid_retriever.rerank_evidence", side_effect=lambda c, q, ev, limit: ev[:limit])
+def test_real_neo4j_vector_failure_still_returns_graph(mock_kw, mock_rerank, neo4j_driver):
+    """Live: a wrong-dimension (invalid) query vector must not prevent graph
+    retrieval. The vector channel is rejected/records an error; graph results
+    are still returned."""
+    # Graph-only: use a real stored embedding but force the vector channel to
+    # receive a malformed (empty) query vector by patching generate_embedding.
+    with neo4j_driver.session() as session:
+        record = session.run(
+            "MATCH (e:evidence) WHERE e.embedding IS NOT NULL "
+            "RETURN e.evidence_id AS eid LIMIT 1"
+        ).single()
+    assert record is not None
+    client = MagicMock()
+    # Empty query vector -> invalid -> vector channel skipped, graph runs.
+    with patch("retrieval.hybrid_retriever.generate_embedding", return_value=[]):
+        result = hybrid_retrieve(
+            neo4j_driver, client, "NVIDIA AI revenue",
+            entity_name="NVIDIA", limit=10,
+        )
+
+    # Graph channel produced evidence even though the vector channel was skipped.
+    assert result["evidences"], "graph evidence must survive an invalid query vector"
+    assert result["channel_errors"]["vector"] is not None, (
+        "vector channel error should be recorded when the query vector is invalid"
+    )

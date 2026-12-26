@@ -1,4 +1,6 @@
-import { FormEvent, ReactNode, useMemo, useState } from 'react';
+import { parseCitationSegments, stripUrls, stripTrailingReferencesSection } from '../lib/citationSegments';
+
+import React, { FormEvent, ReactNode, useCallback, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -63,32 +65,112 @@ function extractPlainText(node: ReactNode): string {
   return '';
 }
 
-function linkifyReportEvidenceIds(
-  markdown: string,
-  evidenceById: Record<string, EvidenceRecord>
-): string {
-  if (!markdown || Object.keys(evidenceById).length === 0) {
-    return markdown;
-  }
+/**
+ * Recursively walk React children and render citation tokens (`[N]`, evidence
+ * ids such as `tavily_<hash>`/`[evidence_001]`, bare URLs) as clickable
+ * numbered references, preserving markdown structure.
+ */
+function renderRichChildren(
+  children: React.ReactNode,
+  refsByIndex: Record<number, ResearchReference>,
+  evidenceByCitationIndex: (ev: EvidenceRecord) => number | null,
+  evidenceById: Record<string, EvidenceRecord>,
+  onInspectReference: (ref: ResearchReference, excerpt?: string) => void,
+): React.ReactNode {
+  const citationButton = (num: number, excerpt?: string) => {
+    const ref = refsByIndex[num];
+    if (!ref) return `[${num}]`;
+    return (
+      <button
+        key={`cite-${num}-${Math.random().toString(36).slice(2, 8)}`}
+        type="button"
+        onClick={() => onInspectReference(ref, excerpt)}
+        title={ref.title ?? `Source [${num}]`}
+        className="inline-flex items-center justify-center rounded px-1 py-0.2 font-mono text-[11px] font-medium text-[#8FE9DC] bg-[#3FBFA8]/12 border border-[#3FBFA8]/25 hover:bg-[#3FBFA8]/30 hover:text-[#EDEAE2] transition-colors align-baseline focus:outline-none focus-visible:ring-1 focus-visible:ring-[#3FBFA8]"
+      >
+        [{num}]
+      </button>
+    );
+  };
 
-  return markdown.replace(/\[([^\]]+)\]/g, (fullMatch, inner: string) => {
-    const tokens = inner
-      .split(',')
-      .map((part) => part.trim())
-      .filter(Boolean);
-
-    if (tokens.length === 0 || !tokens.every((token) => Boolean(evidenceById[token]))) {
-      return fullMatch;
+  const walk = (node: React.ReactNode): React.ReactNode => {
+    if (node == null || typeof node === "boolean") return node;
+    if (typeof node === "string") {
+      const segments = parseCitationSegments(node);
+      if (!segments.some((s) => s.kind === "citation")) {
+        return stripUrls(node);
+      }
+      return segments.map((seg, i) => {
+        if (seg.kind === "text") return stripUrls(seg.value);
+        if (seg.number != null) return citationButton(seg.number);
+        const ev = evidenceById[seg.raw.replace(/^\[|\]$/g, "")];
+        if (ev) {
+          const num = evidenceByCitationIndex(ev);
+          if (num) return citationButton(num, ev.text);
+        }
+        // Unresolvable internal citation identifiers must never be rendered
+        // as raw text in user-facing output. Strip them silently.
+        return null;
+      });
     }
+    if (Array.isArray(node)) return <>{node.map((n, i) => <span key={i}>{walk(n)}</span>)}</>;
+    if (React.isValidElement(node)) {
+      const el = node as React.ReactElement<{ children?: React.ReactNode }>;
+      const rich = walk(el.props?.children);
+      if (rich === el.props?.children) return node;
+      return React.cloneElement(el, {}, rich);
+    }
+    return node;
+  };
 
-    return tokens
-      .map((token) => {
-        const ev = evidenceById[token];
-        const label = ev.citationIndex ? `[${ev.citationIndex}]` : '[EV]';
-        return `[${label}](#aurix-cite-${encodeURIComponent(token)})`;
-      })
-      .join(' ');
-  });
+  return walk(children);
+}
+
+/**
+ * Render report prose (plain text, not markdown) with citations as clickable
+ * numbered references, resolving raw evidence ids and stripping bare URLs.
+ */
+function renderProseWithCitations(
+  text: string,
+  refsByIndex: Record<number, ResearchReference>,
+  evidenceByCitationIndex: (ev: EvidenceRecord) => number | null,
+  evidenceById: Record<string, EvidenceRecord>,
+  onInspectReference: (ref: ResearchReference, excerpt?: string) => void,
+): React.ReactNode {
+  if (!text) return null;
+  const renderNode = (num: number, excerpt?: string) => {
+    const ref = refsByIndex[num];
+    if (!ref) return `[${num}]`;
+    return (
+      <button
+        key={`cite-${num}-${Math.random().toString(36).slice(2, 8)}`}
+        type="button"
+        onClick={() => onInspectReference(ref, excerpt)}
+        title={ref.title ?? `Source [${num}]`}
+        className="inline-flex items-center justify-center rounded px-1 py-0.2 font-mono text-[11px] font-medium text-[#8FE9DC] bg-[#3FBFA8]/12 border border-[#3FBFA8]/25 hover:bg-[#3FBFA8]/30 hover:text-[#EDEAE2] transition-colors align-baseline focus:outline-none focus-visible:ring-1 focus-visible:ring-[#3FBFA8]"
+      >
+        [{num}]
+      </button>
+    );
+  };
+  const segments = parseCitationSegments(text);
+  if (!segments.some((s) => s.kind === "citation")) return stripUrls(text);
+  return (
+    <>
+      {segments.map((seg, i) => {
+        if (seg.kind === "text") return stripUrls(seg.value);
+        if (seg.number != null) return renderNode(seg.number);
+        const ev = evidenceById[seg.raw.replace(/^\[|\]$/g, "")];
+        if (ev) {
+          const num = evidenceByCitationIndex(ev);
+          if (num) return renderNode(num, ev.text);
+        }
+        // Unresolvable internal citation identifiers must never be rendered
+        // as raw text in user-facing output. Strip them silently.
+        return null;
+      })}
+    </>
+  );
 }
 
 export function ResearchBriefing({
@@ -126,6 +208,13 @@ export function ResearchBriefing({
     [report.evidenceRecords]
   );
 
+  // Resolve an evidence record to its numbered citation index (for rendering
+  // raw evidence-id citations in the executive summary as clickable [N]).
+  const evidenceByCitationIndex = useCallback(
+    (ev: EvidenceRecord): number | null => ev.citationIndex ?? null,
+    []
+  );
+
   // Build deterministic, cleanly distinguishable Evidence IDs (EV-01, EV-02...) across mock subsections
   const evidenceCodeById = useMemo(() => {
     const map: Record<string, string> = {};
@@ -142,9 +231,21 @@ export function ResearchBriefing({
   }, [report.sections]);
 
   const formattedRawReport = useMemo(() => {
-    if (!report.rawReport) return '';
-    return linkifyReportEvidenceIds(report.rawReport, evidenceById);
-  }, [report.rawReport, evidenceById]);
+    // Citations are rendered as clickable [N] buttons by renderRichChildren in
+    // the markdown block renderers, so we do not pre-linkify raw evidence ids
+    // here (that produced dead #aurix-cite anchors instead of source links).
+    return report.rawReport ?? '';
+  }, [report.rawReport]);
+
+  // The executive summary renders the report body.  The component also renders
+  // a dedicated, cited-only "Sources & References" section, so strip any
+  // trailing "## References" block from the summary text to avoid rendering a
+  // duplicate bibliography.
+  const formattedExecutiveSummary = useMemo(() => {
+    // Strip the trailing References block; the component renders the single,
+    // cited-only Sources & References section instead (no duplicate).
+    return stripTrailingReferencesSection(report.rawReport ?? '');
+  }, [report.rawReport]);
 
   const handleCitationClick = (idx: number, evidenceIds?: string[]) => {
     const ref = referencesByIndex[idx];
@@ -375,20 +476,21 @@ return (
                     ),
                     h3: ({ children }) => (
                       <h4 className="mt-5 mb-2 font-display text-[14.5px] font-semibold tracking-tight text-[#8FE9DC]">
-                        {children}
+                        {renderRichChildren(children, referencesByIndex, evidenceByCitationIndex, evidenceById, onInspectReference)}
                       </h4>
                     ),
                     p: ({ children }) => {
+                      const rich = renderRichChildren(children, referencesByIndex, evidenceByCitationIndex, evidenceById, onInspectReference);
                       if (isAnalyticalCalloutText(children)) {
                         return (
                           <div className="my-4 rounded-r-md border-l-2 border-[#3FBFA8] bg-[#0E1216]/70 px-4 py-3 text-[14.5px] leading-[1.72] text-[#EDEAE2]">
-                            {children}
+                            {rich}
                           </div>
                         );
                       }
                       return (
                         <p className="text-[15px] leading-[1.78] text-[#C2C8C2] max-w-[74ch]">
-                          {children}
+                          {rich}
                         </p>
                       );
                     },
@@ -402,13 +504,17 @@ return (
                         {children}
                       </ol>
                     ),
-                    li: ({ children }) => <li className="pl-1">{children}</li>,
+                    li: ({ children }) => (
+                      <li className="pl-1">
+                        {renderRichChildren(children, referencesByIndex, evidenceByCitationIndex, evidenceById, onInspectReference)}
+                      </li>
+                    ),
                     strong: ({ children }) => (
                       <strong className="font-semibold text-[#EDEAE2]">{children}</strong>
                     ),
                     blockquote: ({ children }) => (
                       <blockquote className="my-4 rounded-md border border-[#2B8E7E]/50 bg-[#0E1216]/80 px-4 py-3 text-[14px] leading-relaxed text-[#EDEAE2]">
-                        {children}
+                        {renderRichChildren(children, referencesByIndex, evidenceByCitationIndex, evidenceById, onInspectReference)}
                       </blockquote>
                     ),
                     hr: () => <hr className="my-6 border-[#26313A]" />,
@@ -465,7 +571,7 @@ return (
                     },
                   }}
                 >
-                  {formattedRawReport}
+                  {formattedExecutiveSummary}
                 </ReactMarkdown>
               </div>
             ) : (

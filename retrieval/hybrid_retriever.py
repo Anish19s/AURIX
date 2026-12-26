@@ -10,6 +10,19 @@ from retrieval.reranker import rerank_evidence
 MAX_CANDIDATE_POOL = 50
 MAX_VECTOR_SLOTS = 15
 MAX_KEYWORD_SLOTS = 35
+
+# Grammatical stop words excluded when extracting entity-like tokens from
+# keyword-retrieved claims.  Domain terms (revenue, product, company, ...) are
+# deliberately NOT stop words so a claim clearly about a non-requested company
+# can still be detected via its capitalised entity token.
+_KEYWORD_STOP_WORDS = {
+    "the", "this", "that", "these", "those", "how", "what", "when", "where", "why",
+    "who", "is", "are", "was", "were", "do", "does", "did", "will", "would", "could",
+    "should", "can", "may", "might", "in", "on", "at", "to", "for", "of", "with",
+    "by", "from", "as", "and", "or", "but", "not", "no", "yes", "if", "then", "else",
+    "while", "before", "after", "during", "about", "into", "through", "over", "under",
+    "again", "further", "once",
+}
 # Bounded multi-hop: at most this many entity-to-entity hops, and at most this
 # many multi-hop candidate records, to keep traversal and rerank cost bounded.
 MAX_MULTI_HOP_HOPS = 2
@@ -259,6 +272,61 @@ def _select_entity_diverse_candidates(
     return selected[:max_claim_slots]
 
 
+def _keyword_claim_relevant(claim: dict, entity_set: set[str]) -> bool:
+    """Return True if a keyword claim concerns a requested entity or is ambiguous.
+
+    Excludes claims whose subject or object clearly names a non-requested
+    company without mentioning any requested entity.  Preserves ambiguous
+    evidence (no clear subject/object entity) and claims about requested
+    entities, so potentially relevant information is not aggressively
+    discarded.  Description text is not scanned for entity names because
+    capitalised words there are often adjectives or sentence-starters, not
+    company names.
+    """
+    if not entity_set:
+        return True
+
+    subject = str(claim.get("subject") or "").strip()
+    obj = str(claim.get("object") or "").strip()
+
+    # Collect capitalised entity-like tokens from subject and object only.
+    import re
+
+    mentioned: set[str] = set()
+    for field in (subject, obj):
+        for match in re.finditer(
+            r"\b([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)\b", field
+        ):
+            token = match.group(1).lower()
+            if token not in _KEYWORD_STOP_WORDS:
+                mentioned.add(token)
+        for match in re.finditer(r"\b([A-Z][a-zA-Z]+)\b", field):
+            token = match.group(1).lower()
+            if token not in _KEYWORD_STOP_WORDS:
+                mentioned.add(token)
+
+    # If any requested entity appears in subject/object, the claim is relevant.
+    if any(qe in subject.lower() or qe in obj.lower() for qe in entity_set):
+        return True
+
+    # Claim clearly names non-requested entities in subject/object and no
+    # requested entities -> exclude.
+    non_requested = mentioned - entity_set
+    if non_requested:
+        return False
+
+    return True
+
+
+def _safe_execute_read(session, fn, *args, **kwargs):
+    """Run a single Neo4j read and return ``(result, error)``.
+    """
+    try:
+        return session.execute_read(fn, *args, **kwargs), None
+    except Exception as exc:  # noqa: BLE001 - captured per channel
+        return None, exc
+
+
 def hybrid_retrieve(
     driver,
     client,
@@ -267,7 +335,30 @@ def hybrid_retrieve(
     entity_names: list[str] | None = None,
     limit: int = 15,
 ) -> dict:
-    query_embedding = generate_embedding(client, query, "RETRIEVAL_QUERY")
+    channel_errors: dict[str, str | None] = {
+        "embedding": None,
+        "vector": None,
+        "graph_entity": None,
+        "graph_multi_hop": None,
+        "graph_keyword": None,
+        "expand": None,
+        "rerank": None,
+    }
+
+    # Query embedding is only needed for the vector channel.  If it is
+    # unavailable or malformed (empty/non-finite/non-numeric) we still run graph
+    # retrieval (which does not need it) and record a vector-channel error.
+    try:
+        query_embedding = generate_embedding(client, query, "RETRIEVAL_QUERY")
+        # Validate before use: an empty/invalid query vector must not reach the
+        # index (it would error there).  On failure we skip the vector channel
+        # but continue with graph retrieval.
+        from retrieval.vector_retriever import _validate_query_vector
+
+        query_embedding = _validate_query_vector(query_embedding)
+    except Exception as exc:  # noqa: BLE001 - embedding channel only
+        channel_errors["embedding"] = str(exc)
+        query_embedding = None
 
     # Resolve the effective entity list: explicit multi-entity list takes
     # precedence; fall back to a single entity_name for backward compatibility.
@@ -277,8 +368,19 @@ def hybrid_retrieve(
         entity_names_lower = [n.strip().lower() for n in names if n and n.strip()]
 
     with driver.session() as session:
-        evidences = session.execute_read(retrieve_similar_evidence, query_embedding, limit)
+        # ---- Vector channel (independent of graph) ----
+        evidences = []
+        if query_embedding is not None:
+            evidences, vec_err = _safe_execute_read(
+                session, retrieve_similar_evidence, query_embedding, limit
+            )
+            if vec_err is not None:
+                channel_errors["vector"] = str(vec_err)
+                evidences = []
+        else:
+            channel_errors["vector"] = "query embedding unavailable; vector retrieval skipped"
 
+        # ---- Graph channel (independent of vector) ----
         claims_for_entity = []
         if names:
             if len(names) == 1 and not entity_names:
@@ -286,41 +388,64 @@ def hybrid_retrieve(
                 # Tag each row with the requested entity so structural
                 # attribution is exact (the Cypher returns only this entity's rows).
                 requested = names[0]
-                claims_for_entity = [
-                    {**c, "entity_names": [requested]}
-                    for c in session.execute_read(
-                        retrieve_claims_for_entity, requested
-                    )
-                ]
+                claims_for_entity, err = _safe_execute_read(
+                    session, retrieve_claims_for_entity, requested
+                )
+                if err is not None:
+                    channel_errors["graph_entity"] = str(err)
+                    claims_for_entity = []
+                else:
+                    claims_for_entity = [
+                        {**c, "entity_names": [requested]}
+                        for c in (claims_for_entity or [])
+                    ]
             else:
                 # Multi-entity: one query matching any entity, deduped below.
-                claims_for_entity = session.execute_read(
-                    retrieve_claims_for_entities, names
+                claims_for_entity, err = _safe_execute_read(
+                    session, retrieve_claims_for_entities, names
                 )
+                if err is not None:
+                    channel_errors["graph_entity"] = str(err)
+                    claims_for_entity = []
 
         # Bounded multi-hop traversal (only when entities are provided) to
         # reach evidence via company -> product -> claim -> evidence and
         # related entity hops. Results are merged with single-hop results.
         multi_hop_claims = []
         if names:
-            multi_hop_claims = session.execute_read(
+            multi_hop_claims, err = _safe_execute_read(
+                session,
                 retrieve_claims_via_multi_hop,
                 names,
                 max_hops=MAX_MULTI_HOP_HOPS,
                 max_results=MAX_MULTI_HOP_RESULTS,
-            ) if names else []
+            )
+            if err is not None:
+                channel_errors["graph_multi_hop"] = str(err)
+                multi_hop_claims = []
 
         # Batch-expand all evidence contexts in a single Neo4j query
         # instead of one round-trip per evidence.
         evidence_ids = [e["evidence_id"] for e in evidences]
-        expanded_map = session.execute_read(
-            expand_evidence_contexts_batch, evidence_ids
-        ) if evidence_ids else {}
+        expanded_map = {}
+        if evidence_ids:
+            expanded_map, err = _safe_execute_read(
+                session, expand_evidence_contexts_batch, evidence_ids
+            )
+            if err is not None:
+                channel_errors["expand"] = str(err)
+                expanded_map = {}
 
         list_of_words = extract_keywords(query)
         cl = []
         for l in list_of_words:
-            claim = session.execute_read(retrieve_claims_by_keyword, l)
+            claim, err = _safe_execute_read(session, retrieve_claims_by_keyword, l)
+            if err is not None:
+                channel_errors["graph_keyword"] = (
+                    (channel_errors["graph_keyword"] + "; " if channel_errors["graph_keyword"] else "")
+                    + str(err)
+                )
+                claim = []
             cl.append(claim)
 
         # Build evidence records from vector retrieval
@@ -405,8 +530,12 @@ def hybrid_retrieve(
         for claim in multi_hop_claims:
             _add_claims([claim], "multi_hop")
 
+        # Keyword claims: exclude clearly unrelated-company claims while
+        # preserving ambiguous and on-entity evidence.
         for c1 in cl:
             for c in c1:
+                if entity_key and not _keyword_claim_relevant(c, entity_key):
+                    continue
                 _add_claims([c], "keyword")
 
         # Final dedup by evidence_id merging entity attribution.
@@ -426,15 +555,23 @@ def hybrid_retrieve(
         vector_evidences = list(res.values())
         all_candidates = _select_balanced_candidates(vector_evidences, claim_evidences)
 
-        ranked_evidences = rerank_evidence(
-            client,
-            query,
-            all_candidates,
-            limit
-        )
+        # Reranking is a best-effort enhancement. If it fails (e.g. embedding
+        # provider unavailable), still return the retrieved candidates so no
+        # evidence is discarded.
+        try:
+            ranked_evidences = rerank_evidence(
+                client,
+                query,
+                all_candidates,
+                limit
+            )
+        except Exception as exc:  # noqa: BLE001 - rerank enhancement only
+            channel_errors["rerank"] = str(exc)
+            ranked_evidences = all_candidates
 
         return {
             "query": query,
             "evidences": ranked_evidences,
             "claims": merged_claims,
+            "channel_errors": channel_errors,
         }

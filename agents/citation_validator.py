@@ -93,9 +93,10 @@ def validate_citations(report: str, valid_citations: dict) -> dict:
 # Metric synonym normalization map - explicit, limited set
 METRIC_SYNONYMS = {
     "token cost": ["token cost", "cost per token", "cost/token"],
-    "inference performance": ["inference performance", "inference throughput", "inference speed", "generation throughput"],
+    "inference performance": ["inference performance", "inference throughput", "inference speed", "generation throughput", "mlperf inference"],
     "training performance": ["training performance", "training throughput", "training speed", "mlperf training"],
     "revenue": ["revenue", "sales", "turnover"],
+    "market cap": ["market cap", "market capitalization", "market value", "valuation"],
     "market share": ["market share", "marketshare", "share of market"],
     "throughput": ["throughput", "tokens per second", "tokens/sec", "tps"],
     "latency": ["latency", "response time", "time to first token", "ttft"],
@@ -218,6 +219,230 @@ def _extract_numerical_claims(text: str) -> list[dict]:
             if c.get("qualifier") and not seen[key].get("qualifier"):
                 seen[key] = c
     return list(seen.values())
+
+
+# ---------------------------------------------------------------------------
+# Date / period extraction
+# ---------------------------------------------------------------------------
+
+_DATE_PATTERNS = [
+    # ISO date: 2024-12-31
+    (r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b", "iso"),
+    # Month DD, YYYY: December 31, 2024
+    (r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(\d{4})\b", "month_day_year"),
+    # DD Month YYYY: 31 December 2024
+    (r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})\b", "day_month_year"),
+    # Quarter: Q1 2024, Q2 2025
+    (r"\bQ([1-4])\s+(\d{4})\b", "quarter"),
+    # Calendar/fiscal year: FY2024, FY 2024, calendar 2024, in 2024
+    (r"\b(?:FY|Fiscal\s+Year|Calendar\s+Year)?\s*(\d{4})\b", "year"),
+]
+
+
+def _extract_dates_periods(text: str) -> list[dict]:
+    """Extract dates and reporting periods from text.
+
+    Returns a list of dicts with keys: ``kind`` ("iso", "month_day_year",
+    "day_month_year", "quarter", "year"), ``raw`` (matched text), ``value``
+    (normalized string), ``start``/``end`` (match span).
+    """
+    if not text:
+        return []
+    results: list[dict] = []
+    for pattern, kind in _DATE_PATTERNS:
+        for match in re.finditer(pattern, text, re.IGNORECASE):
+            raw = match.group(0)
+            if kind == "iso":
+                value = f"{match.group(1)}-{int(match.group(2)):02d}-{int(match.group(3)):02d}"
+            elif kind == "month_day_year":
+                months = {
+                    "january": 1, "february": 2, "march": 3, "april": 4,
+                    "may": 5, "june": 6, "july": 7, "august": 8,
+                    "september": 9, "october": 10, "november": 11, "december": 12,
+                }
+                m = months.get(match.group(1).lower())
+                value = f"{match.group(3)}-{m:02d}-{int(match.group(2)):02d}" if m else raw
+            elif kind == "day_month_year":
+                months = {
+                    "january": 1, "february": 2, "march": 3, "april": 4,
+                    "may": 5, "june": 6, "july": 7, "august": 8,
+                    "september": 9, "october": 10, "november": 11, "december": 12,
+                }
+                m = months.get(match.group(2).lower())
+                value = f"{match.group(3)}-{m:02d}-{int(match.group(1)):02d}" if m else raw
+            elif kind == "quarter":
+                value = f"Q{match.group(1)} {match.group(2)}"
+            elif kind == "year":
+                value = match.group(1)
+            else:
+                value = raw
+            results.append({
+                "kind": kind,
+                "raw": raw,
+                "value": value,
+                "start": match.start(),
+                "end": match.end(),
+            })
+    return results
+
+
+def _dates_overlap(claim_dates: list[dict], ev_dates: list[dict]) -> bool:
+    """Return True if any claim date/period is compatible with any evidence date.
+
+    Compatible means exact match (same normalized value) or a claim year that
+    contains an evidence quarter/date.  Returns False when both sides have dates
+    but none match — evidence from a different period does not support a
+    claim about a specific date.
+    """
+    if not claim_dates or not ev_dates:
+        return True  # No dates to compare — cannot assert a date mismatch.
+
+    claim_values = {d["value"] for d in claim_dates}
+    ev_values = {d["value"] for d in ev_dates}
+
+    # Direct exact match.
+    if claim_values & ev_values:
+        return True
+
+    # Claim year contains evidence quarter/date: claim "2024" vs evidence "Q2 2024".
+    for cv in claim_values:
+        for ev in ev_dates:
+            if ev["kind"] == "quarter" and cv in ev["value"]:
+                return True
+            if ev["kind"] == "iso" and ev["value"].startswith(cv + "-"):
+                return True
+            if ev["kind"] in ("month_day_year", "day_month_year") and ev["value"].startswith(cv + "-"):
+                return True
+
+    # Both have years but they differ.
+    claim_years = {d["value"] for d in claim_dates if d["kind"] == "year"}
+    ev_years = {d["value"] for d in ev_dates if d["kind"] == "year"}
+    if claim_years and ev_years and not (claim_years & ev_years):
+        return False
+
+    return False
+
+
+# ---------------------------------------------------------------------------
+# Relationship keyword extraction
+# ---------------------------------------------------------------------------
+
+_RELATIONSHIP_CATEGORIES = {
+    "partnership": ["partner", "partnership", "strategic", "alliance", "collaborat", "joint venture", "cooperat"],
+    "supply": ["supply", "manufactur", "produce", "vendor", "supplier", "supply agreement"],
+    "investment": ["invest", "funding", "capital", "convertible note", "equity", "stake"],
+    "acquisition": ["acquir", "acquisition", "buy", "purchase", "merger", "takeover"],
+}
+
+
+def _extract_relationship_types(text: str) -> set[str]:
+    """Extract relationship categories mentioned in text.
+
+    Returns a set of canonical relationship type names found in the text.
+    """
+    if not text:
+        return set()
+    text_lower = text.lower()
+    found: set[str] = set()
+    for category, keywords in _RELATIONSHIP_CATEGORIES.items():
+        for kw in keywords:
+            if kw in text_lower:
+                found.add(category)
+                break
+    return found
+
+
+def _relationships_compatible(claim_rels: set[str], ev_rels: set[str]) -> bool:
+    """Return True if claim relationship types are compatible with evidence.
+
+    If either side has no relationship types, returns True (cannot assert mismatch).
+    If both have types and they overlap, returns True.
+    If both have types and they don't overlap, returns False.
+    """
+    if not claim_rels or not ev_rels:
+        return True
+    return bool(claim_rels & ev_rels)
+
+
+# ---------------------------------------------------------------------------
+# Benchmark extraction
+# ---------------------------------------------------------------------------
+
+_BENCHMARK_PATTERNS = [
+    r"\bMLPerf\s+(?:Inference|Training|Cloud|Edge|Client)\b",
+    r"\bMLPerf\b",
+    r"\bSPEC\s+(?:CPU|Int|FP|Rate|Speed)\b",
+    r"\bSPEC\b",
+    r"\bTPC\s+(?:C|H|DS|E|W)\b",
+    r"\bTPC\b",
+    r"\b(?:industry\s+)?benchmark\b",
+]
+
+
+def _extract_benchmarks(text: str) -> set[str]:
+    """Extract benchmark names mentioned in text.
+
+    Prefers longer, more specific matches (e.g. ``MLPerf Inference`` over bare
+    ``MLPerf``) so that different benchmark suites are distinguished.
+    """
+    if not text:
+        return set()
+    matches: list[str] = []
+    for pattern in _BENCHMARK_PATTERNS:
+        for match in re.finditer(pattern, text, re.IGNORECASE):
+            matches.append(match.group(0).strip())
+    # Deduplicate: if a shorter match is contained within a longer one, drop it.
+    matches.sort(key=len, reverse=True)
+    kept: list[str] = []
+    for m in matches:
+        if not any(m in k for k in kept):
+            kept.append(m)
+    return set(kept)
+
+
+def _benchmarks_compatible(claim_bms: set[str], ev_bms: set[str]) -> bool:
+    """Return True if claim benchmarks are compatible with evidence benchmarks.
+
+    If either side has no benchmarks, returns True. If both have benchmarks
+    and they don't overlap, returns False (different benchmarks).
+    """
+    if not claim_bms or not ev_bms:
+        return True
+    return bool(claim_bms & ev_bms)
+
+
+# ---------------------------------------------------------------------------
+# Currency amount comparison
+# ---------------------------------------------------------------------------
+
+def _currency_claims(numerical_claims: list[dict]) -> list[dict]:
+    """Return only currency-typed numerical claims."""
+    return [c for c in numerical_claims if c.get("type") == "currency"]
+
+
+def _amounts_compatible(claim_amounts: list[dict], ev_amounts: list[dict]) -> bool:
+    """Return True if any claim currency amount is approximately matched by
+    any evidence currency amount (within 2x tolerance for order-of-magnitude
+    differences, exact for close values).
+
+    Returns False when both sides have amounts but none are compatible —
+    evidence about a different amount does not support a claim about a
+    specific figure.
+    """
+    if not claim_amounts or not ev_amounts:
+        return True  # No amounts to compare — cannot assert an amount mismatch.
+
+    for ca in claim_amounts:
+        for ea in ev_amounts:
+            if ca["unit"] != ea["unit"]:
+                continue
+            # Exact match.
+            if ca["value"] == ea["value"]:
+                return True
+            # Within 2x tolerance (order-of-magnitude sanity, not equality).
+            if ea["value"] > 0 and 0.5 <= ca["value"] / ea["value"] <= 2.0:
+                return True
+    return False
 
 
 def _get_evidence_claims(evidence: dict) -> list[dict]:
@@ -661,7 +886,13 @@ def deterministic_claim_evidence_check(
         claim_entities = _extract_entities(claim_sentence)
         claim_numerical = _extract_numerical_claims(claim_sentence)
         claim_comparison = _extract_comparison_info(claim_sentence)
-        claim_metric = _normalize_metric(" ".join(re.findall(r'(token cost|inference performance|training performance|revenue|market share|throughput|latency|cost per token|inference throughput|inference speed|generation throughput|tokens per second|tokens/sec|tps|latency|response time|time to first token|ttft|performance)', claim_sentence, re.IGNORECASE)))
+        # Collect ALL metrics mentioned in the claim (not just the first match).
+        _metric_words = re.findall(
+            r'(token cost|inference performance|training performance|revenue|market share|market cap|market capitalization|valuation|throughput|latency|cost per token|inference throughput|inference speed|generation throughput|tokens per second|tokens/sec|tps|response time|time to first token|ttft|performance)',
+            claim_sentence, re.IGNORECASE,
+        )
+        claim_metrics = {_normalize_metric(mw) for mw in _metric_words if _normalize_metric(mw)}
+        claim_metric = sorted(claim_metrics)[0] if claim_metrics else ""
         
         # Extract information from evidence claims
         evidence_entities = set()
@@ -697,7 +928,26 @@ def deterministic_claim_evidence_check(
                 if en.get("qualifier") and not seen_ev_num[key].get("qualifier"):
                     seen_ev_num[key] = en
         evidence_numerical = list(seen_ev_num.values())
-        
+
+        # Extract dates / periods from claim sentence and evidence text.
+        claim_dates = _extract_dates_periods(claim_sentence)
+        evidence_dates = _extract_dates_periods(evidence_text)
+        # Also extract dates from evidence claim descriptions.
+        for ec in evidence_claims:
+            ec_desc = ec.get("description") or ec.get("evidence_text") or ""
+            evidence_dates.extend(_extract_dates_periods(ec_desc))
+        # Deduplicate dates by (kind, value).
+        seen_dates = {}
+        for d in evidence_dates:
+            key = (d["kind"], d["value"])
+            if key not in seen_dates:
+                seen_dates[key] = d
+        evidence_dates = list(seen_dates.values())
+
+        # Extract currency amounts from claim and evidence.
+        claim_amounts = _currency_claims(claim_numerical)
+        evidence_amounts = _currency_claims(evidence_numerical)
+
         # Build finding
         finding = {
             "citation_id": citation_id,
@@ -709,12 +959,16 @@ def deterministic_claim_evidence_check(
                 "numerical_claims": evidence_numerical[:5],  # limit
                 "metrics": list(evidence_metrics),
                 "comparisons": evidence_comparisons[:3],
+                "dates": evidence_dates[:5],
+                "amounts": evidence_amounts[:5],
             },
             "claim_summary": {
                 "entities": claim_entities,
                 "numerical_claims": claim_numerical,
                 "metric": claim_metric,
                 "comparison": claim_comparison,
+                "dates": claim_dates,
+                "amounts": claim_amounts,
             },
             "severity": "low",
         }
@@ -759,14 +1013,56 @@ def deterministic_claim_evidence_check(
                     "explanation": f"Claim subject '{claim_subject}' not found as main subject in evidence. Evidence focuses on: {', '.join(evidence_subjects[:3])}",
                     "severity": "high",
                 })
-        
+
+        # CHECK 1B: Relationship Type Mismatch
+        # If entities match but the relationship type differs (e.g. claim says
+        # "partners" while evidence says "supply agreement"), the evidence does
+        # not substantively support the claim's relationship assertion.
+        claim_rels = _extract_relationship_types(claim_sentence)
+        evidence_rels: set[str] = set()
+        for ec in evidence_claims:
+            ec_text = ec.get("description") or ec.get("predicate") or ec.get("object") or ""
+            evidence_rels.update(_extract_relationship_types(ec_text))
+        if evidence_text:
+            evidence_rels.update(_extract_relationship_types(evidence_text))
+        if claim_rels and evidence_rels and not _relationships_compatible(claim_rels, evidence_rels):
+            finding["mismatches"].append({
+                "category": "relationship_mismatch",
+                "claim_side": ", ".join(sorted(claim_rels)),
+                "evidence_side": ", ".join(sorted(evidence_rels)),
+                "explanation": f"Claim asserts relationship type(s) {', '.join(sorted(claim_rels))} but evidence describes {', '.join(sorted(evidence_rels))}; these are different commercial relationships.",
+                "severity": "high",
+            })
+
+        # CHECK 1C: Benchmark Mismatch
+        # Evidence from a different benchmark does not support a claim about
+        # a specific benchmark result.
+        claim_bms = _extract_benchmarks(claim_sentence)
+        evidence_bms: set[str] = set()
+        for ec in evidence_claims:
+            ec_text = ec.get("description") or ec.get("evidence_text") or ""
+            evidence_bms.update(_extract_benchmarks(ec_text))
+        if evidence_text:
+            evidence_bms.update(_extract_benchmarks(evidence_text))
+        if claim_bms and evidence_bms and not _benchmarks_compatible(claim_bms, evidence_bms):
+            finding["mismatches"].append({
+                "category": "benchmark_mismatch",
+                "claim_side": ", ".join(sorted(claim_bms)),
+                "evidence_side": ", ".join(sorted(evidence_bms)),
+                "explanation": f"Claim references benchmark(s) {', '.join(sorted(claim_bms))} but evidence references benchmark(s) {', '.join(sorted(evidence_bms))}; evidence from a different benchmark does not support the claim.",
+                "severity": "high",
+            })
+
         # CHECK 2: Metric Mismatch
-        if claim_metric and claim_metric not in evidence_metrics:
+        # Check every metric mentioned in the claim against evidence metrics.
+        claim_metric_list = sorted(claim_metrics)
+        unmatched_metrics = [m for m in claim_metric_list if m not in evidence_metrics]
+        if unmatched_metrics:
             finding["mismatches"].append({
                 "category": "metric_mismatch",
-                "claim_side": claim_metric,
+                "claim_side": ", ".join(unmatched_metrics),
                 "evidence_side": list(evidence_metrics),
-                "explanation": f"Claim metric '{claim_metric}' not found in evidence metrics: {', '.join(evidence_metrics)}",
+                "explanation": f"Claim metric(s) {', '.join(unmatched_metrics)} not found in evidence metrics: {', '.join(evidence_metrics)}",
                 "severity": "high",
             })
         
@@ -922,7 +1218,39 @@ def deterministic_claim_evidence_check(
                     "explanation": f"Evidence uses qualifier '{term}' but claim presents as confirmed fact",
                     "severity": "medium",
                 })
-        
+
+        # CHECK 6: Date / Period Mismatch
+        # Evidence from a different reporting period does not support a claim
+        # about a specific date.  When both sides have dates but none match,
+        # flag a date_period_mismatch.
+        claim_date_values = {d["value"] for d in claim_dates}
+        evidence_date_values = {d["value"] for d in evidence_dates}
+        if claim_date_values and evidence_date_values and not _dates_overlap(claim_dates, evidence_dates):
+            claim_dates_str = ", ".join(d["raw"] for d in claim_dates)
+            evidence_dates_str = ", ".join(d["raw"] for d in evidence_dates)
+            finding["mismatches"].append({
+                "category": "date_period_mismatch",
+                "claim_side": claim_dates_str,
+                "evidence_side": evidence_dates_str,
+                "explanation": f"Claim references period(s) {claim_dates_str} but evidence references period(s) {evidence_dates_str}; evidence from a different period does not support the claim's date.",
+                "severity": "high",
+            })
+
+        # CHECK 7: Currency Amount Mismatch
+        # Evidence about a different currency amount does not support a claim
+        # about a specific figure.  When both sides have amounts but none are
+        # compatible, flag an amount_mismatch.
+        if claim_amounts and evidence_amounts and not _amounts_compatible(claim_amounts, evidence_amounts):
+            claim_amounts_str = ", ".join(f"{a['value']}{a['unit']}" for a in claim_amounts)
+            evidence_amounts_str = ", ".join(f"{a['value']}{a['unit']}" for a in evidence_amounts)
+            finding["mismatches"].append({
+                "category": "amount_mismatch",
+                "claim_side": claim_amounts_str,
+                "evidence_side": evidence_amounts_str,
+                "explanation": f"Claim references amount(s) {claim_amounts_str} but evidence references amount(s) {evidence_amounts_str}; evidence about a different amount does not support the claim's figure.",
+                "severity": "high",
+            })
+
         # Deduplicate mismatches by (category, claim_side, evidence_side)
         dedup = {}
         for m in finding["mismatches"]:
@@ -962,6 +1290,44 @@ def deterministic_claim_evidence_check(
             key=lambda s: sev_rank.get(s, 0),
             default="low",
         )
+
+        # Support level classification:
+        #   "direct"    - no mismatches; evidence substantively supports the whole claim.
+        #   "partial"   - entities match but some aspect (date, amount, qualifier) differs;
+        #                 evidence supports part of the claim, not the whole thing.
+        #   "contextual" - same entities/topic but no substantive support for the
+        #                 specific assertion (different amounts, dates, metrics).
+        #   "unsupported" - entity mismatch or no supporting evidence at all.
+        mismatch_categories = {m["category"] for m in finding["mismatches"]}
+        has_entity_mismatch = "entity_mismatch" in mismatch_categories
+        has_metric_mismatch = "metric_mismatch" in mismatch_categories
+        has_date_mismatch = "date_period_mismatch" in mismatch_categories
+        has_amount_mismatch = "amount_mismatch" in mismatch_categories
+        has_relationship_mismatch = "relationship_mismatch" in mismatch_categories
+        has_benchmark_mismatch = "benchmark_mismatch" in mismatch_categories
+        has_comparison_issue = {
+            "comparison_target_mismatch", "direction_reversal"
+        } & mismatch_categories
+        has_qualifier_issue = "qualifier_strengthening" in mismatch_categories
+        has_numerical_issue = {
+            "numerical_mismatch", "numerical_ambiguity"
+        } & mismatch_categories
+
+        if has_entity_mismatch or not finding["mismatches"] and claim_subject and not claim_is_main_subject:
+            support_level = "unsupported"
+        elif not finding["mismatches"]:
+            support_level = "direct"
+        elif has_date_mismatch or has_amount_mismatch or has_comparison_issue or has_metric_mismatch or has_relationship_mismatch or has_benchmark_mismatch:
+            # Core substantive aspects differ: evidence is contextual at best.
+            support_level = "contextual"
+        elif has_qualifier_issue or has_numerical_issue:
+            # Numerical/qualifier differences suggest partial support.
+            support_level = "partial"
+        else:
+            support_level = "partial"
+
+        finding["support_level"] = support_level
+
         # Ambiguity: flagged when clause attribution failed or any mismatch is
         # explicitly ambiguous (numerical cross-metric etc.).
         finding["ambiguous"] = bool(

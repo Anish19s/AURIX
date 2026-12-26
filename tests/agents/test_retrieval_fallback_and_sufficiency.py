@@ -158,3 +158,133 @@ def test_execute_research_plan_all_success_has_no_errors(monkeypatch):
     result = execute_research_plan("driver", "client", plan)
     assert all(t["error"] is None for t in result["completed_tasks"])
     assert all(len(t["result"]["evidences"]) == 1 for t in result["completed_tasks"])
+
+
+# ---------------------------------------------------------------------------
+# Fix 2: Deterministic web rescue regression tests
+# ---------------------------------------------------------------------------
+
+
+def _make_gap(gap_id, req_id, question, missing_area="missing"):
+    return {
+        "gap_id": gap_id,
+        "req_id": req_id,
+        "task_id": f"T{gap_id[1:]}" if gap_id.startswith("G") else "T1",
+        "research_question": question,
+        "missing_area": missing_area,
+        "priority": 1,
+    }
+
+
+def test_rescue_triggers_for_insufficient_gaps(monkeypatch):
+    """Gaps with no follow-up evidence trigger a web rescue search."""
+    from agents.research_orchestrator import _rescue_insufficient_gaps
+
+    search_calls = []
+
+    def fake_search(query, max_results=5):
+        search_calls.append(query)
+        return {"results": [{"url": "https://example.com/rescue", "title": "Rescue",
+                             "content": "rescue content", "score": 0.9}], "error": None}
+
+    monkeypatch.setattr("agents.web_search.search_web", fake_search)
+
+    gap_analysis = {"gaps": [_make_gap("G1", "R1", "What is NVIDIA's revenue?")]}
+    followup_results = {"final_results": [
+        {
+            "gap_id": "G1",
+            "verification": {"verified": False, "status": "insufficiently_supported"},
+            "result": {"evidences": []},
+        }
+    ]}
+
+    rescue = _rescue_insufficient_gaps(gap_analysis, followup_results)
+
+    assert len(rescue) == 1
+    assert search_calls == ["What is NVIDIA's revenue?"]
+    assert rescue[0]["verification"]["status"] == "adequately_covered"
+    assert len(rescue[0]["evidences"]) == 1
+
+
+def test_rescue_skips_for_adequate_gaps(monkeypatch):
+    """Gaps with adequate follow-up evidence do NOT trigger a web rescue."""
+    from agents.research_orchestrator import _rescue_insufficient_gaps
+
+    search_calls = []
+
+    def fake_search(query, max_results=5):
+        search_calls.append(query)
+        return {"results": [], "error": None}
+
+    monkeypatch.setattr("agents.web_search.search_web", fake_search)
+
+    gap_analysis = {"gaps": [_make_gap("G1", "R1", "What is NVIDIA's revenue?")]}
+    followup_results = {"final_results": [
+        {
+            "gap_id": "G1",
+            "verification": {"verified": True, "status": "adequately_covered"},
+            "result": {"evidences": [{"evidence_id": "E1", "text": "ok"}]},
+        }
+    ]}
+
+    rescue = _rescue_insufficient_gaps(gap_analysis, followup_results)
+
+    assert rescue == []
+    assert search_calls == []
+
+
+def test_rescue_skips_when_no_gaps(monkeypatch):
+    """No gaps means no web rescue."""
+    from agents.research_orchestrator import _rescue_insufficient_gaps
+
+    search_calls = []
+
+    def fake_search(query, max_results=5):
+        search_calls.append(query)
+        return {"results": [], "error": None}
+
+    monkeypatch.setattr("agents.web_search.search_web", fake_search)
+
+    gap_analysis = {"gaps": []}
+    followup_results = {"final_results": []}
+
+    rescue = _rescue_insufficient_gaps(gap_analysis, followup_results)
+
+    assert rescue == []
+    assert search_calls == []
+
+
+def test_rescue_dedupes_questions(monkeypatch):
+    """Duplicate gap questions are not searched twice."""
+    from agents.research_orchestrator import _rescue_insufficient_gaps
+
+    search_calls = []
+
+    def fake_search(query, max_results=5):
+        search_calls.append(query)
+        return {"results": [{"url": "https://example.com/x", "title": "X",
+                             "content": "content", "score": 0.8}], "error": None}
+
+    monkeypatch.setattr("agents.web_search.search_web", fake_search)
+
+    gap_analysis = {"gaps": [
+        _make_gap("G1", "R1", "What is NVIDIA's revenue?"),
+        _make_gap("G2", "R2", "What is NVIDIA's revenue?"),  # duplicate question
+    ]}
+    followup_results = {"final_results": [
+        {
+            "gap_id": "G1",
+            "verification": {"verified": False, "status": "insufficiently_supported"},
+            "result": {"evidences": []},
+        },
+        {
+            "gap_id": "G2",
+            "verification": {"verified": False, "status": "insufficiently_supported"},
+            "result": {"evidences": []},
+        },
+    ]}
+
+    rescue = _rescue_insufficient_gaps(gap_analysis, followup_results)
+
+    assert len(rescue) == 1
+    assert search_calls == ["What is NVIDIA's revenue?"]

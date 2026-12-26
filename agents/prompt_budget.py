@@ -229,6 +229,258 @@ def _as_claim_items(claims: Any) -> list[dict]:
     return []
 
 
+_FILING_MARKERS = (
+    "form 10-k",
+    "form 10-q",
+    "form 10-k/a",
+    "form s-1",
+    "form 8-k",
+    "annual report",
+    "quarterly report",
+    "10-k",
+    "10-q",
+)
+
+_GENERIC_SUBJECT_TERMS = {
+    "common stock",
+    "common shares",
+    "ordinary shares",
+    "shares",
+    "share",
+    "stock",
+    "equity",
+    "revenue",
+    "revenues",
+    "sales",
+    "investment",
+    "investments",
+    "the company",
+    "company",
+    "it",
+    "they",
+    "we",
+    "us",
+    "this",
+    "that",
+}
+
+
+def _legal_suffix_entity(title: str) -> str:
+    import re as _re
+
+    match = _re.match(
+        r"^([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*?)\s+"
+        r"(?:Inc\.?|Corporation|Corp\.?|Ltd\.?|LLC|plc|SA|NV|AG|Co\.?)\b",
+        title,
+    )
+    if match:
+        return match.group(1)
+    return ""
+
+
+def _is_filing_title(title: str) -> bool:
+    lowered = str(title).lower()
+    return any(marker in lowered for marker in _FILING_MARKERS)
+
+
+def _source_issuer(evidence: dict) -> str:
+    """Conservative issuer/company for an evidence record.
+
+    Prefers an explicit entity/issuer/source_company field.  Otherwise, only
+    infers the issuer from the source title when the title carries a legal
+    suffix or a filing marker (e.g. ``Intel Corporation Form 10-K``).  Arbitrary
+    titles (web pages, news headlines) are NOT used to infer an issuer, so an
+    ambiguous source yields ``""`` instead of a guessed company.
+    """
+    expanded = evidence.get("expanded_context") or {}
+    for key in ("source_company", "issuer", "company", "entity_names"):
+        value = evidence.get(key) or expanded.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+        if isinstance(value, list) and value:
+            for item in value:
+                if isinstance(item, str) and item.strip():
+                    return item.strip()
+    sources = expanded.get("sources") or []
+    if isinstance(sources, dict):
+        sources = [sources]
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+        for key in ("source_company", "issuer", "company"):
+            value = source.get(key)
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+        title = source.get("source_title") or source.get("title")
+        if not title:
+            continue
+        issuer = _legal_suffix_entity(str(title))
+        if issuer:
+            return issuer
+        if _is_filing_title(str(title)):
+            import re as _re
+
+            match = _re.match(r"^([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)", str(title))
+            if match:
+                return match.group(1)
+    # Fall back to the evidence's own top-level source metadata (as carried in
+    # retrieval results) before concluding the issuer is unknown.
+    top_title = evidence.get("source_title") or evidence.get("title")
+    if top_title:
+        title = str(top_title)
+        issuer = _legal_suffix_entity(title)
+        if issuer:
+            return issuer
+        if _is_filing_title(title):
+            import re as _re
+
+            match = _re.match(r"^([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)", title)
+            if match:
+                return match.group(1)
+    return ""
+
+
+def _generic_subject(text: str | None) -> bool:
+    if not text:
+        return True
+    normalized = str(text).strip().lower()
+    return normalized in _GENERIC_SUBJECT_TERMS or normalized in {
+        term.strip() for term in _GENERIC_SUBJECT_TERMS
+    }
+
+
+def _counterparty(predicate: str, description: str, issuer: str) -> str:
+    """Best-effort non-issuer counterparty mentioned in the claim predicate.
+
+    Only inspects the predicate (the relationship verb/object side) and looks
+    for a capitalized company-like token that is not the issuer.  Keeps the
+    relationship explicit (e.g. ``shares issued to NVIDIA`` -> NVIDIA) without
+    guessing from arbitrary narrative text.
+    """
+    import re as _re
+
+    text = str(predicate or "").strip()
+    if not text:
+        return ""
+    issuer_l = str(issuer or "").lower()
+    # Prefer a trailing/adjacent named entity after a role preposition.
+    candidates: list[str] = []
+    for match in _re.finditer(
+        r"\b([A-Z][A-Za-z0-9&.'-]*(?:\s+[A-Z][A-Za-z0-9&.'-]*)?)\b", text
+    ):
+        token = match.group(1).strip(" .,-")
+        if not token or len(token) < 2:
+            continue
+        lowered = token.lower()
+        if lowered in {"the", "a", "an", "to", "with", "from", "for", "of", "by",
+                       "and", "or", "on", "in", "at", "is", "was", "are"}:
+            continue
+        if issuer_l and lowered == issuer_l.lower():
+            continue
+        if token.isupper() and len(token) >= 2:
+            candidates.append(token)
+            continue
+        if " " in token:
+            candidates.append(token)
+    # De-duplicate preserving order, prefer the first plausible counterparty.
+    seen: set[str] = set()
+    for candidate in candidates:
+        if candidate not in seen:
+            seen.add(candidate)
+            return candidate
+    # Fallback: all-caps token anywhere in the predicate.
+    for match in _re.finditer(r"\b([A-Z]{2,})\b", text):
+        token = match.group(1)
+        if issuer_l and token.lower() == issuer_l.lower():
+            continue
+        return token
+    return ""
+
+
+def _evidence_attribution(evidence: dict) -> dict:
+    """Structured, non-collapsed attribution for an evidence record.
+
+    Returns a dict distinguishing the source/issuer entity, the claim subject
+    (which may be generic and therefore NOT an entity), the claim object, the
+    counterparty, and the verification status.  When confidence is insufficient
+    the issuer is ``""`` and the record is flagged ambiguous rather than guessed.
+    """
+    expanded = evidence.get("expanded_context") or {}
+    claims = expanded.get("claims") or []
+    if isinstance(claims, dict):
+        claims = list(claims.values())
+    claim = next(
+        (c for c in claims if isinstance(c, dict) and (c.get("claim_id") or c.get("description"))),
+        {},
+    )
+    if not claim and claims and isinstance(claims[0], dict):
+        claim = claims[0]
+
+    issuer = _source_issuer(evidence)
+    subject = claim.get("subject") or claim.get("subject_text") or ""
+    subject_text = str(subject).strip()
+    subject_is_generic = _generic_subject(subject_text)
+    obj = claim.get("object") or claim.get("object_text") or ""
+    predicate = claim.get("predicate") or ""
+    status = claim.get("status") or claim.get("verification_status") or ""
+    counterparty = _counterparty(predicate, claim.get("description") or "", issuer)
+
+    ambiguity_reasons: list[str] = []
+    if not issuer:
+        ambiguity_reasons.append("source issuer unknown")
+    if not subject_text:
+        ambiguity_reasons.append("claim subject missing")
+    if subject_is_generic and not counterparty and not obj:
+        ambiguity_reasons.append("claim subject generic with no object/counterparty")
+
+    # Human-readable relationship note describing what this evidence actually
+    # asserts, keeping issuer / subject / object / counterparty distinct.
+    if issuer and counterparty and not subject_is_generic:
+        relationship = f"{issuer}: {predicate or 'relation'} {subject_text} -> {obj} (counterparty: {counterparty})"
+    elif issuer and counterparty:
+        relationship = f"{issuer}: {predicate or 'relation'} -> {counterparty} (object: {obj or 'n/a'}; subject: {subject_text or 'generic'})"
+    elif issuer:
+        relationship = f"{issuer}: {predicate or 'relation'} {subject_text or ''} -> {obj or ''}".strip(" :")
+    elif subject_is_generic and counterparty:
+        relationship = f"unknown issuer: {predicate or 'relation'} -> {counterparty} (object: {obj or 'n/a'}; subject: generic)"
+    else:
+        relationship = f"unknown issuer/subject: {predicate or 'relation'} {subject_text or ''} -> {obj or ''}".strip(" :")
+
+    return {
+        "issuer": issuer,
+        "subject": subject_text,
+        "subject_is_generic": subject_is_generic,
+        "object": str(obj or "").strip(),
+        "counterparty": counterparty,
+        "status": str(status or "").strip(),
+        "relationship": relationship,
+        "ambiguous": bool(ambiguity_reasons),
+        "ambiguity_reasons": ambiguity_reasons,
+        "predicate": str(predicate or "").strip(),
+    }
+
+
+def _evidence_entity(evidence: dict) -> str:
+    """Best-effort primary entity for an evidence record, for attribution.
+
+    Prefers the reliable source/issuer; only falls back to a claim subject when
+    it is NOT generic (i.e. it names a real entity), and otherwise uses the
+    conservative source-title entity.  Returns "" when unknown so the prompt
+    does not assert an entity.
+    """
+    attribution = _evidence_attribution(evidence)
+    if attribution["issuer"]:
+        return attribution["issuer"]
+    if not attribution["subject_is_generic"] and attribution["subject"]:
+        return attribution["subject"]
+    if attribution["counterparty"]:
+        return attribution["counterparty"]
+    return ""
+
+
 def _claim_short(claim: dict, max_chars: int = 300) -> str:
     claim_id = claim.get("claim_id") or "unknown"
     predicate = claim.get("predicate") or ""
@@ -377,6 +629,39 @@ def _evidence_line(evidence: dict, max_chars: int) -> str:
         f"methods={','.join(str(m) for m in methods) or 'n/a'}",
     ]
 
+    # Structured, non-collapsed attribution so the synthesizer cannot
+    # conflate the filing issuer with a generic claim subject or a counterparty.
+    # The source issuer (e.g. Intel) is preferred over the claim subject (e.g.
+    # "common stock"); the counterparty (e.g. NVIDIA) and verification status are
+    # surfaced separately instead of being folded into a single label.
+    attribution = _evidence_attribution(evidence)
+    if attribution["issuer"]:
+        parts.append(f"issuer={attribution['issuer']}")
+    if attribution["subject"]:
+        subject_label = "generic"
+        if not attribution["subject_is_generic"]:
+            subject_label = attribution["subject"]
+        parts.append(f"subject={subject_label}")
+    if attribution["object"]:
+        parts.append(f"object={attribution['object']}")
+    if attribution["counterparty"]:
+        parts.append(f"counterparty={attribution['counterparty']}")
+    if attribution["status"]:
+        parts.append(f"verification_status={attribution['status']}")
+    # Surface ambiguity only when there is substantive relationship content
+    # (a counterparty, a non-generic subject, or a verification status) that
+    # lacks a firm issuer.  Pure background with no claim entity and no issuer
+    # is left un-attributed rather than flagged, to avoid prompt bloat.
+    if attribution["ambiguous"] and (
+        attribution["counterparty"]
+        or not attribution["subject_is_generic"]
+        or attribution["status"]
+    ):
+        parts.append(
+            "attribution_ambiguous="
+            + ";".join(attribution["ambiguity_reasons"])
+        )
+
     # Add structured metadata if present
     meta_parts = []
     if metadata["reporting_period"]:
@@ -449,6 +734,7 @@ def _task_section(
     max_evidence_chars: int,
     max_claims: int,
     priority_evidence_ids: set[str] | None = None,
+    required_evidence_ids: set[str] | None = None,
 ) -> str:
     task_id = task.get("task_id") or f"T{index + 1}"
     question = task.get("question") or "(no question)"
@@ -471,7 +757,7 @@ def _task_section(
         evidences = list(evidences.values())
     evidences = [item for item in evidences if isinstance(item, dict)]
 
-    priority_ids = priority_evidence_ids or set()
+    priority_ids = (priority_evidence_ids or set()) | (required_evidence_ids or set())
 
     def _ev_score(ev: dict) -> float:
         rerank = ev.get("rerank_score")
@@ -512,10 +798,34 @@ def _task_section(
             if included >= max_evidence:
                 omitted.append(evidence_id)
                 continue
-            lines.append(_evidence_line(evidence, max_evidence_chars))
+            attribution = _evidence_attribution(evidence)
+            issuer = attribution.get("issuer") or ""
+            counterparty = attribution.get("counterparty") or ""
+            task_entity_norm = {str(e).lower() for e in task_entities if str(e).strip()}
+            # Relatedness is determined by the evidence's own source/issuer being
+            # a requested entity.  A counterparty mentioned inside a non-requested
+            # issuer's claim does NOT make that evidence on-topic (e.g. Intel's
+            # 10-K saying "issued to NVIDIA" is still Intel evidence, not an
+            # Anthropic/NVIDIA/Microsoft/Amazon partnership fact).
+            related = bool(issuer) and issuer.lower() in task_entity_norm
+            external_label = ""
+            if issuer and not related:
+                external_label = (
+                    " [external/contextual: source company not in requested "
+                    "entities; not direct evidence of the requested relationship]"
+                )
+            lines.append(_evidence_line(evidence, max_evidence_chars) + external_label)
             included += 1
         if omitted:
             lines.append("Omitted evidence IDs: " + ", ".join(omitted))
+            # Detect requirement-critical evidence loss.
+            lost_required = [eid for eid in omitted if eid in (required_evidence_ids or set())]
+            if lost_required:
+                import logging
+                logging.getLogger(__name__).warning(
+                    "Requirement-critical evidence omitted by prompt budget: %s",
+                    ", ".join(lost_required),
+                )
     else:
         lines.append("Evidence: (none)")
 
@@ -615,6 +925,7 @@ def _gap_context(
     max_evidence_chars: int,
     max_claims: int,
     priority_evidence_ids: set[str] | None = None,
+    required_evidence_ids: set[str] | None = None,
 ) -> str:
     tasks = research_results.get("completed_tasks", []) if isinstance(
         research_results, dict
@@ -633,6 +944,7 @@ def _gap_context(
                 max_evidence_chars,
                 max_claims,
                 priority_evidence_ids=priority_evidence_ids,
+                required_evidence_ids=required_evidence_ids,
             )
         )
         sections.append("")
@@ -646,6 +958,8 @@ def _synthesis_context(
     max_evidence_chars: int,
     max_claims: int,
     priority_evidence_ids: set[str] | None = None,
+    requirements: list[dict] | None = None,
+    task_to_reqs: dict[str, list[str]] | None = None,
 ) -> str:
     followup_tasks = (
         followup_results.get("final_results", [])
@@ -660,6 +974,36 @@ def _synthesis_context(
         for source in result.get("results") or []:
             if isinstance(source, dict) and source.get("url"):
                 followup_urls.append(str(source["url"]))
+
+    # Build requirement-aware evidence priority: ensure at least one evidence
+    # item per requirement is included in synthesis context, so no requirement
+    # is silently dropped by per-task evidence caps.
+    required_evidence_ids: set[str] = set()
+    if requirements and task_to_reqs:
+        for req in requirements:
+            rid = str(req.get("req_id") or "")
+            if not rid:
+                continue
+            for task in (initial_results or {}).get("completed_tasks", []) or []:
+                if not isinstance(task, dict):
+                    continue
+                tid = task.get("task_id")
+                task_reqs = task_to_reqs.get(str(tid), []) if tid else []
+                if rid in task_reqs:
+                    evidences = task.get("result", {}).get("evidences") or []
+                    if isinstance(evidences, dict):
+                        evidences = list(evidences.values())
+                    for ev in evidences:
+                        if isinstance(ev, dict) and ev.get("evidence_id"):
+                            required_evidence_ids.add(str(ev["evidence_id"]))
+                            break  # One evidence per requirement is sufficient
+                    break  # Found evidence for this requirement; move on
+
+    # Merge required evidence into priority so they are included first within
+    # each task's evidence cap.
+    merged_priority: set[str] = set(priority_evidence_ids or set())
+    merged_priority |= required_evidence_ids
+
     lines = [
         "INITIAL RESEARCH RESULTS (AURIX KNOWLEDGE GRAPH)",
         "INDEX:",
@@ -672,7 +1016,8 @@ def _synthesis_context(
             max_evidence,
             max_evidence_chars,
             max_claims,
-            priority_evidence_ids=priority_evidence_ids,
+            priority_evidence_ids=merged_priority,
+            required_evidence_ids=required_evidence_ids,
         ),
         "",
         "FOLLOW-UP RESEARCH RESULTS (EXTERNAL WEB)",
@@ -702,6 +1047,17 @@ def _synthesis_context(
             )
         if item.get("error"):
             lines.append(f"  error={truncate_text(str(item['error']), 300)}")
+    # Aggregate requirement-critical evidence survival.
+    if required_evidence_ids:
+        context_text = "\n".join(lines)
+        surviving = {eid for eid in required_evidence_ids if eid in context_text}
+        lost = required_evidence_ids - surviving
+        if lost:
+            import logging
+            logging.getLogger(__name__).warning(
+                "Requirements lost all associated evidence in final prompt: %s",
+                ", ".join(sorted(lost)),
+            )
     return "\n".join(lines).strip()
 
 
@@ -1377,16 +1733,41 @@ Dimensions to cover: {", ".join(comparison_dimensions)}
             header += "\n"
         header += """
 - You MUST address every explicit requirement above in your report.
-- For each requirement, provide a clear answer supported by cited evidence.
-- Use quantitative details and specific metrics where available.
-- Make comparisons using comparable metrics and aligned time periods.
-- If evidence is genuinely missing or insufficient for a requirement,
-  acknowledge the limitation explicitly rather than omitting it.
+- For each requirement, lead with the supported findings (core finding plus
+  supporting context, and comparison/implications where the evidence allows).
+  Prefer depth over a bare answer: explain the relevant facts, figures and
+  why they matter, using comparable metrics and aligned periods.
+- Only when a requirement genuinely has no usable evidence after research, add
+  ONE concise, specific sentence stating exactly what could not be verified
+  (e.g. "NVIDIA's share of this segment was not disclosed in the retrieved
+  sources"). Do not use generic boilerplate and do not repeat a limitation in
+  multiple sections or requirements; consolidate related limitations into a
+  single concise disclosure within the relevant section.
+- Never invent figures, investments, equity stakes or partnership terms to fill
+  a gap. Distinguish documented facts from estimates/inference.
 - Do not use generic filler when evidence is missing for a requirement.
 - Clearly distinguish documented facts from analytical inference.
 """
 
     header += """
+
+DEPTH AND ANALYTICAL GUIDANCE:
+
+- For each requirement, aim for a short structured analysis rather than a
+  single sentence: (1) core finding that directly answers the requirement;
+  (2) supporting context explaining the relevant facts, figures, developments
+  and background; (3) comparison with the relevant entities/periods using
+  equivalent metrics wherever possible; (4) implications (why the finding
+  matters commercially, technically or strategically); and (5) limitations
+  (missing information, incompatible metrics, uncertainty).
+- Not every requirement needs every element: use judgement. Expand a section
+  only when the supplied evidence supports it. Do not pad, repeat evidence, or
+  invent detail to increase length. If the evidence is thin, give the supported
+  findings plus one specific limitation rather than a longer generic passage.
+- Prefer a few specific, well-cited facts over a long list of headlines; explain
+  the significance of each fact rather than merely stating it.
+- Keep the report readable and structured: meaningful headings, no redundant
+  repetition, and citations attached to factual claims.
 
 REPORT STRUCTURE:
 
@@ -1394,11 +1775,26 @@ REPORT STRUCTURE:
 - Organise the report using meaningful headings.
 - Avoid unnecessary repetition.
 - Prioritise specific, relevant evidence.
-- End with key conclusions and unresolved questions.
+- Do NOT end with a standalone "Unresolved Questions" or open-questions list.
+  Instead, fold any missing or unverified information into the relevant
+  section (or the overview/conclusions) and state precisely what could not be
+  verified there. Never invent missing figures, investments, equity stakes or
+  partnership terms.
+- End with key conclusions.
 
 {initial_label}:
 """
     output = "FOLLOW-UP RESEARCH RESULTS (EXTERNAL WEB):\n"
+
+    # Build task-to-requirements mapping from initial_results tasks' req_ids
+    # (attached by _attach_req_ids_to_retrieval in the orchestrator).
+    task_to_reqs: dict[str, list[str]] = {}
+    for task in (initial_results or {}).get("completed_tasks", []) or []:
+        if isinstance(task, dict):
+            tid = task.get("task_id")
+            reqs = task.get("req_ids") or []
+            if tid:
+                task_to_reqs[str(tid)] = [str(r) for r in reqs]
 
     def make_data() -> str:
         comparison_section = ""
@@ -1419,10 +1815,12 @@ REPORT STRUCTURE:
                 + _synthesis_context(
                     initial_results,
                     followup_results,
-                    6,
-                    800,
-                    15,
+                    12,
+                    1500,
+                    30,
                     priority_evidence_ids=priority_evidence_ids,
+                    requirements=requirements,
+                    task_to_reqs=task_to_reqs,
                 )
             )
         return (
@@ -1437,6 +1835,8 @@ REPORT STRUCTURE:
                 1500,
                 30,
                 priority_evidence_ids=priority_evidence_ids,
+                requirements=requirements,
+                task_to_reqs=task_to_reqs,
             )
         )
 
@@ -1457,6 +1857,8 @@ REPORT STRUCTURE:
                     600,
                     8,
                     priority_evidence_ids=priority_evidence_ids,
+                    requirements=requirements,
+                    task_to_reqs=task_to_reqs,
                 )
                 if provider == "groq"
                 else _synthesis_context(
@@ -1466,6 +1868,8 @@ REPORT STRUCTURE:
                     1000,
                     15,
                     priority_evidence_ids=priority_evidence_ids,
+                    requirements=requirements,
+                    task_to_reqs=task_to_reqs,
                 )
             ),
             lambda: "ORIGINAL USER QUERY:\n"
@@ -1479,6 +1883,8 @@ REPORT STRUCTURE:
                     400,
                     5,
                     priority_evidence_ids=priority_evidence_ids,
+                    requirements=requirements,
+                    task_to_reqs=task_to_reqs,
                 )
                 if provider == "groq"
                 else _synthesis_context(
@@ -1488,6 +1894,8 @@ REPORT STRUCTURE:
                     700,
                     10,
                     priority_evidence_ids=priority_evidence_ids,
+                    requirements=requirements,
+                    task_to_reqs=task_to_reqs,
                 )
             ),
             lambda: "ORIGINAL USER QUERY:\n"
@@ -1501,6 +1909,8 @@ REPORT STRUCTURE:
                     250,
                     3,
                     priority_evidence_ids=priority_evidence_ids,
+                    requirements=requirements,
+                    task_to_reqs=task_to_reqs,
                 )
                 if provider == "groq"
                 else _synthesis_context(
@@ -1509,6 +1919,9 @@ REPORT STRUCTURE:
                     2,
                     400,
                     5,
+                    priority_evidence_ids=priority_evidence_ids,
+                    requirements=requirements,
+                    task_to_reqs=task_to_reqs,
                 )
             ),
         ],

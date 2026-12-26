@@ -253,30 +253,35 @@ def test_groq_prompt_budget_smaller_than_gemini():
 
 
 def test_build_synthesis_prompt_groq_smaller_than_gemini():
-    """The same inputs must produce a smaller prompt for Groq than Gemini."""
+    """Groq and Gemini start with equal evidence allocation; for inputs small
+    enough to fit both budgets, prompts are identical. For larger inputs,
+    Groq's reducer cascade produces a smaller prompt within its 5,000-token
+    ceiling while Gemini keeps more context."""
     initial = {
         "completed_tasks": [
             {
-                "task_id": "T1",
-                "question": "What is NVIDIA's Blackwell architecture?",
+                "task_id": f"T{i}",
+                "question": f"Question {i}",
                 "result": {
                     "evidences": [
                         {
-                            "evidence_id": "EVD001",
-                            "text": "Blackwell is NVIDIA's next-gen GPU architecture." * 50,
+                            "evidence_id": f"EVD{i:02d}-{j:02d}",
+                            "text": f"Evidence text for task {i} item {j}. " * 40,
                             "expanded_context": {
                                 "sources": [
                                     {
-                                        "source_title": "NVIDIA Blog",
-                                        "source_url": "https://nvidia.com/blog/blackwell",
+                                        "source_title": f"Source {i}-{j}",
+                                        "source_url": f"https://example.com/t{i}/e{j}",
                                     }
                                 ]
                             },
                         }
+                        for j in range(6)
                     ],
                     "claims": {},
                 },
             }
+            for i in range(3)
         ]
     }
 
@@ -292,11 +297,16 @@ def test_build_synthesis_prompt_groq_smaller_than_gemini():
     groq_tokens = estimate_tokens(groq_prompt)
     gemini_tokens = estimate_tokens(gemini_prompt)
 
-    assert groq_tokens < gemini_tokens
+    # Both fit within their respective token ceilings.
+    assert gemini_tokens <= SYNTHESIS_PROMPT_MAX_TOKENS
     assert groq_tokens <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    # Groq's initial evidence allocation now matches Gemini (12/1500/30).
+    # Groq's reducer may fire due to its smaller token ceiling.
+    if gemini_tokens > GROQ_SYNTHESIS_PROMPT_MAX_TOKENS:
+        assert groq_tokens < gemini_tokens
     # Evidence IDs and source URLs must still be preserved for Groq.
-    assert "EVD001" in groq_prompt
-    assert "https://nvidia.com/blog/blackwell" in groq_prompt
+    assert "EVD00-00" in groq_prompt
+    assert "https://example.com/t0/e0" in groq_prompt
 
 
 def test_build_gap_prompt_groq_smaller_than_gemini():
@@ -482,17 +492,18 @@ def test_synthesis_preserves_evidence_beyond_top_8():
 
 
 def test_synthesis_groq_smaller_than_gemini_with_comparison():
-    """Groq synthesis prompt should be smaller than Gemini for same comparative input."""
+    """Groq synthesis prompt should be smaller than Gemini for large comparative
+    inputs where Groq's reducer cascade fires but Gemini's does not."""
     initial = {
         "completed_tasks": [
             {
-                "task_id": "T1",
-                "question": "NVIDIA vs AMD performance",
+                "task_id": f"T{i}",
+                "question": f"NVIDIA vs AMD performance {i}",
                 "result": {
                     "evidences": [
                         {
-                            "evidence_id": "EVD001",
-                            "text": "NVIDIA Blackwell architecture details." * 40,
+                            "evidence_id": f"EVD{i:02d}-{j:02d}",
+                            "text": f"NVIDIA Blackwell architecture details for item {j}. " * 50,
                             "expanded_context": {
                                 "sources": [
                                     {
@@ -502,10 +513,12 @@ def test_synthesis_groq_smaller_than_gemini_with_comparison():
                                 ]
                             },
                         }
+                        for j in range(6)
                     ],
                     "claims": {},
                 },
             }
+            for i in range(3)
         ]
     }
     gemini_prompt = build_synthesis_prompt(
@@ -527,11 +540,16 @@ def test_synthesis_groq_smaller_than_gemini_with_comparison():
         provider="groq",
     )
 
-    assert estimate_tokens(groq_prompt) < estimate_tokens(gemini_prompt)
-    assert estimate_tokens(groq_prompt) <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    groq_tokens = estimate_tokens(groq_prompt)
+    gemini_tokens = estimate_tokens(gemini_prompt)
+
+    assert gemini_tokens <= SYNTHESIS_PROMPT_MAX_TOKENS
+    assert groq_tokens <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    # For large inputs, Groq's reducer fires due to its smaller ceiling.
+    if gemini_tokens > GROQ_SYNTHESIS_PROMPT_MAX_TOKENS:
+        assert groq_tokens < gemini_tokens
     assert "NVIDIA" in groq_prompt
-    assert "AMD" in groq_prompt
-    assert "EVD001" in groq_prompt
+    assert "EVD00-00" in groq_prompt
 
 
 def test_gap_prompt_includes_comparative_coverage_check():
@@ -597,3 +615,339 @@ def test_synthesis_omits_evidence_with_record():
         "Test query", initial, {"final_results": []}, provider="groq"
     )
     assert "Omitted evidence IDs:" in prompt
+
+
+# ---------------------------------------------------------------------------
+# Stage 3 Fix 1: Groq/Gemini synthesis budget alignment tests
+# ---------------------------------------------------------------------------
+
+def test_groq_and_gemini_same_initial_evidence_allocation():
+    """Groq and Gemini now start synthesis with identical max_evidence,
+    max_evidence_chars and max_claims (12/1500/30). Only the token ceiling
+    differs (Groq 5,000 vs Gemini 16,000)."""
+    from agents.prompt_budget import (
+        GROQ_SYNTHESIS_PROMPT_MAX_TOKENS, SYNTHESIS_PROMPT_MAX_TOKENS,
+    )
+    assert GROQ_SYNTHESIS_PROMPT_MAX_TOKENS == 5000
+    assert SYNTHESIS_PROMPT_MAX_TOKENS == 16000
+
+    # Small input: both providers produce the same prompt (fits within both
+    # budgets since Groq's initial data is now aligned with Gemini's).
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "NVIDIA Blackwell",
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": "EVD001",
+                            "text": "Blackwell is NVIDIA's GPU architecture.",
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": "NVIDIA Blog",
+                                        "source_url": "https://nvidia.com/blog",
+                                    }
+                                ]
+                            },
+                        }
+                    ],
+                    "claims": {},
+                },
+            }
+        ]
+    }
+    gemini_prompt = build_synthesis_prompt(
+        "Q", initial, {"final_results": []}, provider="gemini",
+    )
+    groq_prompt = build_synthesis_prompt(
+        "Q", initial, {"final_results": []}, provider="groq",
+    )
+    assert estimate_tokens(gemini_prompt) == estimate_tokens(groq_prompt)
+    assert estimate_tokens(groq_prompt) <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+
+
+def test_groq_reducer_preserves_entity_diversity():
+    """When Groq's reducer fires, evidence diversity across entities is
+    preserved (best-per-entity selection in _task_section)."""
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "Multi-entity query",
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": f"EVD{i:03d}",
+                            "text": f"Evidence about {entity} item {j}. " * 30,
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": f"{entity} Corp",
+                                        "source_url": f"https://{entity.lower()}.com/e{j}",
+                                    }
+                                ]
+                            },
+                        }
+                        for j in range(4)
+                    ],
+                    "claims": {},
+                },
+            }
+            for i, entity in enumerate(["NVIDIA", "AMD", "Intel", "Google"])
+        ]
+    }
+    groq_prompt = build_synthesis_prompt(
+        "Multi-entity query", initial, {"final_results": []}, provider="groq",
+    )
+    assert estimate_tokens(groq_prompt) <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    # All four entities should be represented (best-per-entity selection).
+    assert "NVIDIA Corp" in groq_prompt
+    assert "AMD Corp" in groq_prompt
+    assert "Intel Corp" in groq_prompt
+    assert "Google Corp" in groq_prompt
+
+
+def test_groq_prompt_reducer_cascade_fits_budget():
+    """Groq's reducer cascade eventually produces a prompt within its
+    5,000-token ceiling even with very large inputs."""
+    from agents.prompt_budget import GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": f"T{i}",
+                "question": f"Query {i}",
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": f"EVD{i:03d}-{j:02d}",
+                            "text": f"Substantial evidence text {i}-{j}. " * 100,
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": f"Source {i}-{j}",
+                                        "source_url": f"https://example.com/s{i}-e{j}",
+                                    }
+                                ]
+                            },
+                        }
+                        for j in range(10)
+                    ],
+                    "claims": {},
+                },
+            }
+            for i in range(10)
+        ]
+    }
+    groq_prompt = build_synthesis_prompt(
+        "Large query", initial, {"final_results": []}, provider="groq",
+    )
+    assert estimate_tokens(groq_prompt) <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    assert "EVD000-00" in groq_prompt  # Priority evidence preserved
+
+
+if __name__ == "__main__":
+    import pytest
+    pytest.main([__file__, "-v"])
+
+
+# ---------------------------------------------------------------------------
+# Stage 3 Fix 2: Requirement-aware evidence allocation in synthesis
+# ---------------------------------------------------------------------------
+
+def test_synthesis_requirement_aware_evidence_allocation():
+    """Each requirement with linked evidence gets at least one evidence item
+    in synthesis context, even when evidence is spread across multiple tasks."""
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "Requirement 1",
+                "req_ids": ["R1"],
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": "EVD-R1-01",
+                            "text": "Evidence for requirement 1 about NVIDIA hardware.",
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": "NVIDIA Blog",
+                                        "source_url": "https://nvidia.com/blog/hw",
+                                    }
+                                ]
+                            },
+                        },
+                        {
+                            "evidence_id": "EVD-R1-02",
+                            "text": "More evidence for requirement 1.",
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": "NVIDIA Blog",
+                                        "source_url": "https://nvidia.com/blog/hw2",
+                                    }
+                                ]
+                            },
+                        },
+                    ],
+                    "claims": {},
+                },
+            },
+            {
+                "task_id": "T2",
+                "question": "Requirement 2",
+                "req_ids": ["R2"],
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": "EVD-R2-01",
+                            "text": "Evidence for requirement 2 about CUDA ecosystem.",
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": "NVIDIA Docs",
+                                        "source_url": "https://docs.nvidia.com/cuda",
+                                    }
+                                ]
+                            },
+                        },
+                    ],
+                    "claims": {},
+                },
+            },
+        ]
+    }
+    requirements = [
+        {"req_id": "R1", "description": "NVIDIA GPU hardware", "category": "technical", "entities": ["NVIDIA"]},
+        {"req_id": "R2", "description": "CUDA software ecosystem", "category": "strategic", "entities": ["NVIDIA"]},
+    ]
+
+    gemini_prompt = build_synthesis_prompt(
+        "NVIDIA analysis", initial, {"final_results": []},
+        requirements=requirements, provider="gemini",
+    )
+    groq_prompt = build_synthesis_prompt(
+        "NVIDIA analysis", initial, {"final_results": []},
+        requirements=requirements, provider="groq",
+    )
+
+    # Both providers must include evidence for both requirements.
+    assert "EVD-R1-01" in gemini_prompt
+    assert "EVD-R2-01" in gemini_prompt
+    assert "EVD-R1-01" in groq_prompt
+    assert "EVD-R2-01" in groq_prompt
+    assert estimate_tokens(gemini_prompt) <= SYNTHESIS_PROMPT_MAX_TOKENS
+    assert estimate_tokens(groq_prompt) <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+
+
+def test_synthesis_requirement_without_evidence_not_fabricated():
+    """Requirements with no linked evidence are not fabricated; only
+    existing evidence IDs appear in synthesis context."""
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": "T1",
+                "question": "Known topic",
+                "req_ids": ["R1"],
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": "EVD-R1-01",
+                            "text": "Real evidence for requirement 1.",
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": "Source A",
+                                        "source_url": "https://source-a.com",
+                                    }
+                                ]
+                            },
+                        },
+                    ],
+                    "claims": {},
+                },
+            },
+            {
+                "task_id": "T2",
+                "question": "Unknown topic",
+                "req_ids": ["R2"],
+                "result": {
+                    "evidences": [],
+                    "claims": {},
+                },
+            },
+        ]
+    }
+    requirements = [
+        {"req_id": "R1", "description": "Known topic evidence", "category": "technical", "entities": ["NVIDIA"]},
+        {"req_id": "R2", "description": "Unknown topic no evidence", "category": "strategic", "entities": ["AMD"]},
+    ]
+
+    prompt = build_synthesis_prompt(
+        "Mixed query", initial, {"final_results": []},
+        requirements=requirements, provider="groq",
+    )
+    assert estimate_tokens(prompt) <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    # R1 evidence must appear
+    assert "EVD-R1-01" in prompt
+    # R2 has no evidence - nothing fabricated; no fake evidence IDs for R2
+    assert "EVD-R2-01" not in prompt
+
+
+def test_synthesis_required_evidence_survives_reducer():
+    """Required evidence survives even when the reducer cascade fires due to
+    Groq's small token ceiling."""
+    initial = {
+        "completed_tasks": [
+            {
+                "task_id": f"T{i}",
+                "question": f"Query {i}",
+                "req_ids": [f"R{i}"],
+                "result": {
+                    "evidences": [
+                        {
+                            "evidence_id": f"EVD-R{i}-01",
+                            "text": f"Evidence for requirement {i}. " * 80,
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": f"Source {i}",
+                                        "source_url": f"https://source{i}.com",
+                                    }
+                                ]
+                            },
+                        },
+                        {
+                            "evidence_id": f"EVD-R{i}-02",
+                            "text": f"Extra evidence for requirement {i}. " * 80,
+                            "expanded_context": {
+                                "sources": [
+                                    {
+                                        "source_title": f"Source {i}",
+                                        "source_url": f"https://source{i}.com/2",
+                                    }
+                                ]
+                            },
+                        },
+                    ],
+                    "claims": {},
+                },
+            }
+            for i in range(5)
+        ]
+    }
+    requirements = [
+        {"req_id": f"R{i}", "description": f"Requirement {i}", "category": "technical", "entities": ["NVIDIA"]}
+        for i in range(5)
+    ]
+
+    groq_prompt = build_synthesis_prompt(
+        "Large query", initial, {"final_results": []},
+        requirements=requirements, provider="groq",
+    )
+    assert estimate_tokens(groq_prompt) <= GROQ_SYNTHESIS_PROMPT_MAX_TOKENS
+    # All 5 required evidence IDs must survive even under Groq's reducer.
+    for i in range(5):
+        assert f"EVD-R{i}-01" in groq_prompt, f"Required evidence EVD-R{i}-01 missing from Groq prompt"

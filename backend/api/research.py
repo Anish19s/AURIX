@@ -22,6 +22,7 @@ from backend.schemas.research import (
 from ingestion.extraction.llm_client import (
     GeminiDailyQuotaExceeded,
     GroqRequestTooLargeError,
+    LLMProvidersUnavailableError,
 )
 import time
 import threading
@@ -224,6 +225,31 @@ def research(request: Request, research_request: ResearchRequest):
                 "later."
             ),
         ) from exc
+
+    except LLMProvidersUnavailableError as exc:
+        # Accurate diagnostics: include the actual provider reasons (e.g.
+        # Groq access blocked vs Gemini transient 503) instead of a misleading
+        # "quota exhausted" label.  No secrets are included.
+        reasons = getattr(exc, "reasons", {}) or {}
+        logger.exception(
+            "LLM providers unavailable (reasons=%s)", reasons,
+        )
+        detail = "LLM provider unavailable. "
+        if reasons.get("groq") == "access_blocked":
+            detail += (
+                "Groq is blocked by an access/credential restriction "
+                "(HTTP 403/gateway) and Gemini is "
+                + str(reasons.get("gemini", "unavailable"))
+                + ". Please check provider credentials/access and try again later."
+            )
+        elif reasons.get("gemini") == "daily_quota_exhausted":
+            detail += (
+                "Gemini daily quota is exhausted and Groq is unavailable. "
+                "Please try again later."
+            )
+        else:
+            detail += "All configured LLM providers are temporarily unavailable. Please try again later."
+        raise HTTPException(status_code=503, detail=detail) from exc
 
     except GeminiDailyQuotaExceeded as exc:
         logger.exception("LLM provider unavailable during research")

@@ -49,6 +49,21 @@ class GroqTransientError(GroqError):
     """Groq 5xx or network failure. Retryable with backoff."""
 
 
+class LLMProvidersUnavailableError(GeminiDailyQuotaExceeded):
+    """Raised when no configured provider can serve a request for reasons
+    other than (or in addition to) Gemini daily-quota exhaustion.
+
+    Subclasses ``GeminiDailyQuotaExceeded`` so existing callers/tests that catch
+    the quota error keep working, while carrying ``reasons`` that identify the
+    real cause (e.g. Groq access blocked, Gemini transient 503) so the UI can
+    show accurate diagnostics instead of a misleading "quota exhausted".
+    """
+
+    def __init__(self, message: str, reasons: dict | None = None):
+        super().__init__(message)
+        self.reasons = reasons or {}
+
+
 # Model and rate limit are configurable via env vars.
 # Set GEMINI_RPM_LIMIT to the RPM shown in AI Studio for your chosen model.
 DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -142,6 +157,14 @@ class CircuitBreaker:
                     self.name,
                     self.reset_timeout,
                 )
+    def reset(self):
+        """Force the circuit back to CLOSED with no failures (manual recovery)."""
+        with self.lock:
+            self.state = "CLOSED"
+            self.failures = 0
+            self.open_until = 0.0
+            self.probe_in_progress = False
+
     def retry_after(self) -> float:
         """Seconds remaining before an OPEN circuit can be retried."""
         with self.lock:
@@ -204,6 +227,16 @@ _groq_cooldown_lock = threading.Lock()
 _gemini_cooldown_until = 0.0
 _gemini_cooldown_lock = threading.Lock()
 
+# Recovery: a provider disabled for a PERMANENT access/credential reason
+# (Groq HTTP 401/403/1010) is re-probed after this many seconds so that a
+# transient gateway/edge block (rather than a genuinely bad key) can recover
+# without a process restart.  Daily-quota exhaustion is re-enabled on the
+# next daily boundary by _maybe_reenable_quota_exhausted().
+LLM_PROVIDER_REPROBE_SECONDS = int(os.getenv("LLM_PROVIDER_REPROBE_SECONDS", "900"))  # 15m
+_llm_state_lock = threading.Lock()
+_groq_access_blocked_since: float = 0.0
+_gemini_quota_reset_at: float = 0.0
+
 # Groq output-token budget.  Gemini uses max_output_tokens; Groq uses
 # max_tokens.  A conservative default (well below Groq's 1000 OTPM limit on
 # the free tier) prevents silent truncation while avoiding the pathological
@@ -248,6 +281,69 @@ def _set_gemini_cooldown(seconds: float):
         _gemini_cooldown_until = max(_gemini_cooldown_until, time.monotonic() + seconds)
 
 
+def _next_utc_day() -> float:
+    """monotonic timestamp for the start of the next UTC day (quota refresh)."""
+    now = time.time()
+    tomorrow = (now + 86400)
+    # seconds until next 00:00:00 UTC
+    import datetime as _dt
+    today_utc = _dt.datetime.fromtimestamp(now, _dt.timezone.utc)
+    next_day = (today_utc + _dt.timedelta(days=1)).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+    return time.monotonic() - now + next_day.timestamp()
+
+
+def _reset_llm_providers() -> None:
+    """Clear all in-memory provider disable/cooldown/circuit state.
+
+    Safe to call when credentials or configuration have changed (e.g. a new
+    Groq key) or after a long outage, so providers can recover without a
+    process restart.  Does not clear the Groq API key/model.
+    """
+    global _gemini_exhausted, _groq_disabled, _groq_access_blocked_since, _gemini_quota_reset_at, _gemini_cooldown_until, _groq_cooldown_until
+    with _llm_state_lock:
+        _gemini_exhausted = False
+        _groq_disabled = False
+        _groq_access_blocked_since = 0.0
+        _gemini_quota_reset_at = 0.0
+    with _groq_cooldown_lock:
+        _groq_cooldown_until = 0.0
+    with _gemini_cooldown_lock:
+        _gemini_cooldown_until = 0.0
+    _gemini_circuit.reset()
+    _groq_circuit.reset()
+
+
+def _maybe_reenable_providers() -> None:
+    """Re-enable providers whose disable/reprobe window has elapsed.
+
+    - Groq access-blocked: re-enable (allow a retry/probe) after
+      LLM_PROVIDER_REPROBE_SECONDS so a transient gateway/edge block can clear.
+    - Gemini daily-quota exhausted: re-enable after the recorded reset time
+      (set to the next UTC daily boundary when quota is hit).
+    """
+    global _groq_disabled, _gemini_exhausted, _groq_access_blocked_since, _gemini_quota_reset_at
+    now = time.monotonic()
+    changed = False
+    with _llm_state_lock:
+        if _groq_disabled and _groq_access_blocked_since and (
+            now - _groq_access_blocked_since >= LLM_PROVIDER_REPROBE_SECONDS
+        ):
+            _groq_disabled = False
+            _groq_access_blocked_since = 0.0
+            changed = True
+            logger.info("Re-enabled Groq after reprobe window (access block may have cleared).")
+        if _gemini_exhausted and _gemini_quota_reset_at and now >= _gemini_quota_reset_at:
+            _gemini_exhausted = False
+            _gemini_quota_reset_at = 0.0
+            changed = True
+            logger.info("Re-enabled Gemini after daily-quota reset window.")
+    if changed:
+        _gemini_circuit.reset()
+        _groq_circuit.reset()
+
+
 def _is_daily_quota_error(exc: Exception) -> bool:
     msg = str(exc).lower().replace("_", " ")
     return any(
@@ -266,6 +362,14 @@ def _is_permanent_provider_error(exc: Exception) -> bool:
         return response is not None and response.status_code in (
             400,401, 403, 404
         )
+
+    # Typed provider exceptions.
+    if isinstance(exc, (GroqAuthenticationError,)):
+        return True
+    if isinstance(exc, GroqRequestTooLargeError):
+        # 413 is a request-size/client error: not retryable as-is, but not a
+        # provider access failure either; handled separately by the caller.
+        return False
 
     return False
 
@@ -443,9 +547,17 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
                     + _safe_groq_error_body(resp)
                 )
 
-            # Retry server-side failures, but not permanent client errors.
+# Retry server-side failures, but not permanent client errors.
             if 500 <= resp.status_code < 600:
-                resp.raise_for_status()
+                # Transient: retry with backoff below; re-raise as a typed
+                # GroqTransientError if retries are exhausted.
+                if attempt == _groq_max_retry_attempts - 1:
+                    raise GroqTransientError(
+                        f"Groq server error (HTTP {resp.status_code}) after "
+                        f"{_groq_max_retry_attempts} attempts: "
+                        + _safe_groq_error_body(resp)
+                    ) from None
+                # else: fall through to the retry/backoff at the bottom.
 
             resp.raise_for_status()
 
@@ -461,24 +573,50 @@ def _groq_generate(prompt: str, config=None, model: str | None = None) -> str:
         except GeminiDailyQuotaExceeded:
             raise
 
+        except GroqAuthenticationError:
+            raise
+
+        except GroqTransientError:
+            raise
+
         except requests.HTTPError:
-            # HTTP 4xx errors are not transient (429/413 handled above).
+            # 4xx errors: 429/413 handled above.  Classify 401/403 as a
+            # permanent authentication/access error (not a transient failure,
+            # and NOT a daily-quota condition).  Cloudflare often returns 403
+            # with body "error code: 1010" for gateway/access blocks.
             status = (
                 resp.status_code
                 if "resp" in locals() and resp is not None
                 else None
             )
-
+            if status in (401, 403):
+                raise GroqAuthenticationError(
+                    "Groq authentication/access denied "
+                    f"(HTTP {status}): " + _safe_groq_error_body(resp)
+                ) from None
             if status is not None and 400 <= status < 500:
-                raise
+                raise GroqError(
+                    f"Groq request rejected (HTTP {status}): "
+                    + _safe_groq_error_body(resp)
+                ) from None
 
+            # 5xx surfaced as requests.HTTPError (shouldn't happen given the
+            # branch above) -> transient; retry if attempts remain.
             if attempt == _groq_max_retry_attempts - 1:
-                raise
+                raise GroqTransientError(
+                    f"Groq server error (HTTP {status}) after "
+                    f"{_groq_max_retry_attempts} attempts: "
+                    + _safe_groq_error_body(resp)
+                ) from None
 
-        except requests.RequestException:
-            # Network errors and timeouts can be transient.
+        except requests.RequestException as exc:
+            # Network errors and timeouts can be transient; retry if attempts
+            # remain, else raise a typed transient error.
             if attempt == _groq_max_retry_attempts - 1:
-                raise
+                raise GroqTransientError(
+                    f"Groq network/transient failure after "
+                    f"{_groq_max_retry_attempts} attempts: {exc}"
+                ) from exc
 
         if attempt < _groq_max_retry_attempts - 1:
             delay = min(5 * (2 ** attempt), 30)
@@ -580,13 +718,18 @@ def generate_text(
     The whole call is bounded by ``_GENERATE_TEXT_DEADLINE`` seconds of wall
     time so provider degradation cannot stall a research stage for minutes.
     """
-    global _gemini_exhausted, _groq_disabled
+    global _gemini_exhausted, _groq_disabled, _groq_access_blocked_since, _gemini_quota_reset_at
     if _gemini_exhausted and (_groq_disabled or not _groq_api_key):
         raise GeminiDailyQuotaExceeded(
-            "No available LLM providers: Gemini and Groq are disabled."
+            "No available LLM providers."
         )
+    # Allow providers to recover after a cooldown/reprobe window or a
+    # configuration change (called once per logical request).
+    _maybe_reenable_providers()
     max_cycles = _MAX_FAILOVER_CYCLES
     groq_too_large = False
+    groq_access_blocked = False  # Groq returned a permanent auth/access error (401/403/1010)
+    groq_access_reason: str | None = None
     start = time.monotonic()
     deadline = start + _GENERATE_TEXT_DEADLINE
 
@@ -622,6 +765,8 @@ def generate_text(
                 if _is_daily_quota_error(exc):
                     logger.error("Gemini daily quota exhausted.")
                     _gemini_exhausted = True
+                    # Re-enable after the next UTC day (quota refresh).
+                    _gemini_quota_reset_at = _next_utc_day()
                 else:
                     logger.warning("Gemini unavailable: %s", exc)
                     _set_gemini_cooldown(15)
@@ -630,6 +775,11 @@ def generate_text(
                 if _is_permanent_provider_error(exc):
                     _gemini_circuit.record_neutral()
                     _gemini_exhausted = True
+                    # Permanent Gemini error (401/403/404): disable but re-probe
+                    # after a window in case credentials/config changed.
+                    _gemini_quota_reset_at = (
+                        time.monotonic() + LLM_PROVIDER_REPROBE_SECONDS
+                    )
                     logger.error(
                         "Gemini disabled for this process due to "
                         "permanent API error: %s", exc
@@ -681,18 +831,43 @@ def generate_text(
                 _set_groq_cooldown(15)
                 logger.warning("Groq rate-limited; backing off: %s", exc)
 
+            except GroqAuthenticationError as exc:
+                # Groq 401/403 (or a Cloudflare 403/1010 access block) is a
+                # permanent access/credential failure.  Disable Groq for this
+                # process but record the ACCESS reason so the final error is
+                # not mislabeled as a Gemini quota exhaustion.  This is NOT a
+                # transient failure, so it is not retried in-place; recovery
+                # requires a credential/config change or explicit reset.
+                groq_access_blocked = True
+                groq_access_reason = str(exc)
+                _groq_disabled = True
+                _groq_access_blocked_since = time.monotonic()
+                _groq_circuit.record_neutral()
+                logger.error(
+                    "Groq access/credential failure (permanent); disabling "
+                    "Groq for this process: %s", exc,
+                )
+
+            except GroqTransientError as exc:
+                # Groq 5xx / network failure: transient; do not permanently
+                # disable.  Record a failure and rely on the wait/retry logic
+                # and cooldown for recovery.
+                _groq_circuit.record_failure()
+                logger.warning("Groq transient failure: %s", exc)
+
             except Exception as exc:
                 if _is_permanent_provider_error(exc):
-                    _groq_circuit.record_neutral()
+                    groq_access_blocked = True
+                    groq_access_reason = str(exc)
                     _groq_disabled = True
+                    _groq_access_blocked_since = time.monotonic()
+                    _groq_circuit.record_neutral()
                     logger.error(
-                        "Groq disabled for this process due to "
-                        "permanent API error: %s", exc
+                        "Groq disabled for this process due to permanent "
+                        "API error: %s", exc,
                     )
-
                 elif _is_transient_provider_error(exc):
                     _groq_circuit.record_failure()
-
                 else:
                     _groq_circuit.record_neutral()
                     logger.exception("Groq generation failure.")
@@ -701,6 +876,20 @@ def generate_text(
         if _gemini_exhausted and (
             _groq_disabled or not _groq_api_key
         ):
+            if groq_access_blocked:
+                # Groq disabled due to an access/credential block (not quota):
+                # surface the accurate combined reason.
+                raise LLMProvidersUnavailableError(
+                    "No available LLM providers: Gemini daily quota exhausted "
+                    "and Groq access blocked ("
+                    + (groq_access_reason or "unknown reason")
+                    + ").",
+                    reasons={
+                        "gemini": "daily_quota_exhausted",
+                        "groq": "access_blocked",
+                        "groq_reason": groq_access_reason,
+                    },
+                )
             raise GeminiDailyQuotaExceeded(
                 "No available LLM providers."
             )
@@ -755,9 +944,35 @@ def generate_text(
             "Groq rejected the request as too large and no fallback "
             "provider succeeded."
         )
+    if groq_access_blocked and not _gemini_exhausted:
+        # Groq is blocked by an access/credential problem while Gemini is
+        # merely unavailable (transient) - this is NOT a Gemini quota
+        # exhaustion.  Surface the accurate cause (subclass so existing
+        # GeminiDailyQuotaExceeded handlers still work).
+        raise LLMProvidersUnavailableError(
+            "No LLM provider could serve the request: Groq access/credential "
+            "blocked (" + (groq_access_reason or "unknown reason")
+            + ") and Gemini is temporarily unavailable.",
+            reasons={
+                "gemini": "transient_unavailable",
+                "groq": "access_blocked",
+                "groq_reason": groq_access_reason,
+            },
+        )
+    if groq_access_blocked and _gemini_exhausted:
+        raise LLMProvidersUnavailableError(
+            "No available LLM providers: Gemini daily quota exhausted and "
+            "Groq access blocked (" + (groq_access_reason or "unknown reason") + ").",
+            reasons={
+                "gemini": "daily_quota_exhausted",
+                "groq": "access_blocked",
+                "groq_reason": groq_access_reason,
+            },
+        )
     raise GeminiDailyQuotaExceeded(
         "Both providers unavailable after all retry cycles"
     )
+
 
 def generate_content_with_failover(
     client, prompt: str, config=None, model=None,

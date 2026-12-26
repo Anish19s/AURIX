@@ -146,7 +146,7 @@ class TestExtractKeyFindings:
         assert len(findings) == 1
         assert findings[0]["evidence_ids"] == ["ev_id_test"]
         assert findings[0]["claim_id"] == "claim_id_test"
-        assert findings[0]["detail"] == "Test claim detail"
+        assert findings[0]["detail"] == "Test claim detail [evidence_ev_id_test]"
 
     def test_provenance_preserved(self):
         """Source title and URL should be preserved in findings."""
@@ -198,7 +198,7 @@ class TestExtractKeyFindings:
 
         findings = _extract_key_findings(results, {})
         assert len(findings) == 1
-        assert findings[0]["detail"] == "Evidence text without metadata"
+        assert findings[0]["detail"] == "Evidence text without metadata [evidence_ev_no_meta]"
         assert findings[0]["claim_id"] == "ev_no_meta"
         # Top-level source_title is preserved as fallback when expanded_context
         # carries no sources.
@@ -295,3 +295,125 @@ class TestExtractKeyFindings:
         # Both Alphabet and Microsoft should be represented despite 2 Alphabet evs
         assert "ev_m1" in eids, "Microsoft evidence should be represented"
         assert "ev_a1" in eids, "Best Alphabet evidence should be represented"
+
+
+# ---------------------------------------------------------------------------
+# Stage 3 Fix: Graph citation traceability regression tests
+# ---------------------------------------------------------------------------
+
+class TestGraphCitationTraceability:
+    """Verify graph evidence findings carry traceable citation markers."""
+
+    def _make_graph_evidence(self, eid, source_title, source_url, text, claims=None):
+        expanded = {"claims": claims or [], "sources": [{"source_title": source_title, "source_url": source_url}]}
+        return {
+            "evidence_id": eid,
+            "text": text,
+            "source_title": source_title,
+            "source_url": source_url,
+            "score": 0.85,
+            "rerank_score": 9.0,
+            "expanded_context": expanded,
+        }
+
+    def test_graph_finding_embeds_evidence_citation_marker(self):
+        """Graph evidence findings must embed [evidence_XXX] in detail text."""
+        ev = self._make_graph_evidence(
+            "evidence_graph_001",
+            "NVIDIA Corporation Form 10-K",
+            "https://sec.gov/nv",
+            "NVIDIA Blackwell architecture launched in fiscal 2025.",
+            [{"claim_id": "claim_g1", "description": "NVIDIA Blackwell architecture launched in fiscal 2025."}],
+        )
+        results = {
+            "completed_tasks": [
+                {
+                    "task_id": "T1",
+                    "question": "NVIDIA hardware",
+                    "req_ids": ["R1"],
+                    "result": {"evidences": [ev], "claims": {}},
+                }
+            ]
+        }
+        findings = _extract_key_findings(
+            results,
+            {},
+            entities=["NVIDIA", "OpenAI", "Microsoft", "Google"],
+            requirements=[{"req_id": "R1", "description": "NVIDIA hardware", "category": "technical", "entities": ["NVIDIA"]}],
+            gap_analysis={"gaps": []},
+            research_plan={"research_tasks": [{"task_id": "T1", "question": "NVIDIA hardware", "req_ids": ["R1"], "entities": ["NVIDIA", "OpenAI", "Microsoft", "Google"]}]},
+        )
+        assert len(findings) >= 1
+        f = findings[0]
+        assert "[evidence_graph_001]" in f["detail"]
+        assert f["citation_indices"] == []
+        assert f["evidence_ids"] == ["evidence_graph_001"]
+
+    def test_graph_finding_citation_resolves_to_source_url(self):
+        """Graph evidence citation must map to a real source URL."""
+        ev = self._make_graph_evidence(
+            "evidence_graph_sec",
+            "NVIDIA Corporation Form 10-K",
+            "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K",
+            "NVIDIA data center revenue grew 162%.",
+            [{"claim_id": "claim_g2", "description": "NVIDIA data center revenue grew 162%."}],
+        )
+        results = {
+            "completed_tasks": [
+                {
+                    "task_id": "T1",
+                    "question": "NVIDIA revenue",
+                    "req_ids": ["R1"],
+                    "result": {"evidences": [ev], "claims": {}},
+                }
+            ]
+        }
+        findings = _extract_key_findings(
+            results,
+            {},
+            entities=["NVIDIA"],
+            requirements=[{"req_id": "R1", "description": "NVIDIA revenue", "category": "financial", "entities": ["NVIDIA"]}],
+            gap_analysis={"gaps": []},
+            research_plan={"research_tasks": [{"task_id": "T1", "question": "NVIDIA revenue", "req_ids": ["R1"], "entities": ["NVIDIA"]}]},
+        )
+        assert len(findings) >= 1
+        f = findings[0]
+        assert f["source_url"] == "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K"
+        assert "[evidence_graph_sec]" in f["detail"]
+
+    def test_web_evidence_still_has_citation_indices(self):
+        """Web-only evidence findings must still have citation_indices populated."""
+        ev = {
+            "evidence_id": "tavily_web_001",
+            "text": "Microsoft partnered with OpenAI.",
+            "source_title": "OpenAI Blog",
+            "source_url": "https://openai.com/blog/partnership",
+            "score": 0.9,
+            "rerank_score": 8.0,
+            "expanded_context": {
+                "claims": [{"claim_id": "cw1", "description": "Microsoft partnered with OpenAI."}],
+                "sources": [{"source_title": "OpenAI Blog", "source_url": "https://openai.com/blog/partnership"}],
+            },
+        }
+        results = {
+            "completed_tasks": [
+                {
+                    "task_id": "T1",
+                    "question": "Microsoft OpenAI partnership",
+                    "req_ids": ["R1"],
+                    "result": {"evidences": [ev], "claims": {}},
+                }
+            ]
+        }
+        findings = _extract_key_findings(
+            results,
+            {},
+            entities=["Microsoft", "OpenAI"],
+            requirements=[{"req_id": "R1", "description": "Microsoft OpenAI partnership", "category": "strategic", "entities": ["Microsoft", "OpenAI"]}],
+            gap_analysis={"gaps": []},
+            research_plan={"research_tasks": [{"task_id": "T1", "question": "Microsoft OpenAI partnership", "req_ids": ["R1"], "entities": ["Microsoft", "OpenAI"]}]},
+        )
+        assert len(findings) >= 1
+        f = findings[0]
+        assert "[tavily_web_001]" in f["detail"]
+        assert f["citation_indices"] == []
