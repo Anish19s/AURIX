@@ -1,4 +1,4 @@
-import { parseCitationSegments, stripUrls, stripTrailingReferencesSection, stripInlineCitations } from '../lib/citationSegments';
+import { parseCitationSegments, stripUrls, stripTrailingReferencesSection } from '../lib/citationSegments';
 
 import React, { FormEvent, ReactNode, useCallback, useMemo, useState } from 'react';
 import {
@@ -244,8 +244,7 @@ export function ResearchBriefing({
   const formattedExecutiveSummary = useMemo(() => {
     // Strip the trailing References block; the component renders the single,
     // cited-only Sources & References section instead (no duplicate).
-    // Also strip inline citation markers from the report body (display only).
-    return stripInlineCitations(stripTrailingReferencesSection(report.rawReport ?? ''));
+    return stripTrailingReferencesSection(report.rawReport ?? '');
   }, [report.rawReport]);
 
   const handleCitationClick = (idx: number, evidenceIds?: string[]) => {
@@ -297,7 +296,22 @@ export function ResearchBriefing({
   const renderSegments = (segments: NarrativeSegment[]) =>
     segments.map((seg, i) => (
       <span key={i}>
-        {stripInlineCitations(seg.text)}
+        {seg.text}
+        {seg.citations && seg.citations.length > 0 && (
+          <span className="inline-flex items-baseline gap-0.5 ml-1">
+            {seg.citations.map((num) => (
+              <button
+                key={num}
+                type="button"
+                onClick={() => handleCitationClick(num)}
+                title={referencesByIndex[num]?.title ?? `Source [${num}]`}
+                className="inline-flex items-center justify-center rounded px-1 py-0.2 font-mono text-[11px] font-medium text-[#8FE9DC] bg-[#3FBFA8]/12 border border-[#3FBFA8]/25 hover:bg-[#3FBFA8]/25 hover:text-[#EDEAE2] transition-colors align-baseline focus:outline-none focus-visible:ring-1 focus-visible:ring-[#3FBFA8]"
+              >
+                [{num}]
+              </button>
+            ))}
+          </span>
+        )}
       </span>
     ));
 
@@ -685,9 +699,19 @@ return (
                     <div className="font-mono text-[11px] tracking-[0.12em] text-[#8FE9DC] uppercase">
                       {section.highlightedFinding.label}
                     </div>
-    <p className="mt-1.5 text-[14px] leading-relaxed text-[#EDEAE2]">
-      {stripInlineCitations(section.highlightedFinding.text)}
-    </p>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-[#EDEAE2]">
+                      {section.highlightedFinding.text}
+                      {section.highlightedFinding.citations?.map((num) => (
+                        <button
+                          key={num}
+                          type="button"
+                          onClick={() => handleCitationClick(num)}
+                          className="ml-1.5 inline-flex items-center rounded px-1 font-mono text-[11px] font-medium text-[#8FE9DC] bg-[#3FBFA8]/15 border border-[#3FBFA8]/30 hover:bg-[#3FBFA8]/30"
+                        >
+                          [{num}]
+                        </button>
+                      ))}
+                    </p>
                   </div>
                 )}
 
