@@ -5,6 +5,7 @@ import {
   looksLikeCitationToken,
   stripTrailingReferencesSection,
   stripInlineCitations,
+  stripUnverifiedLabels,
 } from "./citationSegments";
 
 describe("parseCitationSegments", () => {
@@ -112,6 +113,34 @@ describe("stripInlineCitations", () => {
     expect(stripInlineCitations("")).toBe("");
   });
 });
+describe("stripUnverifiedLabels", () => {
+  it("removes (unverified) labels from paragraphs", () => {
+    expect(stripUnverifiedLabels("Revenue grew 10% (unverified).")).toBe("Revenue grew 10%.");
+  });
+
+  it("removes (unverified) labels from bullets", () => {
+    expect(stripUnverifiedLabels("- Market share increased (unverified)")).toBe("- Market share increased");
+  });
+
+  it("removes (unverified) labels from table entries", () => {
+    expect(stripUnverifiedLabels("| 42% (unverified) |")).toBe("| 42% |");
+  });
+
+  it("removes multiple (unverified) labels", () => {
+    expect(stripUnverifiedLabels("A (unverified) and B (unverified).")).toBe("A and B.");
+  });
+
+  it("preserves ordinary use of unverified in prose", () => {
+    expect(stripUnverifiedLabels("This remains unverified by independent sources.")).toBe(
+      "This remains unverified by independent sources."
+    );
+  });
+
+  it("handles empty string", () => {
+    expect(stripUnverifiedLabels("")).toBe("");
+  });
+});
+
 describe("stripTrailingReferencesSection", () => {
   it("removes a trailing ## References section", () => {
     const text = "Body text with [1] claim.\n\n## References\n\n[1] Source — https://example.com";

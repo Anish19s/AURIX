@@ -93,6 +93,22 @@ export function stripUrls(text: string): string {
 }
 
 /**
+ * Remove inline "(unverified)" qualifier labels from display text.
+ * Display-layer transformation only — does not modify underlying data.
+ * Only removes the parenthesized label form `(unverified)`; ordinary uses of
+ * the word "unverified" in meaningful prose (e.g. "remains unverified") are
+ * preserved.
+ */
+export function stripUnverifiedLabels(text: string): string {
+  if (!text) return text;
+  return text
+    .replace(/\s*\(unverified\)\s*/gi, " ")
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+([.,;:!?])/g, "$1")
+    .trim();
+}
+
+/**
  * Remove inline citation markers ([1], [2], evidence ids, etc.) from text,
  * preserving non-citation bracketed text and all other content.
  * Display-layer transformation only — does not modify underlying data.
