@@ -1,4 +1,4 @@
-import { parseCitationSegments, stripUrls, stripTrailingReferencesSection, stripInlineCitations, stripUnverifiedLabels } from '../lib/citationSegments';
+import { parseCitationSegments, stripUrls, stripTrailingReferencesSection, stripInlineCitations } from '../lib/citationSegments';
 
 import React, { FormEvent, ReactNode, useCallback, useMemo, useState } from 'react';
 import {
@@ -241,16 +241,11 @@ export function ResearchBriefing({
   // a dedicated, cited-only "Sources & References" section, so strip any
   // trailing "## References" block from the summary text to avoid rendering a
   // duplicate bibliography.
-  const hasUnverifiedClaims = useMemo(() => {
-    return /\(unverified\)/i.test(report.rawReport ?? '');
-  }, [report.rawReport]);
-
   const formattedExecutiveSummary = useMemo(() => {
     // Strip the trailing References block; the component renders the single,
     // cited-only Sources & References section instead (no duplicate).
     // Also strip inline citation markers from the report body (display only).
-    // Also strip repetitive "(unverified)" labels from display (display only).
-    return stripUnverifiedLabels(stripInlineCitations(stripTrailingReferencesSection(report.rawReport ?? '')));
+    return stripInlineCitations(stripTrailingReferencesSection(report.rawReport ?? ''));
   }, [report.rawReport]);
 
   const handleCitationClick = (idx: number, evidenceIds?: string[]) => {
@@ -302,7 +297,7 @@ export function ResearchBriefing({
   const renderSegments = (segments: NarrativeSegment[]) =>
     segments.map((seg, i) => (
       <span key={i}>
-        {stripUnverifiedLabels(stripInlineCitations(seg.text))}
+        {stripInlineCitations(seg.text)}
       </span>
     ));
 
@@ -571,16 +566,6 @@ return (
               </p>
             )}
           </div>
-          {hasUnverifiedClaims && (
-            <div className="px-6 sm:px-8 pb-6 sm:pb-8">
-              <div className="rounded-md border border-[#2B8E7E]/40 bg-[#0E1216]/40 px-4 py-3 text-[13px] leading-relaxed text-[#A9B3BC]">
-                <span className="font-mono text-[11px] text-[#3FBFA8] uppercase mr-2 tracking-wider">
-                  Evidence Limitations
-                </span>
-                Some claims in this report could not be independently verified from the retrieved evidence.
-              </div>
-            </div>
-          )}
         </section>
 
         {/* 2. Key Findings */}
@@ -701,7 +686,7 @@ return (
                       {section.highlightedFinding.label}
                     </div>
     <p className="mt-1.5 text-[14px] leading-relaxed text-[#EDEAE2]">
-      {stripUnverifiedLabels(stripInlineCitations(section.highlightedFinding.text))}
+      {stripInlineCitations(section.highlightedFinding.text)}
     </p>
                   </div>
                 )}
