@@ -189,7 +189,7 @@ def rerank_evidence(
     response = generate_content_with_failover(
         client,
         build_rerank_prompt(query, candidates_to_ask),
-        config={"response_mime_type": "application/json"},
+        config={"response_mime_type": "application/json", "temperature": 0},
         prompt_builder=build_rerank_prompt,
         prompt_kwargs={"query": query, "evidences": candidates_to_ask},
     )

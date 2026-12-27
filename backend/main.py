@@ -1,8 +1,22 @@
 
+import logging
 import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+
+# Ensure application and retrieval instrumentation (logger.info/warning from
+# retrieval, agents, and generation modules) is observable through uvicorn.
+# Uvicorn's logging config only sets uvicorn logger levels; the root logger
+# stays at WARNING unless configured here, which suppresses all INFO-level
+# retrieval/orchestration/synthesis trace messages.
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(levelname)s %(name)s: %(message)s",
+)
+logging.getLogger().setLevel(logging.DEBUG)
+
+
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 

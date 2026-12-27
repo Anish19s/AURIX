@@ -28,7 +28,7 @@ class RelationshipClaimSchema(BaseModel):
     id: str
     statement: str
     evidence: str
-    citation_index: int = 0
+    citation_index: Optional[int] = None
     evidence_id: Optional[str] = None
 
 

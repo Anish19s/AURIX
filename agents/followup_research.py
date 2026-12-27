@@ -253,7 +253,7 @@ Return JSON only:
         response = generate_content_with_failover(
             client,
             verification_prompt,
-            config={"response_mime_type": "application/json"},
+            config={"response_mime_type": "application/json", "temperature": 0},
         )
         if response.text:
             verification = json.loads(response.text)

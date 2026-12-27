@@ -1,5 +1,9 @@
+import logging
+
+logger = logging.getLogger(__name__)
+
 from retrieval.embedding_client import generate_embedding
-from retrieval.vector_retriever import retrieve_similar_evidence
+from retrieval.vector_retriever import retrieve_similar_evidence, VECTOR_INDEX_NAME
 from retrieval.graph_retriever import retrieve_claims_for_entity, retrieve_claims_for_entities, retrieve_claims_via_multi_hop
 from retrieval.graph_expander import expand_evidence_contexts_batch
 from retrieval.graph_retriever import retrieve_claims_by_keyword
@@ -27,6 +31,34 @@ _KEYWORD_STOP_WORDS = {
 # many multi-hop candidate records, to keep traversal and rerank cost bounded.
 MAX_MULTI_HOP_HOPS = 2
 MAX_MULTI_HOP_RESULTS = 50
+
+# Retrieval-method tags produced by each channel, mapped to the public channel
+# labels used for observability breakdowns.  Graph-derived evidence carries
+# "entity", "multi_hop" or "keyword" (never a method literally named "graph"),
+# so channel classification must recognize these as graph channel members
+# instead of relying on substring matching against "graph".
+GRAPH_CHANNEL_METHODS = {"graph", "entity", "multi_hop", "keyword"}
+VECTOR_CHANNEL_METHODS = {"vector"}
+WEB_CHANNEL_METHODS = {"web", "tavily"}
+
+
+def evidence_channels(evidence: dict) -> set[str]:
+    """Return the public channel labels for an evidence record.
+
+    Normalizes retrieval-method tags (e.g. "entity", "multi_hop",
+    "keyword") into channel labels so graph-sourced evidence is counted as
+    "graph" even though it never carries a method literally named "graph".
+    Purely observational: does not alter the stored retrieval_methods.
+    """
+    methods = {str(m).lower() for m in (evidence.get("retrieval_methods") or [])}
+    channels: set[str] = set()
+    if methods & GRAPH_CHANNEL_METHODS:
+        channels.add("graph")
+    if methods & VECTOR_CHANNEL_METHODS:
+        channels.add("vector")
+    if methods & WEB_CHANNEL_METHODS:
+        channels.add("web")
+    return channels
 
 
 def _claims_to_evidence_records(claims: dict) -> list[dict]:
@@ -73,8 +105,10 @@ def _claims_to_evidence_records(claims: dict) -> list[dict]:
         if claim.get("evidence_text") and not rec["text"]:
             rec["text"] = claim["evidence_text"]
         if claim.get("source_title") or claim.get("source_url"):
-            rec["source_title"] = claim.get("source_title")
-            rec["source_url"] = claim.get("source_url")
+            if not rec.get("source_title"):
+                rec["source_title"] = claim.get("source_title")
+            if not rec.get("source_url"):
+                rec["source_url"] = claim.get("source_url")
         methods = rec["retrieval_methods"]
         for m in (claim.get("retrieval_methods") or []):
             if m not in methods:
@@ -377,8 +411,19 @@ def hybrid_retrieve(
             if vec_err is not None:
                 channel_errors["vector"] = str(vec_err)
                 evidences = []
+                logger.warning("vector_retrieve_failed error=%s", vec_err)
+            elif not evidences:
+                logger.info("vector_retrieve_empty index=%s", VECTOR_INDEX_NAME)
+            else:
+                logger.info(
+                    "vector_retrieve_returned index=%s count=%s evidence_ids=%s",
+                    VECTOR_INDEX_NAME,
+                    len(evidences),
+                    [e.get("evidence_id") for e in evidences],
+                )
         else:
             channel_errors["vector"] = "query embedding unavailable; vector retrieval skipped"
+            logger.warning("vector_retrieve_skipped reason=%s", channel_errors["vector"])
 
         # ---- Graph channel (independent of vector) ----
         claims_for_entity = []
@@ -388,31 +433,53 @@ def hybrid_retrieve(
                 # Tag each row with the requested entity so structural
                 # attribution is exact (the Cypher returns only this entity's rows).
                 requested = names[0]
+                logger.info("graph_retrieve entity_invoked entity=%s", requested)
                 claims_for_entity, err = _safe_execute_read(
                     session, retrieve_claims_for_entity, requested
                 )
                 if err is not None:
                     channel_errors["graph_entity"] = str(err)
                     claims_for_entity = []
+                    logger.warning(
+                        "graph_retrieve entity_failed entity=%s error=%s",
+                        requested, err,
+                    )
                 else:
+                    logger.info(
+                        "graph_retrieve entity_returned entity=%s count=%s evidence_ids=%s",
+                        requested, len(claims_for_entity or []),
+                        [c.get("evidence_id") for c in (claims_for_entity or [])],
+                    )
                     claims_for_entity = [
                         {**c, "entity_names": [requested]}
                         for c in (claims_for_entity or [])
                     ]
             else:
                 # Multi-entity: one query matching any entity, deduped below.
+                logger.info("graph_retrieve entity_invoked entities=%s", names)
                 claims_for_entity, err = _safe_execute_read(
                     session, retrieve_claims_for_entities, names
                 )
                 if err is not None:
                     channel_errors["graph_entity"] = str(err)
                     claims_for_entity = []
+                    logger.warning(
+                        "graph_retrieve entity_failed entities=%s error=%s",
+                        names, err,
+                    )
+                else:
+                    logger.info(
+                        "graph_retrieve entity_returned entities=%s count=%s evidence_ids=%s",
+                        names, len(claims_for_entity or []),
+                        [c.get("evidence_id") for c in (claims_for_entity or [])],
+                    )
 
         # Bounded multi-hop traversal (only when entities are provided) to
         # reach evidence via company -> product -> claim -> evidence and
         # related entity hops. Results are merged with single-hop results.
         multi_hop_claims = []
         if names:
+            logger.info("graph_retrieve multi_hop_invoked entities=%s", names)
             multi_hop_claims, err = _safe_execute_read(
                 session,
                 retrieve_claims_via_multi_hop,
@@ -423,6 +490,16 @@ def hybrid_retrieve(
             if err is not None:
                 channel_errors["graph_multi_hop"] = str(err)
                 multi_hop_claims = []
+                logger.warning(
+                    "graph_retrieve multi_hop_failed entities=%s error=%s",
+                    names, err,
+                )
+            else:
+                logger.info(
+                    "graph_retrieve multi_hop_returned entities=%s count=%s evidence_ids=%s",
+                    names, len(multi_hop_claims or []),
+                    [c.get("evidence_id") for c in (multi_hop_claims or [])],
+                )
 
         # Batch-expand all evidence contexts in a single Neo4j query
         # instead of one round-trip per evidence.
@@ -439,6 +516,7 @@ def hybrid_retrieve(
         list_of_words = extract_keywords(query)
         cl = []
         for l in list_of_words:
+            logger.info("graph_retrieve keyword_invoked keyword=%s", l)
             claim, err = _safe_execute_read(session, retrieve_claims_by_keyword, l)
             if err is not None:
                 channel_errors["graph_keyword"] = (
@@ -446,132 +524,214 @@ def hybrid_retrieve(
                     + str(err)
                 )
                 claim = []
+                logger.warning("graph_retrieve keyword_failed keyword=%s error=%s", l, err)
+            else:
+                logger.info(
+                    "graph_retrieve keyword_returned keyword=%s count=%s evidence_ids=%s",
+                    l, len(claim or []),
+                    [c.get("evidence_id") for c in (claim or [])],
+                )
             cl.append(claim)
 
-        # Build evidence records from vector retrieval
-        res = {}
-        for e in evidences:
-            res[e["evidence_id"]] = e
-            res[e["evidence_id"]]["retrieval_methods"] = ["vector"]
+    # Build evidence records from vector retrieval
+    res = {}
+    for e in evidences:
+        res[e["evidence_id"]] = e
+        res[e["evidence_id"]]["retrieval_methods"] = ["vector"]
 
-        for eid, expanded in expanded_map.items():
-            if eid in res:
-                res[eid]["expanded_context"] = expanded
+    for eid, expanded in expanded_map.items():
+        if eid in res:
+            res[eid]["expanded_context"] = expanded
+        else:
+            res[eid] = {
+                "evidence_id": eid,
+                "expanded_context": expanded
+            }
+
+    # Build merged claims from entity, multi-hop and keyword retrieval.
+    # Deduplicate by evidence_id (then claim_id) and merge entity_names so
+    # evidence reachable from multiple entities is represented once.
+    merged_claims: dict = {}
+
+    def _add_claims(records, method):
+        for claim in records or []:
+            claim_id = claim.get("claim_id")
+            if not claim_id:
+                continue
+            # Evidence_id is the preferred dedup key; fall back to claim_id
+            # so claims without an evidence_id (e.g. keyword hits) are not
+            # silently dropped.
+            eid = claim.get("evidence_id") or claim_id
+            entities = claim.get("entity_names") or []
+            if claim_id in merged_claims:
+                existing = merged_claims[claim_id]
+                existing["entity_names"] = list(dict.fromkeys(
+                    (existing.get("entity_names") or []) + list(entities)
+                ))
+                methods = list(existing.get("retrieval_methods", []))
+                if method not in methods:
+                    methods.append(method)
+                existing["retrieval_methods"] = methods
             else:
-                res[eid] = {
-                    "evidence_id": eid,
-                    "expanded_context": expanded
+                merged_claims[claim_id] = {
+                    **claim,
+                    "retrieval_methods": [method],
+                    "entity_names": list(entities),
                 }
 
-        # Build merged claims from entity, multi-hop and keyword retrieval.
-        # Deduplicate by evidence_id (then claim_id) and merge entity_names so
-        # evidence reachable from multiple entities is represented once.
-        merged_claims: dict = {}
+    # Entity-based single/multi-hop claims: keep every claim that is structurally
+    # attributable to a requested entity, regardless of whether its free text
+    # happens to contain a query token. The keyword filter is applied only as a
+    # tie-breaker for claims that have no entity attribution at all (e.g.
+    # keyword-only hits), so entity claims are never discarded because the
+    # query wording differs from the claim phrasing.
+    entity_key = {n.strip().lower() for n in (names or []) if n and n.strip()}
+    keyword_tokens = list_of_words
 
-        def _add_claims(records, method):
-            for claim in records or []:
-                claim_id = claim.get("claim_id")
-                if not claim_id:
-                    continue
-                # Evidence_id is the preferred dedup key; fall back to claim_id
-                # so claims without an evidence_id (e.g. keyword hits) are not
-                # silently dropped.
-                eid = claim.get("evidence_id") or claim_id
-                entities = claim.get("entity_names") or []
-                if claim_id in merged_claims:
-                    existing = merged_claims[claim_id]
-                    existing["entity_names"] = list(dict.fromkeys(
-                        (existing.get("entity_names") or []) + list(entities)
-                    ))
-                    methods = list(existing.get("retrieval_methods", []))
-                    if method not in methods:
-                        methods.append(method)
-                    existing["retrieval_methods"] = methods
-                else:
-                    merged_claims[claim_id] = {
-                        **claim,
-                        "retrieval_methods": [method],
-                        "entity_names": list(entities),
-                    }
+    def _claim_entities(claim) -> set[str]:
+        ents = {str(e).strip().lower() for e in (claim.get("entity_names") or []) if e}
+        if ents:
+            return ents
+        # No entity_names: fall back to subject/object text (multi-hop rows).
+        subj = str(claim.get("subject") or "").strip().lower()
+        obj = str(claim.get("object") or "").strip().lower()
+        return {x for x in (subj, obj) if x}
 
-        # Entity-based single/multi-hop claims: keep every claim that is structurally
-        # attributable to a requested entity, regardless of whether its free text
-        # happens to contain a query token. The keyword filter is applied only as
-        # a tie-breaker for claims that have no entity attribution at all (e.g.
-        # keyword-only hits), so entity claims are never discarded because the
-        # query wording differs from the claim phrasing.
-        entity_key = {n.strip().lower() for n in (names or []) if n and n.strip()}
-        keyword_tokens = list_of_words
-
-        def _claim_entities(claim) -> set[str]:
-            ents = {str(e).strip().lower() for e in (claim.get("entity_names") or []) if e}
-            if ents:
-                return ents
-            # No entity_names: fall back to subject/object text (multi-hop rows).
-            subj = str(claim.get("subject") or "").strip().lower()
-            obj = str(claim.get("object") or "").strip().lower()
-            return {x for x in (subj, obj) if x}
-
-        for claim in claims_for_entity:
-            ents = _claim_entities(claim)
-            structurally_attributed = bool(ents & entity_key)
-            if structurally_attributed:
-                _add_claims([claim], "entity")
-                continue
-            # No structural attribution: apply the keyword filter as before so
-            # unrelated keyword noise is not promoted to the entity path.
-            claim_text = (claim.get("description") or "").lower()
-            if keyword_tokens and not any(
-                word in claim_text for word in keyword_tokens
-            ):
-                continue
+    for claim in claims_for_entity:
+        ents = _claim_entities(claim)
+        structurally_attributed = bool(ents & entity_key)
+        if structurally_attributed:
             _add_claims([claim], "entity")
+            continue
+        # No structural attribution: apply the keyword filter as before so
+        # unrelated keyword noise is not promoted to the entity path.
+        claim_text = (claim.get("description") or "").lower()
+        if keyword_tokens and not any(
+            word in claim_text for word in keyword_tokens
+        ):
+            continue
+        _add_claims([claim], "entity")
 
-        for claim in multi_hop_claims:
-            _add_claims([claim], "multi_hop")
+    for claim in multi_hop_claims:
+        _add_claims([claim], "multi_hop")
 
-        # Keyword claims: exclude clearly unrelated-company claims while
-        # preserving ambiguous and on-entity evidence.
-        for c1 in cl:
-            for c in c1:
-                if entity_key and not _keyword_claim_relevant(c, entity_key):
-                    continue
-                _add_claims([c], "keyword")
+    # Keyword claims: exclude clearly unrelated-company claims while
+    # preserving ambiguous and on-entity evidence.
+    for c1 in cl:
+        for c in c1:
+            if entity_key and not _keyword_claim_relevant(c, entity_key):
+                continue
+            _add_claims([c], "keyword")
 
-        # Final dedup by evidence_id merging entity attribution.
-        merged_claims = _dedupe_claims_by_evidence(merged_claims)
+    # Final dedup by evidence_id merging entity attribution.
+    merged_claims = _dedupe_claims_by_evidence(merged_claims)
 
-        # Convert keyword/entity/multi-hop claims to evidence records for reranking
-        claim_evidences = _claims_to_evidence_records(merged_claims)
+    # Convert keyword/entity/multi-hop claims to evidence records for reranking
+    claim_evidences = _claims_to_evidence_records(merged_claims)
 
-        # Preserve entity diversity in the claim candidate pool before the
-        # vector/keyword balance so multiple entities are represented.
-        if claim_evidences and names and len(names) > 1:
-            claim_evidences = _select_entity_diverse_candidates(
-                claim_evidences, min(MAX_KEYWORD_SLOTS, len(claim_evidences))
-            )
+    # Preserve entity diversity in the claim candidate pool before the
+    # vector/keyword balance so multiple entities are represented.
+    if claim_evidences and names and len(names) > 1:
+        claim_evidences = _select_entity_diverse_candidates(
+            claim_evidences, min(MAX_KEYWORD_SLOTS, len(claim_evidences))
+        )
 
-        # Select balanced candidates with hard pool limit
-        vector_evidences = list(res.values())
-        all_candidates = _select_balanced_candidates(vector_evidences, claim_evidences)
+    # Observability: pre-merge/dedup channel counts (unique evidence IDs).
+    def _channel_ids(records):
+        ids = set()
+        for rec in records:
+            eid = str(rec.get("evidence_id") or "")
+            if eid:
+                ids.add(eid)
+        return ids
 
-        # Reranking is a best-effort enhancement. If it fails (e.g. embedding
-        # provider unavailable), still return the retrieved candidates so no
-        # evidence is discarded.
-        try:
-            ranked_evidences = rerank_evidence(
-                client,
-                query,
-                all_candidates,
-                limit
-            )
-        except Exception as exc:  # noqa: BLE001 - rerank enhancement only
-            channel_errors["rerank"] = str(exc)
-            ranked_evidences = all_candidates
+    _pre_graph = _channel_ids(claim_evidences)
+    _pre_vector = _channel_ids(vector_evidences) if "vector_evidences" in globals() else set()
+    # vector_evidences is assigned immediately below; compute from res
+    _pre_vector = _channel_ids(list(res.values()))
+    logger.info(
+        "hybrid_retrieve_pre_merge unique_total=%s graph=%s vector=%s overlap=%s",
+        len(_pre_graph | _pre_vector), len(_pre_graph), len(_pre_vector),
+        len(_pre_graph & _pre_vector),
+    )
 
-        return {
-            "query": query,
-            "evidences": ranked_evidences,
-            "claims": merged_claims,
-            "channel_errors": channel_errors,
-        }
+    # Priority 3: stable ordering before category slicing and the reranker
+    # input cap. Preserve relevance (score desc); evidence_id is only a
+    # tiebreaker. None scores sort last within their own category so claim
+    # records (which carry no retrieval score yet) remain deterministic.
+    def _stable_order(records):
+        def _key(ev):
+            raw = ev.get("score")
+            if raw is None:
+                raw = ev.get("vector_score")
+            try:
+                score = float(raw)
+            except (TypeError, ValueError):
+                score = float("-inf")
+            return (-score, str(ev.get("evidence_id") or ""))
+        return sorted(records, key=_key)
+
+    # Select balanced candidates with hard pool limit
+    vector_evidences = _stable_order(list(res.values()))
+    claim_evidences = _stable_order(claim_evidences)
+    all_candidates = _select_balanced_candidates(vector_evidences, claim_evidences)
+
+    # Reranking is a best-effort enhancement. If it fails (e.g. embedding
+    # provider unavailable), still return the retrieved candidates so no
+    # evidence is discarded.
+    try:
+        ranked_evidences = rerank_evidence(
+            client,
+            query,
+            all_candidates,
+            limit
+        )
+    except Exception as exc:  # noqa: BLE001 - rerank enhancement only
+        channel_errors["rerank"] = str(exc)
+        ranked_evidences = all_candidates
+
+    # Channel breakdown by evidence_id (dedup by evidence_id; do not
+    # double-count multi-channel items).
+    channel_sets: dict[str, set[str]] = {
+        "graph": set(), "vector": set(), "web": set(),
+    }
+    for ev in ranked_evidences:
+        eid = str(ev.get("evidence_id") or "")
+        if not eid:
+            continue
+        for channel in evidence_channels(ev):
+            channel_sets[channel].add(eid)
+    all_ids = set().union(*channel_sets.values()) if channel_sets else set()
+    graph_only = channel_sets["graph"] - channel_sets["vector"] - channel_sets["web"]
+    vector_only = channel_sets["vector"] - channel_sets["graph"] - channel_sets["web"]
+    web_only = channel_sets["web"] - channel_sets["graph"] - channel_sets["vector"]
+    multi_ids = {
+        eid for ch in channel_sets.values()
+        for eid in ch
+        if sum(eid in cs for cs in channel_sets.values()) > 1
+    }
+    logger.info(
+        "hybrid_retrieve breakdown graph_only=%s vector_only=%s web_only=%s multi=%s total=%s",
+        sorted(graph_only), sorted(vector_only), sorted(web_only),
+        sorted(multi_ids), len(all_ids),
+    )
+    logger.info(
+        "hybrid_retrieve_post_selection unique_total=%s graph_members=%s vector_members=%s web_members=%s multi_members=%s",
+        len(all_ids), len(channel_sets["graph"]), len(channel_sets["vector"]),
+        len(channel_sets["web"]), len(multi_ids),
+    )
+    logger.info(
+        "hybrid_retrieve summary query=%s vector=%s graph=%s candidates=%s ranked=%s errors=%s",
+        query,
+        len(evidences),
+        len(claim_evidences),
+        len(all_candidates),
+        len(ranked_evidences),
+        channel_errors,
+    )
+    return {
+        "query": query,
+        "evidences": ranked_evidences,
+        "claims": merged_claims,
+        "channel_errors": channel_errors,
+    }

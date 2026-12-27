@@ -33,6 +33,7 @@ def retrieve_claims_for_entity(tx, entity_name: str) -> list:
             source.title as source_title,source.url as source_url,claim.claim_id as claim_id,evidence.evidence_id as evidence_id,
             source.publisher as publisher,source.published_at as published_date,
             entity_names
+        ORDER BY evidence.evidence_id ASC
     '''
 
     res=tx.run(query,entity_name=entity_name)
@@ -82,6 +83,7 @@ def retrieve_claims_for_entities(tx, entity_names: list[str]) -> list:
             source.publisher AS publisher,
             source.published_at AS published_date,
             entity_names
+        ORDER BY evidence.evidence_id ASC
     '''
 
     lowered = [name.strip().lower() for name in entity_names if name and name.strip()]
@@ -165,6 +167,7 @@ def retrieve_claims_via_multi_hop(
             source.publisher AS publisher,
             source.published_at AS published_date,
             entity_names
+        ORDER BY evidence.evidence_id ASC
         LIMIT $max_results
     '''
 
@@ -196,6 +199,7 @@ def retrieve_claims_by_keyword(tx, keyword: str) -> list:
             evidence.text as evidence_text,evidence.page_number as page_number,
             claim.predicate as predicate,
             evidence.evidence_id AS evidence_id
+        ORDER BY evidence.evidence_id ASC
     '''
 
     res=tx.run(query,keyword=keyword)
@@ -226,6 +230,7 @@ def retrieve_claims_by_source(tx, source_title: str) -> list:
             coalesce(object.name, claim.object_text) AS object,
             evidence.text as evidence_text,evidence.page_number as page_number,
             evidence.evidence_id AS evidence_id
+        ORDER BY coalesce(evidence.evidence_id, claim.claim_id) ASC
     """
 
     res=tx.run(query,source_title=source_title)

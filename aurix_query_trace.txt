@@ -1,0 +1,101 @@
+8:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+9:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+10:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+11:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+14:Coverage gaps detected (internal only): - R2: Examine the financial investments and equity stakes among the three entities — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.; - R3: Detail the technical infrastructure supply chain relationships, specifically regarding NVIDIA GPUs and Microsoft Azure — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.; - R4: Assess the potential antitrust, regulatory, and competitive risks arising from these interconnected relationships — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.
+41:INFO:     127.0.0.1:33078 - "POST /api/research HTTP/1.1" 200 OK
+42:WARNING:  WatchFiles detected changes in 'retrieval/vector_retriever.py'. Reloading...
+50:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+58:WARNING:  WatchFiles detected changes in 'agents/prompt_budget.py'. Reloading...
+66:WARNING:  WatchFiles detected changes in 'agents/research_orchestrator.py'. Reloading...
+74:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+82:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+90:WARNING:  WatchFiles detected changes in 'agents/research_orchestrator.py'. Reloading...
+98:WARNING:  WatchFiles detected changes in 'agents/research_orchestrator.py'. Reloading...
+106:WARNING:  WatchFiles detected changes in 'agents/prompt_budget.py'. Reloading...
+114:WARNING:  WatchFiles detected changes in 'backend/core/research_adapter.py'. Reloading...
+122:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+130:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+184:    from retrieval.hybrid_retriever import hybrid_retrieve
+185:ImportError: cannot import name 'hybrid_retrieve' from 'retrieval.hybrid_retriever' (/home/anishseth/AURIX/retrieval/hybrid_retriever.py). Did you mean: 'hybrid_retriever'?
+186:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+236:    from retrieval.hybrid_retriever import hybrid_retrieve
+237:ImportError: cannot import name 'hybrid_retrieve' from 'retrieval.hybrid_retriever' (/home/anishseth/AURIX/retrieval/hybrid_retriever.py). Did you mean: 'hybrid_retriever'?
+238:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+242:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+250:WARNING:  WatchFiles detected changes in 'tests/agents/test_retrieval_observability.py'. Reloading...
+259:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+260:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+261:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+262:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+263:Requirement-critical evidence omitted by prompt budget: evidence_b1a52f291662169f
+264:Requirement-critical evidence omitted by prompt budget: evidence_b1a52f291662169f
+265:Requirement-critical evidence omitted by prompt budget: evidence_b1a52f291662169f
+266:Coverage gaps detected (internal only): - R2: Examine the technical and infrastructure dependencies, particularly regarding NVIDIA GPUs and Microsoft Azure cloud services used by OpenAI. — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.; - R3: Evaluate the strategic partnerships, joint ventures, and market positioning resulting from their interconnection. — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.; - R4: Identify regulatory risks, antitrust concerns, and potential conflicts of interest arising from their close business ties. — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.
+287:URL validation indeterminate for https://www.bloomberg.com/graphics/2026-ai-circular-deals: http_403
+293:INFO:     127.0.0.1:44630 - "POST /api/research HTTP/1.1" 200 OK
+294:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+302:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+310:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+318:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+326:WARNING:  WatchFiles detected changes in 'retrieval/hybrid_retriever.py'. Reloading...
+334:WARNING:  WatchFiles detected changes in 'agents/research_orchestrator.py'. Reloading...
+342:WARNING:  WatchFiles detected changes in 'agents/prompt_budget.py'. Reloading...
+350:WARNING:  WatchFiles detected changes in 'agents/prompt_budget.py'. Reloading...
+358:WARNING:  WatchFiles detected changes in 'agents/prompt_budget.py'. Reloading...
+366:WARNING:  WatchFiles detected changes in 'backend/core/research_adapter.py'. Reloading...
+374:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+375:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+376:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+377:Received notification from DBMS server: <GqlStatusObject gql_status='01N01', status_description='warn: feature deprecated with replacement. db.index.vector.queryNodes is deprecated. It is replaced by SEARCH.', position=<SummaryInputPosition line=2, column=5, offset=5>, raw_classification='DEPRECATION', classification=<NotificationClassification.DEPRECATION: 'DEPRECATION'>, raw_severity='WARNING', severity=<NotificationSeverity.WARNING: 'WARNING'>, diagnostic_record={'_classification': 'DEPRECATION', '_severity': 'WARNING', '_position': {'offset': 5, 'line': 2, 'column': 5}, 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: '\n    CALL db.index.vector.queryNodes(\n    $index_name,\n    $limit,\n    $query_embedding\n    )\n    YIELD node, score\n    RETURN\n        node.evidence_id AS evidence_id,\n        node.text AS text,\n        score\n    ORDER BY score DESC\n    '
+378:graph_retrieve keyword_failed keyword=does error=Session closed
+379:graph_retrieve keyword_failed keyword=nvidia error=Session closed
+380:graph_retrieve keyword_failed keyword=supply error=Session closed
+381:graph_retrieve keyword_failed keyword=gpus error=Session closed
+382:graph_retrieve keyword_failed keyword=ai error=Session closed
+383:graph_retrieve keyword_failed keyword=infrastructure error=Session closed
+384:graph_retrieve keyword_failed keyword=microsoft error=Session closed
+385:graph_retrieve keyword_failed keyword=for error=Session closed
+386:graph_retrieve keyword_failed keyword=training error=Session closed
+387:graph_retrieve keyword_failed keyword=running error=Session closed
+388:graph_retrieve keyword_failed keyword=openai error=Session closed
+389:graph_retrieve keyword_failed keyword=models error=Session closed
+390:graph_retrieve keyword_failed keyword=nature error=Session closed
+391:graph_retrieve keyword_failed keyword=partnership error=Session closed
+392:graph_retrieve keyword_failed keyword=investment error=Session closed
+393:graph_retrieve keyword_failed keyword=between error=Session closed
+394:graph_retrieve keyword_failed keyword=microsoft error=Session closed
+395:graph_retrieve keyword_failed keyword=openai error=Session closed
+396:graph_retrieve keyword_failed keyword=including error=Session closed
+397:graph_retrieve keyword_failed keyword=equity error=Session closed
+398:graph_retrieve keyword_failed keyword=stakes error=Session closed
+399:graph_retrieve keyword_failed keyword=cloud error=Session closed
+400:graph_retrieve keyword_failed keyword=computing error=Session closed
+401:graph_retrieve keyword_failed keyword=agreements error=Session closed
+402:graph_retrieve keyword_failed keyword=direct error=Session closed
+403:graph_retrieve keyword_failed keyword=relationships error=Session closed
+404:graph_retrieve keyword_failed keyword=chip error=Session closed
+405:graph_retrieve keyword_failed keyword=supply error=Session closed
+406:graph_retrieve keyword_failed keyword=deals error=Session closed
+407:graph_retrieve keyword_failed keyword=or error=Session closed
+408:graph_retrieve keyword_failed keyword=supercomputing error=Session closed
+409:graph_retrieve keyword_failed keyword=collaborations error=Session closed
+410:graph_retrieve keyword_failed keyword=between error=Session closed
+411:graph_retrieve keyword_failed keyword=nvidia error=Session closed
+412:graph_retrieve keyword_failed keyword=openai error=Session closed
+413:graph_retrieve keyword_failed keyword=outside error=Session closed
+414:graph_retrieve keyword_failed keyword=microsoft error=Session closed
+415:graph_retrieve keyword_failed keyword=regulatory error=Session closed
+416:graph_retrieve keyword_failed keyword=competitive error=Session closed
+417:graph_retrieve keyword_failed keyword=scrutiny error=Session closed
+418:graph_retrieve keyword_failed keyword=connections error=Session closed
+419:graph_retrieve keyword_failed keyword=between error=Session closed
+420:graph_retrieve keyword_failed keyword=nvidia error=Session closed
+421:graph_retrieve keyword_failed keyword=microsoft error=Session closed
+422:graph_retrieve keyword_failed keyword=openai error=Session closed
+423:graph_retrieve keyword_failed keyword=facing error=Session closed
+424:graph_retrieve keyword_failed keyword=regarding error=Session closed
+425:graph_retrieve keyword_failed keyword=antitrust error=Session closed
+426:graph_retrieve keyword_failed keyword=concerns error=Session closed
+427:Coverage gaps detected (internal only): - R2: Examine the hardware supply chain and infrastructure relationship between NVIDIA and Microsoft — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.; - R3: Investigate NVIDIA's hardware and cloud computing relationship with OpenAI — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.; - R4: Assess the potential antitrust and market concentration risks stemming from the ties between these three entities — coverage status: mentioned_only; no substantive evidence-backed discussion found in the final report.
+446:INFO:     127.0.0.1:45116 - "POST /api/research HTTP/1.1" 200 OK

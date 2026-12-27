@@ -1,4 +1,8 @@
+import logging
+
 import math
+
+logger = logging.getLogger(__name__)
 
 
 EMBEDDING_DIMENSIONS = 768
@@ -49,11 +53,16 @@ def retrieve_similar_evidence(tx, query_embedding: list, limit: int = 5) -> list
         node.evidence_id AS evidence_id,
         node.text AS text,
         score
-    ORDER BY score DESC
+    ORDER BY score DESC, node.evidence_id ASC
     '''
     res = tx.run(query, index_name=VECTOR_INDEX_NAME, limit=limit, query_embedding=query_embedding)
 
     results = res.data()
+    logger.info(
+        "vector_retrieve index=%s limit=%s returned=%s evidence_ids=%s",
+        VECTOR_INDEX_NAME, limit, len(results),
+        [r.get("evidence_id") for r in results if isinstance(r, dict)],
+    )
     # Normalise/drop rows with invalid evidence ids so downstream provenance
     # checks are not confused by index metadata artefacts.
     clean = []

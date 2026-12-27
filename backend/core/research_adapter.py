@@ -477,6 +477,25 @@ def _build_finding_title(claim: dict[str, Any], evidence: dict[str, Any]) -> str
     return f"Retrieved Evidence {evidence['evidence_id']}"
 
 
+def _sort_evidence_for_references(evidences: list[dict]) -> list[dict]:
+    """Deterministically order evidence for numbered references.
+
+    Preserves relevance ordering (rerank_score desc, then retrieval score
+    desc) and breaks remaining ties by evidence_id ascending so reference
+    indices and their citation mappings are stable across runs. Only exact
+    ties in (rerank_score, score) are reordered; relevance is never replaced.
+    """
+    ordered = sorted(evidences, key=lambda e: str(e.get("evidence_id") or ""))
+    return sorted(
+        ordered,
+        key=lambda e: (
+            e["rerank_score"] if e.get("rerank_score") is not None else -1,
+            e["score"] if e.get("score") is not None else -1.0,
+        ),
+        reverse=True,
+    )
+
+
 def extract_workflow_artifacts(
     driver: Any,
     query: str,
@@ -574,15 +593,10 @@ def extract_workflow_artifacts(
                 source_index_by_key[alias] = existing["index"]
         return existing["index"]
 
-    # Build structured Evidence Records.
-    sorted_evidences = sorted(
-        evidences_by_id.values(),
-        key=lambda e: (
-            e["rerank_score"] if e["rerank_score"] is not None else -1,
-            e["score"] if e["score"] is not None else -1.0,
-        ),
-        reverse=True,
-    )
+    # Build structured Evidence Records. Deterministic order: relevance
+    # (rerank_score, score) descending with evidence_id ascending tiebreak,
+    # so numbered reference indices and citation mappings are stable.
+    sorted_evidences = _sort_evidence_for_references(list(evidences_by_id.values()))
 
     evidence_records: list[dict[str, Any]] = []
     claim_entity_names: list[str] = []
@@ -1028,6 +1042,13 @@ cited_references_from_report,
             normalization["unknown_citations"]
         )
         final_report = normalization["report"]
+        # Observability: final citation mapping and unresolved citations.
+        import logging as _logging
+        _logging.getLogger(__name__).info(
+            "citation_trace normalization_map_keys=%s unknown=%s",
+            list((normalization.get("citation_map") or {}).keys()),
+            len(normalization.get("unknown_citations") or []),
+        )
         # References section must contain exactly the sources cited in the body
         # (in their existing numbering), never unused or extra entries.
         cited_refs = cited_references_from_report(
@@ -1043,6 +1064,14 @@ cited_references_from_report,
         final_report = consolidate_generic_limitation_fillers(final_report)
         report_validation = validate_numbered_report(
             final_report, references, evidences=evidence_records
+        )
+        # Observability: final citation count and validation outcome.
+        import logging as _logging
+        _logging.getLogger(__name__).info(
+            "citation_trace final_citation_count=%s validation_valid=%s warnings=%s",
+            len(normalization.get("citation_map") or {}),
+            bool(report_validation.get("valid")),
+            len(report_validation.get("warnings") or []),
         )
         # Flag narrative denials of evidence that was actually retrieved
         # (e.g. "Amazon evidence was not retrieved" while Amazon evidence

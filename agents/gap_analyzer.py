@@ -141,7 +141,7 @@ def analyze_research_gaps(
             is_comparative=is_comparative,
             requirements=requirements,
         ),
-        config={"response_mime_type": "application/json"},
+        config={"response_mime_type": "application/json", "temperature": 0},
         prompt_builder=build_gap_prompt,
         prompt_kwargs={
             "original_query": original_query,

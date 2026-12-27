@@ -120,4 +120,15 @@ def evaluate_answer(client, query: str, context: dict, answer: str) -> dict:
         contents=prompt
     )
 
-    return json.loads(response.text)
+    try:
+        return json.loads(response.text)
+    except (json.JSONDecodeError, TypeError, AttributeError):
+        # Evaluation is diagnostic-only. A malformed provider response must
+        # not fail the research workflow; return an explicit unavailable
+        # result and let the caller continue.
+        return {
+            "status": "unavailable",
+            "error": "answer evaluator returned malformed or empty JSON",
+            "scores": {},
+            "weaknesses": [],
+        }

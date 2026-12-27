@@ -50,7 +50,7 @@ def research_planner(client, query: str) -> dict:
     response = generate_content_with_failover(
         client,
         build_planner_prompt(query),
-        config={"response_mime_type": "application/json"},
+        config={"response_mime_type": "application/json", "temperature": 0},
         prompt_builder=build_planner_prompt,
         prompt_kwargs={"query": query},
     )

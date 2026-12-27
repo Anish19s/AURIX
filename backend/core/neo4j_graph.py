@@ -613,11 +613,11 @@ def build_investigation_graph(
                     existing_attr_labels.add(attr["label"])
         return key
 
-    def _lookup_citation_index(source_id: str | None, source_url: str | None, source_title: str | None) -> int:
+    def _lookup_citation_index(source_id: str | None, source_url: str | None, source_title: str | None) -> int | None:
         for candidate in (source_id, source_url, source_title):
             if candidate and candidate in source_index_by_key:
                 return source_index_by_key[candidate]
-        return 0
+        return None
 
     def _register_edge(
         source_key: str,

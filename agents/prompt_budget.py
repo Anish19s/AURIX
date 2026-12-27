@@ -16,6 +16,29 @@ from typing import Any, Callable
 
 logger = logging.getLogger(__name__)
 
+# Retrieval-method tags produced by each channel, mapped to the public channel
+# labels used for observability breakdowns.  Graph-derived evidence carries
+# "entity", "multi_hop" or "keyword" (never a method literally named "graph"),
+# so channel classification must recognize these as graph channel members
+# instead of relying on substring matching against "graph".  Defined here as
+# well as in retrieval.hybrid_retriever to avoid a circular import
+# (retrieval.reranker imports agents.prompt_budget).
+GRAPH_CHANNEL_METHODS = {"graph", "entity", "multi_hop", "keyword"}
+VECTOR_CHANNEL_METHODS = {"vector"}
+WEB_CHANNEL_METHODS = {"web", "tavily"}
+
+
+def _evidence_channels(evidence: dict) -> set[str]:
+    methods = {str(m).lower() for m in (evidence.get("retrieval_methods") or [])}
+    channels: set[str] = set()
+    if methods & GRAPH_CHANNEL_METHODS:
+        channels.add("graph")
+    if methods & VECTOR_CHANNEL_METHODS:
+        channels.add("vector")
+    if methods & WEB_CHANNEL_METHODS:
+        channels.add("web")
+    return channels
+
 COMPARISON_KEYWORDS = {"compare", "comparison", "versus", "vs", "against", "difference between"}
 
 _MAX_PLANNER_TASKS = int(os.getenv("MAX_PLANNER_TASKS", "12"))
@@ -979,6 +1002,7 @@ def _synthesis_context(
     # item per requirement is included in synthesis context, so no requirement
     # is silently dropped by per-task evidence caps.
     required_evidence_ids: set[str] = set()
+    required_by_req: dict[str, str] = {}
     if requirements and task_to_reqs:
         for req in requirements:
             rid = str(req.get("req_id") or "")
@@ -996,8 +1020,17 @@ def _synthesis_context(
                     for ev in evidences:
                         if isinstance(ev, dict) and ev.get("evidence_id"):
                             required_evidence_ids.add(str(ev["evidence_id"]))
+                            required_by_req[rid] = str(ev["evidence_id"])
                             break  # One evidence per requirement is sufficient
                     break  # Found evidence for this requirement; move on
+    _all_req_ids = {
+        str(r.get("req_id")) for r in (requirements or []) if r.get("req_id")
+    }
+    _req_zero = sorted(_all_req_ids - set(required_by_req or {}))
+    logging.getLogger(__name__).info(
+        "requirement_associations total=%s with_required=%s zero_required=%s",
+        len(requirements or []), len(required_by_req), len(_req_zero),
+    )
 
     # Merge required evidence into priority so they are included first within
     # each task's evidence cap.
@@ -1048,16 +1081,42 @@ def _synthesis_context(
         if item.get("error"):
             lines.append(f"  error={truncate_text(str(item['error']), 300)}")
     # Aggregate requirement-critical evidence survival.
+    context_text = "\n".join(lines)
+    _included_ids: set[str] = set()
+    _channel_ids: dict[str, set[str]] = {"graph": set(), "vector": set(), "web": set()}
+    for _task in (initial_results or {}).get("completed_tasks", []) or []:
+        if not isinstance(_task, dict):
+            continue
+        _evs = (_task.get("result") or {}).get("evidences") or []
+        if isinstance(_evs, dict):
+            _evs = list(_evs.values())
+        for _ev in _evs:
+            if not isinstance(_ev, dict):
+                continue
+            _eid = str(_ev.get("evidence_id") or "")
+            if not _eid:
+                continue
+            _included_ids.add(_eid)
+            for _ch in _evidence_channels(_ev):
+                _channel_ids[_ch].add(_eid)
+    logging.getLogger(__name__).info(
+        "synthesis_context_tier tier_max_evidence=%s total=%s graph=%s vector=%s web=%s ids=%s",
+        max_evidence, len(_included_ids), len(_channel_ids["graph"]),
+        len(_channel_ids["vector"]), len(_channel_ids["web"]),
+        sorted(_included_ids),
+    )
     if required_evidence_ids:
-        context_text = "\n".join(lines)
         surviving = {eid for eid in required_evidence_ids if eid in context_text}
         lost = required_evidence_ids - surviving
         if lost:
-            import logging
             logging.getLogger(__name__).warning(
                 "Requirements lost all associated evidence in final prompt: %s",
                 ", ".join(sorted(lost)),
             )
+        logging.getLogger(__name__).info(
+            "synthesis_context total_required=%s surviving=%s lost=%s",
+            len(required_evidence_ids), len(surviving), len(lost),
+        )
     return "\n".join(lines).strip()
 
 

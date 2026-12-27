@@ -35,6 +35,7 @@ def synthesize_research(
             requirements=requirements,
         ),
         prompt_builder=build_synthesis_prompt,
+        config={"temperature": 0},
         prompt_kwargs={
             "original_query": original_query,
             "initial_results": initial_results,

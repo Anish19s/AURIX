@@ -14,12 +14,14 @@ from agents.citation_validator import (
     collect_valid_citations,
     validate_citations,
     deterministic_claim_evidence_check,
+    _extract_clause_around_citation,
 )
 from agents.semantic_citation_validator import verify_citation_support
 from generation.answer_evaluator import evaluate_answer
 from generation.numbered_citations import (
     consolidate_generic_limitation_fillers as _consolidate_generic_limitation_fillers,
 )
+from retrieval.hybrid_retriever import evidence_channels
 
 logger = logging.getLogger(__name__)
 
@@ -191,6 +193,11 @@ def _normalize_web_results(
                 },
             }
         )
+    logger.info(
+        "tavily_normalize task=%s gap=%s req=%s returned=%s evidence_ids=%s",
+        task_id, gap_id, req_id, len(normalized),
+        [ev.get("evidence_id") for ev in normalized],
+    )
     return normalized
 
 
@@ -246,9 +253,22 @@ def _rescue_insufficient_gaps(
     results: list[dict] = []
     for gap in rescue_gaps:
         question = gap.get("research_question") or ""
+        logger.info("tavily_search_invoked rescue gap=%s", gap.get("gap_id"))
         try:
             retrieve = search_web(question, max_results=5)
+            if retrieve.get("results"):
+                logger.info(
+                    "tavily_search_success rescue gap=%s returned=%s urls=%s",
+                    gap.get("gap_id"), len(retrieve.get("results") or []),
+                    [r.get("url") for r in (retrieve.get("results") or [])][:5],
+                )
+            else:
+                logger.info(
+                    "tavily_search_empty rescue gap=%s error=%s",
+                    gap.get("gap_id"), retrieve.get("error"),
+                )
         except Exception as exc:  # noqa: BLE001
+            logger.warning("tavily_search_failed rescue gap=%s error=%s", gap.get("gap_id"), exc)
             retrieve = {"results": [], "error": str(exc)}
 
         normalized = _normalize_web_results(
@@ -507,7 +527,28 @@ def _targeted_web_fallback_for_requirements(
     if not fallback_tasks:
         return []
 
+    logger.info(
+        "tavily_search_invoked fallback tasks=%s", len(fallback_tasks)
+    )
     web_res = execute_web_research_plan({"research_tasks": fallback_tasks})
+    for _task in web_res.get("completed_tasks", []) or []:
+        _r = (_task or {}).get("result", {}) or {}
+        _n = len(_r.get("results") or [])
+        if _n:
+            logger.info(
+                "tavily_search_success fallback task=%s returned=%s",
+                (_task or {}).get("task_id"), _n,
+            )
+        else:
+            logger.info(
+                "tavily_search_empty fallback task=%s error=%s",
+                (_task or {}).get("task_id"), _r.get("error"),
+            )
+    if not web_res.get("completed_tasks"):
+        logger.warning(
+            "tavily_search_failed fallback no_completed_tasks=%s",
+            web_res.get("error"),
+        )
 
     results: list[dict] = []
     for task in web_res.get("completed_tasks", []):
@@ -1067,6 +1108,18 @@ def run_research_workflow(
         final_report, retrieval_res, research_again
     )
 
+    # Citation-to-retrieval-channel observability: classify every inline
+    # citation by the channel(s) carried on its underlying evidence record.
+    # Observational only; does not alter the report or any behaviour.
+    citation_channels = _stage(
+        trace_citation_channels,
+        "citation_channels",
+        final_report,
+        retrieval_res,
+        research_again,
+    )
+    citation_validation["channel_summary"] = citation_channels["summary"]
+
     try:
         semantic_validation = _stage(
             verify_citation_support,
@@ -1248,7 +1301,132 @@ def _trace_citations(final_report: str, retrieval_res: dict, research_again: dic
             "source_url": entry["source_url"] if entry else None,
             "resolved": entry is not None,
         }
+    resolved = [cid for cid, entry in traced.items() if entry["resolved"]]
+    unresolved = [cid for cid, entry in traced.items() if not entry["resolved"]]
+    logger.info(
+        "citation_trace total=%s resolved=%s unresolved=%s unresolved_ids=%s",
+        len(traced), len(resolved), len(unresolved), unresolved,
+    )
     return traced
+
+
+def trace_citation_channels(
+    final_report: str, retrieval_res: dict, research_again: dict
+) -> dict:
+    """Map each citation in the final report to its retrieval channel(s).
+
+    Observational only: does not modify the report, prompts, retrieval,
+    ranking, budgets, synthesis, or citation-validation behaviour, and does
+    not claim to prove the LLM's internal reasoning.  Each cited evidence ID
+    is classified by the ``retrieval_methods`` carried on its underlying
+    evidence record, reusing the same graph/vector channel classification
+    used elsewhere in the pipeline (``evidence_channels``).
+
+    Returns a dict with per-citation details and a compact summary listing
+    graph-only, vector-only, overlapping (graph+vector), and unclassified
+    citation IDs.
+    """
+    import re
+
+    citation_re = re.compile(r"\[(evidence_[A-Za-z0-9_-]+|claim_[A-Za-z0-9_-]+)\]")
+
+    # Index evidence records by ID (preserves retrieval_methods).
+    evidence_lookup = _build_evidence_lookup(retrieval_res, research_again)
+
+    # Index claims by ID so [claim_XXX] citations can be traced to evidence.
+    claim_lookup: dict[str, dict] = {}
+
+    def _ingest_claims(results: dict) -> None:
+        if not isinstance(results, dict):
+            return
+        for task in results.get("completed_tasks") or results.get("final_results") or []:
+            if not isinstance(task, dict):
+                continue
+            claims = (task.get("result", {}) or {}).get("claims", {}) or {}
+            if isinstance(claims, dict):
+                claim_iter = claims.values()
+            elif isinstance(claims, list):
+                claim_iter = claims
+            else:
+                claim_iter = []
+            for claim in claim_iter:
+                if not isinstance(claim, dict):
+                    continue
+                cid = claim.get("claim_id")
+                if cid:
+                    claim_lookup[str(cid)] = claim
+
+    _ingest_claims(retrieval_res)
+    _ingest_claims(research_again)
+
+    citations: dict[str, dict] = {}
+    graph_only: list[str] = []
+    vector_only: list[str] = []
+    overlapping_cited: list[str] = []
+    unclassified: list[str] = []
+
+    for match in citation_re.finditer(final_report or ""):
+        citation_id = match.group(1)
+        if citation_id in citations:
+            continue
+
+        # Resolve to an evidence record directly, or via a claim citation.
+        evidence = evidence_lookup.get(citation_id)
+        claim = claim_lookup.get(citation_id)
+        if evidence is None and claim is not None:
+            eid = claim.get("evidence_id")
+            if eid:
+                evidence = evidence_lookup.get(str(eid))
+
+        retrieval_methods = None
+        channels: set[str] = set()
+        resolved = False
+        if isinstance(evidence, dict):
+            resolved = True
+            retrieval_methods = list(evidence.get("retrieval_methods") or [])
+            channels = evidence_channels(evidence)
+
+        channel_labels = sorted(channels)
+        citations[citation_id] = {
+            "citation_id": citation_id,
+            "resolved": resolved,
+            "channels": channel_labels,
+            "retrieval_methods": retrieval_methods,
+            "claim_sentence": None,
+        }
+
+        # Map to the claim sentence/clause where possible.
+        clause_info = _extract_clause_around_citation(final_report, citation_id)
+        clause = clause_info.get("clause") if clause_info else None
+        if clause:
+            citations[citation_id]["claim_sentence"] = clause
+
+        if not resolved or not channels:
+            unclassified.append(citation_id)
+        elif "graph" in channels and "vector" in channels:
+            overlapping_cited.append(citation_id)
+        elif "graph" in channels:
+            graph_only.append(citation_id)
+        elif "vector" in channels:
+            vector_only.append(citation_id)
+        else:
+            unclassified.append(citation_id)
+
+    summary = {
+        "total_citations": len(citations),
+        "graph_cited": sorted(graph_only + overlapping_cited),
+        "vector_cited": sorted(vector_only + overlapping_cited),
+        "graph_only_cited": sorted(graph_only),
+        "vector_only_cited": sorted(vector_only),
+        "overlapping_cited": sorted(overlapping_cited),
+        "unclassified": sorted(unclassified),
+    }
+    logger.info(
+        "citation_channels total=%s graph_only=%s vector_only=%s overlapping=%s unclassified=%s",
+        len(citations), len(graph_only), len(vector_only),
+        len(overlapping_cited), len(unclassified),
+    )
+    return {"citations": citations, "summary": summary}
 
 
 _ABSENCE_PHRASES = (
