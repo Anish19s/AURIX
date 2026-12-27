@@ -91,3 +91,19 @@ export function stripTrailingReferencesSection(text: string): string {
 export function stripUrls(text: string): string {
   return text.replace(/https?:\/\/\S+/g, "").replace(/\s{2,}/g, " ").trim();
 }
+
+/**
+ * Remove inline citation markers ([1], [2], evidence ids, etc.) from text,
+ * preserving non-citation bracketed text and all other content.
+ * Display-layer transformation only — does not modify underlying data.
+ */
+export function stripInlineCitations(text: string): string {
+  if (!text) return text;
+  const segments = parseCitationSegments(text);
+  return segments
+    .filter((s) => s.kind === "text")
+    .map((s) => s.value)
+    .join("")
+    .replace(/[^\S\n]{2,}/g, " ")
+    .trim();
+}

@@ -4,6 +4,7 @@ import {
   stripUrls,
   looksLikeCitationToken,
   stripTrailingReferencesSection,
+  stripInlineCitations,
 } from "./citationSegments";
 
 describe("parseCitationSegments", () => {
@@ -86,6 +87,29 @@ describe("stripUrls", () => {
   });
   it("leaves non-URL text intact", () => {
     expect(stripUrls("No urls here")).toBe("No urls here");
+  });
+});
+describe("stripInlineCitations", () => {
+  it("removes numbered citation markers [1], [2] from text", () => {
+    expect(stripInlineCitations("Rubin architecture [1] and Blackwell [2][3] are GPUs.")).toBe(
+      "Rubin architecture and Blackwell are GPUs."
+    );
+  });
+
+  it("removes evidence-id citation markers", () => {
+    expect(stripInlineCitations("A [evidence_001] B [tavily_a1b2c3] C [E4]")).toBe("A B C");
+  });
+
+  it("preserves non-citation bracketed text", () => {
+    expect(stripInlineCitations("See [note] for details.")).toBe("See [note] for details.");
+  });
+
+  it("preserves text without citations", () => {
+    expect(stripInlineCitations("Plain prose, no citations.")).toBe("Plain prose, no citations.");
+  });
+
+  it("handles empty string", () => {
+    expect(stripInlineCitations("")).toBe("");
   });
 });
 describe("stripTrailingReferencesSection", () => {
